@@ -553,6 +553,12 @@
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
     textarea.form-control { min-height: 90px; resize: vertical; }
+    /* Tombol mata lihat/sembunyi password (v19.2): overlay di dalam kolom,
+       target sentuh 44px, tidak menggeser layout modal. */
+    .pw-eye-wrap { position: relative; }
+    .pw-eye-wrap .form-control { padding-right: 52px; }
+    .pw-eye-btn { position:absolute; right:4px; top:50%; transform:translateY(-50%); width:44px; height:44px; min-width:44px; border:none; background:transparent; color:var(--primary-dark); cursor:pointer; font-size:18px; border-radius:10px; display:flex; align-items:center; justify-content:center; padding:0; }
+    .pw-eye-btn:focus-visible { outline:3px solid rgba(29,78,216,.35); outline-offset:1px; }
 
     .toolbar-filter {
       display: flex;
@@ -1500,8 +1506,12 @@
     .ai-card textarea[dir="rtl"],.ai-card input[dir="rtl"]{text-align:right}
     @media(max-width:640px){.ai-grid,.ai-type-grid{grid-template-columns:1fr}.ai-actions .btn{flex:1 1 44%}}
     /* ================= MODUL RAPOR TAHAP 1 (prefix rapor-) ================= */
-    .rapor-subnav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
-    .rapor-subnav .btn{flex:0 0 auto;min-height:46px;border-radius:999px}
+    .rapor-subnav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;-webkit-overflow-scrolling:touch;position:sticky;top:0;z-index:30;background:var(--bg,#f8fafc)}
+    .rapor-subnav .btn{flex:0 0 auto;min-height:50px;border-radius:999px;font-weight:800}
+    .rapor-subnav .btn.rapor-tab-active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(29,78,216,.28)}
+    .rapor-first-period{border:2px solid #facc15;background:#fffbeb;border-radius:14px;padding:16px;margin-top:14px}
+    .rapor-first-period h3{margin:0 0 6px}.rapor-first-period .btn{min-height:54px;width:100%;font-size:16px}
+    .rapor-period-active{font-weight:850;color:#14532d;background:#dcfce7;border:1px solid #86efac;border-radius:12px;padding:13px 15px}
     .rapor-status{border-radius:12px;padding:13px 15px;margin-bottom:16px;font-weight:650;line-height:1.5;background:#fff7cc;border:1px solid #facc15;color:#422006}
     .rapor-status.error{background:#fef2f2;border-color:#fecaca;color:#991b1b}
     .rapor-status.success{background:#dcfce7;border-color:#86efac;color:#14532d}
@@ -1536,6 +1546,15 @@
     .rapor-summary span{background:#f1f5f9;border:1px solid var(--border);border-radius:999px;padding:8px 12px;font-weight:750;font-size:13px}
     .rapor-weight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
     .rapor-check{display:flex;align-items:center;gap:10px;font-weight:750;min-height:50px;cursor:pointer}
+    /* Penugasan multi-kelas (v19.2): checkbox chips ramah HP */
+    .rapor-class-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .rapor-class-chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 14px;border:1.5px solid var(--border,#cbd5e1);border-radius:999px;background:#fff;font-weight:750;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+    .rapor-class-chip input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--primary)}
+    .rapor-class-chip:has(input:checked){background:#dbeafe;border-color:var(--primary);color:var(--primary-dark)}
+    .rapor-class-chip:has(input:focus-visible){outline:3px solid rgba(29,78,216,.35);outline-offset:2px}
+    .rapor-class-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+    .rapor-class-tools .btn{min-height:44px}
+    .rapor-class-tools .rapor-note{margin-top:0;font-weight:750}
     .rapor-check input{width:24px;height:24px;flex:0 0 auto}
     .rapor-file-label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:2px dashed #93c5fd;border-radius:12px;background:#eff6ff;color:#1e3a8a;font-weight:800;cursor:pointer;padding:12px;text-align:center}
     .rapor-preview{margin-top:14px;border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fafc;line-height:1.55}
@@ -1628,9 +1647,9 @@
         </div>
         <div class="form-group">
           <label for="loginPassword"><i class="fa-solid fa-lock" aria-hidden="true"></i> Password</label>
-          <div style="position:relative;">
-            <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan Password" required autocomplete="current-password" style="padding-right:52px;">
-            <button type="button" id="toggleLoginPassword" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:none;background:transparent;color:var(--primary-dark);cursor:pointer;font-size:18px;"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+          <div class="pw-eye-wrap">
+            <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan Password" required autocomplete="current-password">
+            <button type="button" id="toggleLoginPassword" class="pw-eye-btn" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password" onclick="togglePasswordVisibility('loginPassword', this)"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
           </div>
         </div>
         <button type="submit" class="btn btn-primary btn-block" style="padding:12px; font-size:15px; margin-top:8px;">
@@ -2424,7 +2443,7 @@
                 <label for="aiGeminiKey">API Key Gemini *</label>
                 <div class="ai-key-row">
                   <input type="password" id="aiGeminiKey" class="form-control" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tempel API key guru di sini">
-                  <button type="button" class="btn btn-outline" onclick="aiToggleKeyVisibility()" id="aiKeyToggleBtn" aria-label="Lihat atau sembunyikan API key"><i class="fa-solid fa-eye"></i></button>
+                  <button type="button" class="btn btn-outline" style="min-width:48px" onclick="togglePasswordVisibility('aiGeminiKey', this, 'API key')" id="aiKeyToggleBtn" aria-label="Tampilkan API key" aria-pressed="false" title="Tampilkan API key"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                 </div>
               </div>
               <div class="form-group">
@@ -3083,16 +3102,17 @@
           <div id="raporStatus" class="rapor-status info" role="status" aria-live="polite">Membuka tab ini akan memuat Modul Rapor dari server.</div>
 
           <nav class="rapor-subnav" aria-label="Bagian Modul Rapor">
-            <button type="button" class="btn btn-outline" onclick="raporScrollTo('raporCardPeriode')">Periode</button>
-            <button type="button" class="btn btn-outline" onclick="raporScrollTo('raporCardAdmin')">Penugasan</button>
-            <button type="button" class="btn btn-outline" onclick="raporScrollTo('raporCardNilai')">Input Nilai</button>
-            <button type="button" class="btn btn-outline" onclick="raporScrollTo('raporCardWali')">Wali Kelas</button>
-            <button type="button" class="btn btn-outline" onclick="raporScrollTo('raporCardLegger')">Legger &amp; Cetak</button>
+            <button type="button" class="btn btn-outline rapor-tab-active" data-rapor-tab="periode" aria-pressed="true" onclick="raporShowSection('periode')">1. Periode</button>
+            <button type="button" class="btn btn-outline" data-rapor-tab="penugasan" aria-pressed="false" onclick="raporShowSection('penugasan')">2. Penugasan</button>
+            <button type="button" class="btn btn-outline" data-rapor-tab="nilai" aria-pressed="false" onclick="raporShowSection('nilai')">3. Input Nilai</button>
+            <button type="button" class="btn btn-outline" data-rapor-tab="wali" aria-pressed="false" onclick="raporShowSection('wali')">4. Wali Kelas</button>
+            <button type="button" class="btn btn-outline" data-rapor-tab="legger" aria-pressed="false" onclick="raporShowSection('legger')">5. Legger &amp; Cetak</button>
           </nav>
 
           <!-- 1) PERIODE -->
-          <div class="card rapor-card" id="raporCardPeriode">
+          <div class="card rapor-card" id="raporCardPeriode" data-rapor-section="periode">
             <div class="card-header"><div class="card-title"><i class="fa-solid fa-calendar-days" style="color:var(--primary);"></i> 1. Periode Rapor</div></div>
+            <div id="raporPeriodExisting">
             <div class="form-grid">
               <div class="form-group">
                 <label for="raporPeriodSelect">Periode aktif</label>
@@ -3103,11 +3123,16 @@
                 <div id="raporPeriodInfo" class="rapor-note" style="margin-top:12px">-</div>
               </div>
             </div>
+            </div>
             <div id="raporPeriodAdmin" class="hidden">
+              <div id="raporFirstPeriodBox" class="rapor-first-period hidden">
+                <h3>Mulai di sini: buat periode rapor</h3>
+                <p class="rapor-note">Belum ada periode. Isi tahun ajaran dan semester, lalu tekan Tambah Periode. Setelah tersimpan, periode otomatis aktif dan Anda diarahkan ke Penugasan.</p>
+              </div>
               <div class="form-grid">
                 <div class="form-group">
                   <label for="raporNewYear">Tahun ajaran baru</label>
-                  <input type="text" id="raporNewYear" class="form-control" placeholder="Contoh: 2026/2027" maxlength="20">
+                  <input type="text" id="raporNewYear" class="form-control" value="2026/2027" placeholder="Contoh: 2026/2027" maxlength="20">
                 </div>
                 <div class="form-group">
                   <label for="raporNewSemester">Semester</label>
@@ -3118,23 +3143,32 @@
                 </div>
               </div>
               <div class="rapor-actions">
-                <button type="button" class="btn btn-primary" onclick="raporSavePeriod()"><i class="fa-solid fa-plus"></i> Tambah Periode</button>
+                <button type="button" class="btn btn-primary" id="raporSavePeriodBtn" onclick="raporSavePeriod(this)"><i class="fa-solid fa-plus"></i> Tambah Periode</button>
               </div>
             </div>
           </div>
 
           <!-- 2) ADMIN: PENUGASAN + WALI KELAS + BACKUP -->
-          <div class="card rapor-card hidden" id="raporCardAdmin">
+          <div class="card rapor-card hidden" id="raporCardAdmin" data-rapor-section="penugasan">
             <div class="card-header"><div class="card-title"><i class="fa-solid fa-user-check" style="color:var(--primary);"></i> 2. Penugasan Guru &amp; Wali Kelas (Admin)</div></div>
 
             <h3 style="margin:6px 0 10px">Guru Mata Pelajaran per Kelas</h3>
             <div class="form-grid">
               <div class="form-group"><label for="raporAssignTeacher">Guru</label><select id="raporAssignTeacher" class="form-control"></select></div>
-              <div class="form-group"><label for="raporAssignClass">Kelas</label><select id="raporAssignClass" class="form-control"></select></div>
               <div class="form-group"><label for="raporAssignSubject">Mata pelajaran</label><select id="raporAssignSubject" class="form-control"></select></div>
             </div>
+            <div class="form-group">
+              <label id="raporAssignClassLabel">Kelas (boleh pilih lebih dari satu)</label>
+              <div id="raporAssignClasses" class="rapor-class-chips" role="group" aria-labelledby="raporAssignClassLabel"></div>
+              <div class="rapor-class-tools">
+                <button type="button" class="btn btn-outline btn-sm" onclick="raporAssignSelectAllClasses(true)">Pilih semua kelas</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="raporAssignSelectAllClasses(false)">Kosongkan pilihan</button>
+                <span id="raporAssignClassCount" class="rapor-note" aria-live="polite"></span>
+              </div>
+              <p class="rapor-note">Satu guru + satu mata pelajaran bisa ditugaskan ke banyak kelas sekaligus. Kelas yang sudah punya penugasan yang sama akan dilewati, tidak dobel.</p>
+            </div>
             <div class="rapor-actions">
-              <button type="button" class="btn btn-primary" onclick="raporSaveAssignment()"><i class="fa-solid fa-plus"></i> Simpan Penugasan</button>
+              <button type="button" class="btn btn-primary" id="raporSaveAssignmentBtn" onclick="raporSaveAssignment(this)"><i class="fa-solid fa-plus"></i> Simpan Penugasan</button>
             </div>
             <div id="raporAssignmentList" class="rapor-list"></div>
 
@@ -3161,7 +3195,7 @@
           </div>
 
           <!-- 3-6) INPUT NILAI -->
-          <div class="card rapor-card" id="raporCardNilai">
+          <div class="card rapor-card hidden" id="raporCardNilai" data-rapor-section="nilai">
             <div class="card-header"><div class="card-title"><i class="fa-solid fa-pen-to-square" style="color:var(--primary);"></i> 3. Input Nilai Guru Mapel</div></div>
             <div class="form-grid">
               <div class="form-group"><label for="raporGbClass">Kelas</label><select id="raporGbClass" class="form-control" onchange="raporOnGradebookClassChange()"></select></div>
@@ -3220,7 +3254,7 @@
           </div>
 
           <!-- 7) WALI KELAS -->
-          <div class="card rapor-card" id="raporCardWali">
+          <div class="card rapor-card hidden" id="raporCardWali" data-rapor-section="wali">
             <div class="card-header"><div class="card-title"><i class="fa-solid fa-people-roof" style="color:var(--primary);"></i> 4. Wali Kelas: Status, Absensi &amp; Catatan</div></div>
             <div class="form-grid">
               <div class="form-group"><label for="raporWaliClass">Kelas</label><select id="raporWaliClass" class="form-control" onchange="raporOnWaliClassChange()"></select></div>
@@ -3239,7 +3273,7 @@
           </div>
 
           <!-- 8-10) LEGGER, CETAK, TEMPLATE RDM -->
-          <div class="card rapor-card" id="raporCardLegger">
+          <div class="card rapor-card hidden" id="raporCardLegger" data-rapor-section="legger">
             <div class="card-header"><div class="card-title"><i class="fa-solid fa-table-list" style="color:var(--primary);"></i> 5. Legger, Cetak Rapor &amp; Template RDM</div></div>
             <p class="rapor-note">Legger dan cetak memakai kelas yang dipilih pada panel Wali Kelas di atas, termasuk nilai terkatrol bila katrol mapel sedang aktif.</p>
             <div id="raporLeggerWrap"><p class="rapor-note">Pilih kelas pada panel Wali Kelas untuk menampilkan legger.</p></div>
@@ -4733,17 +4767,31 @@
       if (cardUrlEl && !cardUrlEl.value) cardUrlEl.value = s.EXAM_PORTAL_URL || '';
     }
 
-    /* ================= LOGIN & LOGOUT ================= */
-    document.getElementById('toggleLoginPassword').addEventListener('click', function () {
-      const input = document.getElementById('loginPassword');
+    /* ================= TOMBOL MATA PASSWORD (v19.2, helper bersama) =================
+       Dipakai login, API key Gemini, dan modal guru/siswa/pengawas.
+       Keadaan awal selalu tersembunyi (aman untuk screenshot). */
+    function togglePasswordVisibility(inputId, btn, label) {
+      const input = document.getElementById(inputId);
+      if (!input || !btn) return;
       const show = input.type === 'password';
+      const noun = label || 'password';
       input.type = show ? 'text' : 'password';
-      this.setAttribute('aria-pressed', String(show));
-      this.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
-      this.title = show ? 'Sembunyikan password' : 'Tampilkan password';
-      this.innerHTML = '<i class="fa-solid ' + (show ? 'fa-eye-slash' : 'fa-eye') + '" aria-hidden="true"></i>';
-      input.focus();
-    });
+      btn.setAttribute('aria-pressed', String(show));
+      btn.setAttribute('aria-label', (show ? 'Sembunyikan ' : 'Tampilkan ') + noun);
+      btn.title = (show ? 'Sembunyikan ' : 'Tampilkan ') + noun;
+      btn.innerHTML = '<i class="fa-solid ' + (show ? 'fa-eye-slash' : 'fa-eye') + '" aria-hidden="true"></i>';
+      input.focus({ preventScroll: true });
+    }
+    function passwordEyeButtonHtml(inputId, label) {
+      const noun = label || 'password';
+      return '<button type="button" class="pw-eye-btn" aria-label="Tampilkan ' + noun +
+        '" aria-pressed="false" title="Tampilkan ' + noun +
+        '" onclick="togglePasswordVisibility(\'' + inputId + '\', this' +
+        (label ? ', \'' + label + '\'' : '') +
+        ')"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>';
+    }
+
+    /* ================= LOGIN & LOGOUT ================= */
     async function handleLoginSubmit(e) {
       e.preventDefault();
       const username = document.getElementById('loginUsername').value.trim();
@@ -5663,8 +5711,11 @@
             <input type="text" id="mdlTchUser" class="form-control" value="${escapeHtml(t.Username || '')}" required>
           </div>
           <div class="form-group">
-            <label>Password ${teacherId ? '(Kosongkan jika tidak diubah)' : '*'}</label>
-            <input type="password" id="mdlTchPass" class="form-control" autocomplete="new-password" placeholder="${teacherId ? 'Biarkan kosong jika tetap; isi minimal 12 karakter untuk mengganti/mengaktifkan' : 'Minimal 12 karakter, bukan username/NIP'}">
+            <label for="mdlTchPass">Password ${teacherId ? '(Kosongkan jika tidak diubah)' : '*'}</label>
+            <div class="pw-eye-wrap">
+              <input type="password" id="mdlTchPass" class="form-control" autocomplete="new-password" placeholder="${teacherId ? 'Biarkan kosong jika tetap; isi minimal 12 karakter untuk mengganti/mengaktifkan' : 'Minimal 12 karakter, bukan username/NIP'}">
+              ${passwordEyeButtonHtml('mdlTchPass')}
+            </div>
             <small style="color:var(--text-muted);">Password tidak boleh sama dengan username atau NIP.</small>
           </div>
           <div class="form-group">
@@ -6119,8 +6170,11 @@
             <input type="text" id="mdlStdUser" class="form-control" value="${escapeHtml(s.Username || '')}" placeholder="Otomatis mengikuti NIS jika kosong">
           </div>
           <div class="form-group">
-            <label>Password ${studentId ? '(Kosongkan jika tetap)' : '(Kosongkan untuk dibuatkan acak)'}</label>
-            <input type="password" id="mdlStdPass" class="form-control" autocomplete="new-password" placeholder="${studentId ? 'Kosongkan jika tidak diubah; isi minimal 12 karakter untuk mengganti/mengaktifkan' : 'Kosongkan agar sistem membuat password acak 16 karakter'}">
+            <label for="mdlStdPass">Password ${studentId ? '(Kosongkan jika tetap)' : '(Kosongkan untuk dibuatkan acak)'}</label>
+            <div class="pw-eye-wrap">
+              <input type="password" id="mdlStdPass" class="form-control" autocomplete="new-password" placeholder="${studentId ? 'Kosongkan jika tidak diubah; isi minimal 12 karakter untuk mengganti/mengaktifkan' : 'Kosongkan agar sistem membuat password acak 16 karakter'}">
+              ${passwordEyeButtonHtml('mdlStdPass')}
+            </div>
             <small style="color:var(--text-muted);">Password manual minimal 12 karakter dan tidak boleh sama dengan NIS/NISN/username. Password acak hanya ditampilkan sekali.</small>
           </div>
         </div>
@@ -9931,8 +9985,11 @@
             <input type="text" id="mdlSupUser" class="form-control" value="${escapeHtml(s.Username || '')}" required>
           </div>
           <div class="form-group">
-            <label id="mdlSupPassLabel">Password ${supId ? '(Kosongkan jika tetap)' : '*'}</label>
-            <input type="password" id="mdlSupPass" class="form-control" autocomplete="new-password" placeholder="${supId ? 'Biarkan kosong jika tetap; isi minimal 12 karakter untuk mengganti' : 'Minimal 12 karakter, bukan username'}">
+            <label id="mdlSupPassLabel" for="mdlSupPass">Password ${supId ? '(Kosongkan jika tetap)' : '*'}</label>
+            <div class="pw-eye-wrap">
+              <input type="password" id="mdlSupPass" class="form-control" autocomplete="new-password" placeholder="${supId ? 'Biarkan kosong jika tetap; isi minimal 12 karakter untuk mengganti' : 'Minimal 12 karakter, bukan username'}">
+              ${passwordEyeButtonHtml('mdlSupPass')}
+            </div>
           </div>
           <div class="form-group">
             <label>No. HP / WhatsApp</label>
@@ -15968,12 +16025,6 @@
     }
 
     function aiEl(id) { return document.getElementById(id); }
-    function aiToggleKeyVisibility() {
-      const input = aiEl('aiGeminiKey');
-      const show = input.type === 'password';
-      input.type = show ? 'text' : 'password';
-      aiEl('aiKeyToggleBtn').innerHTML = '<i class="fa-solid ' + (show ? 'fa-eye-slash' : 'fa-eye') + '"></i>';
-    }
     function aiModelChanged() {
       aiEl('aiCustomModelWrap').classList.toggle('hidden', aiEl('aiGeminiModel').value !== 'custom');
     }
@@ -17326,7 +17377,8 @@
       gbClassId: '', gbSubjectId: '', gradebook: null, settings: null,
       status: 'DRAFT', dirty: false, editingMaterialId: '',
       excelPreview: null, waliClassId: '', classReport: null,
-      classFinals: null, leggerRows: [], dirtyNotes: false
+      classFinals: null, leggerRows: [], dirtyNotes: false, section: 'periode',
+      assignClassIds: []
     };
 
     function raporEl(id) { return document.getElementById(id); }
@@ -17365,6 +17417,27 @@
     function raporScrollTo(id) {
       const el = raporEl(id);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function raporShowSection(section) {
+      const valid = ['periode','penugasan','nilai','wali','legger'];
+      if (!valid.includes(section)) section = 'periode';
+      if (section === 'penugasan' && raporState.loaded && !raporState.isAdmin) section = 'nilai';
+      raporState.section = section;
+      document.querySelectorAll('[data-rapor-section]').forEach(el => {
+        const show = el.dataset.raporSection === section &&
+          (section !== 'penugasan' || raporState.isAdmin);
+        el.classList.toggle('hidden', !show);
+      });
+      document.querySelectorAll('[data-rapor-tab]').forEach(btn => {
+        const active = btn.dataset.raporTab === section;
+        btn.classList.toggle('rapor-tab-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (btn.dataset.raporTab === 'penugasan') btn.classList.toggle('hidden', raporState.loaded && !raporState.isAdmin);
+      });
+      const printCard = raporEl('raporPrintCard');
+      if (printCard && section !== 'legger') printCard.classList.add('hidden');
+      const nav = document.querySelector('.rapor-subnav');
+      if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function raporSetStatus(message, type) {
       const el = raporEl('raporStatus');
@@ -17553,7 +17626,7 @@
       const periodSel = raporEl('raporPeriodSelect');
       raporFillSelect(periodSel,
         raporState.periods.map(p => ({ value: raporPeriodId(p), label: raporPeriodLabel(p) })),
-        raporState.periodId, raporState.periods.length ? '' : '-- Belum ada periode --');
+        raporState.periodId, raporState.periods.length ? '' : '');
       raporState.periodId = periodSel ? periodSel.value : raporState.periodId;
       const period = raporCurrentPeriod();
       const info = raporEl('raporPeriodInfo');
@@ -17561,13 +17634,18 @@
         ? 'Tahun ajaran ' + (raporPeriodYear(period) || '-') + ', semester ' + (raporPeriodSemester(period) || '-') + '. Semua penugasan, nilai, dan catatan di bawah mengikuti periode ini.'
         : 'Belum ada periode terpilih.';
       const yearInput = raporEl('raporNewYear');
-      if (yearInput && !yearInput.value) yearInput.value = raporStr((STATE.settings || {}).ACADEMIC_YEAR);
+      if (yearInput && !yearInput.value) yearInput.value = raporStr((STATE.settings || {}).ACADEMIC_YEAR) || '2026/2027';
       const semInput = raporEl('raporNewSemester');
       if (semInput && raporStr((STATE.settings || {}).SEMESTER)) semInput.value = raporPeriodSemester({ Semester: STATE.settings.SEMESTER }) || 'Ganjil';
+      const hasPeriod = raporState.periods.length > 0;
+      const existing = raporEl('raporPeriodExisting');
+      if (existing) existing.classList.toggle('hidden', !hasPeriod);
+      const firstBox = raporEl('raporFirstPeriodBox');
+      if (firstBox) firstBox.classList.toggle('hidden', hasPeriod);
       const periodAdmin = raporEl('raporPeriodAdmin');
       if (periodAdmin) periodAdmin.classList.toggle('hidden', !raporState.isAdmin);
-      const adminCard = raporEl('raporCardAdmin');
-      if (adminCard) adminCard.classList.toggle('hidden', !raporState.isAdmin);
+      if (!hasPeriod && raporState.loaded) raporState.section = 'periode';
+      raporShowSection(raporState.section || 'periode');
       if (raporState.isAdmin) raporRenderAdmin();
       raporRenderGradebookSelectors();
       raporRenderWaliSelectors();
@@ -17587,22 +17665,24 @@
       await raporLoadClassReport();
     }
 
-    async function raporSavePeriod() {
+    async function raporSavePeriod(btn) {
       const year = raporStr(raporEl('raporNewYear') && raporEl('raporNewYear').value);
       const semester = raporStr(raporEl('raporNewSemester') && raporEl('raporNewSemester').value) || 'Ganjil';
       if (!/^\d{4}\s*\/\s*\d{4}$/.test(year)) {
-        showToast('Tahun ajaran harus berformat 2026/2027.', 'warning');
+        await showAppConfirm({title:'Periode Belum Lengkap',message:'Tahun ajaran harus berformat 2026/2027.',confirmText:'Mengerti',cancelText:'Tutup',tone:'warning',icon:'fa-triangle-exclamation'});
         return;
       }
       try {
+        raporBusy(btn || raporEl('raporSavePeriodBtn'), true, 'Menyimpan periode…');
         showLoading('Menyimpan periode rapor...');
-        await callRaporBackend('savePeriod', {
-          AcademicYear: year.replace(/\s+/g, ''), SchoolYear: year.replace(/\s+/g, ''),
-          TahunAjaran: year.replace(/\s+/g, ''), Semester: semester
+        const cleanYear = year.replace(/\s+/g, '');
+        const saved = await callRaporBackend('savePeriod', {
+          AcademicYear: cleanYear, SchoolYear: cleanYear, TahunAjaran: cleanYear,
+          Semester: semester, Name: cleanYear + ' • Semester ' + semester, IsActive: true
         });
         hideLoading();
         showToast('Periode ' + year + ' semester ' + semester + ' tersimpan.', 'success');
-        raporState.periodId = '';
+        raporState.periodId = raporStr(saved && (saved.PeriodID || saved.periodId));
         await raporLoad(true);
         // Pilih periode yang baru dibuat bila ditemukan.
         const created = raporState.periods.find(p =>
@@ -17614,9 +17694,14 @@
           await raporLoadGradebook();
           await raporLoadClassReport();
         }
+        raporSetStatus('Periode aktif: ' + raporPeriodLabel(raporCurrentPeriod()) + '. Lanjut atur penugasan guru dan wali kelas.', 'success');
+        raporShowSection(raporState.isAdmin ? 'penugasan' : 'nilai');
       } catch (err) {
         hideLoading();
-        showToast(err.message || 'Periode gagal disimpan.', 'error');
+        raporSetStatus(err.message || 'Periode gagal disimpan.', 'error');
+        await showAppConfirm({title:'Periode Gagal Disimpan',message:err.message || 'Periode gagal disimpan. Periksa koneksi lalu coba lagi.',confirmText:'Mengerti',cancelText:'Tutup',tone:'warning',icon:'fa-triangle-exclamation'});
+      } finally {
+        raporBusy(btn || raporEl('raporSavePeriodBtn'), false);
       }
     }
 
@@ -17626,7 +17711,7 @@
       const classOpts = raporState.classes.map(c => ({ value: raporClassId(c), label: raporClassName(c) }));
       const subjectOpts = raporState.subjects.map(s => ({ value: raporSubjectId(s), label: raporSubjectName(s) }));
       raporFillSelect(raporEl('raporAssignTeacher'), teacherOpts, undefined, '-- Pilih guru --');
-      raporFillSelect(raporEl('raporAssignClass'), classOpts, undefined, '-- Pilih kelas --');
+      raporRenderAssignClasses();
       raporFillSelect(raporEl('raporAssignSubject'), subjectOpts, undefined, '-- Pilih mapel --');
       raporFillSelect(raporEl('raporHomeroomTeacher'), teacherOpts, undefined, '-- Pilih guru --');
       raporFillSelect(raporEl('raporHomeroomClass'), classOpts, undefined, '-- Pilih kelas --');
@@ -17654,22 +17739,116 @@
       }
     }
 
-    async function raporSaveAssignment() {
-      const teacherId = raporEl('raporAssignTeacher').value;
-      const classId = raporEl('raporAssignClass').value;
-      const subjectId = raporEl('raporAssignSubject').value;
-      if (!raporState.periodId) { showToast('Pilih/tambah periode terlebih dahulu.', 'warning'); return; }
-      if (!teacherId || !classId || !subjectId) { showToast('Pilih guru, kelas, dan mata pelajaran terlebih dahulu.', 'warning'); return; }
-      try {
-        showLoading('Menyimpan penugasan...');
-        await callRaporBackend('saveAssignment', {
-          PeriodID: raporState.periodId, TeacherID: teacherId, ClassID: classId, SubjectID: subjectId
-        });
-        hideLoading();
-        showToast('Penugasan tersimpan: ' + raporTeacherLabel(teacherId) + ' — ' +
-          raporSubjectLabel(subjectId) + ' kelas ' + raporClassLabel(classId) + '.', 'success');
+    /* --- Penugasan multi-kelas (v19.2): checkbox chips, pilihan tersimpan
+       di raporState.assignClassIds agar tidak hilang saat pindah tab/render. --- */
+    function raporUpdateAssignClassCount() {
+      const el = raporEl('raporAssignClassCount');
+      if (!el) return;
+      const n = (raporState.assignClassIds || []).length;
+      el.textContent = n ? n + ' kelas dipilih' : 'Belum ada kelas dipilih';
+    }
+    function raporSyncAssignClassSelection() {
+      raporState.assignClassIds = Array.from(
+        document.querySelectorAll('#raporAssignClasses input[type="checkbox"]:checked')
+      ).map(cb => cb.value);
+      raporUpdateAssignClassCount();
+    }
+    function raporRenderAssignClasses() {
+      const wrap = raporEl('raporAssignClasses');
+      if (!wrap) return;
+      const valid = new Set(raporState.classes.map(raporClassId));
+      raporState.assignClassIds = (raporState.assignClassIds || []).filter(id => valid.has(id));
+      if (!raporState.classes.length) {
+        wrap.innerHTML = '<p class="rapor-note">Belum ada data kelas.</p>';
+        raporUpdateAssignClassCount();
+        return;
+      }
+      wrap.innerHTML = raporState.classes.map(c => {
+        const id = raporClassId(c);
+        return '<label class="rapor-class-chip"><input type="checkbox" value="' + escapeHtml(id) + '"' +
+          (raporState.assignClassIds.includes(id) ? ' checked' : '') +
+          ' onchange="raporSyncAssignClassSelection()"><span>' + escapeHtml(raporClassName(c)) + '</span></label>';
+      }).join('');
+      raporUpdateAssignClassCount();
+    }
+    function raporAssignSelectAllClasses(selectAll) {
+      raporState.assignClassIds = selectAll ? raporState.classes.map(raporClassId) : [];
+      raporRenderAssignClasses();
+    }
+
+    async function raporSaveAssignment(btn) {
+      const teacherId = raporEl('raporAssignTeacher') ? raporEl('raporAssignTeacher').value : '';
+      const subjectId = raporEl('raporAssignSubject') ? raporEl('raporAssignSubject').value : '';
+      raporSyncAssignClassSelection();
+      const classIds = Array.from(new Set(raporState.assignClassIds || []));
+      const missing = [];
+      if (!raporState.periodId) missing.push('periode (buat/pilih di tab 1. Periode)');
+      if (!teacherId) missing.push('guru');
+      if (!subjectId) missing.push('mata pelajaran');
+      if (!classIds.length) missing.push('minimal satu kelas');
+      if (missing.length) {
+        await showAppConfirm({title:'Penugasan Belum Lengkap',message:'Pilih dulu: ' + missing.join(', ') + '.',confirmText:'Mengerti',cancelText:'Tutup',tone:'warning',icon:'fa-triangle-exclamation'});
+        return;
+      }
+      // Kelas yang sudah punya penugasan sama (guru+mapel+kelas, periode ini) dilewati.
+      const existing = new Set(raporPeriodAssignments()
+        .filter(a => raporAssignTeacherId(a) === teacherId && raporAssignSubjectId(a) === subjectId)
+        .map(a => raporAssignClassId(a)));
+      const skipped = classIds.filter(id => existing.has(id));
+      const toSave = classIds.filter(id => !existing.has(id));
+      const saved = [], failed = [];
+      if (toSave.length) {
+        const saveBtn = btn || raporEl('raporSaveAssignmentBtn');
+        try {
+          raporBusy(saveBtn, true, 'Menyimpan penugasan…');
+          showLoading('Menyimpan penugasan ke ' + toSave.length + ' kelas...');
+          for (const classId of toSave) {
+            try {
+              await callRaporBackend('saveAssignment', {
+                PeriodID: raporState.periodId, TeacherID: teacherId, ClassID: classId, SubjectID: subjectId
+              });
+              saved.push(classId);
+            } catch (err) {
+              failed.push({ classId: classId, message: (err && err.message) || 'gagal disimpan' });
+            }
+          }
+        } finally {
+          hideLoading();
+          raporBusy(saveBtn, false);
+        }
+        // Perbarui daftar dari server; pilihan guru/mapel/kelas dipertahankan
+        // oleh raporRenderAdmin (select) dan raporState.assignClassIds (chips).
         await raporLoad(true);
-      } catch (err) { hideLoading(); showToast(err.message || 'Penugasan gagal disimpan.', 'error'); }
+        // Bila muat ulang dibatalkan (perubahan nilai belum disimpan), tetap
+        // tampilkan yang berhasil agar daftar tidak menyesatkan.
+        const present = new Set(raporPeriodAssignments()
+          .filter(a => raporAssignTeacherId(a) === teacherId && raporAssignSubjectId(a) === subjectId)
+          .map(a => raporAssignClassId(a)));
+        let appended = false;
+        saved.forEach(classId => {
+          if (!present.has(classId)) {
+            raporState.assignments.push({ AssignmentID: '', PeriodID: raporState.periodId, TeacherID: teacherId, ClassID: classId, SubjectID: subjectId });
+            appended = true;
+          }
+        });
+        if (appended && raporState.isAdmin) raporRenderAdmin();
+      }
+      const label = id => raporClassLabel(id);
+      const parts = [];
+      if (saved.length) parts.push('Berhasil: ' + raporTeacherLabel(teacherId) + ' — ' +
+        raporSubjectLabel(subjectId) + ' kelas ' + saved.map(label).join(', ') + '.');
+      if (skipped.length) parts.push('Dilewati karena sudah ada penugasan yang sama: kelas ' +
+        skipped.map(label).join(', ') + '.');
+      if (failed.length) parts.push('Gagal: ' + failed.map(f =>
+        'kelas ' + label(f.classId) + ' (' + f.message + ')').join('; ') + '.');
+      await showAppConfirm({
+        title: failed.length ? (saved.length ? 'Penugasan Tersimpan Sebagian' : 'Penugasan Gagal Disimpan')
+          : (saved.length ? 'Penugasan Tersimpan' : 'Penugasan Sudah Ada'),
+        message: parts.join(' '),
+        confirmText: 'Mengerti', cancelText: 'Tutup',
+        tone: failed.length ? 'warning' : 'success',
+        icon: failed.length ? 'fa-triangle-exclamation' : 'fa-circle-check'
+      });
     }
 
     async function raporDeleteAssignment(assignmentId) {
@@ -19300,7 +19479,7 @@
       if (!area || !card) return;
       area.innerHTML = html;
       card.classList.remove('hidden');
-      raporScrollTo('raporPrintCard');
+      raporShowSection('legger'); raporScrollTo('raporPrintCard');
       setTimeout(raporDoPrint, 400);
     }
     function raporDoPrint() {
