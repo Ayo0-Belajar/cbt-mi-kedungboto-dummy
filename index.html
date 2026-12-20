@@ -13918,7 +13918,7 @@
       let data = null;
       try { data = raw ? JSON.parse(raw) : null; } catch (e) { data = null; }
       if (!resp.ok) {
-        throw new Error('Analisis v18 belum aktif di server. Jalankan upgrade_analisis_hasil_ai.sql di Supabase proyek ini, lalu coba lagi.');
+        throw new Error('Analisis v18.1 belum aktif di server. Jalankan upgrade_analisis_hasil_ai.sql di Supabase proyek ini, lalu coba lagi.');
       }
       if (!data || data.success === false) {
         throw new Error((data && data.message) || 'Analisis hasil belum dapat dimuat. Jalankan upgrade_analisis_hasil_ai.sql bila belum.');
@@ -13926,7 +13926,7 @@
       return data;
     }
     function gtkaResultSourceValue(source) {
-      return source.SourceType + '|' + source.SourceID;
+      return source.SourceType + '|' + source.SourceID + '|' + (source.ClassID || '');
     }
     async function gtkaLoadResultSources() {
       const select = document.getElementById('gtkaResultSource');
@@ -13945,7 +13945,9 @@
           opt.value = gtkaResultSourceValue(source);
           opt.textContent = (source.SourceType === 'KUIS' ? 'Kuis Harian' : source.SourceType === 'SIMULASI' ? 'Simulasi' : 'Latihan') +
             ' • ' + gtkaText(source.Title) + ' • ' + gtkaText(source.SubjectName) +
-            ' • ' + gtkaFmt(source.Participants) + ' siswa';
+            ' • ' + gtkaText(source.ClassName, 'Tanpa kelas') +
+            ' • ' + gtkaFmt(source.Participants) + ' siswa unik • ' + gtkaFmt(source.Sessions) + ' sesi selesai' +
+            (source.DataSufficient === false ? ' • Data belum cukup' : '');
           select.appendChild(opt);
         });
         if (Array.from(select.options).some(function(o){ return o.value === prev; })) select.value = prev;
@@ -13966,8 +13968,7 @@
       gtkaSetStatus('gtkaResultStatus', 'Menghitung analisis butir dari server…', 'info');
       try {
         gtkaBackendState.resultAnalysis = await callAnalysisBackend('getResultItemAnalysis', {
-          SourceType:parts[0], SourceID:parts.slice(1).join('|'),
-          ClassID:gtkaAnalysisFilters().ClassID
+          SourceType:parts[0], SourceID:parts[1] || '', ClassID:parts.slice(2).join('|')
         });
         gtkaRenderResultItemAnalysis();
       } catch (err) {
@@ -13985,14 +13986,19 @@
       const sum = data.summary || {};
       gtkaSetStatus('gtkaResultStatus',
         gtkaText(data.title) + ' • ' + gtkaText(data.subjectName) + ' • ' + gtkaText(data.className) +
-        '. Kategori: Mudah ≥80% benar, Sedang 50–79%, Sulit <50%.', 'ok');
+        '. Kategori: Mudah ≥80% benar, Sedang 50–79%, Sulit <50%.' +
+        (sum.dataSufficient === false
+          ? ' Data belum cukup: peserta unik kurang dari ' + gtkaFmt(sum.participantThreshold || 5) +
+            ', jadi kategori masih sementara dan persen perlu dibaca hati-hati.'
+          : ''), sum.dataSufficient === false ? 'warn' : 'ok');
       gtkaStatCards(stats, [
         ['Peserta', gtkaFmt(sum.participants)],
         ['Sesi selesai', gtkaFmt(sum.sessions)],
         ['Rata-rata', gtkaPctText(sum.avgPercent)],
         ['Soal Mudah', gtkaFmt(sum.easyCount)],
         ['Soal Sedang', gtkaFmt(sum.mediumCount)],
-        ['Soal Sulit', gtkaFmt(sum.hardCount)]
+        ['Soal Sulit', gtkaFmt(sum.hardCount)],
+        ['Kecukupan Data', gtkaText(sum.dataLabel, sum.dataSufficient === false ? 'Data belum cukup' : 'Data cukup')]
       ]);
       box.replaceChildren();
       const items = gtkaArray(data.items).slice().sort(function(a,b){
@@ -14001,7 +14007,7 @@
       if (!items.length) box.appendChild(gtkaEmptyRow('Belum ada jawaban selesai pada sumber ini.'));
       items.forEach(function(item) {
         const row = gtkaEl('article', 'gtka-row');
-        row.appendChild(gtkaEl('h4', '', 'Soal ' + gtkaFmt(item.OrderNumber) + ' • ' + gtkaText(item.Category) +
+        row.appendChild(gtkaEl('h4', '', 'Soal ' + gtkaFmt(item.OrderNumber) + ' • ' + gtkaText(item.CategoryLabel, item.Category) +
           ' • Benar ' + gtkaPctText(item.CorrectPercent)));
         row.appendChild(gtkaEl('div', 'gtka-muted', gtkaText(item.QuestionText, 'Teks soal tidak tersedia')));
         row.appendChild(gtkaEl('div', 'gtka-muted',
@@ -14036,6 +14042,9 @@
         return {
           'Sumber': gtkaText(data.title,''), 'Jenis Sumber': gtkaText(data.sourceType,''),
           'Mata Pelajaran': gtkaText(data.subjectName,''), 'Kelas': gtkaText(data.className,''),
+          'Peserta Unik Sumber': gtkaNum((data.summary || {}).participants,0),
+          'Sesi Selesai Sumber': gtkaNum((data.summary || {}).sessions,0),
+          'Kecukupan Data': gtkaText(item.DataLabel || (data.summary || {}).dataLabel,''),
           'No Soal': gtkaNum(item.OrderNumber,0), 'Jenis Soal': gtkaText(item.QuestionType,''),
           'Cuplikan Soal': gtkaText(item.QuestionText,''), 'Topik': gtkaText(item.TopicName,''),
           'Level Kognitif': gtkaText(item.CognitiveLevel,''), 'Kesulitan Guru': gtkaText(item.TeacherDifficulty,''),
@@ -14046,7 +14055,7 @@
           'Persen Benar': item.CorrectPercent == null ? '' : gtkaNum(item.CorrectPercent,0),
           'Persen Salah': item.WrongPercent == null ? '' : gtkaNum(item.WrongPercent,0),
           'Persen Kosong': item.EmptyPercent == null ? '' : gtkaNum(item.EmptyPercent,0),
-          'Kategori': gtkaText(item.Category,''),
+          'Kategori Sementara': gtkaText(item.Category,''), 'Label Kategori': gtkaText(item.CategoryLabel || item.Category,''),
           'Pengecoh Terbanyak': item.TopWrongLabel ? gtkaText(item.TopWrongLabel) + '. ' + gtkaText(item.TopWrongText,'') : '',
           'Pengecoh Dipilih': gtkaNum(item.TopWrongCount,0),
           'Persen Pengecoh dari Salah': item.TopWrongPercent == null ? '' : gtkaNum(item.TopWrongPercent,0)
@@ -14075,7 +14084,7 @@
           }
           const ws = XLSX.utils.json_to_sheet(rows);
           ws['!cols'] = [{wch:28},{wch:14},{wch:20},{wch:14},{wch:9},{wch:13},{wch:52},{wch:24},{wch:14},{wch:15},
-            {wch:10},{wch:11},{wch:9},{wch:9},{wch:9},{wch:14},{wch:10},{wch:13},{wch:13},{wch:13},{wch:11},{wch:42},{wch:15},{wch:24}];
+            {wch:16},{wch:16},{wch:18},{wch:10},{wch:11},{wch:9},{wch:9},{wch:9},{wch:14},{wch:10},{wch:13},{wch:13},{wch:13},{wch:16},{wch:24},{wch:42},{wch:15},{wch:24}];
           ws['!autofilter'] = {ref: ws['!ref']};
           const wb = XLSX.utils.book_new();
           XLSX.utils.book_append_sheet(wb, ws, 'Analisis_Butir');
@@ -14161,7 +14170,9 @@
         correctPercent:hardest.CorrectPercent, wrongPercent:hardest.WrongPercent,
         emptyPercent:hardest.EmptyPercent, category:gtkaText(hardest.Category,''),
         topWrongLabel:gtkaText(hardest.TopWrongLabel,''), topWrongText:gtkaText(hardest.TopWrongText,''),
-        topWrongPercent:hardest.TopWrongPercent, participants:hardest.Participants
+        topWrongPercent:hardest.TopWrongPercent, participants:(data.summary || {}).participants || hardest.Participants,
+        sessions:(data.summary || {}).sessions, dataSufficient:(data.summary || {}).dataSufficient !== false,
+        dataLabel:gtkaText(hardest.DataLabel || (data.summary || {}).dataLabel,''), categoryLabel:gtkaText(hardest.CategoryLabel || hardest.Category,'')
       };
       switchTeacherTab('tabAiQuestions');
       if (aiEl('aiSubject')) aiEl('aiSubject').value = AIQ.analysisContext.subjectName;
@@ -14186,7 +14197,8 @@
       detail.textContent = ctx.subjectName + ' • ' + (ctx.className || ('Kelas ' + ctx.classLevel)) +
         ' • Topik ' + ctx.topicName + ' • Level ' + ctx.cognitiveLevel +
         ' • Benar ' + gtkaPctText(ctx.correctPercent) + ', salah ' + gtkaPctText(ctx.wrongPercent) +
-        ', kosong ' + gtkaPctText(ctx.emptyPercent) + ' • Kategori ' + ctx.category +
+        ', kosong ' + gtkaPctText(ctx.emptyPercent) + ' • Kategori ' + (ctx.categoryLabel || ctx.category) +
+        (ctx.dataSufficient === false ? ' • Peserta unik ' + gtkaFmt(ctx.participants) + ' dari ' + gtkaFmt(ctx.sessions) + ' sesi selesai' : '') +
         (ctx.topWrongLabel ? ' • Pengecoh terbanyak ' + ctx.topWrongLabel + '. ' + ctx.topWrongText +
           ' (' + gtkaPctText(ctx.topWrongPercent) + ' dari salah)' : '') +
         '. Nama/NIS/NISN siswa tidak dikirim ke AI.';
