@@ -1562,9 +1562,10 @@
     .rapor-map-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--border)}
     .rapor-map-row select{min-height:50px;font-size:16px}
     .rapor-note-card{border:1px solid var(--border);border-radius:14px;padding:14px;background:#fff}
-    .rapor-att-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
-    .rapor-att-grid label{font-size:12.5px;font-weight:700;color:#334155;display:block}
-    .rapor-att-grid input{width:100%;min-height:50px;font-size:17px;font-weight:750;text-align:center;border:1.5px solid #cbd5e1;border-radius:10px;margin-top:5px}
+    .rapor-att-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0;align-items:end}
+    .rapor-att-grid label{font-size:12.5px;font-weight:700;color:#334155;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+    .rapor-att-grid label>span{display:flex;align-items:flex-end;min-height:32px;line-height:1.25}
+    .rapor-att-grid input{width:100%;height:54px;min-height:54px;box-sizing:border-box;font-size:17px;font-weight:750;text-align:center;border:1.5px solid #cbd5e1;border-radius:10px;margin-top:5px;padding:8px 4px}
     .rapor-status-pill{display:inline-block;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:850}
     .rapor-status-pill.sent{background:#dcfce7;color:#14532d}
     .rapor-status-pill.draft{background:#fef3c7;color:#92400e}
@@ -3102,11 +3103,11 @@
           <div id="raporStatus" class="rapor-status info" role="status" aria-live="polite">Membuka tab ini akan memuat Modul Rapor dari server.</div>
 
           <nav class="rapor-subnav" aria-label="Bagian Modul Rapor">
-            <button type="button" class="btn btn-outline rapor-tab-active" data-rapor-tab="periode" aria-pressed="true" onclick="raporShowSection('periode')">1. Periode</button>
-            <button type="button" class="btn btn-outline" data-rapor-tab="penugasan" aria-pressed="false" onclick="raporShowSection('penugasan')">2. Penugasan</button>
-            <button type="button" class="btn btn-outline" data-rapor-tab="nilai" aria-pressed="false" onclick="raporShowSection('nilai')">3. Input Nilai</button>
-            <button type="button" class="btn btn-outline" data-rapor-tab="wali" aria-pressed="false" onclick="raporShowSection('wali')">4. Wali Kelas</button>
-            <button type="button" class="btn btn-outline" data-rapor-tab="legger" aria-pressed="false" onclick="raporShowSection('legger')">5. Legger &amp; Cetak</button>
+            <button type="button" class="btn btn-outline rapor-tab-active" data-rapor-tab="periode" aria-pressed="true" onclick="raporShowSectionUser('periode')">1. Periode</button>
+            <button type="button" class="btn btn-outline" data-rapor-tab="penugasan" aria-pressed="false" onclick="raporShowSectionUser('penugasan')">2. Penugasan</button>
+            <button type="button" class="btn btn-outline" data-rapor-tab="nilai" aria-pressed="false" onclick="raporShowSectionUser('nilai')">3. Input Nilai</button>
+            <button type="button" class="btn btn-outline" data-rapor-tab="wali" aria-pressed="false" onclick="raporShowSectionUser('wali')">4. Wali Kelas</button>
+            <button type="button" class="btn btn-outline" data-rapor-tab="legger" aria-pressed="false" onclick="raporShowSectionUser('legger')">5. Legger &amp; Cetak</button>
           </nav>
 
           <!-- 1) PERIODE -->
@@ -3217,7 +3218,7 @@
               Pratinjau katrol (nilai asli tidak berubah)
             </label>
             <div class="rapor-actions">
-              <button type="button" class="btn btn-outline" onclick="raporSaveSettings()"><i class="fa-solid fa-floppy-disk"></i> Simpan Bobot &amp; KKM</button>
+              <button type="button" class="btn btn-outline" id="raporSaveSettingsBtn" onclick="raporSaveSettings()"><i class="fa-solid fa-floppy-disk"></i> Simpan Bobot &amp; KKM</button>
               <button type="button" class="btn btn-success" id="raporKatrolApplyBtn" onclick="raporSetKatrol(true)"><i class="fa-solid fa-arrow-trend-up"></i> Terapkan Katrol</button>
               <button type="button" class="btn btn-warning" id="raporKatrolUndoBtn" onclick="raporSetKatrol(false)"><i class="fa-solid fa-rotate-left"></i> Undo Katrol</button>
             </div>
@@ -3248,7 +3249,7 @@
             <div id="raporGridWrap"><p class="rapor-note">Pilih periode, kelas, dan mata pelajaran untuk memuat tabel nilai.</p></div>
             <div id="raporGridSummary" class="rapor-summary"></div>
             <div class="rapor-actions">
-              <button type="button" class="btn btn-primary" onclick="raporSaveScores()"><i class="fa-solid fa-floppy-disk"></i> Simpan Semua Nilai</button>
+              <button type="button" class="btn btn-primary" id="raporSaveScoresBtn" onclick="raporSaveScores()"><i class="fa-solid fa-floppy-disk"></i> Simpan Semua Nilai</button>
             </div>
             <div class="rapor-actions" id="raporStatusActions"></div>
           </div>
@@ -17378,7 +17379,7 @@
       status: 'DRAFT', dirty: false, editingMaterialId: '',
       excelPreview: null, waliClassId: '', classReport: null,
       classFinals: null, leggerRows: [], dirtyNotes: false, section: 'periode',
-      assignClassIds: []
+      assignClassIds: [], pendingMaterialId: ''
     };
 
     function raporEl(id) { return document.getElementById(id); }
@@ -17438,6 +17439,18 @@
       if (printCard && section !== 'legger') printCard.classList.add('hidden');
       const nav = document.querySelector('.rapor-subnav');
       if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    async function raporShowSectionUser(section) {
+      const current = raporState.section || 'periode';
+      if (section !== current && raporState.loaded) {
+        // Peringatan hanya saat benar-benar meninggalkan tab yang punya
+        // edit belum tersimpan (dihitung dari isi form vs data server).
+        const scope = current === 'nilai' ? 'gradebook' : current === 'wali' ? 'notes' : '';
+        if (scope && !(await raporConfirmDiscardIfDirty(scope))) return;
+        if (scope === 'gradebook') await raporLoadGradebook();
+        if (scope === 'notes') await raporLoadClassReport();
+      }
+      raporShowSection(section);
     }
     function raporSetStatus(message, type) {
       const el = raporEl('raporStatus');
@@ -17522,19 +17535,51 @@
     }
 
     /* --- Backend: pola sama dengan callAnalysisBackend --- */
+    const RAPOR_ACTION_LABEL = {
+      getBootstrap: 'memuat Modul Rapor', savePeriod: 'menyimpan periode',
+      saveAssignment: 'menyimpan penugasan', deleteAssignment: 'menghapus penugasan',
+      saveHomeroom: 'menyimpan wali kelas', getGradebook: 'memuat tabel nilai',
+      saveMaterial: 'menyimpan materi', deleteMaterial: 'menghapus materi',
+      saveScores: 'menyimpan nilai', saveSettings: 'menyimpan bobot/KKM',
+      setStatus: 'mengubah status kirim', getClassReport: 'memuat data kelas',
+      saveAttendanceNotes: 'menyimpan absensi/catatan',
+      exportRaporBackup: 'membuat backup rapor', importRaporBackup: 'memulihkan backup rapor'
+    };
+    // Aksi yang aman diulang otomatis sekali bila koneksi putus di tengah:
+    // semuanya upsert/hapus berdasarkan ID atau kunci unik di server.
+    // saveMaterial memakai MaterialID tetap dari klien (pendingMaterialId)
+    // sehingga pengulangan tidak menggandakan materi.
+    const RAPOR_RETRY_ACTIONS = new Set([
+      'getBootstrap', 'getGradebook', 'getClassReport', 'saveMaterial',
+      'deleteMaterial', 'saveScores', 'saveSettings', 'setStatus',
+      'saveHomeroom', 'saveAttendanceNotes', 'deleteAssignment'
+    ]);
     async function callRaporBackend(action, payload) {
       const unavailable = gtkaBackendUnavailableReason();
       if (unavailable) throw new Error(unavailable);
       const cfg = getSupabaseConfig();
-      let resp;
-      try {
-        resp = await fetch(cfg.url + '/rest/v1/rpc/rapor_api', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key },
-          body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
-        });
-      } catch (err) {
-        throw new Error('Tidak dapat menghubungi backend Modul Rapor. Periksa koneksi lalu coba lagi. Bila baru dipasang, pastikan upgrade_rapor_rdm.sql sudah dijalankan di Supabase proyek ini.');
+      const label = RAPOR_ACTION_LABEL[action] || action;
+      let resp = null;
+      let lastErr = null;
+      const attempts = RAPOR_RETRY_ACTIONS.has(action) ? 2 : 1;
+      for (let attempt = 0; attempt < attempts; attempt++) {
+        try {
+          resp = await fetch(cfg.url + '/rest/v1/rpc/rapor_api', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key },
+            body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
+          });
+          lastErr = null;
+          break;
+        } catch (err) {
+          lastErr = err;
+          if (attempt + 1 < attempts) await new Promise(r => setTimeout(r, 900));
+        }
+      }
+      if (lastErr) {
+        throw new Error('Koneksi terputus saat ' + label + '. Periksa internet lalu tekan lagi; ' +
+          'isian Anda tidak hilang. (Detail: ' + (lastErr.name || 'network') +
+          (lastErr.message ? ' - ' + lastErr.message : '') + ')');
       }
       const raw = await resp.text();
       let data = null;
@@ -17542,33 +17587,90 @@
       if (!resp.ok) {
         const detail = data && (data.message || data.hint || data.details)
           ? String(data.message || data.hint || data.details) : raw.slice(0, 200);
-        throw new Error('Modul Rapor belum aktif di server. Jalankan upgrade_rapor_rdm.sql di Supabase proyek ini, lalu coba lagi.' +
-          (detail ? ' (HTTP ' + resp.status + ': ' + detail + ')' : ''));
+        const missingFn = resp.status === 404 || /rapor_api|function|schema cache/i.test(detail);
+        throw new Error(missingFn
+          ? 'Modul Rapor belum aktif di server. Jalankan upgrade_rapor_rdm.sql di Supabase proyek ini, lalu coba lagi. (HTTP ' + resp.status + ': ' + detail + ')'
+          : 'Server gagal ' + label + ' (HTTP ' + resp.status + ')' + (detail ? ': ' + detail : '') + '. Coba lagi; bila tetap gagal, catat pesan ini.');
       }
       if (!data || typeof data !== 'object') {
-        throw new Error('Backend Modul Rapor mengembalikan respons yang tidak dikenal. Pastikan upgrade_rapor_rdm.sql sudah dijalankan di Supabase proyek ini.');
+        throw new Error('Server mengembalikan respons tidak dikenal saat ' + label + '. Coba lagi.');
       }
       if (data.success === false) {
-        throw new Error(data.message || 'Modul Rapor gagal memproses permintaan. Pastikan upgrade_rapor_rdm.sql sudah dijalankan di Supabase proyek ini.');
+        throw new Error(data.message || ('Modul Rapor gagal ' + label + '.'));
       }
       return data;
     }
 
-    async function raporConfirmDiscardIfDirty() {
-      if (!raporState.dirty && !raporState.dirtyNotes) return true;
+    // Dirty dihitung dari isi form dibandingkan data terakhir dari server,
+    // bukan sekadar flag: setelah load bersih, edit yang dikembalikan ke
+    // nilai semula juga bersih, dan edit absensi tidak memblokir ganti
+    // kelas/mapel di Input Nilai (begitu pula sebaliknya).
+    function raporGradebookDirty() {
+      const gb = raporState.gradebook;
+      if (!gb) return false;
+      const inputs = document.querySelectorAll('.rapor-score');
+      for (const inp of inputs) {
+        const st = gb.students[Number(inp.dataset.raporIdx)];
+        if (!st) continue;
+        const key = raporScoreKey(raporStudentId(st), inp.dataset.raporKind, inp.dataset.raporMaterial || '');
+        const saved = gb.scoreMap[key];
+        const current = raporStr(inp.value) === '' ? null : raporNumOrNull(inp.value);
+        const savedVal = saved === undefined ? null : saved;
+        if (current === null && savedVal === null) continue;
+        if (current === null || savedVal === null || Math.abs(current - savedVal) > 1e-9) return true;
+      }
+      const form = raporSettingsFromForm();
+      const savedS = raporState.settings || raporDefaultSettings();
+      const fields = ['SumatifWeight', 'PtsWeight', 'SasWeight', 'KKM', 'KatrolTargetMax'];
+      for (const f of fields) {
+        if (Math.abs(raporNum(form[f]) - raporNum(savedS[f])) > 1e-9) return true;
+      }
+      const formMin = form.KatrolTargetMin === null ? raporNum(form.KKM) : raporNum(form.KatrolTargetMin);
+      const savedMin = savedS.KatrolTargetMin === null || savedS.KatrolTargetMin === undefined
+        ? raporNum(savedS.KKM) : raporNum(savedS.KatrolTargetMin);
+      return Math.abs(formMin - savedMin) > 1e-9;
+    }
+    function raporNotesDirty() {
+      const report = raporState.classReport;
+      if (!report) return false;
+      for (let idx = 0; idx < report.students.length; idx++) {
+        const saved = raporNoteFields(raporNoteForStudent(raporStudentId(report.students[idx])));
+        const current = raporReadNoteInputs(idx);
+        const normNum = v => v === '' || v === null || v === undefined ? 0 : Number(v);
+        if (normNum(current.sick) !== normNum(saved.sick) ||
+            normNum(current.permission) !== normNum(saved.permission) ||
+            normNum(current.absent) !== normNum(saved.absent) ||
+            current.note !== saved.note || current.kokurikuler !== saved.kokurikuler ||
+            current.ekskul !== saved.ekskul || current.prestasi !== saved.prestasi) return true;
+      }
+      return false;
+    }
+    async function raporConfirmDiscardIfDirty(scope) {
+      const checkGb = scope !== 'notes';
+      const checkNotes = scope !== 'gradebook';
+      const gbDirty = checkGb && raporGradebookDirty();
+      const notesDirty = checkNotes && raporNotesDirty();
+      if (!gbDirty) raporState.dirty = false;
+      if (!notesDirty) raporState.dirtyNotes = false;
+      if (!gbDirty && !notesDirty) return true;
+      const what = gbDirty && notesDirty ? 'nilai dan absensi/catatan'
+        : gbDirty ? 'nilai/bobot' : 'absensi/catatan wali kelas';
       const ok = await showAppConfirm({
         title: 'Perubahan Belum Disimpan',
-        message: 'Ada nilai/catatan yang belum disimpan ke server. Pindah sekarang akan membuang perubahan tersebut.',
+        message: 'Ada ' + what + ' yang belum disimpan ke server. Pindah sekarang akan membuang perubahan tersebut.',
         confirmText: 'Ya, Buang Perubahan', cancelText: 'Tetap di Sini', tone: 'warning', icon: 'fa-triangle-exclamation'
       });
-      if (ok) { raporState.dirty = false; raporState.dirtyNotes = false; }
+      if (ok) {
+        if (gbDirty) raporState.dirty = false;
+        if (notesDirty) raporState.dirtyNotes = false;
+      }
       return Boolean(ok);
     }
 
-    async function raporLoad(force) {
+    async function raporLoad(force, skipDirtyCheck) {
       if (raporState.loading) return;
       if (raporState.loaded && !force) return;
-      if (force && !(await raporConfirmDiscardIfDirty())) return;
+      if (force && !skipDirtyCheck && !(await raporConfirmDiscardIfDirty())) return;
       raporState.loading = true;
       raporSetStatus('Memuat Modul Rapor dari server…', 'info');
       try {
@@ -17683,7 +17785,7 @@
         hideLoading();
         showToast('Periode ' + year + ' semester ' + semester + ' tersimpan.', 'success');
         raporState.periodId = raporStr(saved && (saved.PeriodID || saved.periodId));
-        await raporLoad(true);
+        await raporLoad(true, true);
         // Pilih periode yang baru dibuat bila ditemukan.
         const created = raporState.periods.find(p =>
           raporPeriodYear(p).replace(/\s+/g, '') === year.replace(/\s+/g, '') &&
@@ -17818,7 +17920,7 @@
         }
         // Perbarui daftar dari server; pilihan guru/mapel/kelas dipertahankan
         // oleh raporRenderAdmin (select) dan raporState.assignClassIds (chips).
-        await raporLoad(true);
+        await raporLoad(true, true);
         // Bila muat ulang dibatalkan (perubahan nilai belum disimpan), tetap
         // tampilkan yang berhasil agar daftar tidak menyesatkan.
         const present = new Set(raporPeriodAssignments()
@@ -17870,7 +17972,7 @@
         });
         hideLoading();
         showToast('Penugasan dihapus.', 'success');
-        await raporLoad(true);
+        await raporLoad(true, true);
       } catch (err) { hideLoading(); showToast(err.message || 'Penugasan gagal dihapus.', 'error'); }
     }
 
@@ -17887,7 +17989,7 @@
         });
         hideLoading();
         showToast('Wali kelas ' + raporClassLabel(classId) + ': ' + raporTeacherLabel(teacherId) + ' tersimpan.', 'success');
-        await raporLoad(true);
+        await raporLoad(true, true);
       } catch (err) { hideLoading(); showToast(err.message || 'Wali kelas gagal disimpan.', 'error'); }
     }
 
@@ -17905,7 +18007,7 @@
         });
         hideLoading();
         showToast('Wali kelas dihapus.', 'success');
-        await raporLoad(true);
+        await raporLoad(true, true);
       } catch (err) { hideLoading(); showToast(err.message || 'Wali kelas gagal dihapus.', 'error'); }
     }
 
@@ -17977,7 +18079,7 @@
         if (info) info.innerHTML = '<strong>Backup dipulihkan (merge).</strong> ' +
           escapeHtml(data.message || 'Data Modul Rapor sudah digabungkan.');
         showToast(data.message || 'Backup Modul Rapor berhasil dipulihkan (merge).', 'success');
-        await raporLoad(true);
+        await raporLoad(true, true);
       } catch (err) { hideLoading(); showToast(err.message || 'Backup gagal dipulihkan.', 'error'); }
     }
 
@@ -18028,7 +18130,8 @@
     async function raporOnGradebookClassChange() {
       const next = raporEl('raporGbClass').value;
       if (next === raporState.gbClassId) return;
-      if (!(await raporConfirmDiscardIfDirty())) { raporEl('raporGbClass').value = raporState.gbClassId; return; }
+      if (!(await raporConfirmDiscardIfDirty('gradebook'))) { raporEl('raporGbClass').value = raporState.gbClassId; return; }
+      raporState.pendingMaterialId = '';
       raporState.gbClassId = next;
       raporRenderGradebookSubjects();
       await raporLoadGradebook();
@@ -18036,7 +18139,8 @@
     async function raporOnGradebookSubjectChange() {
       const next = raporEl('raporGbSubject').value;
       if (next === raporState.gbSubjectId) return;
-      if (!(await raporConfirmDiscardIfDirty())) { raporEl('raporGbSubject').value = raporState.gbSubjectId; return; }
+      if (!(await raporConfirmDiscardIfDirty('gradebook'))) { raporEl('raporGbSubject').value = raporState.gbSubjectId; return; }
+      raporState.pendingMaterialId = '';
       raporState.gbSubjectId = next;
       await raporLoadGradebook();
     }
@@ -18080,6 +18184,7 @@
       const wrap = raporEl('raporGridWrap');
       if (!raporState.periodId || !raporState.gbClassId || !raporState.gbSubjectId) {
         raporState.gradebook = null;
+        raporState.dirty = false;
         if (wrap) wrap.innerHTML = '<p class="rapor-note">' +
           (!raporState.periodId ? 'Belum ada periode rapor terpilih.'
             : 'Pilih kelas dan mata pelajaran sesuai penugasan untuk memuat tabel nilai. Bila pilihan kosong, admin perlu membuat penugasan terlebih dahulu.') + '</p>';
@@ -18171,6 +18276,10 @@
           : sent ? '<span class="rapor-status-pill sent">Sudah dikirim ke wali kelas</span>'
             : '<span class="rapor-status-pill draft">Draft (belum dikirim)</span>';
       }
+      ['raporMatSaveBtn', 'raporSaveSettingsBtn', 'raporSaveScoresBtn'].forEach(id => {
+        const b = raporEl(id);
+        if (b) b.disabled = !raporState.gradebook;
+      });
       const applyBtn = raporEl('raporKatrolApplyBtn');
       const undoBtn = raporEl('raporKatrolUndoBtn');
       const katrolOn = Boolean(raporState.settings && raporState.settings.KatrolEnabled);
@@ -18210,6 +18319,7 @@
     }
     function raporCancelEditMaterial() {
       raporState.editingMaterialId = '';
+      raporState.pendingMaterialId = '';
       raporEl('raporMatTitle').value = '';
       raporEl('raporMatKktp').value = '';
       raporEl('raporMatDesc').value = '';
@@ -18218,23 +18328,31 @@
     }
 
     async function raporSaveMaterial() {
+      if (!raporState.gradebook && raporState.periodId && raporState.gbClassId && raporState.gbSubjectId) {
+        await raporLoadGradebook();
+      }
       if (!raporState.gradebook) { showToast('Pilih kelas dan mata pelajaran terlebih dahulu.', 'warning'); return; }
       const title = raporStr(raporEl('raporMatTitle').value);
       const kktp = raporNumOrNull(raporEl('raporMatKktp').value);
       const desc = raporStr(raporEl('raporMatDesc').value);
       if (!title) { showToast('Judul materi wajib diisi.', 'warning'); return; }
       if (kktp !== null && (kktp < 0 || kktp > 100)) { showToast('KKTP harus antara 0 sampai 100.', 'warning'); return; }
-      if (raporState.dirty && !(await raporConfirmDiscardIfDirty())) return;
+      if (!(await raporConfirmDiscardIfDirty('gradebook'))) return;
       try {
         showLoading('Menyimpan materi sumatif...');
+        if (!raporState.editingMaterialId && !raporState.pendingMaterialId) {
+          raporState.pendingMaterialId = 'RAP-MAT-' + Date.now().toString(36).toUpperCase() +
+            '-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        }
         await callRaporBackend('saveMaterial', {
           PeriodID: raporState.periodId, ClassID: raporState.gbClassId, SubjectID: raporState.gbSubjectId,
-          MaterialID: raporState.editingMaterialId || undefined,
+          MaterialID: raporState.editingMaterialId || raporState.pendingMaterialId,
           Title: title, MaterialTitle: title, KKTP: kktp, Kktp: kktp,
           Description: desc, AchievementDescription: desc, Capaian: desc
         });
         hideLoading();
         showToast('Materi "' + title + '" tersimpan.', 'success');
+        raporState.pendingMaterialId = '';
         raporCancelEditMaterial();
         await raporLoadGradebook();
       } catch (err) { hideLoading(); showToast(err.message || 'Materi gagal disimpan.', 'error'); }
@@ -18249,7 +18367,7 @@
         confirmText: 'Ya, Hapus Materi', cancelText: 'Batal', tone: 'danger', icon: 'fa-trash-can'
       });
       if (!ok) return;
-      if (raporState.dirty && !(await raporConfirmDiscardIfDirty())) return;
+      if (!(await raporConfirmDiscardIfDirty('gradebook'))) return;
       try {
         showLoading('Menghapus materi...');
         await callRaporBackend('deleteMaterial', {
@@ -18413,7 +18531,7 @@
           (showKatrol && kmap.min !== null
             ? '<span>Katrol: ' + escapeHtml(raporFmt(kmap.min)) + ' → ' + escapeHtml(raporFmt(kmap.targetMin)) +
               ', ' + escapeHtml(raporFmt(kmap.max)) + ' → ' + escapeHtml(raporFmt(kmap.targetMax)) + '</span>' : '') +
-          (raporState.dirty ? '<span style="background:#fff7cc;border-color:#facc15">Ada perubahan belum disimpan</span>' : '');
+          (raporGradebookDirty() ? '<span style="background:#fff7cc;border-color:#facc15">Ada perubahan belum disimpan</span>' : '');
       }
     }
 
@@ -18490,7 +18608,7 @@
 
     async function raporSetStatus(status) {
       if (!raporState.gradebook) { showToast('Pilih kelas dan mata pelajaran terlebih dahulu.', 'warning'); return; }
-      if (raporState.dirty) {
+      if (raporGradebookDirty()) {
         showToast('Ada nilai belum disimpan. Tekan Simpan Semua Nilai dulu sebelum ' +
           (status === 'SENT' ? 'mengirim ke wali kelas.' : 'menarik kembali.'), 'warning');
         return;
@@ -18821,7 +18939,7 @@
     async function raporOnWaliClassChange() {
       const next = raporEl('raporWaliClass').value;
       if (next === raporState.waliClassId) return;
-      if (raporState.dirtyNotes && !(await raporConfirmDiscardIfDirty())) {
+      if (!(await raporConfirmDiscardIfDirty('notes'))) {
         raporEl('raporWaliClass').value = raporState.waliClassId;
         return;
       }
@@ -18834,6 +18952,7 @@
       const statusBox = raporEl('raporSubjectStatus');
       if (!raporState.periodId || !raporState.waliClassId) {
         raporState.classReport = null;
+        raporState.dirtyNotes = false;
         raporState.classFinals = null;
         if (statusBox) statusBox.innerHTML = '<p class="rapor-note">Pilih periode dan kelas untuk melihat status pengisian guru mapel.</p>';
         raporRenderNotes();
@@ -19026,9 +19145,9 @@
           '<div class="rapor-student-meta">NIS ' + escapeHtml(raporStudentNis(st) || '-') +
           (raporStudentNisn(st) ? ' • NISN ' + escapeHtml(raporStudentNisn(st)) : '') + '</div>' +
           '<div class="rapor-att-grid">' +
-          '<label>Sakit (S)<input type="number" min="0" max="366" inputmode="numeric" data-rapor-note="sick" data-rapor-note-idx="' + idx + '" value="' + escapeHtml(f.sick) + '" oninput="raporState.dirtyNotes=true"></label>' +
-          '<label>Izin (I)<input type="number" min="0" max="366" inputmode="numeric" data-rapor-note="permission" data-rapor-note-idx="' + idx + '" value="' + escapeHtml(f.permission) + '" oninput="raporState.dirtyNotes=true"></label>' +
-          '<label>Tanpa Keterangan (A)<input type="number" min="0" max="366" inputmode="numeric" data-rapor-note="absent" data-rapor-note-idx="' + idx + '" value="' + escapeHtml(f.absent) + '" oninput="raporState.dirtyNotes=true"></label>' +
+          '<label><span>Sakit (S)</span><input type="number" min="0" max="366" inputmode="numeric" data-rapor-note="sick" data-rapor-note-idx="' + idx + '" value="' + escapeHtml(f.sick) + '" oninput="raporState.dirtyNotes=true"></label>' +
+          '<label><span>Izin (I)</span><input type="number" min="0" max="366" inputmode="numeric" data-rapor-note="permission" data-rapor-note-idx="' + idx + '" value="' + escapeHtml(f.permission) + '" oninput="raporState.dirtyNotes=true"></label>' +
+          '<label title="Tanpa Keterangan"><span>Tanpa Ket. (A)</span><input type="number" min="0" max="366" inputmode="numeric" data-rapor-note="absent" data-rapor-note-idx="' + idx + '" value="' + escapeHtml(f.absent) + '" oninput="raporState.dirtyNotes=true"></label>' +
           '</div>' +
           '<div class="form-group" style="margin-bottom:10px"><label>Catatan wali kelas</label>' +
           '<textarea class="form-control" maxlength="600" data-rapor-note="note" data-rapor-note-idx="' + idx + '" ' +
