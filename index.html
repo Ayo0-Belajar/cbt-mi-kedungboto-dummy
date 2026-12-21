@@ -1575,7 +1575,11 @@
     .rapor-progress>div{height:100%;background:var(--success)}
     /* Pratinjau & cetak rapor gaya RDM */
     #raporPrintArea{color:#000}
-    .rapor-page{background:#fff;border:1px solid #cbd5e1;box-shadow:var(--shadow-md);max-width:820px;margin:0 auto 22px;padding:34px 38px;font-family:'Times New Roman',Times,serif;font-size:14.5px;line-height:1.45;box-sizing:border-box}
+    .rapor-page{background:#fff;border:1px solid #cbd5e1;box-shadow:var(--shadow-md);max-width:820px;margin:0 auto 22px;padding:34px 38px;font-family:'Times New Roman',Times,serif;font-size:14.5px;line-height:1.45;box-sizing:border-box;display:flex;flex-direction:column}
+    .rapor-page>*{flex:none}
+    .rapor-print-footer{margin-top:auto;padding-top:6px;border-top:1px solid #94a3b8;font-size:11px;color:#475569;display:flex;justify-content:space-between;gap:14px}
+    .rapor-print-footer .rapor-footer-student{overflow-wrap:anywhere}
+    .rapor-print-footer .rapor-footer-page{white-space:nowrap}
     .rapor-label-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
     .rapor-label-group{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:12px;background:#f8fafc}
     .rapor-label-group h4{margin:0 0 10px}
@@ -1617,6 +1621,7 @@
       body.rapor-printing .rapor-page{border:none !important;box-shadow:none !important;max-width:none;width:auto;height:275mm;max-height:275mm;overflow:hidden;box-sizing:border-box;margin:0 !important;padding:0;font-size:11.5pt;line-height:1.32;page-break-inside:avoid;break-inside:avoid;page-break-after:always;break-after:page}
       body.rapor-printing .rapor-page:last-child{page-break-after:auto;break-after:auto}
       body.rapor-printing .rapor-page h3{font-size:12pt;margin:8px 0 3px !important}
+      body.rapor-printing .rapor-print-footer{font-size:8.5pt;padding-top:4px}
       body.rapor-printing .rapor-page img{max-width:100% !important;max-height:62px !important;width:auto !important;height:auto !important}
       body.rapor-printing .rapor-kop{padding-bottom:6px;margin-bottom:9px}
       body.rapor-printing .rapor-kop-identitas>div{margin-bottom:8px !important;padding-bottom:6px !important}
@@ -18288,6 +18293,24 @@
         await showAppConfirm({title:'Periode Belum Lengkap',message:'Tahun ajaran harus berformat 2026/2027.',confirmText:'Mengerti',cancelText:'Tutup',tone:'warning',icon:'fa-triangle-exclamation'});
         return;
       }
+      const cleanYearEarly = year.replace(/\s+/g, '');
+      const existingPeriod = raporState.periods.find(p =>
+        raporPeriodYear(p).replace(/\s+/g, '') === cleanYearEarly &&
+        raporPeriodSemester(p) === semester);
+      if (existingPeriod) {
+        // v19.6: periode tahun+semester ini sudah ada, jangan dobel.
+        raporState.periodId = raporPeriodId(existingPeriod);
+        raporRenderBootstrap();
+        raporPersistSelections();
+        const msg = 'Periode ' + cleanYearEarly + ' semester ' + semester +
+          ' sudah ada, jadi periode yang lama yang dipilih. Tidak ada periode dobel yang dibuat.';
+        raporSetStatus(msg, 'warning');
+        showToast(msg, 'warning');
+        await raporLoadGradebook();
+        await raporLoadClassReport();
+        raporShowSection(raporState.isAdmin ? 'penugasan' : 'nilai');
+        return;
+      }
       try {
         raporBusy(btn || raporEl('raporSavePeriodBtn'), true, 'Menyimpan periode…');
         showLoading('Menyimpan periode rapor...');
@@ -18297,7 +18320,12 @@
           Semester: semester, Name: cleanYear + ' • Semester ' + semester, IsActive: true
         });
         hideLoading();
-        showToast('Periode ' + year + ' semester ' + semester + ' tersimpan.', 'success');
+        if (saved && saved.alreadyExists) {
+          showToast(saved.message || ('Periode ' + year + ' semester ' + semester +
+            ' sudah ada, jadi periode yang lama yang dipilih.'), 'warning');
+        } else {
+          showToast('Periode ' + year + ' semester ' + semester + ' tersimpan.', 'success');
+        }
         raporState.periodId = raporStr(saved && (saved.PeriodID || saved.periodId));
         await raporLoad(true, true);
         // Pilih periode yang baru dibuat bila ditemukan.
@@ -20210,6 +20238,17 @@
         note: f.note, kokurikuler: f.kokurikuler, ekskul: f.ekskul, prestasi: f.prestasi
       };
     }
+    function raporPrintFooterHtml(student, page, total) {
+      // Footer kecil tiap lembar agar lembar tidak tertukar saat dicetak:
+      // nama siswa + NISN (cadangan NIS) dan keterangan halaman per siswa.
+      const nisn = raporStudentNisn(student);
+      const nis = raporStudentNis(student);
+      const idText = nisn ? 'NISN: ' + nisn : (nis ? 'NIS: ' + nis : 'NISN: -');
+      return '<div class="rapor-print-footer"><span class="rapor-footer-student">' +
+        escapeHtml(raporStudentName(student)) + ' • ' + escapeHtml(idText) +
+        '</span><span class="rapor-footer-page">Halaman ' + page + ' dari ' + total +
+        '</span></div>';
+    }
     function raporSemesterPagesHtml(idx) {
       const report = raporState.classReport;
       const finals = raporState.classFinals;
@@ -20235,13 +20274,13 @@
         '<tr><td colspan="2" style="text-align:right"><strong>Jumlah</strong></td>' +
         '<td style="text-align:center"><strong>' + (filled ? escapeHtml(jumlah) : '-') + '</strong></td>' +
         '<td>Rata-rata: <strong>' + escapeHtml(raporFmt(rata)) + '</strong></td></tr>' +
-        '</tbody></table></div>';
+        '</tbody></table>' + raporPrintFooterHtml(student, 1, 2) + '</div>';
       const descRow = (label, value) =>
         '<tr><td style="width:200px"><strong>' + escapeHtml(label) + '</strong></td><td>' +
         escapeHtml(value || '-') + '</td></tr>';
-      const page2 = '<div class="rapor-page">' + raporPrintKopHtml() +
-        '<div class="rapor-print-title">Laporan Hasil ' + escapeHtml(raporLabelTitle(raporSemesterKind())) + ' — Lanjutan</div>' +
-        raporPrintIdentityHtml(student, raporSemesterKind()) +
+      // Halaman 2 langsung lanjut ke tabel kokurikuler/ekskul/prestasi,
+      // tanpa kop, judul, dan identitas lagi (v19.6).
+      const page2 = '<div class="rapor-page">' +
         '<table class="rapor-print-table"><tbody>' +
         descRow('Kokurikuler', note.kokurikuler) +
         descRow('Ekstrakurikuler', note.ekskul) +
@@ -20259,6 +20298,7 @@
         '<h3 style="margin:14px 0 4px">Tanggapan Orang Tua/Wali</h3>' +
         '<div class="rapor-blank-lines"></div>' +
         raporPrintSignaturesHtml(raporSemesterKind()) +
+        raporPrintFooterHtml(student, 2, 2) +
         '</div>';
       return page1 + page2;
     }
@@ -20291,6 +20331,7 @@
         '<td style="text-align:center">' + escapeHtml(note.absent) + ' hari</td>' +
         '</tr></tbody></table>' +
         raporPrintSignaturesHtml('sts') +
+        raporPrintFooterHtml(student, 1, 1) +
         '</div>';
     }
     function raporShowPrint(html) {
@@ -20635,6 +20676,21 @@
         ['Sakit (S)', 'Izin (I)', 'Tanpa Keterangan (A)'],
         [[note.sick + ' hari', note.permission + ' hari', note.absent + ' hari']], 10.5);
     }
+    function raporPdfFooter(doc, student, page, total) {
+      // Footer kecil tiap lembar PDF: nama siswa + NISN dan halaman per siswa.
+      const nisn = raporStudentNisn(student);
+      const nis = raporStudentNis(student);
+      const idText = nisn ? 'NISN: ' + nisn : (nis ? 'NIS: ' + nis : 'NISN: -');
+      doc.setLineWidth(0.2); doc.setDrawColor(148, 163, 184);
+      doc.line(12, 289.5, 198, 289.5);
+      doc.setDrawColor(0, 0, 0);
+      doc.setFont('times', 'normal'); doc.setFontSize(8.5);
+      doc.setTextColor(71, 85, 105);
+      const left = doc.splitTextToSize(raporStudentName(student) + ' • ' + idText, 140)[0] || '';
+      doc.text(left, 12, 293);
+      doc.text('Halaman ' + page + ' dari ' + total, 198, 293, { align: 'right' });
+      doc.setTextColor(0, 0, 0);
+    }
     function raporPdfDrawStsPage(doc, idx, kop) {
       const report = raporState.classReport, finals = raporState.classFinals;
       const student = report.students[idx], sid = raporStudentId(student);
@@ -20657,6 +20713,7 @@
       y = raporPdfBox(doc, note.note || '-', y, 24);
       y = raporPdfAttendance(doc, note, y + 2);
       raporPdfSignatures(doc, 'sts', y + 2);
+      raporPdfFooter(doc, student, 1, 1);
     }
     function raporPdfDrawSasPages(doc, idx, kop) {
       const report = raporState.classReport, finals = raporState.classFinals;
@@ -20680,10 +20737,11 @@
       const header = ['No.', 'Mata Pelajaran', 'Nilai Akhir', 'Capaian Kompetensi'];
       const fontSize = raporPdfFitTableFont(doc, cols, header, rows, 287 - y - 4);
       raporPdfDrawTable(doc, y, cols, header, rows, fontSize);
+      raporPdfFooter(doc, student, 1, 2);
       doc.addPage();
-      y = raporPdfDrawKop(doc, kop);
-      y = raporPdfTitle(doc, 'Laporan Hasil ' + raporLabelTitle(raporSemesterKind()) + ' - Lanjutan', y);
-      y = raporPdfIdentity(doc, student, raporSemesterKind(), y);
+      // Halaman 2 langsung lanjut ke tabel kokurikuler/ekskul/prestasi,
+      // tanpa kop, judul, dan identitas lagi (v19.6).
+      y = 12;
       const descCols = [{ w: 52 }, { w: 134 }];
       const descRows = [
         ['Kokurikuler', note.kokurikuler || '-'],
@@ -20698,6 +20756,7 @@
       y = raporPdfSectionTitle(doc, 'Tanggapan Orang Tua/Wali', y + 2);
       y = raporPdfBox(doc, '', y, 22);
       raporPdfSignatures(doc, raporSemesterKind(), y + 2);
+      raporPdfFooter(doc, student, 2, 2);
     }
     async function raporDownloadPdf(kind, allStudents, btn) {
       if (!raporEnsureClassReport()) return;
