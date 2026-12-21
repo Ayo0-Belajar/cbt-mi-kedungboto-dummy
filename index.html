@@ -1574,8 +1574,14 @@
     .rapor-progress{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;min-width:110px}
     .rapor-progress>div{height:100%;background:var(--success)}
 
-    /* Legger v19.9: ringkasan kartu HP + tabel berkelompok */
-    .rapor-legger-cards{display:grid;gap:10px;margin-top:10px}
+    /* Legger v19.9: ringkasan kartu HP + tabel berkelompok.
+       v19.10: kartu ringkasan minimize/tertutup secara default. */
+    .rapor-legger-cards-wrap{margin-top:10px;border:1px solid var(--border);border-radius:12px;background:#f8fafc}
+    .rapor-legger-cards-wrap>summary{cursor:pointer;padding:12px 14px;font-weight:850;color:var(--primary);list-style:none}
+    .rapor-legger-cards-wrap>summary::-webkit-details-marker{display:none}
+    .rapor-legger-cards-wrap>summary::after{content:'▸ ketuk untuk membuka';float:right;font-weight:700;font-size:13px;color:#475569}
+    .rapor-legger-cards-wrap[open]>summary::after{content:'▾ ketuk untuk menutup'}
+    .rapor-legger-cards{display:grid;gap:10px;padding:0 10px 10px}
     .rapor-legger-card{border:1px solid var(--border);border-left:6px solid var(--primary);border-radius:12px;padding:12px 14px;background:#fff}
     .rapor-legger-card.rapor-rank-1{border-left-color:#d97706;background:#fffbeb}
     .rapor-legger-card.rapor-rank-2{border-left-color:#64748b;background:#f8fafc}
@@ -20098,9 +20104,14 @@
        (entry.pts), Legger Akhir Semester/SAS memakai nilai akhir
        berbobot (entry.display, katrol floor). Urutan kolom mengikuti
        rapor STS: PAI (QH AA FIK SKI), umum (PP BI BA MTK SBDP PJOK),
-       mapel lain, Muatan Lokal (BJ BIG IPAS NU). Ke-14 mapel kanonis
-       selalu tampil; mapel yang belum ada penugasan/nilai tampil '-'
-       agar urutan lengkap dan nilai terisi tidak tersembunyi. */
+       mapel lain, Muatan Lokal (BJ BIG IPAS NU). v19.10: mapel yang
+       tidak diajarkan di kelas ini (tanpa penugasan guru untuk
+       kelas+periode ini dan tanpa nilai tersimpan) disembunyikan dari
+       rapor STS, rapor SAS/SAT, dan legger; contoh kelas bawah tanpa
+       penugasan SKI/IPAS/Ke-NU-an ketiganya tidak tampil sama sekali.
+       Mapel berpenugasan yang nilainya belum terisi tetap tampil '-',
+       dan mapel yang punya nilai tersimpan tetap tampil walau
+       penugasannya terhapus agar nilai tidak hilang dari output. */
     const RAPOR_CANONICAL_SUBJECTS = [
       { code: 'QH', name: "Al-Qur'an Hadis", group: 'pai', groupLabel: 'Pendidikan Agama Islam', kkm: 78, names: ['quran hadis', 'al quran'] },
       { code: 'AA', name: 'Akidah Akhlak', group: 'pai', groupLabel: 'Pendidikan Agama Islam', kkm: 78, names: ['akidah'] },
@@ -20124,17 +20135,49 @@
       const name = raporNormText(subj && subj.name);
       return item.names.some(n => name === n || name.includes(n));
     }
+    // Mapel yang diajarkan di kelas+periode ini: ada penugasan guru,
+    // atau ada nilai tersimpan untuk kelas ini (penugasan mungkin
+    // terhapus sesudah nilai masuk). Materi bersama setingkat dan
+    // pengaturan gradebook saja TIDAK membuat mapel tampil.
+    function raporTaughtSubjectIds() {
+      const report = raporState.classReport;
+      const ids = new Set();
+      if (!report) return ids;
+      raporArr(report.assignments).forEach(a => {
+        const id = raporAssignSubjectId(a);
+        if (id) ids.add(id);
+      });
+      const materialSubject = {};
+      raporArr(report.materials).forEach(m => {
+        materialSubject[raporMaterialId(m)] = raporMaterialSubjectId(m);
+      });
+      raporArr(report.scores).forEach(sc => {
+        let id = raporStr(raporPick(sc, ['SubjectID', 'subjectId']));
+        if (!id) id = materialSubject[raporStr(raporPick(sc, ['MaterialID', 'materialId']))] || '';
+        const v = raporNumOrNull(raporPick(sc, ['Score', 'score', 'Value', 'Nilai'], null));
+        if (id && v !== null) ids.add(id);
+      });
+      return ids;
+    }
+    function raporVisibleSubjects() {
+      const finals = raporState.classFinals;
+      if (!finals) return [];
+      const taught = raporTaughtSubjectIds();
+      return finals.subjects.filter(subj => taught.has(subj.id));
+    }
     function raporLeggerColumns() {
       const finals = raporState.classFinals;
-      const subjects = finals ? finals.subjects : [];
+      const subjects = finals ? raporVisibleSubjects() : [];
       const used = new Set();
-      const columns = RAPOR_CANONICAL_SUBJECTS.map(item => {
+      const columns = [];
+      RAPOR_CANONICAL_SUBJECTS.forEach(item => {
         const subj = subjects.find(s => !used.has(s.id) && raporCanonicalMatch(s, item)) || null;
-        if (subj) used.add(subj.id);
-        return {
-          code: item.code, name: subj ? subj.name : item.name,
+        if (!subj) return; // tidak diajarkan di kelas ini: sembunyikan
+        used.add(subj.id);
+        columns.push({
+          code: item.code, name: subj.name,
           group: item.group, groupLabel: item.groupLabel, kkm: item.kkm, subj
-        };
+        });
       });
       // Mapel tak dikenal disisipkan sebelum Muatan Lokal agar tidak hilang.
       const extras = subjects.filter(s => !used.has(s.id)).map(subj => ({
@@ -20304,8 +20347,10 @@
         '<h3 style="margin:14px 0 4px">' + escapeHtml(meta.title) + ' — Kelas ' +
         escapeHtml(meta.classLabel) + '</h3>' +
         '<p class="rapor-note" style="margin-top:0">' + escapeHtml(meta.note) +
-        ' Peringkat berdasarkan rata-rata mapel yang sudah terisi; nilai seri peringkatnya sama.</p>' +
-        '<div class="rapor-legger-cards">' + cards + '</div>' +
+        ' Peringkat berdasarkan rata-rata mapel yang sudah terisi; nilai seri peringkatnya sama.' +
+        ' Mata pelajaran tanpa penugasan dan tanpa nilai di kelas ini tidak ditampilkan.</p>' +
+        '<details class="rapor-legger-cards-wrap"><summary>Ringkasan nilai per siswa</summary>' +
+        '<div class="rapor-legger-cards">' + cards + '</div></details>' +
         '<p class="rapor-note"><strong>Tabel lengkap:</strong> geser ke samping untuk melihat semua mapel; ' +
         'kolom Siswa tetap menempel di kiri. Urutan mapel sama dengan rapor ' + escapeHtml(meta.stsShort) +
         ' (PAI, pelajaran umum, Muatan Lokal).</p>' +
@@ -20734,9 +20779,12 @@
         showToast('PDF legger gagal dibuat: ' + (err.message || err) + '. Gunakan Cetak Legger sebagai cadangan.', 'error');
       } finally { raporBusy(btn, false); }
     }
-    /* Baris rapor STS lengkap 14 mapel: mapel kanonis yang belum ada
-       penugasan/nilai tetap tampil '-' agar urutan PAI-umum-Muatan
-       Lokal lengkap; mapel lain disisipkan sebelum Muatan Lokal. */
+    /* Baris rapor STS (v19.10): hanya mapel yang diajarkan di kelas
+       ini (penugasan guru kelas+periode ini, atau ada nilai
+       tersimpan). Penomoran kelompok menyesuaikan mapel yang tampil:
+       sub-mapel PAI/Muatan Lokal berhuruf a, b, c... tanpa lompat dan
+       nomor mapel umum berurutan. Mapel lain disisipkan sebelum
+       Muatan Lokal. */
     function raporStsGroupedRows() {
       const columns = raporLeggerColumns();
       const rows = [];
@@ -21080,7 +21128,7 @@
       const note = raporNoteForPrint(idx);
       let jumlah = 0, filled = 0;
       // Urutan kelompok sama dengan rapor STS (v19.7).
-      const subjectRows = raporGroupedSubjectRows(finals.subjects).map(row => {
+      const subjectRows = raporGroupedSubjectRows(raporVisibleSubjects()).map(row => {
         if (row.type === 'group') {
           return '<tr><td style="text-align:center;width:38px">' + row.number + '</td>' +
             '<td style="width:190px"><strong>' + escapeHtml(row.label) + '</strong></td>' +
@@ -21142,7 +21190,7 @@
       const student = report.students[idx];
       const sid = raporStudentId(student);
       const note = raporNoteForPrint(idx);
-      // 14 mapel lengkap (v19.9): mapel belum ada penugasan/nilai tetap '-'.
+      // v19.10: hanya mapel yang diajarkan di kelas ini yang tampil.
       const rows = raporStsGroupedRows().map(row => {
         if (row.type === 'group') {
           return '<tr class="rapor-group-row"><td style="text-align:center;width:30px">' + row.number + '</td>' +
@@ -21658,7 +21706,7 @@
       const note = raporNoteForPrint(idx);
       let jumlah = 0, filled = 0;
       // Urutan kelompok sama dengan rapor STS (v19.7).
-      const rows = raporGroupedSubjectRows(finals.subjects).map(row => {
+      const rows = raporGroupedSubjectRows(raporVisibleSubjects()).map(row => {
         if (row.type === 'group') return [row.number, row.label, '', ''];
         const subj = row.subj;
         const entry = finals.byStudent[sid] && finals.byStudent[sid][subj.id];
