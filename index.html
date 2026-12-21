@@ -21,6 +21,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <!-- JSZip untuk Impor/Template Word (.docx) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- jsPDF untuk Unduh PDF Rapor langsung di HP (tanpa window.print) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <!-- MathJax 3 untuk Render Math Equation (LaTeX) dari Word & Editor -->
   <script>
     window.MathJax = {
@@ -1573,7 +1575,11 @@
     .rapor-progress>div{height:100%;background:var(--success)}
     /* Pratinjau & cetak rapor gaya RDM */
     #raporPrintArea{color:#000}
-    .rapor-page{background:#fff;border:1px solid #cbd5e1;box-shadow:var(--shadow-md);max-width:820px;margin:0 auto 22px;padding:34px 38px;font-family:'Times New Roman',Times,serif;font-size:14.5px;line-height:1.45}
+    .rapor-page{background:#fff;border:1px solid #cbd5e1;box-shadow:var(--shadow-md);max-width:820px;margin:0 auto 22px;padding:34px 38px;font-family:'Times New Roman',Times,serif;font-size:14.5px;line-height:1.45;box-sizing:border-box}
+    .rapor-label-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+    .rapor-label-group{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:12px;background:#f8fafc}
+    .rapor-label-group h4{margin:0 0 10px}
+    #raporPrintRoot{display:none}
     .rapor-page h1,.rapor-page h2,.rapor-page h3{font-family:'Times New Roman',Times,serif}
     .rapor-kop{text-align:center;border-bottom:3px double #000;padding-bottom:10px;margin-bottom:16px}
     .rapor-kop .rapor-kop-1{font-size:16px;font-weight:700;letter-spacing:.4px}
@@ -1598,13 +1604,31 @@
       .rapor-actions .btn{flex:1 1 100%}
     }
     @media print{
-      @page{size:A4;margin:13mm 14mm}
-      body.rapor-printing *{visibility:hidden !important}
-      body.rapor-printing #raporPrintArea,body.rapor-printing #raporPrintArea *{visibility:visible !important}
-      body.rapor-printing #raporPrintArea{position:absolute;left:0;top:0;width:100%;padding:0;margin:0}
-      body.rapor-printing .rapor-page{border:none !important;box-shadow:none !important;max-width:none;margin:0;padding:0;page-break-after:always;break-after:page}
+      /* Tepat 1 halaman STS / 2 halaman SAS per siswa, tanpa halaman kosong:
+         isi rapor disalin ke #raporPrintRoot (anak langsung body) saat cetak,
+         semua isi body lain disembunyikan total (display:none) sehingga tinggi
+         aplikasi tidak ikut membuat halaman kosong. Tiap .rapor-page tingginya
+         dikunci sedikit di bawah area cetak A4 (297mm - margin 10mm atas/bawah)
+         dan page-break hanya antar halaman (halaman terakhir: auto). */
+      @page{size:A4;margin:10mm 11mm}
+      html,body{margin:0 !important;padding:0 !important}
+      body.rapor-printing>*:not(#raporPrintRoot){display:none !important}
+      body.rapor-printing #raporPrintRoot{display:block !important;margin:0;padding:0}
+      body.rapor-printing .rapor-page{border:none !important;box-shadow:none !important;max-width:none;width:auto;height:275mm;max-height:275mm;overflow:hidden;box-sizing:border-box;margin:0 !important;padding:0;font-size:11.5pt;line-height:1.32;page-break-inside:avoid;break-inside:avoid;page-break-after:always;break-after:page}
       body.rapor-printing .rapor-page:last-child{page-break-after:auto;break-after:auto}
+      body.rapor-printing .rapor-page h3{font-size:12pt;margin:8px 0 3px !important}
+      body.rapor-printing .rapor-page img{max-width:100% !important;max-height:62px !important;width:auto !important;height:auto !important}
+      body.rapor-printing .rapor-kop{padding-bottom:6px;margin-bottom:9px}
+      body.rapor-printing .rapor-kop-identitas>div{margin-bottom:8px !important;padding-bottom:6px !important}
+      body.rapor-printing .rapor-print-title{font-size:13pt;margin:4px 0 8px}
+      body.rapor-printing table.rapor-print-table{font-size:10.5pt;margin:6px 0 8px}
+      body.rapor-printing table.rapor-print-table th,body.rapor-printing table.rapor-print-table td{padding:3px 5px}
       body.rapor-printing table.rapor-print-table th{background:#e5e7eb !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      body.rapor-printing table.rapor-identity{font-size:11pt;margin-bottom:4px}
+      body.rapor-printing table.rapor-identity td{padding:1.5px 6px 1.5px 0}
+      body.rapor-printing .rapor-blank-lines{min-height:42px;padding:6px;margin:5px 0 8px}
+      body.rapor-printing .rapor-sign{margin-top:12px}
+      body.rapor-printing .rapor-sign .rapor-sign-space{height:42px}
     }
   </style>
 </head>
@@ -3093,7 +3117,7 @@
           <div class="page-header">
             <div class="page-title">
               <h1>Modul Rapor</h1>
-              <p id="raporHeaderDesc">Penugasan guru, input nilai sumatif/PTS/SAS, kirim ke wali kelas, legger, cetak rapor gaya RDM, dan ekspor template RDM. RDM resmi (EMIS/PDUM) tetap menjadi acuan resmi.</p>
+              <p id="raporHeaderDesc">Penugasan guru, input nilai sumatif/<span data-rapor-label="stsShort">STS</span>/<span data-rapor-label="sasShort">SAS</span>, kirim ke wali kelas, legger, cetak rapor gaya RDM, dan ekspor template RDM. RDM resmi (EMIS/PDUM) tetap menjadi acuan resmi.</p>
             </div>
             <button type="button" class="btn btn-outline" onclick="raporLoad(true)" style="min-height:50px">
               <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang
@@ -3145,6 +3169,35 @@
               </div>
               <div class="rapor-actions">
                 <button type="button" class="btn btn-primary" id="raporSavePeriodBtn" onclick="raporSavePeriod(this)"><i class="fa-solid fa-plus"></i> Tambah Periode</button>
+              </div>
+              <h3 style="margin:24px 0 4px">Nama &amp; Tanggal Rapor Periode Aktif (Admin)</h3>
+              <p class="rapor-note">Ubah nama singkat, nama panjang, dan tanggal rapor untuk periode aktif di atas. Nama ini tampil di seluruh Modul Rapor, judul rapor cetak/PDF, dan tanggalnya tampil sebagai tanggal rapor (kosong = tanggal hari ini saat dicetak/diunduh).</p>
+              <div class="rapor-label-group">
+                <h4>Tengah Semester</h4>
+                <div class="rapor-label-grid">
+                  <div class="form-group"><label for="raporLabelStsShort">Nama singkat</label><input type="text" id="raporLabelStsShort" class="form-control" maxlength="12" value="STS" placeholder="STS"></div>
+                  <div class="form-group"><label for="raporLabelStsName">Nama panjang</label><input type="text" id="raporLabelStsName" class="form-control" maxlength="80" value="Sumatif Tengah Semester" placeholder="Sumatif Tengah Semester"></div>
+                  <div class="form-group"><label for="raporLabelStsDate">Tanggal rapor</label><input type="date" id="raporLabelStsDate" class="form-control"></div>
+                </div>
+              </div>
+              <div class="rapor-label-group">
+                <h4>Akhir Semester</h4>
+                <div class="rapor-label-grid">
+                  <div class="form-group"><label for="raporLabelSasShort">Nama singkat</label><input type="text" id="raporLabelSasShort" class="form-control" maxlength="12" value="SAS" placeholder="SAS"></div>
+                  <div class="form-group"><label for="raporLabelSasName">Nama panjang</label><input type="text" id="raporLabelSasName" class="form-control" maxlength="80" value="Sumatif Akhir Semester" placeholder="Sumatif Akhir Semester"></div>
+                  <div class="form-group"><label for="raporLabelSasDate">Tanggal rapor</label><input type="date" id="raporLabelSasDate" class="form-control"></div>
+                </div>
+              </div>
+              <div class="rapor-label-group">
+                <h4>Akhir Tahun</h4>
+                <div class="rapor-label-grid">
+                  <div class="form-group"><label for="raporLabelSatShort">Nama singkat</label><input type="text" id="raporLabelSatShort" class="form-control" maxlength="12" value="SAT" placeholder="SAT"></div>
+                  <div class="form-group"><label for="raporLabelSatName">Nama panjang</label><input type="text" id="raporLabelSatName" class="form-control" maxlength="80" value="Sumatif Akhir Tahun" placeholder="Sumatif Akhir Tahun"></div>
+                  <div class="form-group"><label for="raporLabelSatDate">Tanggal rapor</label><input type="date" id="raporLabelSatDate" class="form-control"></div>
+                </div>
+              </div>
+              <div class="rapor-actions">
+                <button type="button" class="btn btn-primary" id="raporSaveLabelsBtn" onclick="raporSaveReportLabels(this)"><i class="fa-solid fa-floppy-disk"></i> Simpan Nama &amp; Tanggal Rapor</button>
               </div>
             </div>
           </div>
@@ -3207,8 +3260,8 @@
             <h3 style="margin:18px 0 10px">Bobot &amp; KKM</h3>
             <div class="rapor-weight-grid">
               <div class="form-group"><label for="raporWSumatif">Bobot sumatif (%)</label><input type="number" id="raporWSumatif" class="form-control" min="0" max="100" step="any" inputmode="decimal" value="60" oninput="raporRecalcGrid()"></div>
-              <div class="form-group"><label for="raporWPts">Bobot PTS (%)</label><input type="number" id="raporWPts" class="form-control" min="0" max="100" step="any" inputmode="decimal" value="0" oninput="raporRecalcGrid()"></div>
-              <div class="form-group"><label for="raporWSas">Bobot SAS (%)</label><input type="number" id="raporWSas" class="form-control" min="0" max="100" step="any" inputmode="decimal" value="40" oninput="raporRecalcGrid()"></div>
+              <div class="form-group"><label for="raporWPts">Bobot <span data-rapor-label="stsShort">STS</span> (%)</label><input type="number" id="raporWPts" class="form-control" min="0" max="100" step="any" inputmode="decimal" value="0" oninput="raporRecalcGrid()"></div>
+              <div class="form-group"><label for="raporWSas">Bobot <span data-rapor-label="sasShort">SAS</span> (%)</label><input type="number" id="raporWSas" class="form-control" min="0" max="100" step="any" inputmode="decimal" value="40" oninput="raporRecalcGrid()"></div>
               <div class="form-group"><label for="raporKKM">KKM</label><input type="number" id="raporKKM" class="form-control" min="0" max="100" step="any" inputmode="decimal" value="75" oninput="raporRecalcGrid()"></div>
               <div class="form-group"><label for="raporKatrolMin">Katrol: nilai terendah menjadi</label><input type="number" id="raporKatrolMin" class="form-control" min="0" max="100" step="any" inputmode="decimal" placeholder="Kosong = KKM" oninput="raporRecalcGrid()"></div>
               <div class="form-group"><label for="raporKatrolMax">Katrol: nilai tertinggi menjadi</label><input type="number" id="raporKatrolMax" class="form-control" min="0" max="100" step="any" inputmode="decimal" value="98" oninput="raporRecalcGrid()"></div>
@@ -3222,7 +3275,7 @@
               <button type="button" class="btn btn-success" id="raporKatrolApplyBtn" onclick="raporSetKatrol(true)"><i class="fa-solid fa-arrow-trend-up"></i> Terapkan Katrol</button>
               <button type="button" class="btn btn-warning" id="raporKatrolUndoBtn" onclick="raporSetKatrol(false)"><i class="fa-solid fa-rotate-left"></i> Undo Katrol</button>
             </div>
-            <p class="rapor-note">Nilai akhir = rata-rata sumatif materi yang terisi, PTS, dan SAS dengan bobot di atas. Bobot komponen yang belum terisi dinormalisasi, jadi nilai sementara tetap tampil. Katrol bersifat linear (nilai akhir terendah di kelas menuju KKM/target minimum, tertinggi menuju target maksimum), tetapi hasil katrol adalah nilai yang lebih besar antara nilai akhir asli dan hasil linear — jadi katrol <strong>tidak pernah menurunkan</strong> nilai siswa. Karena urutan nilai tidak berubah, <strong>peringkat tetap</strong>. Aturan yang sama dipakai pada pratinjau, penerapan katrol, legger, cetak rapor, dan ekspor template RDM.</p>
+            <p class="rapor-note">Nilai akhir = rata-rata sumatif materi yang terisi, <span data-rapor-label="stsShort">STS</span>, dan <span data-rapor-label="sasShort">SAS</span> dengan bobot di atas. Bobot komponen yang belum terisi dinormalisasi, jadi nilai sementara tetap tampil. Katrol bersifat linear (nilai akhir terendah di kelas menuju KKM/target minimum, tertinggi menuju target maksimum), tetapi hasil katrol adalah nilai yang lebih besar antara nilai akhir asli dan hasil linear — jadi katrol <strong>tidak pernah menurunkan</strong> nilai siswa. Karena urutan nilai tidak berubah, <strong>peringkat tetap</strong>. Aturan yang sama dipakai pada pratinjau, penerapan katrol, legger, cetak rapor, dan ekspor template RDM.</p>
 
             <h3 style="margin:22px 0 10px">Materi Sumatif — Materi bersama kelas setingkat</h3>
             <p class="rapor-note" id="raporMaterialSharedNote" style="margin-top:0">Materi bersama kelas setingkat: materi berlaku untuk semua kelas yang setingkat pada mata pelajaran dan periode yang sama. Tambahkan sekali saja — materi yang sama otomatis tampil di kelas setingkat lain (misalnya dari VI-A ke VI-B), jadi <strong>tidak perlu tambah ulang</strong> di kelas sebelah. Nilai sumatif tiap siswa tetap terpisah per kelas.</p>
@@ -3241,7 +3294,7 @@
             <div id="raporMaterialList" class="rapor-list"></div>
 
             <h3 style="margin:22px 0 10px">Unggah Nilai dari Excel Guru</h3>
-            <p class="rapor-note">File Excel bebas format guru: semua sheet dibaca, kolom nama/NIS/NISN dan kolom nilai (sumatif/PTS/SAS/nilai/judul materi) dideteksi otomatis. Hasilnya dipratinjau dulu dan hanya diterapkan ke tabel di bawah — belum tersimpan ke server sampai tombol Simpan Semua Nilai ditekan.</p>
+            <p class="rapor-note">File Excel bebas format guru: semua sheet dibaca, kolom nama/NIS/NISN dan kolom nilai (sumatif/<span data-rapor-label="stsShort">STS</span>/<span data-rapor-label="sasShort">SAS</span>/nilai/judul materi) dideteksi otomatis. Hasilnya dipratinjau dulu dan hanya diterapkan ke tabel di bawah — belum tersimpan ke server sampai tombol Simpan Semua Nilai ditekan.</p>
             <label class="rapor-file-label" for="raporExcelFile"><i class="fa-solid fa-file-excel"></i> Pilih File Excel Nilai (.xlsx/.xls)</label>
             <input type="file" id="raporExcelFile" accept=".xlsx,.xls,.csv" class="hidden" onchange="raporHandleExcelFile(this)">
             <div id="raporExcelPreview" class="rapor-preview"></div>
@@ -3280,21 +3333,29 @@
             <div class="form-grid">
               <div class="form-group"><label for="raporLeggerClass">Kelas</label><select id="raporLeggerClass" class="form-control" onchange="raporOnLeggerClassChange()"></select></div>
             </div>
-            <p class="rapor-note">Pilihan kelas hanya kelas penugasan Anda (guru mapel), kelas wali Anda (wali kelas), atau semua kelas (admin), dan otomatis terpilih pilihan pertama. Nilai terkatrol dipakai bila katrol mapel aktif; katrol tidak pernah menurunkan nilai akhir asli dan peringkat tetap.</p>
+            <p class="rapor-note">Pilihan kelas: wali kelas hanya kelas walinya, guru mapel murni hanya kelas penugasannya, admin semua kelas; otomatis terpilih pilihan pertama. Nilai terkatrol dipakai bila katrol mapel aktif; katrol tidak pernah menurunkan nilai akhir asli dan peringkat tetap.</p>
             <div id="raporLeggerWrap"><p class="rapor-note">Pilih kelas di atas untuk menampilkan legger.</p></div>
             <div class="rapor-actions">
               <button type="button" class="btn btn-success" onclick="raporExportLegger()"><i class="fa-solid fa-file-excel"></i> Ekspor Legger Excel</button>
             </div>
 
-            <h3 style="margin:22px 0 10px">Cetak Rapor per Siswa</h3>
+            <h3 style="margin:22px 0 10px">Unduh PDF / Cetak Rapor per Siswa</h3>
             <div class="form-group">
               <label for="raporPrintStudent">Siswa</label>
               <select id="raporPrintStudent" class="form-control"></select>
             </div>
+            <p class="rapor-note">Unduh PDF langsung jadi file di HP (tanpa layar cetak browser): <span data-rapor-label="stsShort">STS</span> tepat 1 halaman per siswa, <span data-rapor-label="sasShort">SAS</span> tepat 2 halaman per siswa. Tombol Cetak adalah cadangan lewat layar cetak browser.</p>
             <div class="rapor-actions">
-              <button type="button" class="btn btn-primary" onclick="raporPrintSemester(false)"><i class="fa-solid fa-print"></i> Cetak Rapor Semester (2 hal.)</button>
-              <button type="button" class="btn btn-outline" onclick="raporPrintSemester(true)"><i class="fa-solid fa-print"></i> Cetak Semua Siswa</button>
-              <button type="button" class="btn btn-outline" onclick="raporPrintPts()"><i class="fa-solid fa-print"></i> Cetak Rapor PTS (1 hal.)</button>
+              <button type="button" class="btn btn-primary" onclick="raporDownloadPdf('sts', false, this)"><i class="fa-solid fa-file-pdf"></i> Unduh PDF <span data-rapor-label="stsShort">STS</span> (1 hal.)</button>
+              <button type="button" class="btn btn-primary" onclick="raporDownloadPdf('sas', false, this)"><i class="fa-solid fa-file-pdf"></i> Unduh PDF <span data-rapor-label="sasShort">SAS</span> (2 hal.)</button>
+              <button type="button" class="btn btn-success" onclick="raporDownloadPdf('sts', true, this)"><i class="fa-solid fa-file-pdf"></i> Unduh PDF <span data-rapor-label="stsShort">STS</span> Semua Siswa</button>
+              <button type="button" class="btn btn-success" onclick="raporDownloadPdf('sas', true, this)"><i class="fa-solid fa-file-pdf"></i> Unduh PDF <span data-rapor-label="sasShort">SAS</span> Semua Siswa</button>
+            </div>
+            <div class="rapor-actions">
+              <button type="button" class="btn btn-outline" onclick="raporPrintPts(false)"><i class="fa-solid fa-print"></i> Cetak <span data-rapor-label="stsShort">STS</span> (1 hal.)</button>
+              <button type="button" class="btn btn-outline" onclick="raporPrintSemester(false)"><i class="fa-solid fa-print"></i> Cetak <span data-rapor-label="sasShort">SAS</span> (2 hal.)</button>
+              <button type="button" class="btn btn-outline" onclick="raporPrintPts(true)"><i class="fa-solid fa-print"></i> Cetak <span data-rapor-label="stsShort">STS</span> Semua Siswa</button>
+              <button type="button" class="btn btn-outline" onclick="raporPrintSemester(true)"><i class="fa-solid fa-print"></i> Cetak <span data-rapor-label="sasShort">SAS</span> Semua Siswa</button>
             </div>
 
             <h3 style="margin:22px 0 10px">Ekspor ke Template RDM Resmi</h3>
@@ -3312,7 +3373,7 @@
           <div class="card rapor-card hidden" id="raporPrintCard">
             <div class="card-header no-print">
               <div class="card-title"><i class="fa-solid fa-file-lines" style="color:var(--primary);"></i> Pratinjau Cetak Rapor</div>
-              <button type="button" class="btn btn-primary" onclick="raporDoPrint()" style="min-height:50px"><i class="fa-solid fa-print"></i> Cetak / Simpan PDF</button>
+              <button type="button" class="btn btn-primary" onclick="raporDoPrint()" style="min-height:50px"><i class="fa-solid fa-print"></i> Cetak (Cadangan Browser)</button>
             </div>
             <div id="raporPrintArea"></div>
           </div>
@@ -17692,6 +17753,138 @@
     function raporCurrentPeriod() {
       return raporState.periods.find(p => raporPeriodId(p) === raporState.periodId) || null;
     }
+    /* --- Nama & tanggal rapor STS/SAS/SAT (v19.5, diatur admin di tab
+       Periode, disimpan per periode lewat saveReportLabels; dibaca dari
+       field bootstrap period StsShort/StsName/StsDate/SasShort/SasName/
+       SasDate/SatShort/SatName/SatDate, fallback default di bawah).
+       Kind internal nilai tetap 'PTS' (= STS) dan 'SAS' agar data lama
+       tidak berubah; yang diganti hanya label tampilnya. --- */
+    const RAPOR_LABEL_DEFAULTS = {
+      sts: { short: 'STS', name: 'Sumatif Tengah Semester', date: '' },
+      sas: { short: 'SAS', name: 'Sumatif Akhir Semester', date: '' },
+      sat: { short: 'SAT', name: 'Sumatif Akhir Tahun', date: '' }
+    };
+    function raporNormalizeDateInput(v) {
+      const raw = raporStr(v);
+      const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3];
+      const dmy = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmy) return dmy[3] + '-' + dmy[2].padStart(2, '0') + '-' + dmy[1].padStart(2, '0');
+      return '';
+    }
+    function raporPeriodLabels(period) {
+      const p = period || raporCurrentPeriod() || {};
+      const one = (kind, shortKeys, nameKeys, dateKeys) => ({
+        short: raporStr(raporPick(p, shortKeys)) || RAPOR_LABEL_DEFAULTS[kind].short,
+        name: raporStr(raporPick(p, nameKeys)) || RAPOR_LABEL_DEFAULTS[kind].name,
+        date: raporNormalizeDateInput(raporPick(p, dateKeys))
+      });
+      return {
+        sts: one('sts', ['StsShort', 'stsShort', 'STSShort'], ['StsName', 'stsName', 'STSName'], ['StsDate', 'stsDate', 'STSDate']),
+        sas: one('sas', ['SasShort', 'sasShort', 'SASShort'], ['SasName', 'sasName', 'SASName'], ['SasDate', 'sasDate', 'SASDate']),
+        sat: one('sat', ['SatShort', 'satShort', 'SATShort'], ['SatName', 'satName', 'SATName'], ['SatDate', 'satDate', 'SATDate'])
+      };
+    }
+    function raporLabel(kind) { return raporPeriodLabels()[kind] || RAPOR_LABEL_DEFAULTS.sts; }
+    function raporLabelShort(kind) { return raporLabel(kind).short; }
+    function raporLabelTitle(kind) {
+      const l = raporLabel(kind);
+      return l.name && raporNormText(l.name) !== raporNormText(l.short)
+        ? l.name + ' (' + l.short + ')' : l.short;
+    }
+    function raporFormatDateId(value, fallbackToday) {
+      const iso = raporNormalizeDateInput(value);
+      let d = null;
+      if (iso) {
+        const parts = iso.split('-').map(Number);
+        d = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (d.getFullYear() !== parts[0] || d.getMonth() !== parts[1] - 1 || d.getDate() !== parts[2]) d = null;
+      }
+      if (!d && fallbackToday) d = new Date();
+      if (!d) return '';
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    function raporSemesterKind() {
+      const period = raporCurrentPeriod();
+      return period && raporPeriodSemester(period) === 'Genap' ? 'sat' : 'sas';
+    }
+    function raporLabelDateText(kind) {
+      // Tanggal rapor terkonfigurasi; kosong/tidak valid = hari ini.
+      return raporFormatDateId(raporLabel(kind).date, true);
+    }
+    function raporApplyLabelTexts() {
+      const labels = raporPeriodLabels();
+      const values = {
+        stsShort: labels.sts.short, stsName: labels.sts.name,
+        sasShort: labels.sas.short, sasName: labels.sas.name,
+        satShort: labels.sat.short, satName: labels.sat.name
+      };
+      document.querySelectorAll('[data-rapor-label]').forEach(el => {
+        const v = values[el.dataset.raporLabel];
+        if (v !== undefined) el.textContent = v;
+      });
+    }
+    function raporRenderReportLabelsForm() {
+      const labels = raporPeriodLabels();
+      const set = (id, v) => { const el = raporEl(id); if (el) el.value = v || ''; };
+      set('raporLabelStsShort', labels.sts.short); set('raporLabelStsName', labels.sts.name); set('raporLabelStsDate', labels.sts.date);
+      set('raporLabelSasShort', labels.sas.short); set('raporLabelSasName', labels.sas.name); set('raporLabelSasDate', labels.sas.date);
+      set('raporLabelSatShort', labels.sat.short); set('raporLabelSatName', labels.sat.name); set('raporLabelSatDate', labels.sat.date);
+      raporApplyLabelTexts();
+    }
+    async function raporSaveReportLabels(btn) {
+      if (!raporState.isAdmin) { showToast('Hanya admin yang dapat mengubah nama dan tanggal rapor.', 'warning'); return; }
+      if (!raporState.periodId) { showToast('Pilih/tambah periode terlebih dahulu.', 'warning'); return; }
+      const val = id => raporStr(raporEl(id) && raporEl(id).value);
+      const payload = {
+        PeriodID: raporState.periodId,
+        StsShort: val('raporLabelStsShort'), StsName: val('raporLabelStsName'),
+        StsDate: raporNormalizeDateInput(val('raporLabelStsDate')),
+        SasShort: val('raporLabelSasShort'), SasName: val('raporLabelSasName'),
+        SasDate: raporNormalizeDateInput(val('raporLabelSasDate')),
+        SatShort: val('raporLabelSatShort'), SatName: val('raporLabelSatName'),
+        SatDate: raporNormalizeDateInput(val('raporLabelSatDate'))
+      };
+      const missing = [];
+      if (!payload.StsShort || !payload.StsName) missing.push('tengah semester');
+      if (!payload.SasShort || !payload.SasName) missing.push('akhir semester');
+      if (!payload.SatShort || !payload.SatName) missing.push('akhir tahun');
+      if (missing.length) {
+        showToast('Nama singkat dan nama panjang ' + missing.join(', ') + ' wajib diisi.', 'warning');
+        return;
+      }
+      try {
+        raporBusy(btn || raporEl('raporSaveLabelsBtn'), true, 'Menyimpan nama & tanggal rapor…');
+        showLoading('Menyimpan nama dan tanggal rapor...');
+        const saved = await callRaporBackend('saveReportLabels', payload);
+        hideLoading();
+        // Gabungkan hasil server (bila mengembalikan field label) + payload
+        // ke periode aktif di memori, lalu segarkan semua label tampil.
+        const period = raporCurrentPeriod();
+        if (period) {
+          Object.assign(period, payload);
+          const src = saved && (saved.period || saved.Period || saved);
+          if (src && typeof src === 'object') {
+            ['StsShort','StsName','StsDate','SasShort','SasName','SasDate','SatShort','SatName','SatDate']
+              .forEach(k => { if (src[k] !== undefined && src[k] !== null && src[k] !== '') period[k] = src[k]; });
+          }
+        }
+        raporRenderReportLabelsForm();
+        raporRenderBootstrapPeriodInfo();
+        if (raporState.gradebook) raporRenderGrid();
+        const printCard = raporEl('raporPrintCard');
+        if (printCard) printCard.classList.add('hidden');
+        raporSetStatus('Nama dan tanggal rapor tersimpan: ' + raporLabelTitle('sts') + ', ' +
+          raporLabelTitle('sas') + ', ' + raporLabelTitle('sat') + '.', 'success');
+        showToast('Nama dan tanggal rapor tersimpan.', 'success');
+      } catch (err) {
+        hideLoading();
+        raporSetStatus(err.message || 'Nama dan tanggal rapor gagal disimpan.', 'error');
+        showToast(err.message || 'Nama dan tanggal rapor gagal disimpan.', 'error');
+      } finally {
+        raporBusy(btn || raporEl('raporSaveLabelsBtn'), false);
+      }
+    }
     function raporClassId(c) { return raporStr(raporPick(c, ['ClassID', 'classId', 'ID', 'Id', 'id'])); }
     function raporClassName(c) { return raporStr(raporPick(c, ['ClassName', 'Name', 'Kelas'])) || raporClassId(c); }
     function raporClassGrade(c) { return raporPick(c, ['GradeLevel', 'Grade', 'Level', 'Tingkat'], ''); }
@@ -17809,7 +18002,8 @@
       saveScores: 'menyimpan nilai', saveSettings: 'menyimpan bobot/KKM',
       setStatus: 'mengubah status kirim', getClassReport: 'memuat data kelas',
       saveAttendanceNotes: 'menyimpan absensi/catatan',
-      exportRaporBackup: 'membuat backup rapor', importRaporBackup: 'memulihkan backup rapor'
+      exportRaporBackup: 'membuat backup rapor', importRaporBackup: 'memulihkan backup rapor',
+      saveReportLabels: 'menyimpan nama dan tanggal rapor'
     };
     // Aksi yang aman diulang otomatis sekali bila koneksi putus di tengah:
     // semuanya upsert/hapus berdasarkan ID atau kunci unik di server.
@@ -17818,7 +18012,7 @@
     const RAPOR_RETRY_ACTIONS = new Set([
       'getBootstrap', 'getGradebook', 'getClassReport', 'saveMaterial',
       'deleteMaterial', 'saveScores', 'saveSettings', 'setStatus',
-      'saveHomeroom', 'saveAttendanceNotes', 'deleteAssignment'
+      'saveHomeroom', 'saveAttendanceNotes', 'deleteAssignment', 'saveReportLabels'
     ]);
     async function callRaporBackend(action, payload) {
       const unavailable = gtkaBackendUnavailableReason();
@@ -18026,17 +18220,27 @@
       return el.value;
     }
 
+    function raporRenderBootstrapPeriodInfo() {
+      const period = raporCurrentPeriod();
+      const info = raporEl('raporPeriodInfo');
+      if (!info) return;
+      if (!period) { info.textContent = 'Belum ada periode terpilih.'; return; }
+      const labels = raporPeriodLabels(period);
+      const part = l => l.name + ' (' + l.short + ')' +
+        (l.date ? ' — ' + raporFormatDateId(l.date, false) : '');
+      info.textContent = 'Tahun ajaran ' + (raporPeriodYear(period) || '-') + ', semester ' +
+        (raporPeriodSemester(period) || '-') +
+        '. Semua penugasan, nilai, dan catatan di bawah mengikuti periode ini. Rapor: ' +
+        part(labels.sts) + '; ' + part(labels.sas) + '; ' + part(labels.sat) + '.';
+    }
     function raporRenderBootstrap() {
       const periodSel = raporEl('raporPeriodSelect');
       raporFillSelect(periodSel,
         raporState.periods.map(p => ({ value: raporPeriodId(p), label: raporPeriodLabel(p) })),
         raporState.periodId, raporState.periods.length ? '' : '');
       raporState.periodId = periodSel ? periodSel.value : raporState.periodId;
-      const period = raporCurrentPeriod();
-      const info = raporEl('raporPeriodInfo');
-      if (info) info.textContent = period
-        ? 'Tahun ajaran ' + (raporPeriodYear(period) || '-') + ', semester ' + (raporPeriodSemester(period) || '-') + '. Semua penugasan, nilai, dan catatan di bawah mengikuti periode ini.'
-        : 'Belum ada periode terpilih.';
+      raporRenderBootstrapPeriodInfo();
+      raporRenderReportLabelsForm();
       const yearInput = raporEl('raporNewYear');
       if (yearInput && !yearInput.value) yearInput.value = raporStr((STATE.settings || {}).ACADEMIC_YEAR) || '2026/2027';
       const semInput = raporEl('raporNewSemester');
@@ -18493,8 +18697,8 @@
     }
     function raporScoreKind(raw) {
       const k = raporStr(raw).toUpperCase();
-      if (k.includes('PTS')) return 'PTS';
-      if (k.includes('SAS') || k.includes('UAS') || k.includes('PAS')) return 'SAS';
+      if (k.includes('PTS') || k.includes('STS')) return 'PTS';
+      if (k.includes('SAS') || k.includes('SAT') || k.includes('UAS') || k.includes('PAS')) return 'SAS';
       return 'SUMATIF';
     }
     function raporScoreKey(studentId, kind, materialId) {
@@ -18814,7 +19018,7 @@
         gb.materials.map(m => '<th>' + escapeHtml(raporMaterialTitle(m)) +
           '<div style="font-weight:650;font-size:11.5px">Sumatif • KKTP ' +
           escapeHtml(raporMaterialKktp(m) === null ? '-' : raporFmt(raporMaterialKktp(m))) + '</div></th>').join('') +
-        '<th>PTS</th><th>SAS</th><th>Nilai Akhir</th>' +
+        '<th>' + escapeHtml(raporLabelShort('sts')) + '</th><th>' + escapeHtml(raporLabelShort('sas')) + '</th><th>Nilai Akhir</th>' +
         '<th id="raporKatrolHead">Nilai Terkatrol</th><th>Kelengkapan</th>';
       const body = gb.students.map((st, idx) => {
         const sid = raporStudentId(st);
@@ -18823,7 +19027,7 @@
           return '<td><input type="number" class="rapor-score" min="0" max="100" step="any" inputmode="decimal" ' +
             'data-rapor-idx="' + idx + '" data-rapor-kind="' + kind + '" data-rapor-material="' + escapeHtml(materialId || '') + '" ' +
             'value="' + (v === null || v === undefined ? '' : escapeHtml(v)) + '" ' +
-            'aria-label="Nilai ' + kind + ' ' + escapeHtml(raporStudentName(st)) + '" oninput="raporOnScoreInput(this)"></td>';
+            'aria-label="Nilai ' + escapeHtml(kind === 'PTS' ? raporLabelShort('sts') : kind === 'SAS' ? raporLabelShort('sas') : 'Sumatif') + ' ' + escapeHtml(raporStudentName(st)) + '" oninput="raporOnScoreInput(this)"></td>';
         };
         return '<tr><td class="rapor-sticky-col"><div class="rapor-student-name">' + (idx + 1) + '. ' +
           escapeHtml(raporStudentName(st)) + '</div><div class="rapor-student-meta">NIS ' +
@@ -18937,7 +19141,7 @@
       const ok = await showAppConfirm({
         title: enabled ? 'Terapkan Katrol?' : 'Undo Katrol?',
         message: enabled
-          ? 'Nilai akhir terkatrol akan dipakai pada legger, cetak rapor, dan template RDM. Katrol tidak pernah menurunkan nilai akhir asli (hasilnya nilai yang lebih besar antara nilai asli dan hasil linear), sehingga peringkat siswa tetap. Nilai asli sumatif/PTS/SAS tidak berubah.'
+          ? 'Nilai akhir terkatrol akan dipakai pada legger, cetak rapor, dan template RDM. Katrol tidak pernah menurunkan nilai akhir asli (hasilnya nilai yang lebih besar antara nilai asli dan hasil linear), sehingga peringkat siswa tetap. Nilai asli sumatif/' + raporLabelShort('sts') + '/' + raporLabelShort('sas') + ' tidak berubah.'
           : 'Katrol dimatikan. Legger, cetak rapor, dan template RDM kembali memakai nilai akhir asli.',
         confirmText: enabled ? 'Ya, Terapkan Katrol' : 'Ya, Matikan Katrol',
         cancelText: 'Batal', tone: enabled ? 'success' : 'warning', icon: 'fa-arrow-trend-up'
@@ -19030,12 +19234,26 @@
       const h = raporNormText(header);
       if (!h) return false;
       if (['no', 'nomor', 'kelas', 'rombel', 'jenis kelamin', 'jk', 'l p', 'keterangan', 'catatan'].includes(h)) return false;
-      if (h.includes('sumatif') || h.includes('pts') || h.includes('sas') || h.includes('nilai') ||
+      if (raporExcelLabelKind(h) || h.includes('sumatif') || h.includes('pts') || h.includes('sts') || h.includes('sas') || h.includes('sat') || h.includes('nilai') ||
           h.includes('materi') || h.includes('uh') || h.includes('ulangan')) return true;
       return raporArr(materials).some(m => {
         const t = raporNormText(raporMaterialTitle(m));
         return t && (h === t || h.includes(t) || t.includes(h));
       });
+    }
+    // Header Excel memakai nama terkonfigurasi (mis. "STS", nama panjangnya,
+    // atau nama ubahan admin) dikenali sebagai komponen yang sama.
+    function raporExcelLabelKind(normalizedHeader) {
+      const h = ' ' + raporNormText(normalizedHeader) + ' ';
+      if (!h.trim()) return '';
+      const labels = raporPeriodLabels();
+      const match = l => {
+        const short = raporNormText(l.short), name = raporNormText(l.name);
+        return (short && h.includes(' ' + short + ' ')) || (name && h.includes(' ' + name + ' '));
+      };
+      if (match(labels.sts)) return 'PTS';
+      if (match(labels.sas) || match(labels.sat)) return 'SAS';
+      return '';
     }
     function raporExcelGuessTarget(header, materials, usedMaterialIdx) {
       const h = raporNormText(header);
@@ -19044,8 +19262,10 @@
         const t = raporNormText(raporMaterialTitle(materials[i]));
         if (t && (h === t || h.includes(t))) return 'MAT:' + raporMaterialId(materials[i]);
       }
-      if (h.includes('pts')) return 'PTS';
-      if (h.includes('sas') || h.includes('uas') || h.includes('pas')) return 'SAS';
+      const labelKind = raporExcelLabelKind(h);
+      if (labelKind) return labelKind;
+      if (h.includes('pts') || h.includes('sts')) return 'PTS';
+      if (h.includes('sas') || h.includes('sat') || h.includes('uas') || h.includes('pas')) return 'SAS';
       if (h.includes('sumatif') || h.includes('materi') || h.includes('uh') || h.includes('ulangan')) {
         const numMatch = h.match(/(\d+)\s*$/);
         if (numMatch) {
@@ -19110,7 +19330,7 @@
         });
         hideLoading();
         if (!best) {
-          showToast('Kolom nama/NIS dan kolom nilai tidak ditemukan di file ini. Pastikan ada header seperti Nama, NIS, Sumatif 1, PTS, SAS, atau Nilai.', 'warning');
+          showToast('Kolom nama/NIS dan kolom nilai tidak ditemukan di file ini. Pastikan ada header seperti Nama, NIS, Sumatif 1, ' + raporLabelShort('sts') + ', ' + raporLabelShort('sas') + ', atau Nilai.', 'warning');
           return;
         }
         let nisCol = -1, nisnCol = -1, nameCol = -1;
@@ -19179,8 +19399,8 @@
           return '<option value="' + escapeHtml(v) + '"' + (selected === v ? ' selected' : '') +
             '>Sumatif: ' + escapeHtml(raporMaterialTitle(m)) + '</option>';
         }).join('') +
-        '<option value="PTS"' + (selected === 'PTS' ? ' selected' : '') + '>PTS</option>' +
-        '<option value="SAS"' + (selected === 'SAS' ? ' selected' : '') + '>SAS</option>';
+        '<option value="PTS"' + (selected === 'PTS' ? ' selected' : '') + '>' + escapeHtml(raporLabelTitle('sts')) + '</option>' +
+        '<option value="SAS"' + (selected === 'SAS' ? ' selected' : '') + '>' + escapeHtml(raporLabelTitle('sas')) + '</option>';
       box.innerHTML =
         '<strong>Pratinjau Excel:</strong> ' + escapeHtml(p.fileName) + ' • sheet "' + escapeHtml(p.sheetName) +
         '" • header baris ' + p.headerRow + '<br>' +
@@ -19266,8 +19486,11 @@
 
 
     /* --- Wali kelas, legger, catatan otomatis ---
-       Dropdown Wali Kelas hanya kelas wali akun ini; dropdown Legger &
-       Cetak hanya gabungan kelas wali + kelas penugasan (admin: semua).
+       Dropdown Wali Kelas hanya kelas wali akun ini. Dropdown Legger &
+       Cetak (v19.5): wali kelas HANYA kelas walinya pada periode aktif
+       (kelas penugasan mapelnya di kelas lain tidak ikut tampil, mis.
+       guru BIND wali VI-B tidak melihat VI-A walau mengajar BIND di VI-A);
+       guru mapel murni hanya kelas penugasannya; admin semua kelas.
        Keduanya otomatis terpilih pilihan pertama. raporState.waliClassId
        adalah kelas laporan yang sedang dimuat untuk kedua panel itu. */
     function raporWaliClassOptions() {
@@ -19289,10 +19512,41 @@
       const push = (id, embedded) => {
         if (id && !seen.has(id)) { seen.add(id); opts.push({ value: id, label: raporClassLabel(id, embedded) }); }
       };
-      // Kelas wali lebih dulu agar wali kelas mendarat di kelas walinya.
-      raporMyHomerooms().forEach(h => push(raporHomeroomClassId(h), h.ClassName));
+      if (raporIsHomeroomTeacher()) {
+        // Wali kelas: hanya kelas walinya, kelas penugasan mapel tidak ikut.
+        raporMyHomerooms().forEach(h => push(raporHomeroomClassId(h), h.ClassName));
+        return opts;
+      }
+      // Guru mapel murni: hanya kelas penugasannya.
       raporMyAssignments().forEach(a => push(raporAssignClassId(a), a.ClassName));
       return opts;
+    }
+    function raporCanAccessReportClass(classId) {
+      if (raporState.isAdmin) return true;
+      const id = raporStr(classId);
+      if (!id) return false;
+      return raporReportClassOptions().some(o => String(o.value) === id);
+    }
+    // Validasi sebelum load/print/PDF/ekspor: kelas laporan yang sedang
+    // dimuat harus termasuk hak akun ini. Bila tidak (mis. pilihan lama
+    // tersimpan dari sebelum aturan ini), kembalikan ke pilihan pertama
+    // yang berhak dan kosongkan laporan kelas yang tidak berhak itu.
+    function raporValidateReportClass() {
+      if (!raporState.loaded || raporState.isAdmin) return true;
+      if (!raporState.waliClassId) return true;
+      if (raporCanAccessReportClass(raporState.waliClassId)) return true;
+      const opts = raporReportClassOptions();
+      raporState.leggerClassId = opts.length ? opts[0].value : '';
+      raporState.waliClassId = raporState.leggerClassId || raporState.waliSelClassId || '';
+      raporState.classReport = null;
+      raporState.classFinals = null;
+      raporState.leggerRows = [];
+      raporRenderWaliSelectors();
+      raporPersistSelections();
+      raporSetStatus(raporIsHomeroomTeacher()
+        ? 'Legger & Cetak hanya menampilkan kelas wali Anda pada periode ini.'
+        : 'Legger & Cetak hanya menampilkan kelas penugasan Anda pada periode ini.', 'warning');
+      return false;
     }
     function raporRenderWaliSelectors() {
       const waliOpts = raporWaliClassOptions();
@@ -19318,7 +19572,7 @@
       const leggerSel = raporEl('raporLeggerClass');
       if (leggerSel) {
         raporFillSelect(leggerSel, reportOpts, raporState.leggerClassId,
-          reportOpts.length ? '' : '-- Belum ada kelas penugasan/wali --');
+          reportOpts.length ? '' : (raporIsHomeroomTeacher() ? '-- Belum ada kelas wali --' : '-- Belum ada kelas penugasan --'));
       }
       raporRenderWaliInfo();
     }
@@ -19360,6 +19614,13 @@
     async function raporOnLeggerClassChange() {
       const sel = raporEl('raporLeggerClass');
       const next = sel ? sel.value : '';
+      if (next && !raporCanAccessReportClass(next)) {
+        if (sel) sel.value = raporState.leggerClassId;
+        showToast(raporIsHomeroomTeacher()
+          ? 'Kelas itu bukan kelas wali Anda pada periode ini.'
+          : 'Kelas itu bukan kelas penugasan Anda pada periode ini.', 'warning');
+        return;
+      }
       if (!next || (next === raporState.leggerClassId && next === raporState.waliClassId)) return;
       if (!(await raporConfirmDiscardIfDirty('notes'))) {
         if (sel) sel.value = raporState.leggerClassId;
@@ -19374,6 +19635,9 @@
 
     async function raporLoadClassReport() {
       const statusBox = raporEl('raporSubjectStatus');
+      // Jangan pernah memuat kelas di luar hak Legger/Cetak akun ini;
+      // raporValidateReportClass mengoreksi pilihan ke kelas berhak.
+      raporValidateReportClass();
       if (!raporState.periodId || !raporState.waliClassId) {
         raporState.classReport = null;
         raporState.dirtyNotes = false;
@@ -19768,6 +20032,15 @@
         '<p class="rapor-note">Peringkat berdasarkan rata-rata mata pelajaran yang sudah terisi; nilai seri mendapat peringkat yang sama. Nilai terkatrol dipakai bila katrol mapel aktif; katrol tidak pernah menurunkan nilai akhir asli sehingga peringkat tetap.</p>';
     }
     function raporExportLegger() {
+      if (!raporValidateReportClass()) {
+        raporLoadClassReport();
+        showToast('Kelas disesuaikan dengan hak Anda dan datanya dimuat. Tekan Ekspor sekali lagi.', 'warning');
+        return;
+      }
+      if (!raporCanAccessReportClass(raporState.waliClassId)) {
+        showToast('Kelas ini di luar hak Legger Anda pada periode ini.', 'warning');
+        return;
+      }
       const finals = raporState.classFinals;
       const rows = raporState.leggerRows;
       if (!finals || !rows.length) { showToast('Legger belum tersedia. Pilih kelas pada panel Legger & Cetak terlebih dahulu.', 'warning'); return; }
@@ -19801,7 +20074,7 @@
     }
 
 
-    /* --- Cetak rapor semester & PTS gaya RDM --- */
+    /* --- Cetak rapor STS (1 hal.) & SAS/semester (2 hal.) gaya RDM --- */
     function raporRenderPrintSelectors() {
       const studentSel = raporEl('raporPrintStudent');
       const report = raporState.classReport;
@@ -19840,18 +20113,22 @@
       return 'F';
     }
     function raporPrintKopHtml() {
+      // Kop dari Identitas Sekolah yang sama dengan dokumen lain
+      // (gambar kop custom bila diatur, selain itu logo + nama + alamat).
+      if (typeof renderDocumentLetterheadHtml === 'function') {
+        return '<div class="rapor-kop-identitas">' + renderDocumentLetterheadHtml('') + '</div>';
+      }
       const s = STATE.settings || {};
       const school = raporStr(s.SCHOOL_NAME) || 'Madrasah';
       const address = raporStr(s.SCHOOL_ADDRESS);
       let city = '';
       try { city = typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : ''; } catch (e) { city = ''; }
       return '<div class="rapor-kop">' +
-        '<div class="rapor-kop-1">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div>' +
         '<div class="rapor-kop-2">' + escapeHtml(school) + '</div>' +
         ((address || city) ? '<div class="rapor-kop-3">' + escapeHtml([address, city].filter(Boolean).join(', ')) + '</div>' : '') +
         '</div>';
     }
-    function raporPrintIdentityHtml(student) {
+    function raporPrintIdentityHtml(student, kind) {
       const period = raporCurrentPeriod();
       const semester = period ? raporPeriodSemester(period) : '';
       const semesterLabel = semester === 'Ganjil' ? '1 (Ganjil)' : semester === 'Genap' ? '2 (Genap)' : (semester || '-');
@@ -19864,6 +20141,7 @@
         row('Fase', raporFaseLabel()) +
         row('Semester', semesterLabel) +
         row('Tahun Pelajaran', period ? raporPeriodYear(period) || '-' : '-') +
+        (kind ? row('Tanggal Rapor', raporLabelDateText(kind)) : '') +
         '</table>';
     }
     function raporCapaianHtml(subj, entry) {
@@ -19896,14 +20174,15 @@
         ? 'Menunjukkan penguasaan yang <strong>baik</strong> terhadap capaian pembelajaran pada semester ini.'
         : 'Menunjukkan penguasaan yang <strong>cukup baik</strong> terhadap capaian pembelajaran pada semester ini dan perlu terus berlatih.';
     }
-    function raporPrintSignaturesHtml() {
+    function raporPrintSignaturesHtml(kind) {
       const s = STATE.settings || {};
       const principal = raporStr(s.PRINCIPAL_NAME);
       const principalNip = raporStr(s.PRINCIPAL_NIP);
       const wali = raporHomeroomName(raporState.waliClassId);
       let city = '';
       try { city = typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : ''; } catch (e) { city = ''; }
-      const dateText = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const dateText = kind ? raporLabelDateText(kind)
+        : new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
       const signBlock = (role, name, extra) =>
         '<div><div>' + escapeHtml(role) + '</div><div class="rapor-sign-space"></div>' +
         (name ? '<div class="rapor-sign-name">' + escapeHtml(name) + '</div>'
@@ -19949,8 +20228,8 @@
       }).join('');
       const rata = filled ? jumlah / filled : null;
       const page1 = '<div class="rapor-page">' + raporPrintKopHtml() +
-        '<div class="rapor-print-title">Laporan Hasil Belajar (Rapor)</div>' +
-        raporPrintIdentityHtml(student) +
+        '<div class="rapor-print-title">Laporan Hasil ' + escapeHtml(raporLabelTitle(raporSemesterKind())) + '</div>' +
+        raporPrintIdentityHtml(student, raporSemesterKind()) +
         '<table class="rapor-print-table"><thead><tr><th>No.</th><th>Mata Pelajaran</th>' +
         '<th>Nilai Akhir</th><th>Capaian Kompetensi</th></tr></thead><tbody>' + subjectRows +
         '<tr><td colspan="2" style="text-align:right"><strong>Jumlah</strong></td>' +
@@ -19961,8 +20240,8 @@
         '<tr><td style="width:200px"><strong>' + escapeHtml(label) + '</strong></td><td>' +
         escapeHtml(value || '-') + '</td></tr>';
       const page2 = '<div class="rapor-page">' + raporPrintKopHtml() +
-        '<div class="rapor-print-title">Laporan Hasil Belajar (Rapor) — Lanjutan</div>' +
-        raporPrintIdentityHtml(student) +
+        '<div class="rapor-print-title">Laporan Hasil ' + escapeHtml(raporLabelTitle(raporSemesterKind())) + ' — Lanjutan</div>' +
+        raporPrintIdentityHtml(student, raporSemesterKind()) +
         '<table class="rapor-print-table"><tbody>' +
         descRow('Kokurikuler', note.kokurikuler) +
         descRow('Ekstrakurikuler', note.ekskul) +
@@ -19979,7 +20258,7 @@
         '<div class="rapor-blank-lines">' + escapeHtml(note.note || '-') + '</div>' +
         '<h3 style="margin:14px 0 4px">Tanggapan Orang Tua/Wali</h3>' +
         '<div class="rapor-blank-lines"></div>' +
-        raporPrintSignaturesHtml() +
+        raporPrintSignaturesHtml(raporSemesterKind()) +
         '</div>';
       return page1 + page2;
     }
@@ -19998,10 +20277,10 @@
           (pts === null || pts === undefined ? '-' : escapeHtml(raporRoundInt(pts))) + '</strong></td></tr>';
       }).join('');
       return '<div class="rapor-page">' + raporPrintKopHtml() +
-        '<div class="rapor-print-title">Laporan Hasil Penilaian Tengah Semester (PTS)</div>' +
-        raporPrintIdentityHtml(student) +
+        '<div class="rapor-print-title">Laporan Hasil ' + escapeHtml(raporLabelTitle('sts')) + '</div>' +
+        raporPrintIdentityHtml(student, 'sts') +
         '<table class="rapor-print-table"><thead><tr><th>No.</th><th>Mata Pelajaran</th>' +
-        '<th>Nilai PTS</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<th>Nilai ' + escapeHtml(raporLabelShort('sts')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
         '<h3 style="margin:14px 0 4px">Catatan Wali Kelas</h3>' +
         '<div class="rapor-blank-lines">' + escapeHtml(note.note || '-') + '</div>' +
         '<h3 style="margin:14px 0 4px">Ketidakhadiran</h3>' +
@@ -20011,7 +20290,7 @@
         '<td style="text-align:center">' + escapeHtml(note.permission) + ' hari</td>' +
         '<td style="text-align:center">' + escapeHtml(note.absent) + ' hari</td>' +
         '</tr></tbody></table>' +
-        raporPrintSignaturesHtml() +
+        raporPrintSignaturesHtml('sts') +
         '</div>';
     }
     function raporShowPrint(html) {
@@ -20024,17 +20303,52 @@
       setTimeout(raporDoPrint, 400);
     }
     function raporDoPrint() {
+      const area = raporEl('raporPrintArea');
+      if (!area || !raporStr(area.innerHTML)) {
+        showToast('Belum ada pratinjau rapor. Pilih siswa lalu tekan tombol Cetak terlebih dahulu.', 'warning');
+        return;
+      }
+      // Salin halaman rapor ke root khusus anak langsung <body>; CSS print
+      // menyembunyikan total isi body lain sehingga tidak ada halaman
+      // kosong dari tinggi aplikasi. N siswa = N halaman STS / 2N SAS.
+      let root = raporEl('raporPrintRoot');
+      if (root) root.remove();
+      root = document.createElement('div');
+      root.id = 'raporPrintRoot';
+      root.innerHTML = area.innerHTML;
+      document.body.appendChild(root);
       document.body.classList.add('rapor-printing');
       window.print();
-      setTimeout(() => document.body.classList.remove('rapor-printing'), 800);
+      setTimeout(() => {
+        document.body.classList.remove('rapor-printing');
+        const r = raporEl('raporPrintRoot');
+        if (r) r.remove();
+      }, 800);
     }
-    window.addEventListener('afterprint', () => document.body.classList.remove('rapor-printing'));
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('rapor-printing');
+      const r = raporEl('raporPrintRoot');
+      if (r) r.remove();
+    });
     function raporSelectedPrintIndex() {
       const sel = raporEl('raporPrintStudent');
       const idx = sel ? Number(sel.value) : NaN;
       return Number.isInteger(idx) ? idx : -1;
     }
     function raporEnsureClassReport() {
+      if (!raporValidateReportClass()) {
+        // Pilihan lama di luar hak sudah dikoreksi: muat kelas berhaknya,
+        // pengguna menekan tombol sekali lagi setelah data tampil.
+        raporLoadClassReport();
+        showToast('Kelas disesuaikan dengan hak Anda dan datanya dimuat. Tekan tombolnya sekali lagi.', 'warning');
+        return false;
+      }
+      if (!raporCanAccessReportClass(raporState.waliClassId)) {
+        showToast(raporIsHomeroomTeacher()
+          ? 'Kelas ini bukan kelas wali Anda pada periode ini. Pilih kelas wali Anda pada panel Legger & Cetak.'
+          : 'Kelas ini bukan kelas penugasan Anda pada periode ini. Pilih kelas penugasan Anda pada panel Legger & Cetak.', 'warning');
+        return false;
+      }
       if (!raporState.classReport || !raporState.classFinals || !raporState.classReport.students.length) {
         showToast('Pilih kelas pada panel Legger & Cetak terlebih dahulu.', 'warning');
         return false;
@@ -20046,18 +20360,382 @@
       const report = raporState.classReport;
       if (allStudents) {
         raporShowPrint(report.students.map((st, idx) => raporSemesterPagesHtml(idx)).join(''));
-        showToast('Pratinjau rapor semester ' + report.students.length + ' siswa siap dicetak (2 halaman per siswa).', 'success');
+        showToast('Pratinjau rapor ' + raporLabelShort(raporSemesterKind()) + ' ' + report.students.length +
+          ' siswa siap dicetak (' + (report.students.length * 2) + ' halaman, 2 per siswa).', 'success');
         return;
       }
       const idx = raporSelectedPrintIndex();
       if (idx < 0 || !report.students[idx]) { showToast('Pilih siswa terlebih dahulu.', 'warning'); return; }
       raporShowPrint(raporSemesterPagesHtml(idx));
     }
-    function raporPrintPts() {
+    function raporPrintPts(allStudents) {
       if (!raporEnsureClassReport()) return;
+      const report = raporState.classReport;
+      if (allStudents) {
+        raporShowPrint(report.students.map((st, idx) => raporPtsPageHtml(idx)).join(''));
+        showToast('Pratinjau rapor ' + raporLabelShort('sts') + ' ' + report.students.length +
+          ' siswa siap dicetak (' + report.students.length + ' halaman, 1 per siswa).', 'success');
+        return;
+      }
       const idx = raporSelectedPrintIndex();
-      if (idx < 0 || !raporState.classReport.students[idx]) { showToast('Pilih siswa terlebih dahulu.', 'warning'); return; }
+      if (idx < 0 || !report.students[idx]) { showToast('Pilih siswa terlebih dahulu.', 'warning'); return; }
       raporShowPrint(raporPtsPageHtml(idx));
+    }
+
+    /* --- Unduh PDF rapor langsung (jsPDF, render teks/tabel manual) ---
+       Tanpa window.print dan tanpa html2canvas: ringan di HP. STS tepat
+       1 halaman/siswa, SAS tepat 2 halaman/siswa; semua siswa = N / 2N
+       halaman. Kop dari Identitas Sekolah (STATE.settings): gambar kop
+       custom disematkan bila data URL/berhasil dimuat, selain itu logo +
+       nama + alamat sekolah. Tombol Cetak tetap ada sebagai cadangan. */
+    function raporStripHtml(html) {
+      return raporStr(html).replace(/<[^>]*>/g, '')
+        .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+    }
+    function raporPdfLoadImage(src) {
+      return new Promise(resolve => {
+        const value = typeof safeImageSrc === 'function' ? safeImageSrc(src) : raporStr(src);
+        if (!value) { resolve(null); return; }
+        const img = new Image();
+        let done = false;
+        const finish = result => { if (!done) { done = true; resolve(result); } };
+        setTimeout(() => finish(null), 6000);
+        if (/^https:\/\//i.test(value)) img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            if (!w || !h) { finish(null); return; }
+            const mime = (value.match(/^data:image\/(png|jpeg|webp);/i) || [])[1];
+            if (mime && mime.toLowerCase() !== 'webp') {
+              finish({ dataUrl: value, format: mime.toLowerCase() === 'png' ? 'PNG' : 'JPEG', width: w, height: h });
+              return;
+            }
+            // WebP / URL https: ubah ke PNG lewat canvas (gagal bila CORS
+            // menolak; pemanggil lalu memakai kop teks).
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0);
+            finish({ dataUrl: canvas.toDataURL('image/png'), format: 'PNG', width: w, height: h });
+          } catch (e) { finish(null); }
+        };
+        img.onerror = () => finish(null);
+        img.src = value;
+      });
+    }
+    async function raporPdfPrepareKop() {
+      const s = STATE.settings || {};
+      if (s.LETTERHEAD_MODE === 'CUSTOM_IMAGE' && raporStr(s.SCHOOL_LETTERHEAD_IMAGE)) {
+        const image = await raporPdfLoadImage(s.SCHOOL_LETTERHEAD_IMAGE);
+        if (image) return { mode: 'custom', image };
+      }
+      const logo = raporStr(s.SCHOOL_LOGO) ? await raporPdfLoadImage(s.SCHOOL_LOGO) : null;
+      return { mode: 'standard', image: logo };
+    }
+    function raporPdfDrawKop(doc, kop) {
+      const s = STATE.settings || {};
+      const left = 12, width = 186, center = 105;
+      let y = 10;
+      let drewImage = false;
+      if (kop && kop.mode === 'custom' && kop.image) {
+        try {
+          const maxH = 22;
+          const h = Math.min(maxH, width * kop.image.height / kop.image.width);
+          const w = h * kop.image.width / kop.image.height;
+          doc.addImage(kop.image.dataUrl, kop.image.format, center - w / 2, y, w, h);
+          y += h + 2;
+          drewImage = true;
+        } catch (e) { drewImage = false; }
+      }
+      if (!drewImage) {
+        const textWidth = kop && kop.image ? 152 : width;
+        if (kop && kop.image) {
+          try { doc.addImage(kop.image.dataUrl, kop.image.format, left, y, 16, 16); } catch (e) { /* kop teks saja */ }
+        }
+        const school = (raporStr(s.SCHOOL_NAME) || 'Madrasah').toUpperCase();
+        doc.setFont('times', 'bold'); doc.setFontSize(14);
+        const nameLines = doc.splitTextToSize(school, textWidth).slice(0, 2);
+        nameLines.forEach(line => { doc.text(line, center, y + 5, { align: 'center' }); y += 5.2; });
+        const address = raporStr(s.SCHOOL_ADDRESS);
+        if (address) {
+          doc.setFont('times', 'normal'); doc.setFontSize(9);
+          doc.splitTextToSize(address, textWidth).slice(0, 2).forEach(line => {
+            doc.text(line, center, y + 3.4, { align: 'center' }); y += 3.8;
+          });
+        }
+        y = Math.max(y, 10 + (kop && kop.image ? 16 : 0)) + 1.5;
+      }
+      doc.setLineWidth(0.55); doc.line(left, y, left + width, y);
+      doc.setLineWidth(0.2); doc.line(left, y + 0.9, left + width, y + 0.9);
+      return y + 4;
+    }
+    function raporPdfTitle(doc, text, y) {
+      doc.setFont('times', 'bold'); doc.setFontSize(13);
+      const lines = doc.splitTextToSize(raporStr(text).toUpperCase(), 186).slice(0, 2);
+      lines.forEach(line => { doc.text(line, 105, y + 4.5, { align: 'center' }); y += 5.4; });
+      return y + 1.5;
+    }
+    function raporPdfIdentity(doc, student, kind, y) {
+      const period = raporCurrentPeriod();
+      const semester = period ? raporPeriodSemester(period) : '';
+      const semesterLabel = semester === 'Ganjil' ? '1 (Ganjil)' : semester === 'Genap' ? '2 (Genap)' : (semester || '-');
+      const nisNisn = [raporStudentNis(student), raporStudentNisn(student)].filter(Boolean).join(' / ') || '-';
+      const pairs = [
+        [['Nama Peserta Didik', raporStudentName(student)], ['Fase', raporFaseLabel()]],
+        [['NIS / NISN', nisNisn], ['Semester', semesterLabel]],
+        [['Kelas', raporClassLabel(raporState.waliClassId)], ['Tahun Pelajaran', period ? raporPeriodYear(period) || '-' : '-']],
+        [['Tanggal Rapor', raporLabelDateText(kind)], null]
+      ];
+      doc.setFontSize(10.5);
+      pairs.forEach(pair => {
+        let rowH = 4.8;
+        const cells = pair.map((cell, i) => {
+          if (!cell) return null;
+          const x = i === 0 ? 12 : 108;
+          const labelW = i === 0 ? 34 : 30;
+          doc.setFont('times', 'bold');
+          const lines = doc.splitTextToSize(raporStr(cell[1]) || '-', 90 - labelW - 4).slice(0, 2);
+          rowH = Math.max(rowH, lines.length * 4.4 + 0.8);
+          return { cell, x, labelW, lines };
+        });
+        cells.forEach(c => {
+          if (!c) return;
+          doc.setFont('times', 'normal');
+          doc.text(c.cell[0], c.x, y + 3.8);
+          doc.text(':', c.x + c.labelW, y + 3.8);
+          doc.setFont('times', 'bold');
+          c.lines.forEach((line, li) => doc.text(line, c.x + c.labelW + 3, y + 3.8 + li * 4.4));
+        });
+        y += rowH;
+      });
+      return y + 1.5;
+    }
+    function raporPdfTableRowHeights(doc, cols, header, rows, fontSize) {
+      const lineH = fontSize * 0.43;
+      const heightOf = (cells, bold) => {
+        doc.setFont('times', bold ? 'bold' : 'normal'); doc.setFontSize(fontSize);
+        let maxLines = 1;
+        cells.forEach((cell, i) => {
+          const lines = doc.splitTextToSize(raporStr(cell), cols[i].w - 3);
+          maxLines = Math.max(maxLines, lines.length);
+        });
+        return maxLines * lineH + 2.4;
+      };
+      return (header ? [heightOf(header, true)] : []).concat(rows.map(r => heightOf(r, false)));
+    }
+    function raporPdfFitTableFont(doc, cols, header, rows, budget) {
+      const sizes = [10.5, 10, 9.5, 9, 8.5, 8, 7.5];
+      for (const size of sizes) {
+        const total = raporPdfTableRowHeights(doc, cols, header, rows, size)
+          .reduce((a, b) => a + b, 0);
+        if (total <= budget) return size;
+      }
+      return 7.5;
+    }
+    function raporPdfDrawTable(doc, y, cols, header, rows, fontSize) {
+      const left = 12, lineH = fontSize * 0.43;
+      const heights = raporPdfTableRowHeights(doc, cols, header, rows, fontSize);
+      const drawRow = (cells, rowH, bold, fill) => {
+        let x = left;
+        cells.forEach((cell, i) => {
+          if (fill) { doc.setFillColor(229, 231, 235); doc.rect(x, y, cols[i].w, rowH, 'FD'); }
+          else doc.rect(x, y, cols[i].w, rowH);
+          doc.setFont('times', bold ? 'bold' : 'normal'); doc.setFontSize(fontSize);
+          const lines = doc.splitTextToSize(raporStr(cell), cols[i].w - 3);
+          lines.forEach((line, li) => {
+            const tx = cols[i].align === 'center' ? x + cols[i].w / 2
+              : cols[i].align === 'right' ? x + cols[i].w - 1.5 : x + 1.5;
+            doc.text(line, tx, y + 1.2 + (li + 0.82) * lineH,
+              { align: cols[i].align === 'center' ? 'center' : cols[i].align === 'right' ? 'right' : 'left' });
+          });
+          x += cols[i].w;
+        });
+        y += rowH;
+      };
+      doc.setLineWidth(0.25);
+      const offset = header ? 1 : 0;
+      if (header) drawRow(header, heights[0], true, true);
+      rows.forEach((row, i) => drawRow(row, heights[i + offset], false, false));
+      return y;
+    }
+    function raporPdfSectionTitle(doc, text, y) {
+      doc.setFont('times', 'bold'); doc.setFontSize(11);
+      doc.text(text, 12, y + 4);
+      return y + 5.5;
+    }
+    function raporPdfBox(doc, text, y, height) {
+      doc.setLineWidth(0.25); doc.rect(12, y, 186, height);
+      const value = raporStr(text);
+      if (!value) return y + height;
+      let size = 10.5, lines = [];
+      while (size >= 7.5) {
+        doc.setFont('times', 'normal'); doc.setFontSize(size);
+        lines = doc.splitTextToSize(value, 180);
+        if (lines.length * size * 0.43 <= height - 3) break;
+        size -= 0.5;
+      }
+      const maxLines = Math.max(1, Math.floor((height - 3) / (size * 0.43)));
+      if (lines.length > maxLines) {
+        lines = lines.slice(0, maxLines);
+        lines[maxLines - 1] = lines[maxLines - 1].replace(/\s+\S*$/, '') + '...';
+      }
+      doc.setFont('times', 'normal'); doc.setFontSize(size);
+      lines.forEach((line, i) => doc.text(line, 15, y + 4.2 + i * size * 0.43));
+      return y + height;
+    }
+    function raporPdfSignatures(doc, kind, y) {
+      const s = STATE.settings || {};
+      let city = '';
+      try { city = typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : ''; } catch (e) { city = ''; }
+      doc.setFont('times', 'normal'); doc.setFontSize(10.5);
+      doc.text((city ? city + ', ' : '') + raporLabelDateText(kind), 198, y + 4, { align: 'right' });
+      y += 6;
+      const wali = raporHomeroomName(raporState.waliClassId);
+      const block = (center, role, name, extra) => {
+        doc.setFont('times', 'normal'); doc.setFontSize(10.5);
+        doc.text(role, center, y + 4, { align: 'center' });
+        doc.setFont('times', 'bold');
+        const nameText = name || '(........................................)';
+        const lines = doc.splitTextToSize(nameText, 82).slice(0, 2);
+        lines.forEach((line, i) => {
+          doc.text(line, center, y + 17 + i * 4.4, { align: 'center' });
+          const w = doc.getTextWidth(line);
+          doc.setLineWidth(0.25); doc.line(center - w / 2, y + 17.8 + i * 4.4, center + w / 2, y + 17.8 + i * 4.4);
+        });
+        if (extra) {
+          doc.setFont('times', 'normal');
+          doc.text(extra, center, y + 17 + lines.length * 4.4 + 1, { align: 'center' });
+        }
+      };
+      block(52, 'Orang Tua/Wali', '', '');
+      block(146, 'Wali Kelas', wali, '');
+      y += 24;
+      doc.setFont('times', 'normal'); doc.setFontSize(10.5);
+      doc.text('Mengetahui,', 105, y + 4, { align: 'center' });
+      doc.text('Kepala Madrasah', 105, y + 8.4, { align: 'center' });
+      const principal = raporStr(s.PRINCIPAL_NAME);
+      const principalNip = raporStr(s.PRINCIPAL_NIP);
+      doc.setFont('times', 'bold');
+      const pLines = doc.splitTextToSize(principal || '(........................................)', 100).slice(0, 2);
+      pLines.forEach((line, i) => {
+        doc.text(line, 105, y + 21 + i * 4.4, { align: 'center' });
+        const w = doc.getTextWidth(line);
+        doc.setLineWidth(0.25); doc.line(105 - w / 2, y + 21.8 + i * 4.4, 105 + w / 2, y + 21.8 + i * 4.4);
+      });
+      if (principalNip) {
+        doc.setFont('times', 'normal');
+        doc.text('NIP. ' + principalNip, 105, y + 21 + pLines.length * 4.4 + 1, { align: 'center' });
+      }
+      return y + 30;
+    }
+    function raporPdfAttendance(doc, note, y) {
+      y = raporPdfSectionTitle(doc, 'Ketidakhadiran', y);
+      const cols = [{ w: 62, align: 'center' }, { w: 62, align: 'center' }, { w: 62, align: 'center' }];
+      return raporPdfDrawTable(doc, y, cols,
+        ['Sakit (S)', 'Izin (I)', 'Tanpa Keterangan (A)'],
+        [[note.sick + ' hari', note.permission + ' hari', note.absent + ' hari']], 10.5);
+    }
+    function raporPdfDrawStsPage(doc, idx, kop) {
+      const report = raporState.classReport, finals = raporState.classFinals;
+      const student = report.students[idx], sid = raporStudentId(student);
+      const note = raporNoteForPrint(idx);
+      let y = raporPdfDrawKop(doc, kop);
+      y = raporPdfTitle(doc, 'Laporan Hasil ' + raporLabelTitle('sts'), y);
+      y = raporPdfIdentity(doc, student, 'sts', y);
+      const cols = [{ w: 14, align: 'center' }, { w: 128 }, { w: 44, align: 'center' }];
+      const header = ['No.', 'Mata Pelajaran', 'Nilai ' + raporLabelShort('sts')];
+      const rows = finals.subjects.map((subj, i) => {
+        const entry = finals.byStudent[sid] && finals.byStudent[sid][subj.id];
+        const pts = entry ? entry.pts : null;
+        return [String(i + 1), subj.name,
+          pts === null || pts === undefined ? '-' : String(raporRoundInt(pts))];
+      });
+      // Cadangan ruang catatan + absensi + tanda tangan agar tetap 1 halaman.
+      const fontSize = raporPdfFitTableFont(doc, cols, header, rows, 287 - y - 118);
+      y = raporPdfDrawTable(doc, y, cols, header, rows, fontSize);
+      y = raporPdfSectionTitle(doc, 'Catatan Wali Kelas', y + 2);
+      y = raporPdfBox(doc, note.note || '-', y, 24);
+      y = raporPdfAttendance(doc, note, y + 2);
+      raporPdfSignatures(doc, 'sts', y + 2);
+    }
+    function raporPdfDrawSasPages(doc, idx, kop) {
+      const report = raporState.classReport, finals = raporState.classFinals;
+      const student = report.students[idx], sid = raporStudentId(student);
+      const note = raporNoteForPrint(idx);
+      let jumlah = 0, filled = 0;
+      const rows = finals.subjects.map((subj, i) => {
+        const entry = finals.byStudent[sid] && finals.byStudent[sid][subj.id];
+        const display = entry ? entry.display : null;
+        if (display !== null) { jumlah += display; filled++; }
+        return [String(i + 1), subj.name, display === null ? '-' : String(display),
+          raporStripHtml(raporCapaianHtml(subj, entry))];
+      });
+      const rata = filled ? jumlah / filled : null;
+      rows.push(['', 'Jumlah', filled ? String(jumlah) : '-',
+        'Rata-rata: ' + raporFmt(rata)]);
+      let y = raporPdfDrawKop(doc, kop);
+      y = raporPdfTitle(doc, 'Laporan Hasil ' + raporLabelTitle(raporSemesterKind()), y);
+      y = raporPdfIdentity(doc, student, raporSemesterKind(), y);
+      const cols = [{ w: 12, align: 'center' }, { w: 52 }, { w: 24, align: 'center' }, { w: 98 }];
+      const header = ['No.', 'Mata Pelajaran', 'Nilai Akhir', 'Capaian Kompetensi'];
+      const fontSize = raporPdfFitTableFont(doc, cols, header, rows, 287 - y - 4);
+      raporPdfDrawTable(doc, y, cols, header, rows, fontSize);
+      doc.addPage();
+      y = raporPdfDrawKop(doc, kop);
+      y = raporPdfTitle(doc, 'Laporan Hasil ' + raporLabelTitle(raporSemesterKind()) + ' - Lanjutan', y);
+      y = raporPdfIdentity(doc, student, raporSemesterKind(), y);
+      const descCols = [{ w: 52 }, { w: 134 }];
+      const descRows = [
+        ['Kokurikuler', note.kokurikuler || '-'],
+        ['Ekstrakurikuler', note.ekskul || '-'],
+        ['Prestasi', note.prestasi || '-']
+      ];
+      const descFont = raporPdfFitTableFont(doc, descCols, null, descRows, 62);
+      y = raporPdfDrawTable(doc, y, descCols, null, descRows, descFont);
+      y = raporPdfAttendance(doc, note, y + 2);
+      y = raporPdfSectionTitle(doc, 'Catatan Wali Kelas', y + 2);
+      y = raporPdfBox(doc, note.note || '-', y, 26);
+      y = raporPdfSectionTitle(doc, 'Tanggapan Orang Tua/Wali', y + 2);
+      y = raporPdfBox(doc, '', y, 22);
+      raporPdfSignatures(doc, raporSemesterKind(), y + 2);
+    }
+    async function raporDownloadPdf(kind, allStudents, btn) {
+      if (!raporEnsureClassReport()) return;
+      const JsPdf = window.jspdf && window.jspdf.jsPDF;
+      if (!JsPdf) {
+        showToast('Pustaka PDF belum termuat. Periksa koneksi lalu muat ulang halaman, atau gunakan tombol Cetak sebagai cadangan.', 'error');
+        return;
+      }
+      const report = raporState.classReport;
+      let indexes;
+      if (allStudents) indexes = report.students.map((st, i) => i);
+      else {
+        const idx = raporSelectedPrintIndex();
+        if (idx < 0 || !report.students[idx]) { showToast('Pilih siswa terlebih dahulu.', 'warning'); return; }
+        indexes = [idx];
+      }
+      try {
+        raporBusy(btn, true, 'Membuat PDF…');
+        showLoading('Membuat PDF rapor ' + raporLabelShort(kind) + '...');
+        const kop = await raporPdfPrepareKop();
+        const doc = new JsPdf({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        indexes.forEach((idx, i) => {
+          if (i > 0) doc.addPage();
+          if (kind === 'sts') raporPdfDrawStsPage(doc, idx, kop);
+          else raporPdfDrawSasPages(doc, idx, kop);
+        });
+        const who = allStudents ? 'Semua_Siswa' : raporStudentName(report.students[indexes[0]]);
+        const filename = raporSafeFilename('Rapor_' + raporLabelShort(kind) + '_' +
+          raporClassLabel(raporState.waliClassId) + '_' + who) + '.pdf';
+        doc.save(filename);
+        hideLoading();
+        showToast('PDF terunduh: ' + filename + ' (' + doc.getNumberOfPages() + ' halaman).', 'success');
+      } catch (err) {
+        hideLoading();
+        showToast('PDF gagal dibuat: ' + (err.message || err) + '. Gunakan tombol Cetak sebagai cadangan.', 'error');
+      } finally {
+        raporBusy(btn, false);
+      }
     }
 
     /* --- Ekspor template RDM resmi: hanya kolom Nilai yang diisi --- */
