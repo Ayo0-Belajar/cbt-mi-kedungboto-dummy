@@ -3520,6 +3520,16 @@
             </div>
             <div id="raporAssignmentList" class="rapor-list"></div>
 
+            <h3 style="margin:24px 0 10px">Impor Penugasan dari Excel</h3>
+            <p class="rapor-note">Unggah file Excel penugasan (sheet Penugasan: Guru, Kode_Mapel, Mata Pelajaran, Kelas; atau file tergrup dengan kolom Kelas yang dicentang). Semua sheet yang relevan dibaca, hasil pencocokan ditampilkan dulu sebagai pratinjau, dan penugasan yang sudah ada dilewati. Periode yang sedang dipilih yang dipakai. Khusus admin.</p>
+            <div class="rapor-actions">
+              <label class="btn btn-outline" for="raporAssignImportFile" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px">
+                <i class="fa-solid fa-file-excel"></i> Pilih File Excel Penugasan
+              </label>
+              <input type="file" id="raporAssignImportFile" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden" onchange="raporHandleAssignImportFile(this)">
+            </div>
+            <div id="raporAssignImportPreview" class="rapor-preview"></div>
+
             <h3 style="margin:24px 0 10px">Wali Kelas</h3>
             <div class="form-grid">
               <div class="form-group"><label for="raporHomeroomTeacher">Guru wali kelas</label><select id="raporHomeroomTeacher" class="form-control"></select></div>
@@ -17807,7 +17817,7 @@
       persistKey: '', persistRestoredPeriod: '', classReport: null,
       classFinals: null, leggerRows: [], leggerColumns: [], leggerMode: 'sts',
       leggerModeManual: false, dirtyNotes: false, section: 'periode',
-      assignClassIds: [], pendingMaterialId: '', editingMaterialClassId: ''
+      assignClassIds: [], pendingMaterialId: '', editingMaterialClassId: '', assignImportPreview: null
     };
 
     function raporEl(id) { return document.getElementById(id); }
@@ -18330,6 +18340,7 @@
     const RAPOR_ACTION_LABEL = {
       getBootstrap: 'memuat Modul Rapor', savePeriod: 'menyimpan periode',
       saveAssignment: 'menyimpan penugasan', deleteAssignment: 'menghapus penugasan',
+      importAssignments: 'mengimpor penugasan',
       saveHomeroom: 'menyimpan wali kelas', getGradebook: 'memuat tabel nilai',
       saveMaterial: 'menyimpan materi', deleteMaterial: 'menghapus materi',
       saveScores: 'menyimpan nilai', saveSettings: 'menyimpan bobot/KKM',
@@ -18344,7 +18355,7 @@
     // sehingga pengulangan tidak menggandakan materi.
     const RAPOR_RETRY_ACTIONS = new Set([
       'getBootstrap', 'getGradebook', 'getClassReport', 'saveMaterial',
-      'deleteMaterial', 'saveScores', 'saveSettings', 'setStatus',
+      'deleteMaterial', 'saveScores', 'saveSettings', 'setStatus', 'importAssignments',
       'saveHomeroom', 'saveAttendanceNotes', 'deleteAssignment', 'saveReportLabels'
     ]);
     async function callRaporBackend(action, payload) {
@@ -18822,6 +18833,238 @@
         tone: failed.length ? 'warning' : 'success',
         icon: failed.length ? 'fa-triangle-exclamation' : 'fa-circle-check'
       });
+    }
+
+
+    /* --- Impor Penugasan dari Excel (v19.13, admin saja) ---
+       Membaca sheet Penugasan (Guru, Kode_Mapel, Mata Pelajaran, Kelas)
+       dan file tergrup (Kelas yang dicentang berisi banyak kelas).
+       Pratinjau dulu: siap / sudah ada / tidak cocok / ambigu.
+       Baris ambigu dan tidak cocok tidak diterapkan. Simpan massal
+       idempoten di server (aksi importAssignments). */
+    function raporStripGelar(name) {
+      return raporNormText(raporStr(name).split(',')[0])
+        .split(' ').filter(w => !['spd','mpd','sag','spdi','mpdi','spd i','drs','dra','hj','h'].includes(w)).join(' ');
+    }
+    function raporMatchTeacherForImport(guru, username) {
+      const teachers = raporState.teachers.filter(t => !t.IsProctorOnly);
+      const uname = raporNormText(username || '').replace(/ /g, '');
+      const gname = raporStripGelar(guru);
+      // Imam Asy'ari = akun admin AsyariChie (Admin + Guru), satu akun.
+      if (gname === 'imam asy ari' || uname === 'imamasyari' || uname === 'asyarichie' ||
+          raporNormText(guru).replace(/ /g, '') === 'asyarichie') {
+        const admins = teachers.filter(t => t.IsAdmin);
+        const chosen = admins.find(t => raporNormText(t.Username).replace(/ /g, '') === 'asyarichie') ||
+          (admins.length === 1 ? admins[0] : null);
+        if (chosen) return { teacher: chosen, via: 'akun admin (Admin + Guru)', ambiguous: false };
+        if (admins.length > 1) return { teacher: null, via: 'akun admin lebih dari satu', ambiguous: true };
+        return { teacher: null, via: 'akun admin tidak ditemukan', ambiguous: false };
+      }
+      if (uname) {
+        const byUser = teachers.filter(t => raporNormText(t.Username).replace(/ /g, '') === uname);
+        if (byUser.length === 1) return { teacher: byUser[0], via: 'username', ambiguous: false };
+        if (byUser.length > 1) return { teacher: null, via: 'username ganda', ambiguous: true };
+      }
+      if (gname) {
+        const byName = teachers.filter(t =>
+          raporStripGelar(t.FullName || '') === gname || raporStripGelar(t.DisplayName || '') === gname ||
+          raporStripGelar(raporTeacherName(t)) === gname);
+        if (byName.length === 1) return { teacher: byName[0], via: 'nama', ambiguous: false };
+        if (byName.length > 1) return { teacher: null, via: 'nama identik', ambiguous: true };
+      }
+      return { teacher: null, via: '', ambiguous: false };
+    }
+    function raporMatchSubjectForImport(kode, nama) {
+      const alias = { BIN: 'BI', ARAB: 'BA', QH: 'QH', QURDIST: 'QH', FIQIH: 'FIK', PKN: 'PP', PPKN: 'PP' };
+      let code = raporStr(kode).toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (alias[code]) code = alias[code];
+      const codeOf = s2 => {
+        let c = raporStr(raporPick(s2, ['SubjectCode', 'Code', 'code'])).toUpperCase().replace(/[^A-Z0-9]/g, '');
+        return alias[c] || c;
+      };
+      if (code) {
+        const byCode = raporState.subjects.filter(s2 => codeOf(s2) === code);
+        if (byCode.length === 1) return { subject: byCode[0], via: 'kode', ambiguous: false };
+        if (byCode.length > 1) return { subject: null, via: 'kode ganda', ambiguous: true };
+      }
+      const nname = raporNormText(nama);
+      if (nname) {
+        const byName = raporState.subjects.filter(s2 => raporNormText(raporSubjectName(s2)) === nname);
+        if (byName.length === 1) return { subject: byName[0], via: 'nama mapel', ambiguous: false };
+        if (byName.length > 1) return { subject: null, via: 'nama mapel ganda', ambiguous: true };
+      }
+      return { subject: null, via: '', ambiguous: false };
+    }
+    function raporClassKeyForImport(name) {
+      let t = raporStr(name).toUpperCase().replace(/^KELAS\s+/, '').replace(/[\s._/]+/g, '-');
+      const m = t.match(/^(XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I|\d{1,2})-?([A-Z])?$/);
+      if (!m) return raporNormText(name).replace(/ /g, '');
+      const roman = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
+      const level = /^\d+$/.test(m[1]) ? Number(m[1]) : roman[m[1]];
+      return level + (m[2] || '');
+    }
+    function raporMatchClassForImport(kelas) {
+      const key = raporClassKeyForImport(kelas);
+      const found = raporState.classes.filter(c => raporClassKeyForImport(raporClassName(c)) === key);
+      if (found.length === 1) return { cls: found[0], ambiguous: false };
+      if (found.length > 1) return { cls: null, ambiguous: true };
+      return { cls: null, ambiguous: false };
+    }
+    async function raporHandleAssignImportFile(input) {
+      const file = input && input.files && input.files[0];
+      if (input) input.value = '';
+      if (!file) return;
+      if (!raporState.isAdmin) { showToast('Hanya admin yang dapat mengimpor penugasan.', 'warning'); return; }
+      if (!raporState.periodId) { showToast('Pilih/tambah periode terlebih dahulu di tab 1. Periode.', 'warning'); return; }
+      if (typeof XLSX === 'undefined') { showToast('Pustaka Excel belum termuat. Periksa koneksi lalu muat ulang halaman.', 'error'); return; }
+      try {
+        showLoading('Membaca file Excel penugasan...');
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: 'array' });
+        const rawRows = [];
+        wb.SheetNames.forEach(sheetName => {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '', raw: true });
+          for (let r = 0; r < Math.min(rows.length, 10); r++) {
+            const headers = raporArr(rows[r]).map(h => raporNormText(h));
+            const col = {
+              guru: headers.findIndex(h => h === 'guru' || h === 'nama guru' || h === 'nama lengkap'),
+              username: headers.findIndex(h => h === 'username'),
+              kode: headers.findIndex(h => h === 'kode mapel' || h === 'kode'),
+              mapel: headers.findIndex(h => h === 'mata pelajaran' || h === 'mapel'),
+              kelas: headers.findIndex(h => h.startsWith('kelas'))
+            };
+            if (col.guru < 0 || col.kelas < 0 || (col.kode < 0 && col.mapel < 0)) continue;
+            for (let i = r + 1; i < rows.length; i++) {
+              const row = raporArr(rows[i]);
+              const guru = raporStr(row[col.guru]);
+              const kelasCell = raporStr(row[col.kelas]);
+              if (!guru && !kelasCell) continue;
+              const kelasList = kelasCell.split(/[,;]/).map(x => x.trim()).filter(Boolean);
+              (kelasList.length ? kelasList : ['']).forEach(kelas => rawRows.push({
+                sheet: sheetName, rowNum: i + 1, guru,
+                username: col.username >= 0 ? raporStr(row[col.username]) : '',
+                kode: col.kode >= 0 ? raporStr(row[col.kode]) : '',
+                mapel: col.mapel >= 0 ? raporStr(row[col.mapel]) : '',
+                kelas
+              }));
+            }
+            break;
+          }
+        });
+        hideLoading();
+        if (!rawRows.length) {
+          showToast('Sheet penugasan tidak ditemukan. Pastikan ada kolom Guru, Kode_Mapel/Mata Pelajaran, dan Kelas.', 'warning');
+          return;
+        }
+        const existing = new Set(raporPeriodAssignments().map(a =>
+          raporAssignTeacherId(a) + '|' + raporAssignClassId(a) + '|' + raporAssignSubjectId(a)));
+        const seenInFile = new Set();
+        const previewRows = rawRows.map(rw => {
+          const reasons = [];
+          const tm = raporMatchTeacherForImport(rw.guru, rw.username);
+          const sm = raporMatchSubjectForImport(rw.kode, rw.mapel);
+          const cm = raporMatchClassForImport(rw.kelas);
+          if (!tm.teacher) reasons.push(tm.ambiguous ? 'guru ambigu (' + tm.via + ')' : 'guru "' + rw.guru + '" tidak ditemukan');
+          if (!sm.subject) reasons.push(sm.ambiguous ? 'mapel ambigu (' + sm.via + ')' : 'mapel "' + (rw.kode || rw.mapel) + '" tidak ditemukan');
+          if (!cm.cls) reasons.push(cm.ambiguous ? 'kelas ambigu' : 'kelas "' + rw.kelas + '" tidak ditemukan');
+          let status = 'siap';
+          let teacherId = '', subjectId = '', classId = '';
+          if (reasons.length) status = (tm.ambiguous || sm.ambiguous || cm.ambiguous) ? 'ambigu' : 'tidak cocok';
+          else {
+            teacherId = raporTeacherId(tm.teacher);
+            subjectId = raporSubjectId(sm.subject);
+            classId = raporClassId(cm.cls);
+            const key = teacherId + '|' + classId + '|' + subjectId;
+            if (existing.has(key)) status = 'sudah ada';
+            else if (seenInFile.has(key)) status = 'sudah ada';
+            else seenInFile.add(key);
+          }
+          return Object.assign({}, rw, { status, reasons, teacherId, subjectId, classId,
+            teacherLabel: tm.teacher ? raporTeacherName(tm.teacher) + (tm.teacher.IsAdmin ? ' (Admin + Guru)' : '') : rw.guru,
+            subjectLabel: sm.subject ? raporSubjectName(sm.subject) : (rw.mapel || rw.kode),
+            classLabel: cm.cls ? raporClassName(cm.cls) : rw.kelas });
+        });
+        raporState.assignImportPreview = { fileName: file.name, rows: previewRows };
+        raporRenderAssignImportPreview();
+        raporScrollTo('raporAssignImportPreview');
+      } catch (err) {
+        hideLoading();
+        showToast('Gagal membaca file Excel penugasan: ' + (err.message || err), 'error');
+      }
+    }
+    function raporRenderAssignImportPreview() {
+      const box = raporEl('raporAssignImportPreview');
+      const p = raporState.assignImportPreview;
+      if (!box) return;
+      if (!p) { box.innerHTML = ''; return; }
+      const count = st => p.rows.filter(r => r.status === st).length;
+      const badge = r => r.status === 'siap' ? '<span class="badge badge-green">Siap disimpan</span>'
+        : r.status === 'sudah ada' ? '<span class="badge badge-yellow">Sudah ada — dilewati</span>'
+        : r.status === 'ambigu' ? '<span class="badge badge-yellow">Ambigu — tidak diterapkan</span>'
+        : '<span class="badge badge-red">Tidak cocok — tidak diterapkan</span>';
+      box.innerHTML =
+        '<strong>Pratinjau Impor Penugasan:</strong> ' + escapeHtml(p.fileName) + '<br>' +
+        'Total <strong>' + p.rows.length + '</strong> baris • Siap disimpan: <strong>' + count('siap') +
+        '</strong> • Sudah ada/dilewati: <strong>' + count('sudah ada') +
+        '</strong> • Tidak cocok: <strong>' + count('tidak cocok') +
+        '</strong> • Ambigu: <strong>' + count('ambigu') + '</strong>' +
+        '<div class="rapor-grid-wrap" style="margin-top:8px;max-height:420px;overflow:auto"><table class="rapor-table" style="min-width:560px"><thead><tr>' +
+        '<th>Baris</th><th>Guru</th><th>Mata Pelajaran</th><th>Kelas</th><th>Hasil</th></tr></thead><tbody>' +
+        p.rows.map(r => '<tr><td>' + escapeHtml(r.sheet) + ' ' + r.rowNum + '</td><td>' + escapeHtml(r.teacherLabel) +
+          '</td><td>' + escapeHtml(r.subjectLabel) + '</td><td>' + escapeHtml(r.classLabel) + '</td><td>' + badge(r) +
+          (r.reasons.length ? '<div class="rapor-student-meta">' + escapeHtml(r.reasons.join('; ')) + '</div>' : '') +
+          '</td></tr>').join('') +
+        '</tbody></table></div>' +
+        '<div class="rapor-actions">' +
+        '<button type="button" class="btn btn-success" id="raporAssignImportSaveBtn" onclick="raporSaveAssignImport(this)"' +
+        (count('siap') ? '' : ' disabled') + '><i class="fa-solid fa-check"></i> Simpan ' + count('siap') + ' Penugasan</button>' +
+        '<button type="button" class="btn btn-outline" onclick="raporCancelAssignImport()">Batal</button></div>' +
+        '<p class="rapor-note">Hanya baris Siap disimpan yang dikirim ke server. Baris sudah ada, tidak cocok, dan ambigu dilewati.</p>';
+    }
+    function raporCancelAssignImport() {
+      raporState.assignImportPreview = null;
+      raporRenderAssignImportPreview();
+    }
+    async function raporSaveAssignImport(btn) {
+      const p = raporState.assignImportPreview;
+      if (!p) return;
+      const ready = p.rows.filter(r => r.status === 'siap');
+      if (!ready.length) { showToast('Tidak ada penugasan baru yang siap disimpan.', 'warning'); return; }
+      const ok = await showAppConfirm({
+        title: 'Simpan Impor Penugasan?',
+        message: ready.length + ' penugasan baru akan disimpan untuk periode ' +
+          raporPeriodLabel(raporCurrentPeriod()) + '. Penugasan yang sudah ada dilewati, tidak dobel.',
+        confirmText: 'Ya, Simpan', cancelText: 'Batal', tone: 'success', icon: 'fa-file-excel'
+      });
+      if (!ok) return;
+      try {
+        raporBusy(btn || raporEl('raporAssignImportSaveBtn'), true, 'Menyimpan penugasan…');
+        showLoading('Menyimpan ' + ready.length + ' penugasan...');
+        const res = await callRaporBackend('importAssignments', {
+          PeriodID: raporState.periodId,
+          Rows: ready.map(r => ({ TeacherID: r.teacherId, ClassID: r.classId, SubjectID: r.subjectId }))
+        });
+        hideLoading();
+        raporState.assignImportPreview = null;
+        raporRenderAssignImportPreview();
+        await raporLoad(true, true);
+        const inserted = raporNum(res && res.inserted, 0);
+        const skipped = raporNum(res && res.skipped, 0);
+        const invalid = raporNum(res && res.invalid, 0);
+        await showAppConfirm({
+          title: 'Impor Penugasan Selesai',
+          message: 'Berhasil disimpan: ' + inserted + ' penugasan. Dilewati karena sudah ada: ' + skipped +
+            '. Tidak valid di server: ' + invalid + '.',
+          confirmText: 'Mengerti', cancelText: 'Tutup',
+          tone: invalid ? 'warning' : 'success', icon: 'fa-circle-check'
+        });
+      } catch (err) {
+        hideLoading();
+        await showAppConfirm({ title: 'Impor Penugasan Gagal', message: err.message || 'Impor penugasan gagal. Coba lagi.',
+          confirmText: 'Mengerti', cancelText: 'Tutup', tone: 'warning', icon: 'fa-triangle-exclamation' });
+      } finally {
+        raporBusy(btn || raporEl('raporAssignImportSaveBtn'), false);
+      }
     }
 
     async function raporDeleteAssignment(assignmentId) {
