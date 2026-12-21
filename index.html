@@ -62,6 +62,29 @@
       --visual-top: 0px;
       --visual-left: 0px;
     }
+
+    /* v19.11 mode gelap/terang + warna tema */
+    html[data-color="hijau"]{--primary:#15803d;--primary-dark:#14532d;--primary-light:#dcfce7;--secondary:#16a34a}
+    html[data-color="teal"]{--primary:#0f766e;--primary-dark:#134e4a;--primary-light:#ccfbf1;--secondary:#14b8a6}
+    html[data-color="ungu"]{--primary:#7c3aed;--primary-dark:#4c1d95;--primary-light:#ede9fe;--secondary:#a855f7}
+    html[data-color="oranye"]{--primary:#ea580c;--primary-dark:#7c2d12;--primary-light:#ffedd5;--secondary:#f97316}
+    html[data-color="marun"]{--primary:#9f1239;--primary-dark:#4c0519;--primary-light:#ffe4e6;--secondary:#e11d48}
+    html[data-theme="dark"]{--bg-body:#0f172a;--bg-card:#1e293b;--text-main:#f1f5f9;--text-muted:#a8b6c8;--border:#334155;--primary-light:#1e3a5f;--shadow-sm:0 1px 3px rgba(0,0,0,.4);--shadow-md:0 4px 12px rgba(0,0,0,.4);--shadow-lg:0 12px 28px rgba(0,0,0,.5)}
+    html[data-theme="dark"] .topbar,html[data-theme="dark"] .card,html[data-theme="dark"] .modal-content,html[data-theme="dark"] .login-card{background:var(--bg-card);color:var(--text-main)}
+    html[data-theme="dark"] .form-control,html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f172a;color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] table th{background:var(--primary-light);color:var(--text-main)}
+    html[data-theme="dark"] table td,html[data-theme="dark"] table th{border-color:var(--border)}
+    html[data-theme="dark"] .btn-outline{background:transparent;color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .rapor-card,html[data-theme="dark"] .rapor-panel,html[data-theme="dark"] .rapor-list-item{background:var(--bg-card);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .user-badge{color:#dbeafe}
+    .theme-panel{position:fixed;right:12px;top:64px;z-index:4000;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);padding:14px;width:min(320px,calc(100vw - 24px))}
+    .theme-panel h4{margin:0 0 10px;font-size:15px}
+    .theme-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .theme-chip{border:1px solid var(--border);background:var(--bg-card);color:var(--text-main);border-radius:999px;padding:8px 12px;cursor:pointer;font-weight:600}
+    .theme-chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .theme-swatch{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+    .theme-swatch.active{border-color:var(--text-main)}
+    @media print{html[data-theme="dark"]{--bg-body:#fff;--bg-card:#fff;--text-main:#000;--text-muted:#333;--border:#999;--primary-light:#dbeafe}body{background:#fff!important;color:#000!important}.theme-panel{display:none!important}}
     body.modal-open { overflow: hidden; }
 
     * {
@@ -1887,6 +1910,7 @@
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleThemePanel()" aria-label="Tema tampilan" title="Mode gelap/terang dan warna tema"><i class="fa-solid fa-palette" aria-hidden="true"></i> <span class="topbar-refresh-label">Tema</span></button>
           <button type="button" class="btn btn-outline btn-sm fullscreen-toggle" onclick="toggleAppFullscreen()" aria-label="Layar Penuh" title="Layar Penuh">
             <i class="fa-solid fa-expand" aria-hidden="true"></i> <span class="fullscreen-toggle-label">Layar Penuh</span>
           </button>
@@ -4862,6 +4886,37 @@
     }
 
     /* ================= INISIALISASI SAAT HALAMAN DIMUAT ================= */
+
+    /* v19.11 tema tampilan tersimpan per pengguna di HP ini */
+    function cbtThemePrefs(){try{return JSON.parse(localStorage.getItem('CBT_THEME_PREFS')||'{}')}catch(e){return{}}}
+    function applyCbtTheme(){
+      const p=cbtThemePrefs(); const mode=['light','dark','auto'].includes(p.mode)?p.mode:'auto';
+      const color=['biru','hijau','teal','ungu','oranye','marun'].includes(p.color)?p.color:'biru';
+      const dark=mode==='dark'||(mode==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+      document.documentElement.setAttribute('data-color',color);
+      document.querySelectorAll('[data-theme-mode]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-theme-mode')===mode));
+      document.querySelectorAll('[data-theme-color]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-theme-color')===color));
+    }
+    function setCbtTheme(mode,color){const p=cbtThemePrefs();if(mode)p.mode=mode;if(color)p.color=color;try{localStorage.setItem('CBT_THEME_PREFS',JSON.stringify(p))}catch(e){}applyCbtTheme();}
+    function toggleThemePanel(){
+      let panel=document.getElementById('cbtThemePanel');
+      if(panel){panel.remove();return;}
+      panel=document.createElement('div');panel.id='cbtThemePanel';panel.className='theme-panel';
+      panel.innerHTML='<h4>Tema Tampilan</h4><div class="theme-row">'
+        +'<button type="button" class="theme-chip" data-theme-mode="light" onclick="setCbtTheme(\'light\')">Terang</button>'
+        +'<button type="button" class="theme-chip" data-theme-mode="dark" onclick="setCbtTheme(\'dark\')">Gelap</button>'
+        +'<button type="button" class="theme-chip" data-theme-mode="auto" onclick="setCbtTheme(\'auto\')">Ikuti HP</button></div>'
+        +'<h4>Warna Tema</h4><div class="theme-row">'
+        +[['biru','#1d4ed8','Biru Madrasah'],['hijau','#15803d','Hijau'],['teal','#0f766e','Teal'],['ungu','#7c3aed','Ungu'],['oranye','#ea580c','Oranye'],['marun','#9f1239','Merah Marun']].map(c=>'<button type="button" class="theme-swatch" data-theme-color="'+c[0]+'" title="'+c[2]+'" aria-label="'+c[2]+'" style="background:'+c[1]+'" onclick="setCbtTheme(null,\''+c[0]+'\')"></button>').join('')
+        +'</div><button type="button" class="btn btn-outline btn-sm" onclick="toggleThemePanel()">Tutup</button>';
+      document.body.appendChild(panel);applyCbtTheme();
+    }
+    if(window.matchMedia){try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyCbtTheme);}catch(e){}}
+    applyCbtTheme();
+    /* v19.11 perbaiki tanggal dokumen Excel: cegah "Invalid Date" di docProps */
+    (function(){function patch(){if(!window.XLSX||window.__cbtXlsxPatched)return;window.__cbtXlsxPatched=true;const origWrite=XLSX.writeFile;XLSX.writeFile=function(wb,filename,opts){try{wb.Props=wb.Props||{};const now=new Date();wb.Props.CreatedDate=now;wb.Props.ModifiedDate=now;}catch(e){}return origWrite.call(XLSX,wb,filename,opts);};}patch();document.addEventListener('DOMContentLoaded',patch);window.addEventListener('load',patch);})();
+
     window.addEventListener('DOMContentLoaded', async () => {
       if (STATE.token) {
         try {
@@ -17985,7 +18040,7 @@
     function raporSubjectId(s) { return raporStr(raporPick(s, ['SubjectID', 'subjectId', 'ID', 'Id', 'id'])); }
     function raporSubjectName(s) { return raporStr(raporPick(s, ['SubjectName', 'Name', 'Mapel'])) || raporSubjectId(s); }
     function raporTeacherId(t) { return raporStr(raporPick(t, ['TeacherID', 'teacherId', 'ID', 'Id', 'id'])); }
-    function raporTeacherName(t) { return raporStr(raporPick(t, ['FullName', 'DisplayName', 'TeacherName', 'Name'])) || raporTeacherId(t); }
+    function raporTeacherName(t) { return raporStr(raporPick(t, ['DisplayName', 'FullName', 'TeacherName', 'Name'])) || raporTeacherId(t); }
     function raporStudentId(s) { return raporStr(raporPick(s, ['StudentID', 'studentId', 'ID', 'Id', 'id'])); }
     function raporStudentName(s) { return raporStr(raporPick(s, ['FullName', 'DisplayName', 'StudentName', 'Name', 'Nama'])) || raporStudentId(s); }
     function raporStudentNis(s) { return raporStr(raporPick(s, ['NIS', 'Nis', 'nis'])); }
@@ -18440,7 +18495,7 @@
 
     /* --- Admin: penugasan, wali kelas, backup --- */
     function raporRenderAdmin() {
-      const teacherOpts = raporState.teachers.map(t => ({ value: raporTeacherId(t), label: raporTeacherName(t) }));
+      const teacherOpts = raporState.teachers.filter(t => !t.IsProctorOnly).map(t => ({ value: raporTeacherId(t), label: raporTeacherName(t) + (t.IsAdmin ? ' (Admin + Guru)' : '') }));
       const classOpts = raporState.classes.map(c => ({ value: raporClassId(c), label: raporClassName(c) }));
       const subjectOpts = raporState.subjects.map(s => ({ value: raporSubjectId(s), label: raporSubjectName(s) }));
       raporFillSelect(raporEl('raporAssignTeacher'), teacherOpts, undefined, '-- Pilih guru --');
@@ -18787,14 +18842,21 @@
       await raporLoadGradebook();
     }
 
-    function raporDefaultSettings() {
+    function raporDefaultKkm(subjectId) {
+      const subj = raporSubjectById(subjectId || raporState.gbSubjectId);
+      if (!subj) return 75;
+      const probe = { id: raporSubjectId(subj), raw: subj, name: raporSubjectName(subj) };
+      const meta = RAPOR_CANONICAL_SUBJECTS.find(item => raporCanonicalMatch(probe, item));
+      return meta && meta.kkm ? meta.kkm : 75;
+    }
+    function raporDefaultSettings(subjectId) {
       return {
-        SumatifWeight: 60, PtsWeight: 0, SasWeight: 40, KKM: 75,
+        SumatifWeight: 60, PtsWeight: 0, SasWeight: 40, KKM: raporDefaultKkm(subjectId),
         KatrolEnabled: false, KatrolTargetMin: null, KatrolTargetMax: 98, Status: 'DRAFT'
       };
     }
-    function raporNormalizeSettings(raw) {
-      const d = raporDefaultSettings();
+    function raporNormalizeSettings(raw, subjectId) {
+      const d = raporDefaultSettings(subjectId);
       const s = raw && typeof raw === 'object' ? raw : {};
       const pickNum = (keys, fallback) => {
         const v = raporNumOrNull(raporPick(s, keys, null));
@@ -18853,7 +18915,7 @@
           if (sid) scoreMap[raporScoreKey(sid, kind, mid)] = val;
         });
         raporState.gradebook = { students, materials, scoreMap };
-        raporState.settings = raporNormalizeSettings(data.settings || data.Settings);
+        raporState.settings = raporNormalizeSettings(data.settings || data.Settings, raporState.gbSubjectId);
         raporState.status = raporState.settings.Status;
         raporState.dirty = false;
         raporState.excelPreview = null;
@@ -20119,7 +20181,7 @@
       { code: 'SKI', name: 'Sejarah Kebudayaan Islam', group: 'pai', groupLabel: 'Pendidikan Agama Islam', kkm: 78, names: ['sejarah kebudayaan'] },
       { code: 'PP', name: 'Pendidikan Pancasila', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['pancasila'] },
       { code: 'BI', name: 'Bahasa Indonesia', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['bahasa indonesia'] },
-      { code: 'BA', name: 'Bahasa Arab', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 78, names: ['bahasa arab'] },
+      { code: 'BA', name: 'Bahasa Arab', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['bahasa arab'] },
       { code: 'MTK', name: 'Matematika', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['matematika'] },
       { code: 'SBDP', name: 'Seni dan Budaya', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['seni budaya', 'seni dan budaya', 'seni rupa'] },
       { code: 'PJOK', name: 'Pendidikan Jasmani, Olahraga, dan Kesehatan', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['jasmani', 'pjok', 'olahraga'] },
@@ -20183,7 +20245,7 @@
       const extras = subjects.filter(s => !used.has(s.id)).map(subj => ({
         code: raporSubjectCode(subj) || raporStr(subj.name).slice(0, 6).toUpperCase(),
         name: subj.name, group: 'lain', groupLabel: 'Lainnya',
-        kkm: subj.settings ? subj.settings.KKM : 75, subj
+        kkm: subj.settings ? subj.settings.KKM : (item.kkm || 75), subj
       }));
       const mulokAt = columns.findIndex(c => c.group === 'mulok');
       columns.splice(mulokAt < 0 ? columns.length : mulokAt, 0, ...extras);
