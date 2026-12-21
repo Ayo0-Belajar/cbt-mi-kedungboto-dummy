@@ -1573,6 +1573,49 @@
     .rapor-status-pill.draft{background:#fef3c7;color:#92400e}
     .rapor-progress{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;min-width:110px}
     .rapor-progress>div{height:100%;background:var(--success)}
+
+    /* Legger v19.9: ringkasan kartu HP + tabel berkelompok */
+    .rapor-legger-cards{display:grid;gap:10px;margin-top:10px}
+    .rapor-legger-card{border:1px solid var(--border);border-left:6px solid var(--primary);border-radius:12px;padding:12px 14px;background:#fff}
+    .rapor-legger-card.rapor-rank-1{border-left-color:#d97706;background:#fffbeb}
+    .rapor-legger-card.rapor-rank-2{border-left-color:#64748b;background:#f8fafc}
+    .rapor-legger-card.rapor-rank-3{border-left-color:#b45309;background:#fff7ed}
+    .rapor-legger-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .rapor-legger-rank{flex:0 0 auto;background:#eff6ff;color:#1e3a8a;border-radius:999px;padding:6px 11px;font-weight:850;font-size:13px}
+    .rapor-legger-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+    .rapor-legger-stats span{background:#f1f5f9;border:1px solid var(--border);border-radius:999px;padding:7px 12px;font-size:14px}
+    .rapor-legger-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+    .rapor-legger-chip{background:#dcfce7;color:#14532d;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700}
+    table.rapor-legger-table th{min-width:64px;text-align:center}
+    table.rapor-legger-table th.rapor-legger-subj small{display:block;font-weight:600;font-size:10.5px;color:#475569;margin-top:2px}
+    table.rapor-legger-table th.rapor-group-pai{background:#dcfce7;color:#14532d}
+    table.rapor-legger-table th.rapor-group-umum{background:#dbeafe;color:#1e3a8a}
+    table.rapor-legger-table th.rapor-group-mulok{background:#ffedd5;color:#7c2d12}
+    table.rapor-legger-table th.rapor-group-lain{background:#ede9fe;color:#4c1d95}
+    .rapor-legger-filled{font-size:18px;font-weight:900;text-align:center;color:#14532d;background:#f0fdf4 !important}
+    .rapor-legger-empty{text-align:center;color:#cbd5e1;font-weight:700}
+    table.rapor-legger-table tr.rapor-rank-1 td.rapor-sticky-col{background:#fffbeb}
+    table.rapor-legger-table tr.rapor-rank-2 td.rapor-sticky-col{background:#f8fafc}
+    table.rapor-legger-table tr.rapor-rank-3 td.rapor-sticky-col{background:#fff7ed}
+    /* Cetak legger landscape */
+    .rapor-legger-page{max-width:none;font-family:Inter,system-ui,sans-serif}
+    .rapor-legger-print-title{text-align:center;font-size:19px;font-weight:900;text-transform:uppercase;color:#1f4e79}
+    .rapor-legger-print-sub{text-align:center;font-weight:800;margin-top:3px}
+    .rapor-legger-print-note{text-align:center;color:#475569;font-size:12px;margin:3px 0 10px}
+    table.rapor-legger-print-table{width:100%;border-collapse:collapse;font-size:11.5px}
+    table.rapor-legger-print-table th,table.rapor-legger-print-table td{border:1px solid #b4c6e7;padding:4px 3px;text-align:center}
+    table.rapor-legger-print-table th{background:#1f4e79;color:#fff;font-weight:800}
+    table.rapor-legger-print-table th.rapor-lg-group-pai{background:#c6e0b4;color:#000}
+    table.rapor-legger-print-table th.rapor-lg-group-umum{background:#ddebf7;color:#000}
+    table.rapor-legger-print-table th.rapor-lg-group-mulok{background:#fce4d6;color:#000}
+    table.rapor-legger-print-table th.rapor-lg-group-lain{background:#e4dfec;color:#000}
+    table.rapor-legger-print-table td.rapor-lg-name{text-align:left;font-weight:700}
+    table.rapor-legger-print-table td.rapor-lg-filled{font-weight:900;background:#e2efda}
+    table.rapor-legger-print-table td.rapor-lg-empty{color:#b6b6b6}
+    table.rapor-legger-print-table tr.rapor-lg-rank-1 td:last-child{background:#ffe699}
+    table.rapor-legger-print-table tr.rapor-lg-rank-2 td:last-child{background:#d9d9d9}
+    table.rapor-legger-print-table tr.rapor-lg-rank-3 td:last-child{background:#f8cbad}
+    .rapor-legger-legend{font-size:10.5px;color:#475569;margin-top:8px;line-height:1.5}
     /* Pratinjau & cetak rapor gaya RDM */
     #raporPrintArea{color:#000}
     .rapor-page{background:#fff;border:1px solid #cbd5e1;box-shadow:var(--shadow-md);max-width:820px;margin:0 auto 22px;padding:34px 38px;font-family:'Times New Roman',Times,serif;font-size:14.5px;line-height:1.45;box-sizing:border-box;display:flex;flex-direction:column}
@@ -1661,6 +1704,11 @@
       body.rapor-printing .rapor-sts-saran{min-height:40px;padding:5px}
       body.rapor-printing .rapor-sign-3{margin-top:10px}
       body.rapor-printing .rapor-sign-3 .rapor-sign-space{height:30px}
+      @page rapor-legger-landscape{size:A4 landscape;margin:9mm}
+      body.rapor-legger-printing .rapor-legger-page{page:rapor-legger-landscape;height:auto;max-height:none;overflow:visible;font-size:10pt;page-break-after:auto;break-after:auto}
+      body.rapor-legger-printing table.rapor-legger-print-table{font-size:8.5pt}
+      body.rapor-legger-printing table.rapor-legger-print-table th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      body.rapor-legger-printing table.rapor-legger-print-table td.rapor-lg-filled{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     }
   </style>
 </head>
@@ -3310,7 +3358,7 @@
             <p class="rapor-note">Nilai akhir = rata-rata sumatif materi yang terisi, <span data-rapor-label="stsShort">STS</span>, dan <span data-rapor-label="sasShort">SAS</span> dengan bobot di atas. Bobot komponen yang belum terisi dinormalisasi, jadi nilai sementara tetap tampil. Katrol bersifat linear (nilai akhir terendah di kelas menuju KKM/target minimum, tertinggi menuju target maksimum), tetapi hasil katrol adalah nilai yang lebih besar antara nilai akhir asli dan hasil linear — jadi katrol <strong>tidak pernah menurunkan</strong> nilai siswa. Karena urutan nilai tidak berubah, <strong>peringkat tetap</strong>. Aturan yang sama dipakai pada pratinjau, penerapan katrol, legger, cetak rapor, dan ekspor template RDM.</p>
 
             <h3 style="margin:22px 0 10px">Materi Sumatif — Materi bersama kelas setingkat</h3>
-            <p class="rapor-note" id="raporMaterialSharedNote" style="margin-top:0">Materi bersama kelas setingkat: materi berlaku untuk semua kelas yang setingkat pada mata pelajaran dan periode yang sama. Tambahkan sekali saja — materi yang sama otomatis tampil di kelas setingkat lain (misalnya dari VI-A ke VI-B), jadi <strong>tidak perlu tambah ulang</strong> di kelas sebelah. Nilai sumatif tiap siswa tetap terpisah per kelas.</p>
+            <p class="rapor-note" id="raporMaterialSharedNote" style="margin-top:0"><strong>Materi sumatif bersifat opsional.</strong> Bila hanya mengisi nilai STS/SAS, lewati bagian ini dan langsung isi kolom STS/SAS pada Tabel Nilai Siswa lalu tekan Simpan Semua Nilai. Materi bersama kelas setingkat: materi berlaku untuk semua kelas yang setingkat pada mata pelajaran dan periode yang sama. Tambahkan sekali saja — materi yang sama otomatis tampil di kelas setingkat lain (misalnya dari VI-A ke VI-B), jadi <strong>tidak perlu tambah ulang</strong> di kelas sebelah. Nilai sumatif tiap siswa tetap terpisah per kelas.</p>
             <div class="form-grid">
               <div class="form-group"><label for="raporMatTitle">Judul materi</label><input type="text" id="raporMatTitle" class="form-control" placeholder="Contoh: Bilangan Bulat" maxlength="160"></div>
               <div class="form-group"><label for="raporMatKktp">KKTP materi</label><input type="number" id="raporMatKktp" class="form-control" min="0" max="100" step="any" inputmode="decimal" placeholder="Contoh: 75"></div>
@@ -3366,9 +3414,16 @@
               <div class="form-group"><label for="raporLeggerClass">Kelas</label><select id="raporLeggerClass" class="form-control" onchange="raporOnLeggerClassChange()"></select></div>
             </div>
             <p class="rapor-note">Pilihan kelas: wali kelas hanya kelas walinya, guru mapel murni hanya kelas penugasannya, admin semua kelas; otomatis terpilih pilihan pertama. Nilai terkatrol dipakai bila katrol mapel aktif; katrol tidak pernah menurunkan nilai akhir asli dan peringkat tetap.</p>
+            <div class="rapor-actions" role="group" aria-label="Mode legger">
+              <button type="button" class="btn btn-primary" id="raporLeggerModeSts" aria-pressed="true" onclick="raporSetLeggerMode('sts')">Legger <span data-rapor-label="stsShort">STS</span></button>
+              <button type="button" class="btn btn-outline" id="raporLeggerModeSas" aria-pressed="false" onclick="raporSetLeggerMode('sas')">Legger Akhir Semester (<span data-rapor-label="sasShort">SAS</span>)</button>
+            </div>
+            <p class="rapor-note">Legger <span data-rapor-label="stsShort">STS</span> memakai nilai <span data-rapor-label="stsShort">STS</span> persis seperti rapor <span data-rapor-label="stsShort">STS</span>. Legger Akhir Semester memakai nilai akhir berbobot. Mode yang datanya terisi tampil otomatis lebih dulu.</p>
             <div id="raporLeggerWrap"><p class="rapor-note">Pilih kelas di atas untuk menampilkan legger.</p></div>
             <div class="rapor-actions">
-              <button type="button" class="btn btn-success" onclick="raporExportLegger()"><i class="fa-solid fa-file-excel"></i> Ekspor Legger Excel</button>
+              <button type="button" class="btn btn-success" onclick="raporExportLegger(this)"><i class="fa-solid fa-file-excel"></i> Ekspor Legger Excel</button>
+              <button type="button" class="btn btn-primary" onclick="raporDownloadLeggerPdf(this)"><i class="fa-solid fa-file-pdf"></i> Unduh PDF Legger</button>
+              <button type="button" class="btn btn-outline" onclick="raporPrintLegger()"><i class="fa-solid fa-print"></i> Cetak Legger</button>
             </div>
 
             <h3 style="margin:22px 0 10px">Unduh PDF / Cetak Rapor per Siswa</h3>
@@ -17505,7 +17560,8 @@
       status: 'DRAFT', dirty: false, editingMaterialId: '',
       excelPreview: null, waliClassId: '', waliSelClassId: '', leggerClassId: '',
       persistKey: '', persistRestoredPeriod: '', classReport: null,
-      classFinals: null, leggerRows: [], dirtyNotes: false, section: 'periode',
+      classFinals: null, leggerRows: [], leggerColumns: [], leggerMode: 'sts',
+      leggerModeManual: false, dirtyNotes: false, section: 'periode',
       assignClassIds: [], pendingMaterialId: '', editingMaterialClassId: ''
     };
 
@@ -18908,7 +18964,7 @@
         '<button type="button" class="btn btn-outline btn-sm" onclick="raporEditMaterial(' + i + ')"><i class="fa-solid fa-pen"></i> Edit</button>' +
         '<button type="button" class="btn btn-danger btn-sm" onclick="raporDeleteMaterial(' + i + ')"><i class="fa-solid fa-trash"></i> Hapus</button></span></div>';
       }).join('')
-        : '<p class="rapor-note">Belum ada materi bersama kelas setingkat untuk mata pelajaran dan periode ini. Tambahkan materi di atas sekali saja, lalu kolomnya muncul pada tabel nilai kelas ini dan kelas setingkat lain — tidak perlu tambah ulang di kelas sebelah.</p>';
+        : '<p class="rapor-note">Belum ada materi bersama kelas setingkat untuk mata pelajaran dan periode ini. Materi opsional: nilai STS/SAS tetap bisa diisi dan disimpan tanpa materi. Bila perlu nilai sumatif per materi, tambahkan materi di atas sekali saja, lalu kolomnya muncul pada tabel nilai kelas ini dan kelas setingkat lain — tidak perlu tambah ulang di kelas sebelah.</p>';
     }
 
     function raporEditMaterial(index) {
@@ -18971,6 +19027,10 @@
           ClassID: raporState.editingMaterialClassId || raporState.gbClassId,
           SubjectID: raporState.gbSubjectId,
           MaterialID: raporState.editingMaterialId || raporState.pendingMaterialId,
+          // v19.8: tegaskan niat buat-baru vs edit. ID pending materi baru
+          // belum ada di server dan tidak boleh dianggap materi terhapus.
+          IsNew: !raporState.editingMaterialId, IsEdit: !!raporState.editingMaterialId,
+          Mode: raporState.editingMaterialId ? 'edit' : 'create',
           Title: title, MaterialTitle: title, KKTP: kktp, Kktp: kktp,
           Description: desc, AchievementDescription: desc, Capaian: desc,
           // Lingkup materi bersama: tingkat + mapel + periode yang sama.
@@ -20033,21 +20093,144 @@
       } catch (err) { hideLoading(); showToast(err.message || 'Absensi dan catatan gagal disimpan.', 'error'); }
     }
 
-    /* --- Legger --- */
-    function raporBuildLeggerRows() {
+    /* --- Legger (v19.9) ---
+       Dua mode: Legger STS memakai nilai STS persis rapor STS
+       (entry.pts), Legger Akhir Semester/SAS memakai nilai akhir
+       berbobot (entry.display, katrol floor). Urutan kolom mengikuti
+       rapor STS: PAI (QH AA FIK SKI), umum (PP BI BA MTK SBDP PJOK),
+       mapel lain, Muatan Lokal (BJ BIG IPAS NU). Ke-14 mapel kanonis
+       selalu tampil; mapel yang belum ada penugasan/nilai tampil '-'
+       agar urutan lengkap dan nilai terisi tidak tersembunyi. */
+    const RAPOR_CANONICAL_SUBJECTS = [
+      { code: 'QH', name: "Al-Qur'an Hadis", group: 'pai', groupLabel: 'Pendidikan Agama Islam', kkm: 78, names: ['quran hadis', 'al quran'] },
+      { code: 'AA', name: 'Akidah Akhlak', group: 'pai', groupLabel: 'Pendidikan Agama Islam', kkm: 78, names: ['akidah'] },
+      { code: 'FIK', name: 'Fikih', group: 'pai', groupLabel: 'Pendidikan Agama Islam', kkm: 78, names: ['fikih', 'fiqih'] },
+      { code: 'SKI', name: 'Sejarah Kebudayaan Islam', group: 'pai', groupLabel: 'Pendidikan Agama Islam', kkm: 78, names: ['sejarah kebudayaan'] },
+      { code: 'PP', name: 'Pendidikan Pancasila', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['pancasila'] },
+      { code: 'BI', name: 'Bahasa Indonesia', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['bahasa indonesia'] },
+      { code: 'BA', name: 'Bahasa Arab', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 78, names: ['bahasa arab'] },
+      { code: 'MTK', name: 'Matematika', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['matematika'] },
+      { code: 'SBDP', name: 'Seni dan Budaya', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['seni budaya', 'seni dan budaya', 'seni rupa'] },
+      { code: 'PJOK', name: 'Pendidikan Jasmani, Olahraga, dan Kesehatan', group: 'umum', groupLabel: 'Pelajaran Umum', kkm: 75, names: ['jasmani', 'pjok', 'olahraga'] },
+      { code: 'BJ', name: 'Bahasa Jawa', group: 'mulok', groupLabel: 'Muatan Lokal', kkm: 73, names: ['bahasa jawa'] },
+      { code: 'BIG', name: 'Bahasa Inggris', group: 'mulok', groupLabel: 'Muatan Lokal', kkm: 73, names: ['bahasa inggris'] },
+      { code: 'IPAS', name: 'Ilmu Pengetahuan Alam dan Sosial', group: 'mulok', groupLabel: 'Muatan Lokal', kkm: 73, names: ['ilmu pengetahuan alam', 'ipas'] },
+      { code: 'NU', name: 'Ke-NU-an', group: 'mulok', groupLabel: 'Muatan Lokal', kkm: 73, names: ['ke nu an', 'nahdlatul', 'aswaja'] }
+    ];
+    function raporCanonicalMatch(subj, item) {
+      const code = raporSubjectCode(subj);
+      if (code && code === item.code) return true;
+      if (code === 'BIN' && item.code === 'BI') return true;
+      const name = raporNormText(subj && subj.name);
+      return item.names.some(n => name === n || name.includes(n));
+    }
+    function raporLeggerColumns() {
+      const finals = raporState.classFinals;
+      const subjects = finals ? finals.subjects : [];
+      const used = new Set();
+      const columns = RAPOR_CANONICAL_SUBJECTS.map(item => {
+        const subj = subjects.find(s => !used.has(s.id) && raporCanonicalMatch(s, item)) || null;
+        if (subj) used.add(subj.id);
+        return {
+          code: item.code, name: subj ? subj.name : item.name,
+          group: item.group, groupLabel: item.groupLabel, kkm: item.kkm, subj
+        };
+      });
+      // Mapel tak dikenal disisipkan sebelum Muatan Lokal agar tidak hilang.
+      const extras = subjects.filter(s => !used.has(s.id)).map(subj => ({
+        code: raporSubjectCode(subj) || raporStr(subj.name).slice(0, 6).toUpperCase(),
+        name: subj.name, group: 'lain', groupLabel: 'Lainnya',
+        kkm: subj.settings ? subj.settings.KKM : 75, subj
+      }));
+      const mulokAt = columns.findIndex(c => c.group === 'mulok');
+      columns.splice(mulokAt < 0 ? columns.length : mulokAt, 0, ...extras);
+      return columns;
+    }
+    function raporLeggerValue(entry, mode) {
+      if (!entry) return null;
+      if (mode === 'sts') {
+        return entry.pts === null || entry.pts === undefined ? null : raporRoundInt(entry.pts);
+      }
+      return entry.display === null || entry.display === undefined ? null : entry.display;
+    }
+    function raporLeggerFilledCount(columns, mode) {
+      const report = raporState.classReport, finals = raporState.classFinals;
+      if (!report || !finals) return 0;
+      let n = 0;
+      report.students.forEach(st => {
+        const sid = raporStudentId(st);
+        columns.forEach(col => {
+          if (!col.subj) return;
+          const entry = finals.byStudent[sid] && finals.byStudent[sid][col.subj.id];
+          if (raporLeggerValue(entry, mode) !== null) n++;
+        });
+      });
+      return n;
+    }
+    function raporLeggerMode(columns) {
+      if (!raporState.leggerModeManual) {
+        // Default: mode yang datanya lebih banyak terisi; seri -> STS,
+        // agar nilai rapor STS langsung terlihat.
+        const sts = raporLeggerFilledCount(columns, 'sts');
+        const sas = raporLeggerFilledCount(columns, 'sas');
+        raporState.leggerMode = sas > sts ? 'sas' : 'sts';
+      }
+      const mode = raporState.leggerMode === 'sas' ? 'sas' : 'sts';
+      ['sts', 'sas'].forEach(m => {
+        const btn = raporEl(m === 'sts' ? 'raporLeggerModeSts' : 'raporLeggerModeSas');
+        if (btn) {
+          btn.classList.toggle('btn-primary', m === mode);
+          btn.classList.toggle('btn-outline', m !== mode);
+          btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+        }
+      });
+      return mode;
+    }
+    function raporSetLeggerMode(mode) {
+      raporState.leggerMode = mode === 'sas' ? 'sas' : 'sts';
+      raporState.leggerModeManual = true;
+      raporRenderLegger();
+    }
+    function raporLeggerMeta(mode) {
+      const period = raporCurrentPeriod();
+      const s = STATE.settings || {};
+      const stsShort = raporLabelShort('sts');
+      const sasShort = raporLabelShort(raporSemesterKind());
+      const title = mode === 'sts'
+        ? 'Legger ' + stsShort + ' (' + raporLabel('sts').name + ')'
+        : 'Legger Akhir Semester (' + sasShort + ')';
+      const periodText = period
+        ? 'Semester ' + raporPeriodSemester(period) + ' • Tahun Pelajaran ' + raporPeriodYear(period)
+        : '';
+      return {
+        mode, title, stsShort, sasShort,
+        school: raporStr(s.SCHOOL_NAME) || 'Madrasah',
+        classLabel: raporClassLabel(raporState.waliClassId),
+        periodText,
+        note: mode === 'sts'
+          ? 'Nilai ' + stsShort + ' persis seperti pada rapor ' + stsShort + '.'
+          : 'Nilai akhir berbobot (sumatif/' + stsShort + '/' + sasShort +
+            ' sesuai bobot mapel; katrol tidak pernah menurunkan nilai akhir asli).',
+        filenameBase: 'Legger_' + (mode === 'sts' ? stsShort : sasShort) + '_' +
+          raporClassLabel(raporState.waliClassId) + '_' +
+          (period ? raporPeriodSemester(period) + '_' + raporPeriodYear(period) : '')
+      };
+    }
+    function raporBuildLeggerRows(columns, mode) {
       const report = raporState.classReport;
       const finals = raporState.classFinals;
       if (!report || !finals) return [];
       const rows = report.students.map(st => {
         const sid = raporStudentId(st);
-        const perSubject = finals.subjects.map(subj => {
-          const entry = finals.byStudent[sid] && finals.byStudent[sid][subj.id];
-          return entry ? entry.display : null;
+        const perSubject = columns.map(col => {
+          if (!col.subj) return null;
+          const entry = finals.byStudent[sid] && finals.byStudent[sid][col.subj.id];
+          return raporLeggerValue(entry, mode);
         });
         const filled = perSubject.filter(v => v !== null && v !== undefined);
         const jumlah = filled.length ? filled.reduce((a, b) => a + b, 0) : null;
         const rata = filled.length ? jumlah / filled.length : null;
-        return { student: st, perSubject, jumlah, rata, peringkat: null };
+        return { student: st, perSubject, filledCount: filled.length, jumlah, rata, peringkat: null };
       });
       const sorted = rows.filter(r => r.rata !== null).slice().sort((a, b) => b.rata - a.rata);
       sorted.forEach((row, i) => {
@@ -20056,76 +20239,523 @@
       });
       return rows;
     }
+    function raporLeggerData() {
+      const columns = raporLeggerColumns();
+      const mode = raporLeggerMode(columns);
+      const rows = raporBuildLeggerRows(columns, mode);
+      raporState.leggerColumns = columns;
+      raporState.leggerRows = rows;
+      return { columns, mode, rows, meta: raporLeggerMeta(mode) };
+    }
     function raporRenderLegger() {
       const wrap = raporEl('raporLeggerWrap');
       if (!wrap) return;
-      const finals = raporState.classFinals;
-      if (!raporState.classReport || !finals) {
+      if (!raporState.classReport || !raporState.classFinals) {
         wrap.innerHTML = '<p class="rapor-note">Pilih kelas pada panel Legger &amp; Cetak untuk menampilkan legger.</p>';
         raporState.leggerRows = [];
         return;
       }
-      if (!finals.subjects.length) {
-        wrap.innerHTML = '<p class="rapor-note">Belum ada mata pelajaran untuk kelas ini pada periode terpilih.</p>';
-        raporState.leggerRows = [];
-        return;
+      const { columns, mode, rows, meta } = raporLeggerData();
+      const rankClass = r => r.peringkat === 1 ? ' rapor-rank-1'
+        : r.peringkat === 2 ? ' rapor-rank-2' : r.peringkat === 3 ? ' rapor-rank-3' : '';
+      // Ringkasan per siswa: langsung terbaca di HP tanpa geser.
+      const cards = rows.map((r, idx) => {
+        const filledChips = columns.map((col, i) =>
+          r.perSubject[i] === null ? '' :
+            '<span class="rapor-legger-chip">' + escapeHtml(col.code) + ' <strong>' +
+            escapeHtml(r.perSubject[i]) + '</strong></span>').join('');
+        return '<div class="rapor-legger-card' + rankClass(r) + '">' +
+          '<div class="rapor-legger-card-head"><div><div class="rapor-student-name">' +
+          (idx + 1) + '. ' + escapeHtml(raporStudentName(r.student)) + '</div>' +
+          '<div class="rapor-student-meta">NIS ' + escapeHtml(raporStudentNis(r.student) || '-') +
+          ' • Terisi ' + r.filledCount + ' dari ' + columns.length + ' mapel</div></div>' +
+          '<div class="rapor-legger-rank">' + (r.peringkat === null ? '-' : 'Peringkat ' + r.peringkat) + '</div></div>' +
+          '<div class="rapor-legger-stats"><span>Jumlah <strong>' +
+          (r.jumlah === null ? '-' : escapeHtml(r.jumlah)) + '</strong></span><span>Rata-rata <strong>' +
+          escapeHtml(raporFmt(r.rata)) + '</strong></span></div>' +
+          (filledChips ? '<div class="rapor-legger-chips">' + filledChips + '</div>'
+            : '<div class="rapor-student-meta">Belum ada nilai terisi pada mode ini.</div>') +
+          '</div>';
+      }).join('');
+      // Header kelompok di atas nama mapel.
+      let groupHead = '<th class="rapor-sticky-col" rowspan="2">Siswa</th>';
+      for (let i = 0; i < columns.length;) {
+        let j = i;
+        while (j < columns.length && columns[j].group === columns[i].group) j++;
+        groupHead += '<th colspan="' + (j - i) + '" class="rapor-group-' + columns[i].group + '">' +
+          escapeHtml(columns[i].groupLabel) + '</th>';
+        i = j;
       }
-      const rows = raporBuildLeggerRows();
-      raporState.leggerRows = rows;
-      wrap.innerHTML = '<div class="rapor-grid-wrap" style="margin-top:6px"><table class="rapor-table">' +
-        '<thead><tr><th class="rapor-sticky-col">Siswa</th>' +
-        finals.subjects.map(s => '<th>' + escapeHtml(s.name) + '</th>').join('') +
-        '<th>Jumlah</th><th>Rata-rata</th><th>Peringkat</th></tr></thead><tbody>' +
-        rows.map((r, idx) => '<tr><td class="rapor-sticky-col"><div class="rapor-student-name">' + (idx + 1) + '. ' +
-          escapeHtml(raporStudentName(r.student)) + '</div><div class="rapor-student-meta">NIS ' +
-          escapeHtml(raporStudentNis(r.student) || '-') + '</div></td>' +
-          r.perSubject.map(v => '<td class="rapor-final">' + (v === null ? '-' : escapeHtml(v)) + '</td>').join('') +
-          '<td class="rapor-final">' + (r.jumlah === null ? '-' : escapeHtml(r.jumlah)) + '</td>' +
-          '<td class="rapor-final">' + escapeHtml(raporFmt(r.rata)) + '</td>' +
-          '<td class="rapor-final">' + (r.peringkat === null ? '-' : escapeHtml(r.peringkat)) + '</td></tr>').join('') +
-        '</tbody></table></div>' +
-        '<p class="rapor-note">Peringkat berdasarkan rata-rata mata pelajaran yang sudah terisi; nilai seri mendapat peringkat yang sama. Nilai terkatrol dipakai bila katrol mapel aktif; katrol tidak pernah menurunkan nilai akhir asli sehingga peringkat tetap.</p>';
+      groupHead += '<th rowspan="2">Jumlah</th><th rowspan="2">Rata-rata</th><th rowspan="2">Peringkat</th>';
+      const subjectHead = columns.map(col =>
+        '<th class="rapor-legger-subj rapor-group-' + col.group + '"><strong>' + escapeHtml(col.code) +
+        '</strong><small>' + escapeHtml(col.name) + '</small></th>').join('');
+      const body = rows.map((r, idx) =>
+        '<tr class="' + rankClass(r).trim() + '"><td class="rapor-sticky-col"><div class="rapor-student-name">' +
+        (idx + 1) + '. ' + escapeHtml(raporStudentName(r.student)) + '</div>' +
+        '<div class="rapor-student-meta">NIS ' + escapeHtml(raporStudentNis(r.student) || '-') + '</div></td>' +
+        r.perSubject.map(v => v === null
+          ? '<td class="rapor-legger-empty">-</td>'
+          : '<td class="rapor-legger-filled">' + escapeHtml(v) + '</td>').join('') +
+        '<td class="rapor-final">' + (r.jumlah === null ? '-' : escapeHtml(r.jumlah)) + '</td>' +
+        '<td class="rapor-final">' + escapeHtml(raporFmt(r.rata)) + '</td>' +
+        '<td class="rapor-final">' + (r.peringkat === null ? '-' : escapeHtml(r.peringkat)) + '</td></tr>').join('');
+      wrap.innerHTML =
+        '<h3 style="margin:14px 0 4px">' + escapeHtml(meta.title) + ' — Kelas ' +
+        escapeHtml(meta.classLabel) + '</h3>' +
+        '<p class="rapor-note" style="margin-top:0">' + escapeHtml(meta.note) +
+        ' Peringkat berdasarkan rata-rata mapel yang sudah terisi; nilai seri peringkatnya sama.</p>' +
+        '<div class="rapor-legger-cards">' + cards + '</div>' +
+        '<p class="rapor-note"><strong>Tabel lengkap:</strong> geser ke samping untuk melihat semua mapel; ' +
+        'kolom Siswa tetap menempel di kiri. Urutan mapel sama dengan rapor ' + escapeHtml(meta.stsShort) +
+        ' (PAI, pelajaran umum, Muatan Lokal).</p>' +
+        '<div class="rapor-grid-wrap" style="margin-top:6px"><table class="rapor-table rapor-legger-table" style="min-width:' +
+        (190 + columns.length * 76 + 240) + 'px"><thead><tr>' + groupHead + '</tr><tr>' +
+        subjectHead + '</tr></thead><tbody>' + body + '</tbody></table></div>';
     }
-    function raporExportLegger() {
+    function raporLeggerEnsure() {
       if (!raporValidateReportClass()) {
         raporLoadClassReport();
-        showToast('Kelas disesuaikan dengan hak Anda dan datanya dimuat. Tekan Ekspor sekali lagi.', 'warning');
-        return;
+        showToast('Kelas disesuaikan dengan hak Anda dan datanya dimuat. Tekan tombolnya sekali lagi.', 'warning');
+        return false;
       }
       if (!raporCanAccessReportClass(raporState.waliClassId)) {
         showToast('Kelas ini di luar hak Legger Anda pada periode ini.', 'warning');
-        return;
+        return false;
       }
-      const finals = raporState.classFinals;
-      const rows = raporState.leggerRows;
-      if (!finals || !rows.length) { showToast('Legger belum tersedia. Pilih kelas pada panel Legger & Cetak terlebih dahulu.', 'warning'); return; }
-      if (typeof XLSX === 'undefined') { showToast('Pustaka Excel belum termuat. Periksa koneksi lalu muat ulang halaman.', 'error'); return; }
-      try {
-        const data = rows.map((r, idx) => {
-          const obj = {
-            'No': idx + 1, 'Nama': raporStudentName(r.student),
-            'NIS': raporStudentNis(r.student), 'NISN': raporStudentNisn(r.student)
-          };
-          finals.subjects.forEach((s, i) => { obj[s.name] = r.perSubject[i] === null ? '' : r.perSubject[i]; });
-          obj['Jumlah'] = r.jumlah === null ? '' : r.jumlah;
-          obj['Rata-rata'] = r.rata === null ? '' : Math.round(r.rata * 100) / 100;
-          obj['Peringkat'] = r.peringkat === null ? '' : r.peringkat;
-          return obj;
+      if (!raporState.classReport || !raporState.classFinals || !raporState.classReport.students.length) {
+        showToast('Legger belum tersedia. Pilih kelas pada panel Legger & Cetak terlebih dahulu.', 'warning');
+        return false;
+      }
+      return true;
+    }
+    /* Ekspor Excel legger berformat penuh. SheetJS bawaan tidak menulis
+       warna/border, jadi file .xlsx dibangun langsung (OOXML) dan
+       dizip memakai JSZip yang sudah termuat. */
+    function raporXmlEsc(v) {
+      return raporStr(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function raporColLetter(n) {
+      let s = '';
+      n++;
+      while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+      return s;
+    }
+    function raporLeggerWorkbookFiles(data) {
+      const { columns, rows, meta } = data;
+      const totalCols = 4 + columns.length + 3;
+      const lastCol = raporColLetter(totalCols - 1);
+      const titleRow = 1, schoolRow = 2, infoRow = 3, groupRow = 5, headRow = 6;
+      const firstData = headRow + 1, lastData = firstData + rows.length - 1;
+      // Indeks gaya (cellXfs di styles.xml).
+      const S = { title: 1, school: 2, info: 3, groupPai: 4, groupUmum: 5, groupMulok: 6, groupLain: 7,
+        head: 8, headLeft: 9, center: 10, left: 11, filled: 12, empty: 13, total: 14, rata: 15,
+        rank1: 16, rank2: 17, rank3: 18, zebra: 19, zebraFilled: 20, note: 21 };
+      const groupStyle = g => g === 'pai' ? S.groupPai : g === 'mulok' ? S.groupMulok
+        : g === 'lain' ? S.groupLain : S.groupUmum;
+      const cell = (r, c, style, value, isNum) => {
+        const ref = raporColLetter(c) + r;
+        if (value === null || value === undefined || value === '') {
+          return '<c r="' + ref + '" s="' + style + '"/>';
+        }
+        return isNum
+          ? '<c r="' + ref + '" s="' + style + '"><v>' + value + '</v></c>'
+          : '<c r="' + ref + '" s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' +
+            raporXmlEsc(value) + '</t></is></c>';
+      };
+      let sheetRows = '';
+      sheetRows += '<row r="' + titleRow + '" ht="24" customHeight="1">' +
+        cell(titleRow, 0, S.title, meta.title.toUpperCase()) + '</row>';
+      sheetRows += '<row r="' + schoolRow + '" ht="20" customHeight="1">' +
+        cell(schoolRow, 0, S.school, meta.school) + '</row>';
+      sheetRows += '<row r="' + infoRow + '">' +
+        cell(infoRow, 0, S.info, 'Kelas ' + meta.classLabel + ' • ' + meta.periodText + ' • ' + meta.note) + '</row>';
+      // Baris kelompok.
+      let gCells = cell(groupRow, 0, S.head, 'No') + cell(groupRow, 1, S.headLeft, 'Nama') +
+        cell(groupRow, 2, S.head, 'NIS') + cell(groupRow, 3, S.head, 'NISN');
+      const merges = ['A' + titleRow + ':' + lastCol + titleRow,
+        'A' + schoolRow + ':' + lastCol + schoolRow,
+        'A' + infoRow + ':' + lastCol + infoRow];
+      for (let i = 0; i < columns.length;) {
+        let j = i;
+        while (j < columns.length && columns[j].group === columns[i].group) j++;
+        gCells += cell(groupRow, 4 + i, groupStyle(columns[i].group), columns[i].groupLabel);
+        for (let k = i + 1; k < j; k++) gCells += cell(groupRow, 4 + k, groupStyle(columns[i].group), '');
+        if (j - i > 1) merges.push(raporColLetter(4 + i) + groupRow + ':' + raporColLetter(4 + j - 1) + groupRow);
+        i = j;
+      }
+      const tailAt = 4 + columns.length;
+      gCells += cell(groupRow, tailAt, S.head, 'Jumlah') + cell(groupRow, tailAt + 1, S.head, 'Rata-rata') +
+        cell(groupRow, tailAt + 2, S.head, 'Peringkat');
+      sheetRows += '<row r="' + groupRow + '" ht="20" customHeight="1">' + gCells + '</row>';
+      // Baris nama mapel.
+      let hCells = cell(headRow, 0, S.head, '') + cell(headRow, 1, S.headLeft, '') +
+        cell(headRow, 2, S.head, '') + cell(headRow, 3, S.head, '');
+      columns.forEach((col, i) => { hCells += cell(headRow, 4 + i, S.head, col.name); });
+      hCells += cell(headRow, tailAt, S.head, '') + cell(headRow, tailAt + 1, S.head, '') +
+        cell(headRow, tailAt + 2, S.head, '');
+      sheetRows += '<row r="' + headRow + '" ht="46" customHeight="1">' + hCells + '</row>';
+      // Data siswa.
+      rows.forEach((r, idx) => {
+        const rowNo = firstData + idx;
+        const zebra = idx % 2 === 1;
+        let cells = cell(rowNo, 0, zebra ? S.zebra : S.center, idx + 1, true) +
+          cell(rowNo, 1, zebra ? S.zebra : S.left, raporStudentName(r.student)) +
+          cell(rowNo, 2, zebra ? S.zebra : S.center, raporStudentNis(r.student) || '-') +
+          cell(rowNo, 3, zebra ? S.zebra : S.center, raporStudentNisn(r.student) || '-');
+        r.perSubject.forEach((v, i) => {
+          cells += v === null
+            ? cell(rowNo, 4 + i, S.empty, '-')
+            : cell(rowNo, 4 + i, zebra ? S.zebraFilled : S.filled, v, true);
         });
-        const ws = XLSX.utils.json_to_sheet(data);
-        ws['!cols'] = [{ wch: 6 }, { wch: 30 }, { wch: 14 }, { wch: 16 }]
-          .concat(finals.subjects.map(() => ({ wch: 13 })))
-          .concat([{ wch: 11 }, { wch: 12 }, { wch: 11 }]);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'Legger');
-        const period = raporCurrentPeriod();
-        const filename = raporSafeFilename('Legger_' + raporClassLabel(raporState.waliClassId) + '_' +
-          (period ? raporPeriodSemester(period) + '_' + raporPeriodYear(period) : '')) + '.xlsx';
-        XLSX.writeFile(wb, filename);
+        const rankStyle = r.peringkat === 1 ? S.rank1 : r.peringkat === 2 ? S.rank2
+          : r.peringkat === 3 ? S.rank3 : (zebra ? S.zebra : S.total);
+        cells += cell(rowNo, tailAt, zebra ? S.zebra : S.total, r.jumlah === null ? '-' : r.jumlah, r.jumlah !== null) +
+          cell(rowNo, tailAt + 1, S.rata, r.rata === null ? '-' : Math.round(r.rata * 100) / 100, r.rata !== null) +
+          cell(rowNo, tailAt + 2, rankStyle, r.peringkat === null ? '-' : r.peringkat, r.peringkat !== null);
+        sheetRows += '<row r="' + rowNo + '">' + cells + '</row>';
+      });
+      const noteRow = lastData + 2;
+      sheetRows += '<row r="' + noteRow + '">' + cell(noteRow, 0, S.note,
+        'Keterangan: "-" berarti nilai belum terisi. Peringkat berdasarkan rata-rata mapel yang sudah terisi.') + '</row>';
+      merges.push('A' + noteRow + ':' + lastCol + noteRow);
+      const colsXml = '<cols><col min="1" max="1" width="6"/><col min="2" max="2" width="30"/>' +
+        '<col min="3" max="3" width="13"/><col min="4" max="4" width="15"/>' +
+        '<col min="5" max="' + (4 + columns.length) + '" width="10.5"/>' +
+        '<col min="' + (tailAt + 1) + '" max="' + (tailAt + 1) + '" width="11"/>' +
+        '<col min="' + (tailAt + 2) + '" max="' + (tailAt + 2) + '" width="12"/>' +
+        '<col min="' + (tailAt + 3) + '" max="' + (tailAt + 3) + '" width="11"/></cols>';
+      const footerText = raporXmlEsc(meta.title + ' • Kelas ' + meta.classLabel + ' • ' + meta.periodText);
+      const sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' +
+        '<dimension ref="A1:' + lastCol + noteRow + '"/>' +
+        '<sheetViews><sheetView workbookViewId="0">' +
+        '<pane xSplit="4" ySplit="' + headRow + '" topLeftCell="E' + firstData + '" activePane="bottomRight" state="frozen"/>' +
+        '<selection pane="bottomRight" activeCell="E' + firstData + '" sqref="E' + firstData + '"/>' +
+        '</sheetView></sheetViews>' +
+        '<sheetFormatPr defaultRowHeight="15"/>' + colsXml +
+        '<sheetData>' + sheetRows + '</sheetData>' +
+        '<mergeCells count="' + merges.length + '">' +
+        merges.map(m => '<mergeCell ref="' + m + '"/>').join('') + '</mergeCells>' +
+        '<autoFilter ref="A' + headRow + ':' + lastCol + lastData + '"/>' +
+        '<printOptions horizontalCentered="1"/>' +
+        '<pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>' +
+        '<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>' +
+        '<headerFooter><oddHeader><![CDATA[&C&"Calibri,Bold" ' + footerText + ']]></oddHeader>' +
+        '<oddFooter><![CDATA[&L' + footerText + '&RHalaman &P dari &N]]></oddFooter></headerFooter>' +
+        '</worksheet>';
+      const stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<numFmts count="1"><numFmt numFmtId="164" formatCode="0.00"/></numFmts>' +
+        '<fonts count="7">' +
+        '<font><sz val="11"/><name val="Calibri"/></font>' +
+        '<font><b/><sz val="15"/><color rgb="FF1F4E79"/><name val="Calibri"/></font>' +
+        '<font><b/><sz val="12"/><name val="Calibri"/></font>' +
+        '<font><i/><sz val="10"/><color rgb="FF595959"/><name val="Calibri"/></font>' +
+        '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
+        '<font><b/><sz val="10"/><name val="Calibri"/></font>' +
+        '<font><b/><sz val="11"/><name val="Calibri"/></font>' +
+        '</fonts>' +
+        '<fills count="12">' +
+        '<fill><patternFill patternType="none"/></fill>' +
+        '<fill><patternFill patternType="gray125"/></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FF1F4E79"/></patternFill></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFC6E0B4"/></patternFill></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFDDEBF7"/></patternFill></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFFCE4D6"/></patternFill></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFE4DFEC"/></patternFill></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFE2EFDA"/></patternFill></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFFFE699"/></patternFill></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFD9D9D9"/></patternFill></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFF8CBAD"/></patternFill></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FFF2F7FB"/></patternFill></fill>' +
+        '</fills>' +
+        '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' +
+        '<border><left style="thin"><color rgb="FFB4C6E7"/></left>' +
+        '<right style="thin"><color rgb="FFB4C6E7"/></right>' +
+        '<top style="thin"><color rgb="FFB4C6E7"/></top>' +
+        '<bottom style="thin"><color rgb="FFB4C6E7"/></bottom><diagonal/></border></borders>' +
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+        '<cellXfs count="22">' +
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' + // 0 default
+        '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment horizontal="center" vertical="center"/></xf>' + // 1 title
+        '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment horizontal="center" vertical="center"/></xf>' + // 2 school
+        '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' + // 3 info
+        '<xf numFmtId="0" fontId="5" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' + // 4 group pai
+        '<xf numFmtId="0" fontId="5" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' + // 5 group umum
+        '<xf numFmtId="0" fontId="5" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' + // 6 group mulok
+        '<xf numFmtId="0" fontId="5" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' + // 7 group lain
+        '<xf numFmtId="0" fontId="4" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' + // 8 head
+        '<xf numFmtId="0" fontId="4" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' + // 9 headLeft
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' + // 10 center
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' + // 11 left
+        '<xf numFmtId="0" fontId="6" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' + // 12 filled
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' + // 13 empty
+        '<xf numFmtId="0" fontId="6" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' + // 14 total
+        '<xf numFmtId="164" fontId="6" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' + // 15 rata
+        '<xf numFmtId="0" fontId="6" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' + // 16 rank1
+        '<xf numFmtId="0" fontId="6" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' + // 17 rank2
+        '<xf numFmtId="0" fontId="6" fillId="10" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' + // 18 rank3
+        '<xf numFmtId="0" fontId="0" fillId="11" borderId="1" xfId="0" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' + // 19 zebra
+        '<xf numFmtId="0" fontId="6" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' + // 20 zebraFilled
+        '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' + // 21 note
+        '</cellXfs>' +
+        '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+        '</styleSheet>';
+      const workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+        '<sheets><sheet name="Legger" sheetId="1" r:id="rId1"/></sheets>' +
+        '<definedNames>' +
+        '<definedName name="_xlnm.Print_Titles" localSheetId="0">Legger!$' + groupRow + ':$' + headRow + '</definedName>' +
+        '<definedName name="_xlnm.Print_Area" localSheetId="0">Legger!$A$1:$' + lastCol + '$' + noteRow + '</definedName>' +
+        '</definedNames></workbook>';
+      return {
+        '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+          '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+          '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+          '</Types>',
+        '_rels/.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+          '</Relationships>',
+        'xl/workbook.xml': workbookXml,
+        'xl/_rels/workbook.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+          '</Relationships>',
+        'xl/worksheets/sheet1.xml': sheetXml,
+        'xl/styles.xml': stylesXml
+      };
+    }
+    async function raporExportLegger(btn) {
+      if (!raporLeggerEnsure()) return;
+      const data = raporLeggerData();
+      const filename = raporSafeFilename(data.meta.filenameBase) + '.xlsx';
+      try {
+        raporBusy(btn, true, 'Membuat Excel…');
+        if (typeof JSZip === 'undefined') throw new Error('Pustaka zip belum termuat. Periksa koneksi lalu muat ulang halaman.');
+        const zip = new JSZip();
+        const files = raporLeggerWorkbookFiles(data);
+        Object.keys(files).forEach(name => zip.file(name, files[name]));
+        const blob = await zip.generateAsync({
+          type: 'blob',
+          mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
         showToast('Legger terunduh: ' + filename, 'success');
       } catch (err) {
         showToast('Ekspor legger gagal: ' + (err.message || err), 'error');
+      } finally { raporBusy(btn, false); }
+    }
+    function raporLeggerPrintHtml(data) {
+      const { columns, rows, meta } = data;
+      let groupHead = '<th rowspan="2">No</th><th rowspan="2">Nama</th><th rowspan="2">NIS</th><th rowspan="2">NISN</th>';
+      for (let i = 0; i < columns.length;) {
+        let j = i;
+        while (j < columns.length && columns[j].group === columns[i].group) j++;
+        groupHead += '<th colspan="' + (j - i) + '" class="rapor-lg-group-' + columns[i].group + '">' +
+          escapeHtml(columns[i].groupLabel) + '</th>';
+        i = j;
       }
+      groupHead += '<th rowspan="2">Jumlah</th><th rowspan="2">Rata-rata</th><th rowspan="2">Peringkat</th>';
+      const subjectHead = columns.map(col => '<th title="' + escapeHtml(col.name) + '">' +
+        escapeHtml(col.code) + '</th>').join('');
+      const legend = columns.map(col => escapeHtml(col.code) + ' = ' + escapeHtml(col.name)).join(' • ');
+      const body = rows.map((r, idx) =>
+        '<tr' + (r.peringkat && r.peringkat <= 3 ? ' class="rapor-lg-rank-' + r.peringkat + '"' : '') + '>' +
+        '<td>' + (idx + 1) + '</td><td class="rapor-lg-name">' + escapeHtml(raporStudentName(r.student)) + '</td>' +
+        '<td>' + escapeHtml(raporStudentNis(r.student) || '-') + '</td>' +
+        '<td>' + escapeHtml(raporStudentNisn(r.student) || '-') + '</td>' +
+        r.perSubject.map(v => v === null ? '<td class="rapor-lg-empty">-</td>'
+          : '<td class="rapor-lg-filled">' + escapeHtml(v) + '</td>').join('') +
+        '<td><strong>' + (r.jumlah === null ? '-' : escapeHtml(r.jumlah)) + '</strong></td>' +
+        '<td><strong>' + escapeHtml(raporFmt(r.rata)) + '</strong></td>' +
+        '<td><strong>' + (r.peringkat === null ? '-' : escapeHtml(r.peringkat)) + '</strong></td></tr>').join('');
+      return '<div class="rapor-page rapor-legger-page">' +
+        '<div class="rapor-legger-print-title">' + escapeHtml(meta.title) + '</div>' +
+        '<div class="rapor-legger-print-sub">' + escapeHtml(meta.school) + ' • Kelas ' +
+        escapeHtml(meta.classLabel) + ' • ' + escapeHtml(meta.periodText) + '</div>' +
+        '<div class="rapor-legger-print-note">' + escapeHtml(meta.note) + '</div>' +
+        '<table class="rapor-legger-print-table"><thead><tr>' + groupHead + '</tr><tr>' +
+        subjectHead + '</tr></thead><tbody>' + body + '</tbody></table>' +
+        '<div class="rapor-legger-legend">' + legend + '</div>' +
+        '<div class="rapor-print-footer"><span class="rapor-footer-student">' +
+        escapeHtml(meta.title + ' • Kelas ' + meta.classLabel + ' • ' + meta.periodText) +
+        '</span><span class="rapor-footer-page">Legger</span></div></div>';
+    }
+    function raporPrintLegger() {
+      if (!raporLeggerEnsure()) return;
+      const data = raporLeggerData();
+      document.body.classList.add('rapor-legger-printing');
+      raporShowPrint(raporLeggerPrintHtml(data));
+      setTimeout(() => document.body.classList.remove('rapor-legger-printing'), 2500);
+    }
+    async function raporDownloadLeggerPdf(btn) {
+      if (!raporLeggerEnsure()) return;
+      const JsPdf = window.jspdf && window.jspdf.jsPDF;
+      if (!JsPdf) {
+        showToast('Pustaka PDF belum termuat. Periksa koneksi lalu muat ulang halaman, atau gunakan Cetak Legger.', 'error');
+        return;
+      }
+      const data = raporLeggerData();
+      const { columns, rows, meta } = data;
+      try {
+        raporBusy(btn, true, 'Membuat PDF…');
+        const doc = new JsPdf({ unit: 'mm', format: 'a4', orientation: 'landscape' });
+        const pageW = 297, pageH = 210, margin = 10, usable = pageW - margin * 2;
+        // Lebar kolom: No, Nama, NIS, NISN, mapel..., Jumlah, Rata, Peringkat.
+        const fixed = [8, 44, 17, 21, 14, 15, 15];
+        const subjW = (usable - fixed.reduce((a, b) => a + b, 0)) / columns.length;
+        const widths = [fixed[0], fixed[1], fixed[2], fixed[3]]
+          .concat(columns.map(() => subjW)).concat([fixed[4], fixed[5], fixed[6]]);
+        const groupFill = { pai: [198, 224, 180], umum: [221, 235, 247], mulok: [252, 228, 214], lain: [228, 223, 236] };
+        const rankFill = { 1: [255, 230, 153], 2: [217, 217, 217], 3: [248, 203, 173] };
+        const drawHeader = y => {
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(31, 78, 121);
+          doc.text(meta.title.toUpperCase(), pageW / 2, y, { align: 'center' });
+          doc.setFontSize(11); doc.setTextColor(0, 0, 0);
+          doc.text(meta.school + '  •  Kelas ' + meta.classLabel + '  •  ' + meta.periodText,
+            pageW / 2, y + 6, { align: 'center' });
+          doc.setFont('helvetica', 'italic'); doc.setFontSize(8); doc.setTextColor(90, 90, 90);
+          doc.text(meta.note, pageW / 2, y + 11, { align: 'center' });
+          doc.setTextColor(0, 0, 0);
+          return y + 15;
+        };
+        const drawTableHead = y => {
+          const rowH = 7;
+          let x = margin;
+          const headCell = (w, text, fill, color) => {
+            doc.setFillColor(fill[0], fill[1], fill[2]);
+            doc.setDrawColor(180, 198, 231); doc.setLineWidth(0.15);
+            doc.rect(x, y, w, rowH * 2, 'FD');
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(8);
+            doc.setTextColor(color[0], color[1], color[2]);
+            doc.text(doc.splitTextToSize(text, w - 1).slice(0, 2), x + w / 2, y + rowH + 1, { align: 'center' });
+            x += w;
+          };
+          headCell(widths[0], 'No', [31, 78, 121], [255, 255, 255]);
+          headCell(widths[1], 'Nama', [31, 78, 121], [255, 255, 255]);
+          headCell(widths[2], 'NIS', [31, 78, 121], [255, 255, 255]);
+          headCell(widths[3], 'NISN', [31, 78, 121], [255, 255, 255]);
+          // Baris kelompok.
+          let gx = margin + widths[0] + widths[1] + widths[2] + widths[3];
+          for (let i = 0; i < columns.length;) {
+            let j = i;
+            while (j < columns.length && columns[j].group === columns[i].group) j++;
+            const w = subjW * (j - i);
+            const fill = groupFill[columns[i].group] || groupFill.umum;
+            doc.setFillColor(fill[0], fill[1], fill[2]);
+            doc.setDrawColor(180, 198, 231);
+            doc.rect(gx, y, w, rowH, 'FD');
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(0, 0, 0);
+            doc.text(columns[i].groupLabel, gx + w / 2, y + 4.8, { align: 'center' });
+            gx += w; i = j;
+          }
+          // Baris kode mapel.
+          let sx = margin + widths[0] + widths[1] + widths[2] + widths[3];
+          columns.forEach(col => {
+            doc.setFillColor(31, 78, 121); doc.setDrawColor(180, 198, 231);
+            doc.rect(sx, y + rowH, subjW, rowH, 'FD');
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(255, 255, 255);
+            doc.text(col.code, sx + subjW / 2, y + rowH + 4.8, { align: 'center' });
+            sx += subjW;
+          });
+          x = sx;
+          headCell(widths[widths.length - 3], 'Jumlah', [31, 78, 121], [255, 255, 255]);
+          headCell(widths[widths.length - 2], 'Rata-rata', [31, 78, 121], [255, 255, 255]);
+          headCell(widths[widths.length - 1], 'Peringkat', [31, 78, 121], [255, 255, 255]);
+          doc.setTextColor(0, 0, 0);
+          return y + rowH * 2;
+        };
+        let y = drawTableHead(drawHeader(12));
+        const rowH = 6.4;
+        rows.forEach((r, idx) => {
+          if (y + rowH > pageH - 16) {
+            doc.addPage();
+            y = drawTableHead(drawHeader(12));
+          }
+          const cells = [String(idx + 1), raporStudentName(r.student),
+            raporStudentNis(r.student) || '-', raporStudentNisn(r.student) || '-']
+            .concat(r.perSubject.map(v => v === null ? '-' : String(v)))
+            .concat([r.jumlah === null ? '-' : String(r.jumlah), raporFmt(r.rata),
+              r.peringkat === null ? '-' : String(r.peringkat)]);
+          let x = margin;
+          cells.forEach((text, ci) => {
+            const w = widths[ci];
+            const isSubject = ci >= 4 && ci < 4 + columns.length;
+            const filled = isSubject && r.perSubject[ci - 4] !== null;
+            if (ci === cells.length - 1 && r.peringkat && rankFill[r.peringkat]) {
+              const f = rankFill[r.peringkat];
+              doc.setFillColor(f[0], f[1], f[2]); doc.rect(x, y, w, rowH, 'F');
+            } else if (filled) {
+              doc.setFillColor(226, 239, 218); doc.rect(x, y, w, rowH, 'F');
+            } else if (idx % 2 === 1) {
+              doc.setFillColor(242, 247, 251); doc.rect(x, y, w, rowH, 'F');
+            }
+            doc.setDrawColor(180, 198, 231); doc.setLineWidth(0.15);
+            doc.rect(x, y, w, rowH, 'S');
+            doc.setFont('helvetica', filled || ci >= cells.length - 3 ? 'bold' : 'normal');
+            doc.setFontSize(ci === 1 ? 8.5 : 8.5);
+            doc.setTextColor(isSubject && !filled ? 150 : 0, isSubject && !filled ? 150 : 0, isSubject && !filled ? 150 : 0);
+            const shown = ci === 1 ? doc.splitTextToSize(text, w - 2)[0] : text;
+            if (ci === 1) doc.text(shown, x + 1.5, y + 4.4);
+            else doc.text(shown, x + w / 2, y + 4.4, { align: 'center' });
+            x += w;
+          });
+          y += rowH;
+        });
+        // Legenda kode mapel + footer tiap halaman.
+        const legend = columns.map(c => c.code + ' = ' + c.name).join('  •  ');
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(90, 90, 90);
+        doc.text(doc.splitTextToSize(legend, usable).slice(0, 2), margin, Math.min(y + 5, pageH - 12));
+        const totalPages = doc.getNumberOfPages();
+        for (let p = 1; p <= totalPages; p++) {
+          doc.setPage(p);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(90, 90, 90);
+          doc.text(meta.title + ' • Kelas ' + meta.classLabel + ' • ' + meta.periodText, margin, pageH - 6);
+          doc.text('Halaman ' + p + ' dari ' + totalPages, pageW - margin, pageH - 6, { align: 'right' });
+        }
+        const filename = raporSafeFilename(meta.filenameBase) + '.pdf';
+        doc.save(filename);
+        showToast('PDF legger terunduh: ' + filename + ' (' + totalPages + ' halaman).', 'success');
+      } catch (err) {
+        showToast('PDF legger gagal dibuat: ' + (err.message || err) + '. Gunakan Cetak Legger sebagai cadangan.', 'error');
+      } finally { raporBusy(btn, false); }
+    }
+    /* Baris rapor STS lengkap 14 mapel: mapel kanonis yang belum ada
+       penugasan/nilai tetap tampil '-' agar urutan PAI-umum-Muatan
+       Lokal lengkap; mapel lain disisipkan sebelum Muatan Lokal. */
+    function raporStsGroupedRows() {
+      const columns = raporLeggerColumns();
+      const rows = [];
+      let number = 0, currentGroup = null, letter = 0;
+      columns.forEach(col => {
+        const grouped = col.group === 'pai' || col.group === 'mulok';
+        if (grouped && col.group !== currentGroup) {
+          number++; letter = 0;
+          rows.push({ type: 'group', number: String(number), label: col.groupLabel, subj: null, col: null });
+        }
+        currentGroup = col.group;
+        if (grouped) {
+          rows.push({ type: 'subject', number: '', label: 'abcdefghij'[letter++] + '. ' + col.name, subj: col.subj, col });
+        } else {
+          number++;
+          rows.push({ type: 'subject', number: String(number), label: col.name, subj: col.subj, col });
+        }
+      });
+      return rows;
     }
 
 
@@ -20512,22 +21142,25 @@
       const student = report.students[idx];
       const sid = raporStudentId(student);
       const note = raporNoteForPrint(idx);
-      const rows = raporGroupedSubjectRows(finals.subjects).map(row => {
+      // 14 mapel lengkap (v19.9): mapel belum ada penugasan/nilai tetap '-'.
+      const rows = raporStsGroupedRows().map(row => {
         if (row.type === 'group') {
           return '<tr class="rapor-group-row"><td style="text-align:center;width:30px">' + row.number + '</td>' +
             '<td>' + escapeHtml(row.label) + '</td><td></td><td></td><td></td><td></td></tr>';
         }
         const subj = row.subj;
-        const entry = finals.byStudent[sid] && finals.byStudent[sid][subj.id];
+        const entry = subj && finals.byStudent[sid] ? finals.byStudent[sid][subj.id] : null;
         const pts = entry ? entry.pts : null;
         const nilai = pts === null || pts === undefined ? null : raporRoundInt(pts);
+        const kkm = subj ? subj.settings.KKM : row.col.kkm;
         const sub = row.number === '' ? ' class="rapor-sub-row"' : '';
         return '<tr' + sub + '><td style="text-align:center;width:30px">' + row.number + '</td>' +
           '<td>' + escapeHtml(row.label) + '</td>' +
-          '<td style="text-align:center;width:44px">' + escapeHtml(raporFmt(subj.settings.KKM)) + '</td>' +
+          '<td style="text-align:center;width:44px">' + escapeHtml(raporFmt(kkm)) + '</td>' +
           '<td style="text-align:center;width:46px">' + (nilai === null ? '-' : escapeHtml(nilai)) + '</td>' +
-          '<td style="text-align:center;width:56px">' + raporPredikat(nilai, subj.settings.KKM) + '</td>' +
-          '<td style="width:44%">' + escapeHtml(raporStsDeskripsi(student, subj, entry, nilai)) + '</td></tr>';
+          '<td style="text-align:center;width:56px">' + raporPredikat(nilai, kkm) + '</td>' +
+          '<td style="width:44%">' + escapeHtml(subj
+            ? raporStsDeskripsi(student, subj, entry, nilai) : 'Nilai belum tersedia.') + '</td></tr>';
       }).join('');
       const attRow = (label, value) =>
         '<tr><td>' + escapeHtml(label) + '</td>' +
@@ -20992,16 +21625,17 @@
       const cols = [{ w: 10, align: 'center' }, { w: 50 }, { w: 13, align: 'center' },
         { w: 14, align: 'center' }, { w: 18, align: 'center' }, { w: 81 }];
       const header = ['', 'Muatan Pelajaran', 'KKM', 'Nilai', 'Predikat', 'Deskripsi'];
-      const rows = raporGroupedSubjectRows(finals.subjects).map(row => {
+      const rows = raporStsGroupedRows().map(row => {
         if (row.type === 'group') return [row.number, row.label, '', '', '', ''];
         const subj = row.subj;
-        const entry = finals.byStudent[sid] && finals.byStudent[sid][subj.id];
+        const entry = subj && finals.byStudent[sid] ? finals.byStudent[sid][subj.id] : null;
         const pts = entry ? entry.pts : null;
         const nilai = pts === null || pts === undefined ? null : raporRoundInt(pts);
-        return [row.number, row.label, raporFmt(subj.settings.KKM),
+        const kkm = subj ? subj.settings.KKM : row.col.kkm;
+        return [row.number, row.label, raporFmt(kkm),
           nilai === null ? '-' : String(nilai),
-          raporPredikat(nilai, subj.settings.KKM),
-          raporStsDeskripsi(student, subj, entry, nilai)];
+          raporPredikat(nilai, kkm),
+          subj ? raporStsDeskripsi(student, subj, entry, nilai) : 'Nilai belum tersedia.'];
       });
       // Cadangan B/C + tanda tangan + footer agar tetap tepat 1 halaman.
       const fontSize = raporPdfFitTableFont(doc, cols, header, rows, 287 - y - 72);
