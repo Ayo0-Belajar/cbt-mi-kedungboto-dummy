@@ -1600,6 +1600,23 @@
     .rapor-sign .rapor-sign-space{height:74px}
     .rapor-sign .rapor-sign-name{font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
     .rapor-blank-lines{border:1px solid #000;min-height:74px;padding:8px;margin:8px 0 14px}
+    /* Rapor STS gaya contoh lama (v19.7): tetap 1 halaman */
+    .rapor-sts-page table.rapor-print-table{font-size:12.5px;margin:6px 0 10px}
+    .rapor-sts-page table.rapor-print-table th,.rapor-sts-page table.rapor-print-table td{padding:4px 6px}
+    .rapor-sts-page .rapor-group-row td{font-weight:800}
+    .rapor-sts-page .rapor-sub-row td:nth-child(2){padding-left:20px}
+    .rapor-sts-identity{width:100%;border-collapse:collapse;margin-bottom:6px;font-size:13.5px}
+    .rapor-sts-identity td{padding:2px 6px 2px 0;vertical-align:top}
+    .rapor-sts-section{font-weight:800;margin:8px 0 2px}
+    .rapor-sts-bc{display:flex;gap:18px;align-items:flex-start}
+    .rapor-sts-bc .rapor-sts-b{flex:0 0 42%}
+    .rapor-sts-bc .rapor-sts-c{flex:1;min-width:0}
+    .rapor-sts-bc table.rapor-print-table{margin:4px 0 0}
+    .rapor-sts-saran{border:1px solid #000;min-height:62px;padding:8px;margin-top:4px}
+    .rapor-sign-3{display:flex;justify-content:space-between;gap:18px;margin-top:20px;text-align:center}
+    .rapor-sign-3>div{flex:1;min-width:0}
+    .rapor-sign-3 .rapor-sign-space{height:58px}
+    .rapor-sign-3 .rapor-sign-name{font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
     @media(max-width:640px){
       .rapor-page{padding:20px 16px;font-size:13.5px}
       .rapor-sign{flex-direction:column;gap:8px;text-align:left}
@@ -1634,6 +1651,16 @@
       body.rapor-printing .rapor-blank-lines{min-height:42px;padding:6px;margin:5px 0 8px}
       body.rapor-printing .rapor-sign{margin-top:12px}
       body.rapor-printing .rapor-sign .rapor-sign-space{height:42px}
+      body.rapor-printing .rapor-sts-page table.rapor-print-table{font-size:9pt;margin:3px 0 5px}
+      body.rapor-printing .rapor-sts-page table.rapor-print-table th,body.rapor-printing .rapor-sts-page table.rapor-print-table td{padding:2px 4px}
+      body.rapor-printing .rapor-sts-page img{max-height:44px !important}
+      body.rapor-printing .rapor-sts-page .rapor-kop{padding-bottom:4px;margin-bottom:6px}
+      body.rapor-printing .rapor-sts-identity{font-size:10.5pt;margin-bottom:3px}
+      body.rapor-printing .rapor-sts-identity td{padding:1px 5px 1px 0}
+      body.rapor-printing .rapor-sts-section{margin:5px 0 1px}
+      body.rapor-printing .rapor-sts-saran{min-height:40px;padding:5px}
+      body.rapor-printing .rapor-sign-3{margin-top:10px}
+      body.rapor-printing .rapor-sign-3 .rapor-sign-space{height:30px}
     }
   </style>
 </head>
@@ -20249,6 +20276,172 @@
         '</span><span class="rapor-footer-page">Halaman ' + page + ' dari ' + total +
         '</span></div>';
     }
+
+    /* --- Urutan/kelompok mapel rapor (v19.7, mengikuti contoh rapor STS
+       lama): 1 Pendidikan Agama Islam (Al-Qur'an Hadis, Akidah Akhlak,
+       Fikih, Sejarah Kebudayaan Islam), lalu pelajaran umum (Pendidikan
+       Pancasila, Bahasa Indonesia, Bahasa Arab, Matematika, Seni dan
+       Budaya, PJOK), mapel tak dikenal, terakhir Muatan Lokal (Bahasa
+       Jawa, Bahasa Inggris, IPAS, Ke-NU-an). Cocok lewat kode mapel,
+       cadangan nama mapel. Dipakai tabel STS dan SAS/SAT. --- */
+    const RAPOR_SUBJECT_GROUPS = [
+      { key: 'pai', label: 'Pendidikan Agama Islam', items: [
+        { code: 'QH', names: ['quran hadis', 'al quran'] },
+        { code: 'AA', names: ['akidah'] },
+        { code: 'FIK', names: ['fikih', 'fiqih'] },
+        { code: 'SKI', names: ['sejarah kebudayaan'] }
+      ] },
+      { key: 'umum', label: '', items: [
+        { code: 'PP', names: ['pancasila'] },
+        { code: 'BI', names: ['bahasa indonesia'] },
+        { code: 'BA', names: ['bahasa arab'] },
+        { code: 'MTK', names: ['matematika'] },
+        { code: 'SBDP', names: ['seni budaya', 'seni dan budaya', 'seni rupa'] },
+        { code: 'PJOK', names: ['jasmani', 'pjok', 'olahraga'] }
+      ] },
+      { key: 'mulok', label: 'Muatan Lokal', items: [
+        { code: 'BJ', names: ['bahasa jawa'] },
+        { code: 'BIG', names: ['bahasa inggris'] },
+        { code: 'IPAS', names: ['ilmu pengetahuan alam', 'ipas'] },
+        { code: 'NU', names: ['ke nu an', 'nahdlatul', 'aswaja'] }
+      ] }
+    ];
+    function raporSubjectCode(subj) {
+      const raw = (subj && subj.raw) || {};
+      let code = raporStr(raporPick(raw, ['SubjectCode', 'subjectCode', 'Code', 'code']));
+      if (!code && subj && subj.id) {
+        const found = raporSubjectById(subj.id);
+        if (found) code = raporStr(raporPick(found, ['SubjectCode', 'subjectCode', 'Code', 'code']));
+      }
+      return code.toUpperCase();
+    }
+    function raporSubjectGroupInfo(subj) {
+      const code = raporSubjectCode(subj);
+      const name = raporNormText(subj && subj.name);
+      for (let g = 0; g < RAPOR_SUBJECT_GROUPS.length; g++) {
+        const items = RAPOR_SUBJECT_GROUPS[g].items;
+        for (let i = 0; i < items.length; i++) {
+          if ((code && code === items[i].code) ||
+              items[i].names.some(n => name === n || name.includes(n))) {
+            // Kelompok tak dikenal disisipkan di antara umum dan mulok.
+            const order = g === 2 ? 3 : g;
+            return { group: RAPOR_SUBJECT_GROUPS[g].key, groupLabel: RAPOR_SUBJECT_GROUPS[g].label, sort: order * 100 + i };
+          }
+        }
+      }
+      return { group: 'lain', groupLabel: '', sort: 200 };
+    }
+    function raporOrderedSubjects(subjects) {
+      return raporArr(subjects)
+        .map((subj, idx) => ({ subj, idx, info: raporSubjectGroupInfo(subj) }))
+        .sort((a, b) => (a.info.sort - b.info.sort) || (a.idx - b.idx));
+    }
+    // Baris tabel berkelompok: header kelompok bernomor (PAI/Muatan Lokal)
+    // dengan sub-mapel a, b, c, ...; mapel umum/lain bernomor melanjutkan.
+    function raporGroupedSubjectRows(subjects) {
+      const ordered = raporOrderedSubjects(subjects);
+      const rows = [];
+      let number = 0;
+      let currentGroup = null;
+      let letter = 0;
+      ordered.forEach(({ subj, info }) => {
+        const grouped = info.group === 'pai' || info.group === 'mulok';
+        if (grouped && info.group !== currentGroup) {
+          number++;
+          letter = 0;
+          rows.push({ type: 'group', number: String(number), label: info.groupLabel, subj: null });
+        }
+        currentGroup = info.group;
+        if (grouped) {
+          rows.push({ type: 'subject', number: '', label: 'abcdefghij'[letter++] + '. ' + subj.name, subj });
+        } else {
+          number++;
+          rows.push({ type: 'subject', number: String(number), label: subj.name, subj });
+        }
+      });
+      return rows;
+    }
+    /* Predikat STS mengikuti pola contoh lama (90 = B, 84 = B, 83 = C):
+       A >= 91, B 84-90, C KKM-83 (75-83 pada KKM 75), D di bawah KKM.
+       Bila KKM lebih tinggi dari 83, batas bawah B naik mengikuti KKM. */
+    function raporPredikat(value, kkm) {
+      const v = raporNumOrNull(value);
+      if (v === null) return '-';
+      const k = raporNumOrNull(kkm);
+      const kkmVal = k === null ? 75 : k;
+      if (v >= 91) return 'A';
+      if (v >= Math.max(84, kkmVal)) return 'B';
+      if (v >= kkmVal) return 'C';
+      return 'D';
+    }
+    function raporStudentFirstName(student) {
+      const first = raporStr(raporStudentName(student)).split(/\s+/)[0] || '';
+      return first ? first.charAt(0).toUpperCase() + first.slice(1).toLowerCase() : first;
+    }
+    function raporStsDeskripsi(student, subj, entry, value) {
+      if (value === null || value === undefined) return 'Nilai belum tersedia.';
+      // Deskripsi capaian guru (materi) dipakai bila sudah ada.
+      let bestDesc = '', bestVal = -Infinity, firstDesc = '';
+      raporArr(subj.materials).forEach(m => {
+        const d = raporMaterialDesc(m);
+        if (!d) return;
+        if (!firstDesc) firstDesc = d;
+        const v = entry && entry.materialScores ? entry.materialScores[raporMaterialId(m)] : null;
+        if (v !== null && v !== undefined && v > bestVal) { bestVal = v; bestDesc = d; }
+      });
+      const teacherDesc = raporStr(bestDesc || firstDesc).replace(/\s+/g, ' ').trim();
+      if (teacherDesc) return /[.!?]$/.test(teacherDesc) ? teacherDesc : teacherDesc + '.';
+      const pred = raporPredikat(value, subj.settings.KKM);
+      const who = 'Ananda ' + raporStudentFirstName(student);
+      const tail = ' dalam mengingat dan memahami isi materi ' + subj.name + '.';
+      if (pred === 'A') return who + ' Sangat Baik' + tail;
+      if (pred === 'B') return who + ' Baik' + tail;
+      if (pred === 'C') return who + ' Cukup Baik' + tail;
+      return who + ' masih perlu bimbingan' + tail;
+    }
+    function raporPrincipalIdLabel(nip) {
+      const digits = raporStr(nip).replace(/\D/g, '');
+      return digits.length >= 15 ? 'NUPTK. ' : 'NIP. ';
+    }
+    function raporStsIdentityHtml(student) {
+      const period = raporCurrentPeriod();
+      const s = STATE.settings || {};
+      const semester = period ? raporPeriodSemester(period) : '';
+      const nisnNis = [raporStudentNisn(student), raporStudentNis(student)].filter(Boolean).join(' / ') || '-';
+      const cell = (label, value, bold) =>
+        '<td style="width:118px">' + escapeHtml(label) + '</td><td style="width:12px">:</td>' +
+        '<td>' + (bold ? '<strong>' + escapeHtml(value) + '</strong>' : escapeHtml(value)) + '</td>';
+      return '<table class="rapor-sts-identity">' +
+        '<tr>' + cell('Nama Peserta Didik', raporStudentName(student), true) +
+          cell('Kelas', raporClassLabel(raporState.waliClassId), false) + '</tr>' +
+        '<tr>' + cell('NISN/NIS', nisnNis, false) +
+          cell('Semester', semester || '-', false) + '</tr>' +
+        '<tr>' + cell('Nama Madrasah', raporStr(s.SCHOOL_NAME) || '-', false) +
+          cell('Tahun Pelajaran', period ? raporPeriodYear(period) || '-' : '-', false) + '</tr>' +
+        '<tr>' + cell('Alamat Madrasah', raporStr(s.SCHOOL_ADDRESS) || '-', false) +
+          '<td colspan="3"></td></tr>' +
+        '</table>';
+    }
+    function raporStsSignaturesHtml() {
+      const s = STATE.settings || {};
+      const principal = raporStr(s.PRINCIPAL_NAME);
+      const principalNip = raporStr(s.PRINCIPAL_NIP);
+      const wali = raporHomeroomName(raporState.waliClassId);
+      let city = '';
+      try { city = typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : ''; } catch (e) { city = ''; }
+      const block = (roleHtml, name, extra) =>
+        '<div><div>' + roleHtml + '</div><div class="rapor-sign-space"></div>' +
+        (name ? '<div class="rapor-sign-name">' + escapeHtml(name) + '</div>'
+          : '<div class="rapor-sign-name">(........................................)</div>') +
+        (extra ? '<div>' + escapeHtml(extra) + '</div>' : '') + '</div>';
+      return '<div class="rapor-sign-3">' +
+        block('Orang tua/ Wali,', '', '') +
+        block('Mengetahui,<br>Kepala ' + escapeHtml(raporStr(s.SCHOOL_NAME) || 'Madrasah') + ',',
+          principal, principalNip ? raporPrincipalIdLabel(principalNip) + principalNip : '') +
+        block(escapeHtml((city ? city + ', ' : '') + raporLabelDateText('sts')) +
+          '<br>Guru Kelas ' + escapeHtml(raporClassLabel(raporState.waliClassId)) + ',', wali, '') +
+        '</div>';
+    }
     function raporSemesterPagesHtml(idx) {
       const report = raporState.classReport;
       const finals = raporState.classFinals;
@@ -20256,12 +20449,19 @@
       const sid = raporStudentId(student);
       const note = raporNoteForPrint(idx);
       let jumlah = 0, filled = 0;
-      const subjectRows = finals.subjects.map((subj, i) => {
+      // Urutan kelompok sama dengan rapor STS (v19.7).
+      const subjectRows = raporGroupedSubjectRows(finals.subjects).map(row => {
+        if (row.type === 'group') {
+          return '<tr><td style="text-align:center;width:38px">' + row.number + '</td>' +
+            '<td style="width:190px"><strong>' + escapeHtml(row.label) + '</strong></td>' +
+            '<td style="width:78px"></td><td></td></tr>';
+        }
+        const subj = row.subj;
         const entry = finals.byStudent[sid] && finals.byStudent[sid][subj.id];
         const display = entry ? entry.display : null;
         if (display !== null) { jumlah += display; filled++; }
-        return '<tr><td style="text-align:center;width:38px">' + (i + 1) + '</td>' +
-          '<td style="width:190px"><strong>' + escapeHtml(subj.name) + '</strong></td>' +
+        return '<tr><td style="text-align:center;width:38px">' + row.number + '</td>' +
+          '<td style="width:190px"><strong>' + escapeHtml(row.label) + '</strong></td>' +
           '<td style="text-align:center;width:78px"><strong>' + (display === null ? '-' : escapeHtml(display)) + '</strong></td>' +
           '<td>' + raporCapaianHtml(subj, entry) + '</td></tr>';
       }).join('');
@@ -20303,34 +20503,52 @@
       return page1 + page2;
     }
     function raporPtsPageHtml(idx) {
+      // Rapor STS gaya contoh lama Bang Imam (v19.7), tepat 1 halaman:
+      // A. Kompetensi Pengetahuan (Muatan Pelajaran|KKM|Nilai|Predikat|
+      // Deskripsi) berkelompok PAI-umum-Muatan Lokal, B. Ketidakhadiran
+      // berdampingan C. Saran-saran, tanda tangan 3 kolom.
       const report = raporState.classReport;
       const finals = raporState.classFinals;
       const student = report.students[idx];
       const sid = raporStudentId(student);
       const note = raporNoteForPrint(idx);
-      const rows = finals.subjects.map((subj, i) => {
+      const rows = raporGroupedSubjectRows(finals.subjects).map(row => {
+        if (row.type === 'group') {
+          return '<tr class="rapor-group-row"><td style="text-align:center;width:30px">' + row.number + '</td>' +
+            '<td>' + escapeHtml(row.label) + '</td><td></td><td></td><td></td><td></td></tr>';
+        }
+        const subj = row.subj;
         const entry = finals.byStudent[sid] && finals.byStudent[sid][subj.id];
         const pts = entry ? entry.pts : null;
-        return '<tr><td style="text-align:center;width:38px">' + (i + 1) + '</td>' +
-          '<td><strong>' + escapeHtml(subj.name) + '</strong></td>' +
-          '<td style="text-align:center;width:110px"><strong>' +
-          (pts === null || pts === undefined ? '-' : escapeHtml(raporRoundInt(pts))) + '</strong></td></tr>';
+        const nilai = pts === null || pts === undefined ? null : raporRoundInt(pts);
+        const sub = row.number === '' ? ' class="rapor-sub-row"' : '';
+        return '<tr' + sub + '><td style="text-align:center;width:30px">' + row.number + '</td>' +
+          '<td>' + escapeHtml(row.label) + '</td>' +
+          '<td style="text-align:center;width:44px">' + escapeHtml(raporFmt(subj.settings.KKM)) + '</td>' +
+          '<td style="text-align:center;width:46px">' + (nilai === null ? '-' : escapeHtml(nilai)) + '</td>' +
+          '<td style="text-align:center;width:56px">' + raporPredikat(nilai, subj.settings.KKM) + '</td>' +
+          '<td style="width:44%">' + escapeHtml(raporStsDeskripsi(student, subj, entry, nilai)) + '</td></tr>';
       }).join('');
-      return '<div class="rapor-page">' + raporPrintKopHtml() +
-        '<div class="rapor-print-title">Laporan Hasil ' + escapeHtml(raporLabelTitle('sts')) + '</div>' +
-        raporPrintIdentityHtml(student, 'sts') +
-        '<table class="rapor-print-table"><thead><tr><th>No.</th><th>Mata Pelajaran</th>' +
-        '<th>Nilai ' + escapeHtml(raporLabelShort('sts')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-        '<h3 style="margin:14px 0 4px">Catatan Wali Kelas</h3>' +
-        '<div class="rapor-blank-lines">' + escapeHtml(note.note || '-') + '</div>' +
-        '<h3 style="margin:14px 0 4px">Ketidakhadiran</h3>' +
-        '<table class="rapor-print-table"><thead><tr><th>Sakit (S)</th><th>Izin (I)</th>' +
-        '<th>Tanpa Keterangan (A)</th></tr></thead><tbody><tr>' +
-        '<td style="text-align:center">' + escapeHtml(note.sick) + ' hari</td>' +
-        '<td style="text-align:center">' + escapeHtml(note.permission) + ' hari</td>' +
-        '<td style="text-align:center">' + escapeHtml(note.absent) + ' hari</td>' +
-        '</tr></tbody></table>' +
-        raporPrintSignaturesHtml('sts') +
+      const attRow = (label, value) =>
+        '<tr><td>' + escapeHtml(label) + '</td>' +
+        '<td style="text-align:center;width:76px">' + escapeHtml(value) + ' hari</td></tr>';
+      return '<div class="rapor-page rapor-sts-page">' + raporPrintKopHtml() +
+        '<div class="rapor-print-title">Laporan Hasil Capaian ' + escapeHtml(raporLabelTitle('sts')) + '</div>' +
+        raporStsIdentityHtml(student) +
+        '<div class="rapor-sts-section">A. Kompetensi Pengetahuan</div>' +
+        '<table class="rapor-print-table"><thead><tr><th></th><th>Muatan Pelajaran</th>' +
+        '<th>KKM</th><th>Nilai</th><th>Predikat</th><th>Deskripsi</th></tr></thead><tbody>' +
+        rows + '</tbody></table>' +
+        '<div class="rapor-sts-bc">' +
+          '<div class="rapor-sts-b"><div class="rapor-sts-section">B. Ketidakhadiran</div>' +
+          '<table class="rapor-print-table"><tbody>' +
+          attRow('Sakit', note.sick) + attRow('Izin', note.permission) +
+          attRow('Tanpa Keterangan', note.absent) +
+          '</tbody></table></div>' +
+          '<div class="rapor-sts-c"><div class="rapor-sts-section">C. Saran-saran</div>' +
+          '<div class="rapor-sts-saran">' + escapeHtml(note.note || '-') + '</div></div>' +
+        '</div>' +
+        raporStsSignaturesHtml() +
         raporPrintFooterHtml(student, 1, 1) +
         '</div>';
     }
@@ -20573,8 +20791,8 @@
       }
       return 7.5;
     }
-    function raporPdfDrawTable(doc, y, cols, header, rows, fontSize) {
-      const left = 12, lineH = fontSize * 0.43;
+    function raporPdfDrawTable(doc, y, cols, header, rows, fontSize, leftX) {
+      const left = leftX === undefined ? 12 : leftX, lineH = fontSize * 0.43;
       const heights = raporPdfTableRowHeights(doc, cols, header, rows, fontSize);
       const drawRow = (cells, rowH, bold, fill) => {
         let x = left;
@@ -20604,14 +20822,16 @@
       doc.text(text, 12, y + 4);
       return y + 5.5;
     }
-    function raporPdfBox(doc, text, y, height) {
-      doc.setLineWidth(0.25); doc.rect(12, y, 186, height);
+    function raporPdfBox(doc, text, y, height, leftX, boxWidth) {
+      const bx = leftX === undefined ? 12 : leftX;
+      const bw = boxWidth === undefined ? 186 : boxWidth;
+      doc.setLineWidth(0.25); doc.rect(bx, y, bw, height);
       const value = raporStr(text);
       if (!value) return y + height;
       let size = 10.5, lines = [];
       while (size >= 7.5) {
         doc.setFont('times', 'normal'); doc.setFontSize(size);
-        lines = doc.splitTextToSize(value, 180);
+        lines = doc.splitTextToSize(value, bw - 6);
         if (lines.length * size * 0.43 <= height - 3) break;
         size -= 0.5;
       }
@@ -20621,7 +20841,7 @@
         lines[maxLines - 1] = lines[maxLines - 1].replace(/\s+\S*$/, '') + '...';
       }
       doc.setFont('times', 'normal'); doc.setFontSize(size);
-      lines.forEach((line, i) => doc.text(line, 15, y + 4.2 + i * size * 0.43));
+      lines.forEach((line, i) => doc.text(line, bx + 3, y + 4.2 + i * size * 0.43));
       return y + height;
     }
     function raporPdfSignatures(doc, kind, y) {
@@ -20691,28 +20911,111 @@
       doc.text('Halaman ' + page + ' dari ' + total, 198, 293, { align: 'right' });
       doc.setTextColor(0, 0, 0);
     }
+    function raporPdfIdentitySts(doc, student, y) {
+      const period = raporCurrentPeriod();
+      const s = STATE.settings || {};
+      const semester = period ? raporPeriodSemester(period) : '';
+      const nisnNis = [raporStudentNisn(student), raporStudentNis(student)].filter(Boolean).join(' / ') || '-';
+      const pairs = [
+        [['Nama Peserta Didik', raporStudentName(student), true], ['Kelas', raporClassLabel(raporState.waliClassId)]],
+        [['NISN/NIS', nisnNis], ['Semester', semester || '-']],
+        [['Nama Madrasah', raporStr(s.SCHOOL_NAME) || '-'], ['Tahun Pelajaran', period ? raporPeriodYear(period) || '-' : '-']],
+        [['Alamat Madrasah', raporStr(s.SCHOOL_ADDRESS) || '-'], null]
+      ];
+      doc.setFontSize(10);
+      pairs.forEach(pair => {
+        let rowH = 4.6;
+        const cells = pair.map((cell, i) => {
+          if (!cell) return null;
+          const x = i === 0 ? 12 : 122;
+          const labelW = i === 0 ? 34 : 30;
+          const avail = i === 0 ? 104 : 76;
+          doc.setFont('times', cell[2] ? 'bold' : 'normal');
+          const lines = doc.splitTextToSize(raporStr(cell[1]) || '-', avail - labelW - 4).slice(0, 2);
+          rowH = Math.max(rowH, lines.length * 4.2 + 0.6);
+          return { cell, x, labelW, lines };
+        });
+        cells.forEach(c => {
+          if (!c) return;
+          doc.setFont('times', 'normal');
+          doc.text(c.cell[0], c.x, y + 3.6);
+          doc.text(':', c.x + c.labelW, y + 3.6);
+          doc.setFont('times', c.cell[2] ? 'bold' : 'normal');
+          c.lines.forEach((line, li) => doc.text(line, c.x + c.labelW + 3, y + 3.6 + li * 4.2));
+        });
+        y += rowH;
+      });
+      return y + 1;
+    }
+    function raporPdfSignaturesSts(doc, y) {
+      const s = STATE.settings || {};
+      let city = '';
+      try { city = typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : ''; } catch (e) { city = ''; }
+      const wali = raporHomeroomName(raporState.waliClassId);
+      const principal = raporStr(s.PRINCIPAL_NAME);
+      const principalNip = raporStr(s.PRINCIPAL_NIP);
+      const block = (center, roleLines, name, extra) => {
+        doc.setFont('times', 'normal'); doc.setFontSize(10.5);
+        roleLines.forEach((line, i) => {
+          const wrapped = doc.splitTextToSize(line, 60).slice(0, 2);
+          wrapped.forEach((w, wi) => doc.text(w, center, y + 4 + (i + wi) * 4.4, { align: 'center' }));
+        });
+        doc.setFont('times', 'bold');
+        const nameText = name || '(........................................)';
+        const lines = doc.splitTextToSize(nameText, 60).slice(0, 2);
+        lines.forEach((line, i) => {
+          doc.text(line, center, y + 24 + i * 4.4, { align: 'center' });
+          const w = doc.getTextWidth(line);
+          doc.setLineWidth(0.25); doc.line(center - w / 2, y + 24.8 + i * 4.4, center + w / 2, y + 24.8 + i * 4.4);
+        });
+        if (extra) {
+          doc.setFont('times', 'normal');
+          doc.text(extra, center, y + 24 + lines.length * 4.4 + 1, { align: 'center' });
+        }
+      };
+      block(42, ['Orang tua/ Wali,'], '', '');
+      block(105, ['Mengetahui,', 'Kepala ' + (raporStr(s.SCHOOL_NAME) || 'Madrasah') + ','],
+        principal, principalNip ? raporPrincipalIdLabel(principalNip) + principalNip : '');
+      block(168, [(city ? city + ', ' : '') + raporLabelDateText('sts'),
+        'Guru Kelas ' + raporClassLabel(raporState.waliClassId) + ','], wali, '');
+      return y + 34;
+    }
     function raporPdfDrawStsPage(doc, idx, kop) {
+      // Sama persis dengan cetak STS gaya contoh lama (v19.7), 1 halaman.
       const report = raporState.classReport, finals = raporState.classFinals;
       const student = report.students[idx], sid = raporStudentId(student);
       const note = raporNoteForPrint(idx);
       let y = raporPdfDrawKop(doc, kop);
-      y = raporPdfTitle(doc, 'Laporan Hasil ' + raporLabelTitle('sts'), y);
-      y = raporPdfIdentity(doc, student, 'sts', y);
-      const cols = [{ w: 14, align: 'center' }, { w: 128 }, { w: 44, align: 'center' }];
-      const header = ['No.', 'Mata Pelajaran', 'Nilai ' + raporLabelShort('sts')];
-      const rows = finals.subjects.map((subj, i) => {
+      y = raporPdfTitle(doc, 'Laporan Hasil Capaian ' + raporLabelTitle('sts'), y);
+      y = raporPdfIdentitySts(doc, student, y);
+      y = raporPdfSectionTitle(doc, 'A. Kompetensi Pengetahuan', y);
+      const cols = [{ w: 10, align: 'center' }, { w: 50 }, { w: 13, align: 'center' },
+        { w: 14, align: 'center' }, { w: 18, align: 'center' }, { w: 81 }];
+      const header = ['', 'Muatan Pelajaran', 'KKM', 'Nilai', 'Predikat', 'Deskripsi'];
+      const rows = raporGroupedSubjectRows(finals.subjects).map(row => {
+        if (row.type === 'group') return [row.number, row.label, '', '', '', ''];
+        const subj = row.subj;
         const entry = finals.byStudent[sid] && finals.byStudent[sid][subj.id];
         const pts = entry ? entry.pts : null;
-        return [String(i + 1), subj.name,
-          pts === null || pts === undefined ? '-' : String(raporRoundInt(pts))];
+        const nilai = pts === null || pts === undefined ? null : raporRoundInt(pts);
+        return [row.number, row.label, raporFmt(subj.settings.KKM),
+          nilai === null ? '-' : String(nilai),
+          raporPredikat(nilai, subj.settings.KKM),
+          raporStsDeskripsi(student, subj, entry, nilai)];
       });
-      // Cadangan ruang catatan + absensi + tanda tangan agar tetap 1 halaman.
-      const fontSize = raporPdfFitTableFont(doc, cols, header, rows, 287 - y - 118);
+      // Cadangan B/C + tanda tangan + footer agar tetap tepat 1 halaman.
+      const fontSize = raporPdfFitTableFont(doc, cols, header, rows, 287 - y - 72);
       y = raporPdfDrawTable(doc, y, cols, header, rows, fontSize);
-      y = raporPdfSectionTitle(doc, 'Catatan Wali Kelas', y + 2);
-      y = raporPdfBox(doc, note.note || '-', y, 24);
-      y = raporPdfAttendance(doc, note, y + 2);
-      raporPdfSignatures(doc, 'sts', y + 2);
+      const bcY = y + 2;
+      raporPdfSectionTitle(doc, 'B. Ketidakhadiran', bcY);
+      doc.setFont('times', 'bold'); doc.setFontSize(11);
+      doc.text('C. Saran-saran', 96, bcY + 4);
+      const attCols = [{ w: 52 }, { w: 26, align: 'center' }];
+      const attRows = [['Sakit', note.sick + ' hari'], ['Izin', note.permission + ' hari'],
+        ['Tanpa Keterangan', note.absent + ' hari']];
+      const attEnd = raporPdfDrawTable(doc, bcY + 5.5, attCols, null, attRows, 10);
+      raporPdfBox(doc, note.note || '-', bcY + 5.5, Math.max(18, attEnd - bcY - 5.5), 96, 102);
+      raporPdfSignaturesSts(doc, Math.max(attEnd, bcY + 24) + 3);
       raporPdfFooter(doc, student, 1, 1);
     }
     function raporPdfDrawSasPages(doc, idx, kop) {
@@ -20720,11 +21023,14 @@
       const student = report.students[idx], sid = raporStudentId(student);
       const note = raporNoteForPrint(idx);
       let jumlah = 0, filled = 0;
-      const rows = finals.subjects.map((subj, i) => {
+      // Urutan kelompok sama dengan rapor STS (v19.7).
+      const rows = raporGroupedSubjectRows(finals.subjects).map(row => {
+        if (row.type === 'group') return [row.number, row.label, '', ''];
+        const subj = row.subj;
         const entry = finals.byStudent[sid] && finals.byStudent[sid][subj.id];
         const display = entry ? entry.display : null;
         if (display !== null) { jumlah += display; filled++; }
-        return [String(i + 1), subj.name, display === null ? '-' : String(display),
+        return [row.number, row.label, display === null ? '-' : String(display),
           raporStripHtml(raporCapaianHtml(subj, entry))];
       });
       const rata = filled ? jumlah / filled : null;
