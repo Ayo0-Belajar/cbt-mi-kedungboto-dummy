@@ -1739,6 +1739,190 @@
       body.rapor-legger-printing table.rapor-legger-print-table th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       body.rapor-legger-printing table.rapor-legger-print-table td.rapor-lg-filled{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     }
+    /* ===== v19.12 AUDIT KONTRAS MODE GELAP/TERANG (semua menu, 6 warna tema) =====
+       Prinsip: tidak ada kartu latar terang berisi teks terang, dan tidak ada
+       latar gelap berisi teks gelap. Teks normal >= 4.5:1, teks besar >= 3:1
+       (terverifikasi hitung). Cetak/PDF tetap putih. */
+    :root{--accent-text:#1d4ed8;--bg-soft:#f8fafc;--bg-input:#ffffff;--success-text:#166534;--warning-text:#92400e;--danger-text:#b91c1c;--info-text:#1e3a8a}
+    html[data-color="hijau"]{--accent-text:#15803d}html[data-color="teal"]{--accent-text:#0f766e}
+    html[data-color="ungu"]{--accent-text:#6d28d9}html[data-color="oranye"]{--primary:#c2410c;--secondary:#c2410c;--accent-text:#c2410c}
+    html[data-color="marun"]{--accent-text:#9f1239}
+    /* Mode terang: perbaiki pasangan yang di bawah 4.5:1 */
+    :root{--text-muted:#52657c}
+    .btn-success{background:#15803d}.btn-success:hover:not(:disabled){background:#166534}
+    .btn-warning{background:#b45309}.btn-warning:hover:not(:disabled){background:#92400e}
+    .badge-green{color:#166534}.badge-yellow{color:#92400e}.badge-red{color:#b91c1c}
+    .sidebar-brand-text span,.nav-section-label{color:#e0e7ff}
+    .rapor-subnav{background:var(--bg-body)}
+    @media screen{
+    html[data-theme="dark"]{--bg-body:#0f172a;--bg-card:#1e293b;--bg-soft:#243349;--bg-input:#0f172a;
+      --text-main:#f8fafc;--text-muted:#c3cede;--border:#475569;--accent-text:#93c5fd;
+      --primary-light:#1e3a5f;--success:#4ade80;--success-light:#14532d;--success-text:#86efac;
+      --warning:#fbbf24;--warning-light:#713f12;--warning-text:#fcd34d;
+      --danger:#f87171;--danger-light:#7f1d1d;--danger-text:#fca5a5;--info-text:#93c5fd;--secondary:#38bdf8}
+    html[data-theme="dark"][data-color="hijau"]{--accent-text:#86efac;--primary-light:#14532d;--secondary:#4ade80}
+    html[data-theme="dark"][data-color="teal"]{--accent-text:#5eead4;--primary-light:#134e4a;--secondary:#2dd4bf}
+    html[data-theme="dark"][data-color="ungu"]{--accent-text:#c4b5fd;--primary-light:#4c1d95;--secondary:#c084fc}
+    html[data-theme="dark"][data-color="oranye"]{--accent-text:#fdba74;--primary-light:#7c2d12;--secondary:#fb923c}
+    html[data-theme="dark"][data-color="marun"]{--accent-text:#fda4af;--primary-light:#881337;--secondary:#fb7185}
+    html[data-theme="dark"] body{background:var(--bg-body);color:var(--text-main)}
+    /* Header, sidebar, identitas sekolah */
+    html[data-theme="dark"] .topbar{background:var(--bg-card);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] #topbarSchoolTitle,html[data-theme="dark"] .topbar-identity-name{color:var(--accent-text)!important}
+    html[data-theme="dark"] .topbar-identity-meta{color:var(--text-muted);opacity:1}
+    html[data-theme="dark"] .menu-toggle{background:var(--bg-soft);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .user-badge{background:var(--primary-light);color:var(--accent-text)}
+    html[data-theme="dark"] .sidebar-brand-text span,html[data-theme="dark"] .nav-section-label{color:#e0e7ff}
+    /* Kartu & panel semua menu */
+    html[data-theme="dark"] .card,html[data-theme="dark"] .stat-card,html[data-theme="dark"] .login-card,
+    html[data-theme="dark"] .modal-box,html[data-theme="dark"] .modal-header,html[data-theme="dark"] .app-confirm-box,
+    html[data-theme="dark"] .fs-lock-box,html[data-theme="dark"] .theme-panel,html[data-theme="dark"] .profile-identity,
+    html[data-theme="dark"] .gtka-card,html[data-theme="dark"] .gtka-panel,html[data-theme="dark"] .gtka-row,
+    html[data-theme="dark"] .gtka-grid-box,html[data-theme="dark"] .ai-card,html[data-theme="dark"] .import-preview-card,
+    html[data-theme="dark"] .question-mobile-card,html[data-theme="dark"] .editor-opt-row,html[data-theme="dark"] .rapor-note-card,
+    html[data-theme="dark"] .question-stage,html[data-theme="dark"] .question-nav-panel{background:var(--bg-card);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .modal-footer,html[data-theme="dark"] .gtka-stat,html[data-theme="dark"] .gtka-feedback,
+    html[data-theme="dark"] .gtka-status,html[data-theme="dark"] .ai-type-box,html[data-theme="dark"] .ai-opt,
+    html[data-theme="dark"] .q-editor-image-box,html[data-theme="dark"] .q-editor-options-card,html[data-theme="dark"] .question-mobile-meta div,
+    html[data-theme="dark"] .gtka-matching-choice,html[data-theme="dark"] .gtka-review-option,html[data-theme="dark"] .app-confirm-details,
+    html[data-theme="dark"] .rapor-list-item,html[data-theme="dark"] .rapor-preview,html[data-theme="dark"] .rapor-label-group,
+    html[data-theme="dark"] .rapor-legger-cards-wrap,html[data-theme="dark"] .rapor-summary span,html[data-theme="dark"] .rapor-legger-stats span,
+    html[data-theme="dark"] details.gtka-details,html[data-theme="dark"] .gtka-checklist{background:var(--bg-soft);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .gtka-view{background:linear-gradient(180deg,#0f172a,#111c30);color:var(--text-main)}
+    html[data-theme="dark"] .gtka-rocket-card{background:linear-gradient(180deg,var(--bg-soft),var(--bg-card));color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .exam-runner-wrapper{background:var(--bg-body);color:var(--text-main)}
+    html[data-theme="dark"] .gtka-session-header{background:var(--bg-card);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .gtka-session-header.local{background:var(--bg-soft)}
+    /* Form: label, input, placeholder */
+    html[data-theme="dark"] label:not(.exam-doubt-label),html[data-theme="dark"] .form-group label,
+    html[data-theme="dark"] .rapor-att-grid label,html[data-theme="dark"] .ai-type-box label{color:var(--text-main)}
+    html[data-theme="dark"] .ai-diagram-row label,html[data-theme="dark"] .profile-hint{color:var(--text-muted)}
+    html[data-theme="dark"] .form-control,html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,
+    html[data-theme="dark"] .gtka-field input,html[data-theme="dark"] .gtka-field select,html[data-theme="dark"] .gtka-field textarea,
+    html[data-theme="dark"] .gtka-select-answer,html[data-theme="dark"] .rapor-score,html[data-theme="dark"] .rapor-att-grid input{
+      background:var(--bg-input);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] ::placeholder{color:#a8b6c8;opacity:1}
+    html[data-theme="dark"] .pw-eye-btn{color:var(--accent-text)}
+    html[data-theme="dark"] .form-control:focus,html[data-theme="dark"] .rapor-score:focus{border-color:var(--accent-text);box-shadow:0 0 0 3px rgba(147,197,253,.35)}
+    /* Tombol */
+    html[data-theme="dark"] .btn-outline{background:var(--bg-soft);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .btn-outline:hover:not(:disabled){background:#2e405c;border-color:#64748b;color:#fff}
+    html[data-theme="dark"] .btn-success{background:#15803d;color:#fff}html[data-theme="dark"] .btn-warning{background:#b45309;color:#fff}
+    html[data-theme="dark"] .btn-danger{background:#b91c1c;color:#fff}
+    html[data-theme="dark"] .btn[disabled],html[data-theme="dark"] .btn:disabled{opacity:.65}
+    html[data-theme="dark"] .q-num-btn,html[data-theme="dark"] .gtka-option,html[data-theme="dark"] .gtka-choice,
+    html[data-theme="dark"] .gtka-question-grid button,html[data-theme="dark"] .gtka-font-controls button,
+    html[data-theme="dark"] .gtka-rocket-meta span,html[data-theme="dark"] .gtka-rocket-rules span,
+    html[data-theme="dark"] .rapor-class-chip,html[data-theme="dark"] .gtka-package-anticheat .gtka-check{
+      background:var(--bg-soft);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .option-choice-card:hover,html[data-theme="dark"] .gtka-option:hover{background:#2e405c}
+    html[data-theme="dark"] .gtka-option[aria-pressed="true"]{background:var(--primary-light);color:var(--text-main);border-color:var(--accent-text)}
+    html[data-theme="dark"] .rapor-class-chip:has(input:checked){background:var(--primary-light);color:var(--text-main);border-color:var(--accent-text)}
+    /* Tabel semua menu + legger */
+    html[data-theme="dark"] table th,html[data-theme="dark"] table.data-table th,html[data-theme="dark"] table.rapor-table th{
+      background:var(--primary-light);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] table td,html[data-theme="dark"] table.data-table td,html[data-theme="dark"] table.rapor-table td,
+    html[data-theme="dark"] table.rapor-table td.rapor-sticky-col{background:var(--bg-card);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] table.data-table tr:hover td{background:var(--bg-soft)}
+    html[data-theme="dark"] .rapor-grid-wrap{background:var(--bg-card);border-color:var(--border)}
+    html[data-theme="dark"] table.rapor-legger-table th.rapor-group-pai{background:#14532d;color:#bbf7d0}
+    html[data-theme="dark"] table.rapor-legger-table th.rapor-group-umum{background:#1e3a5f;color:#bfdbfe}
+    html[data-theme="dark"] table.rapor-legger-table th.rapor-group-mulok{background:#7c2d12;color:#fed7aa}
+    html[data-theme="dark"] table.rapor-legger-table th.rapor-group-lain{background:#4c1d95;color:#ddd6fe}
+    html[data-theme="dark"] table.rapor-legger-table th.rapor-legger-subj small{color:var(--text-muted)}
+    html[data-theme="dark"] .rapor-legger-filled{background:#14532d!important;color:#bbf7d0}
+    html[data-theme="dark"] table.rapor-legger-table tr.rapor-rank-1 td.rapor-sticky-col,html[data-theme="dark"] .rapor-legger-card.rapor-rank-1{background:#3a2c07;color:var(--text-main)}
+    html[data-theme="dark"] table.rapor-legger-table tr.rapor-rank-2 td.rapor-sticky-col,html[data-theme="dark"] .rapor-legger-card.rapor-rank-2{background:#2b3548;color:var(--text-main)}
+    html[data-theme="dark"] table.rapor-legger-table tr.rapor-rank-3 td.rapor-sticky-col,html[data-theme="dark"] .rapor-legger-card.rapor-rank-3{background:#3a2410;color:var(--text-main)}
+    html[data-theme="dark"] .rapor-legger-card{background:var(--bg-card);color:var(--text-main)}
+    /* Badge & chip: kode mapel dsb */
+    html[data-theme="dark"] .badge-blue{background:var(--primary-light);color:var(--accent-text)}
+    html[data-theme="dark"] .badge-green,html[data-theme="dark"] .badge-owner,html[data-theme="dark"] .gtka-badge.ok{background:#14532d;color:#86efac}
+    html[data-theme="dark"] .badge-yellow,html[data-theme="dark"] .badge-readonly,html[data-theme="dark"] .gtka-badge,
+    html[data-theme="dark"] .gtka-badge.local,html[data-theme="dark"] .rapor-status-pill.draft{background:#713f12;color:#fcd34d}
+    html[data-theme="dark"] .badge-red{background:#7f1d1d;color:#fca5a5}
+    html[data-theme="dark"] .badge-gray{background:#334155;color:#e2e8f0}
+    html[data-theme="dark"] .gtka-badge.sync,html[data-theme="dark"] .rapor-legger-rank{background:#1e3a5f;color:#bfdbfe}
+    html[data-theme="dark"] .gtka-badge.simulasi{background:#4c1d95;color:#ddd6fe}
+    html[data-theme="dark"] .rapor-status-pill.sent,html[data-theme="dark"] .rapor-legger-chip{background:#14532d;color:#bbf7d0}
+    html[data-theme="dark"] .stat-icon,html[data-theme="dark"] .gtka-icon,html[data-theme="dark"] .gtka-option-label{background:var(--primary-light);color:var(--accent-text)}
+    /* Notifikasi, status, kotak info/warning/sukses/error */
+    html[data-theme="dark"] .toast{background:linear-gradient(135deg,#fff7cc,#ffedb0);color:#422006!important}
+    html[data-theme="dark"] .toast *{color:#422006}
+    html[data-theme="dark"] .gtka-status.ok,html[data-theme="dark"] .gtka-feedback.good,html[data-theme="dark"] .rapor-status.success,
+    html[data-theme="dark"] .rapor-period-active,html[data-theme="dark"] .question-mobile-key,html[data-theme="dark"] .gtka-instruction.bs{
+      background:#14532d;color:#dcfce7;border-color:#22c55e}
+    html[data-theme="dark"] .gtka-status.warn,html[data-theme="dark"] .gtka-feedback.partial,html[data-theme="dark"] .gtka-note,
+    html[data-theme="dark"] .gtka-anticheat-box,html[data-theme="dark"] .gtka-package-anticheat,html[data-theme="dark"] .gtka-session-header.warn,
+    html[data-theme="dark"] .rapor-first-period,html[data-theme="dark"] .ai-warn,html[data-theme="dark"] .gtka-instruction.match,
+    html[data-theme="dark"] .gtka-sim-standard-warning{background:#713f12;color:#fef3c7;border-color:#f59e0b}
+    html[data-theme="dark"] .gtka-sim-standard-warning.is-standard{background:#14532d;color:#dcfce7;border-color:#22c55e}
+    html[data-theme="dark"] #gtkaCreateMetadataSummary.gtka-summary-warning{background:#713f12;color:#fef3c7}
+    html[data-theme="dark"] .gtka-status.error,html[data-theme="dark"] .gtka-feedback.bad,html[data-theme="dark"] .rapor-status.error,
+    html[data-theme="dark"] .gtka-session-header.danger,html[data-theme="dark"] .ai-diagram-error,html[data-theme="dark"] .rapor-score.rapor-invalid{
+      background:#7f1d1d;color:#fee2e2;border-color:#ef4444}
+    html[data-theme="dark"] .gtka-status.info,html[data-theme="dark"] .rapor-status.info,html[data-theme="dark"] .ai-note,
+    html[data-theme="dark"] .import-format-help,html[data-theme="dark"] .editor-key-box,html[data-theme="dark"] .gtka-stimulus,
+    html[data-theme="dark"] .rapor-file-label,html[data-theme="dark"] .gtka-instruction.pg{background:#172554;color:#dbeafe;border-color:#3b82f6}
+    html[data-theme="dark"] .gtka-instruction.pgk{background:#4c1d95;color:#ede9fe;border-color:#a78bfa}
+    html[data-theme="dark"] .rapor-status,html[data-theme="dark"] .rapor-warn{background:#713f12;color:#fef3c7;border-color:#f59e0b}
+    html[data-theme="dark"] .import-preview-card.invalid,html[data-theme="dark"] .ai-card.invalid{background:#3a1620;color:var(--text-main);border-color:#ef4444}
+    html[data-theme="dark"] .ai-errors{color:#fca5a5}html[data-theme="dark"] .ai-ok{color:#86efac}
+    html[data-theme="dark"] .ai-diagram-editor{background:var(--bg-soft);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .ai-diagram-editor h4,html[data-theme="dark"] .ai-diagram-advanced summary{color:var(--accent-text)}
+    html[data-theme="dark"] .import-format-help code{background:var(--bg-input);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .app-confirm-icon{background:#713f12;color:#fcd34d}
+    html[data-theme="dark"] .app-confirm-box.success .app-confirm-icon{background:#14532d;color:#86efac}
+    html[data-theme="dark"] .app-confirm-box.danger .app-confirm-icon{background:#7f1d1d;color:#fca5a5}
+    html[data-theme="dark"] .app-confirm-box.info .app-confirm-icon{background:#172554;color:#93c5fd}
+    html[data-theme="dark"] .app-confirm-count{background:#7c2d12;color:#fed7aa}
+    html[data-theme="dark"] #cheatWarningBadge,html[data-theme="dark"] #cheatAlertToast.soft,html[data-theme="dark"] .gtka-cheat-status{background:#713f12;color:#fcd34d!important;border-color:#f59e0b}
+    html[data-theme="dark"] .exam-doubt-label{background:#713f12;color:#fcd34d}
+    html[data-theme="dark"] .gtka-question-grid button.answered{background:#14532d;color:#dcfce7;border-color:#22c55e}
+    html[data-theme="dark"] .gtka-question-grid button.doubt{background:#713f12;color:#fef3c7;border-color:#f59e0b}
+    /* Judul/teks aksen yang tadinya primary-dark (gelap di atas gelap) */
+    html[data-theme="dark"] .login-title,html[data-theme="dark"] .q-editor-options-head strong,html[data-theme="dark"] .editor-opt-title,
+    html[data-theme="dark"] .editor-key-box label,html[data-theme="dark"] .question-mobile-bank strong,html[data-theme="dark"] .gtka-rocket-level,
+    html[data-theme="dark"] .gtka-rocket-timer strong,html[data-theme="dark"] .rapor-final,html[data-theme="dark"] .rapor-legger-cards-wrap>summary{color:var(--accent-text)}
+    html[data-theme="dark"] .rapor-katrol-cell{color:#86efac}
+    html[data-theme="dark"] a{color:var(--accent-text)}
+    /* Progress/track */
+    html[data-theme="dark"] .exam-progress-track,html[data-theme="dark"] .gtka-progress,html[data-theme="dark"] .rapor-progress,
+    html[data-theme="dark"] .gtka-rocket-dots i{background:#334155}
+    html[data-theme="dark"] .gtka-rocket-timebar{background:#1e3a5f}
+    /* Gaya inline hardcoded yang bocor (template JS & HTML statis) */
+    html[data-theme="dark"] [style*="background:#fff;"],html[data-theme="dark"] [style*="background: #fff;"],
+    html[data-theme="dark"] [style*="background:#f8fafc"],html[data-theme="dark"] [style*="background: #f8fafc"],
+    html[data-theme="dark"] [style*="background:#f1f5f9"],html[data-theme="dark"] [style*="background:#e2e8f0"],
+    html[data-theme="dark"] [style*="background:#f0f9ff"],html[data-theme="dark"] [style*="background:linear-gradient(135deg,#f8fafc"],
+    html[data-theme="dark"] [style*="background:linear-gradient(135deg,#ecfdf5"],html[data-theme="dark"] [style*="background:linear-gradient(135deg,#eff6ff"]{
+      background:var(--bg-card)!important;color:var(--text-main)!important}
+    html[data-theme="dark"] [style*="background:#fffbeb"],html[data-theme="dark"] [style*="background:#fefce8"],
+    html[data-theme="dark"] [style*="background:#fff7cc"]{background:#713f12!important;color:#fef3c7!important}
+    html[data-theme="dark"] [style*="color:var(--primary)"],html[data-theme="dark"] [style*="color: var(--primary)"],
+    html[data-theme="dark"] [style*="color:var(--primary-dark)"],html[data-theme="dark"] [style*="color: var(--primary-dark)"],
+    html[data-theme="dark"] [style*="color:#2563eb"],html[data-theme="dark"] [style*="color:#1d4ed8"]{color:var(--accent-text)!important}
+    html[data-theme="dark"] [style*="color:var(--success)"],html[data-theme="dark"] [style*="color:#16a34a"]{color:#86efac!important}
+    html[data-theme="dark"] [style*="color:var(--warning)"]{color:#fcd34d!important}
+    html[data-theme="dark"] [style*="color:var(--danger)"]{color:#fca5a5!important}
+    html[data-theme="dark"] [style*="color:#334155"]{color:var(--text-main)!important}
+    html[data-theme="dark"] [style*="color:#7c3aed"]{color:#c4b5fd!important}
+    }
+    html[data-theme="dark"] .gtka-rocket-feedback{background:var(--bg-soft);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .gtka-legend-dot{background:var(--bg-soft);border-color:var(--border)}
+    html[data-theme="dark"] .gtka-legend-dot.answered{background:#14532d}html[data-theme="dark"] .gtka-legend-dot.doubt{background:#713f12}
+    html[data-theme="dark"] .exam-card-item{background:var(--bg-card);color:var(--text-main);border-color:var(--border)}
+    html[data-theme="dark"] .gtka-rocket-feedback.good{background:#14532d;color:#dcfce7;border-color:#22c55e}
+    html[data-theme="dark"] .gtka-rocket-feedback.bad{background:#7f1d1d;color:#fee2e2;border-color:#ef4444}
+    html[data-theme="dark"] .gtka-rocket-feedback.levelup{background:#713f12;color:#fef3c7;border-color:#f59e0b}
+    /* Cetak/PDF tetap putih walau mode gelap */
+    @media print{
+      html[data-theme="dark"]{--bg-body:#fff;--bg-card:#fff;--bg-soft:#fff;--text-main:#000;--text-muted:#333;--border:#999;--primary-light:#dbeafe;--accent-text:#1d4ed8}
+      body{background:#fff!important;color:#000!important}
+      .rapor-page{background:#fff!important;color:#000!important}
+      .rapor-page *{color:#000}
+      table.rapor-print-table th{background:#e5e7eb!important;color:#000!important}
+    }
   </style>
 </head>
 <body>
