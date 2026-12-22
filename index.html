@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>CBT Pro AsyariChie — Sistem Ujian Berbasis Komputer</title>
   <meta name="theme-color" content="#1d4ed8">
   <meta name="mobile-web-app-capable" content="yes">
@@ -23,6 +23,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <!-- jsPDF untuk Unduh PDF Rapor langsung di HP (tanpa window.print) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- QRCode untuk Kartu Peserta (link ujian); bila CDN gagal, link teks tetap tampil -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <!-- MathJax 3 untuk Render Math Equation (LaTeX) dari Word & Editor -->
   <script>
     window.MathJax = {
@@ -2003,6 +2005,137 @@
       body.printing-custom-area .print-card-grid{gap:10px}
       body.rapor-printing .rapor-page:last-child{page-break-after:auto!important;break-after:auto!important}
     }
+    /* ================= v20.1 perbaikan uji HP ================= */
+    .v201-login-version{margin-top:14px;text-align:center;font-size:11px;font-weight:600;color:var(--text-muted);opacity:.9}
+    /* Kontras badge semua tema: warna solid, teks terang/gelap tegas */
+    .badge{border:1px solid transparent}
+    .badge-blue{background:#1d4ed8!important;color:#fff!important;border-color:#1e40af}
+    .badge-green{background:#15803d!important;color:#fff!important;border-color:#166534}
+    .badge-yellow{background:#facc15!important;color:#422006!important;border-color:#ca8a04}
+    .badge-red{background:#b91c1c!important;color:#fff!important;border-color:#991b1b}
+    .badge-gray{background:#475569!important;color:#fff!important;border-color:#334155}
+    .v20-version-badge{background:#1d4ed8!important;color:#fff!important}
+    details.v20-assign-group>summary .v20-count{background:#1d4ed8!important;color:#fff!important;border:1px solid #93c5fd;padding:4px 11px;font-size:12.5px}
+    html[data-theme="dark"] details.v20-assign-group>summary{color:#f8fafc}
+    html[data-theme="dark"] .badge-blue{background:#2563eb!important;color:#fff!important}
+    html[data-theme="dark"] .badge-green{background:#15803d!important;color:#fff!important}
+    html[data-theme="dark"] .badge-yellow{background:#eab308!important;color:#422006!important}
+    html[data-theme="dark"] .badge-red{background:#dc2626!important;color:#fff!important}
+    html[data-theme="dark"] .badge-gray{background:#64748b!important;color:#fff!important}
+    html[data-theme="dark"] .v20-count,html[data-theme="dark"] .v20-version-badge{background:#2563eb!important;color:#fff!important}
+    /* Modal/keyboard: backdrop menempel visual viewport tanpa offset ganda */
+    .modal-backdrop,.app-confirm-backdrop,.gtka-grid-modal{top:0!important;left:0!important;width:100%!important;height:var(--visual-vh,100dvh)!important;max-height:var(--visual-vh,100dvh)!important}
+    .modal-box{max-height:100%!important;min-height:0}
+    .modal-body{flex:1 1 auto;min-height:0;overflow-y:auto;scroll-padding-top:14px;scroll-padding-bottom:20px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+    .modal-body .form-control,.modal-body textarea,.modal-body select{scroll-margin-top:14px;scroll-margin-bottom:20px}
+    .modal-footer{position:relative;flex:0 0 auto;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+    #v20SaveStatus{bottom:calc(12px + var(--keyboard-offset,0px) + env(safe-area-inset-bottom,0px))}
+    .theme-panel{top:calc(64px + env(safe-area-inset-top,0px));max-height:calc(var(--visual-vh,100dvh) - 76px);overflow-y:auto}
+    .v20-font-controls{justify-content:flex-start;margin:2px 0 12px}
+    /* Header HP tidak terpotong */
+    .topbar-left{min-width:0;flex:1 1 auto}
+    #topbarSchoolTitle{white-space:normal;overflow-wrap:anywhere}
+    .topbar .v20-version-badge{flex:0 0 auto}
+    /* Tabel HP jadi kartu berlabel, tidak kosong lebar */
+    @media(max-width:768px){
+      .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+      .topbar-left{display:flex;align-items:center;gap:8px;width:100%}
+      #topbarSchoolTitle{flex:1 1 auto;font-size:14px;line-height:1.3;display:block;-webkit-line-clamp:unset}
+      .topbar-user{width:100%}
+      .page-header{display:block}
+      .page-header .btn,.toolbar-filter .btn{min-height:48px}
+      .toolbar-filter{display:grid;grid-template-columns:1fr;gap:8px}
+      .toolbar-filter .form-control{width:100%;min-width:0;min-height:50px;font-size:16px}
+      #tabStudents .table-responsive,#tabTeachers .table-responsive,#tabRooms .table-responsive{overflow:visible;border:none;border-radius:0}
+      #tabStudents table.data-table,#tabTeachers table.data-table,#tabRooms table.data-table{display:block;width:100%}
+      #tabStudents table.data-table thead,#tabTeachers table.data-table thead,#tabRooms table.data-table thead{display:none}
+      #tabStudents table.data-table tbody,#tabTeachers table.data-table tbody,#tabRooms table.data-table tbody{display:grid;gap:10px}
+      #tabStudents table.data-table tr,#tabTeachers table.data-table tr,#tabRooms table.data-table tr{display:block;border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:var(--bg-card)}
+      #tabStudents table.data-table td,#tabTeachers table.data-table td,#tabRooms table.data-table td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:none;padding:7px 0;text-align:right;overflow-wrap:anywhere}
+      #tabStudents table.data-table td::before,#tabTeachers table.data-table td::before,#tabRooms table.data-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);text-align:left;flex:0 0 38%}
+      #tabStudents table.data-table td:last-child,#tabTeachers table.data-table td:last-child,#tabRooms table.data-table td:last-child{justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:6px;padding-top:10px}
+      #tabStudents table.data-table td:last-child::before,#tabTeachers table.data-table td:last-child::before,#tabRooms table.data-table td:last-child::before{margin-right:auto}
+      #tabStudents .btn-sm,#tabTeachers .btn-sm,#tabRooms .btn-sm{min-width:48px;min-height:48px}
+      .print-card-grid{grid-template-columns:1fr!important}
+      #tabPrintAdmin .card{padding:14px}
+      .v20-filling-table{display:block}
+      .v20-filling-table thead{display:none}
+      .v20-filling-table tbody{display:grid;gap:10px}
+      .v20-filling-table tr{display:block;border:1px solid var(--border);border-radius:12px;padding:10px}
+      .v20-filling-table td{display:flex;justify-content:space-between;gap:12px;border:none;padding:6px 0;text-align:right}
+      .v20-filling-table td::before{content:attr(data-label);font-weight:800;color:var(--text-muted);text-align:left}
+    }
+    /* Kartu peserta: dokumen putih rapi di preview/cetak/PDF */
+    .print-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .exam-card-item{background:#fff!important;color:#0f172a!important;border:1.6px solid #0f172a;border-radius:10px;padding:12px;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
+    .exam-card-item *{color:#0f172a}
+    .v201-card-head{display:flex;align-items:center;gap:10px;border-bottom:2.5px double #0f172a;padding-bottom:8px;margin-bottom:9px}
+    .v201-card-logo{width:46px;height:46px;object-fit:contain;flex:0 0 46px}
+    .v201-card-title{flex:1;text-align:center;min-width:0}
+    .v201-card-title strong{display:block;font-size:13px;letter-spacing:.02em}
+    .v201-card-title span{display:block;font-size:11px;font-weight:700;overflow-wrap:anywhere}
+    .v201-card-title small{display:block;font-size:10px;color:#334155!important}
+    .v201-card-qr{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center}
+    .v201-card-qr img,.v201-card-qr canvas{width:54px!important;height:54px!important}
+    .v201-card-rows{display:grid;gap:4px;font-size:11.5px;line-height:1.4}
+    .v201-card-row{display:grid;grid-template-columns:92px 8px minmax(0,1fr);gap:2px}
+    .v201-card-row b{overflow-wrap:anywhere}
+    .v201-card-cred{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+    .v201-card-cred div{border:1px solid #94a3b8;border-radius:8px;padding:6px 8px;background:#f8fafc!important}
+    .v201-card-cred small{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;color:#475569!important}
+    .v201-card-cred code{font-size:13px;font-weight:900;letter-spacing:.04em;overflow-wrap:anywhere}
+    .v201-card-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:9px;font-size:10px}
+    .v201-card-link{max-width:58%;overflow-wrap:anywhere;color:#1d4ed8!important}
+    .v201-card-sign{text-align:right;min-width:110px}
+    .v201-card-sign .space{height:24px}
+    @media print{
+      .print-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8mm 6mm}
+      .exam-card-item{box-shadow:none!important}
+      .v201-card-cred div{background:#f8fafc!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+    /* Status soal: warna tegas terang & gelap */
+    .q-num-btn{background:#fff!important;color:#0f172a!important;border:2px solid #94a3b8!important;font-weight:800}
+    .q-num-btn.answered{background:#15803d!important;color:#fff!important;border-color:#15803d!important}
+    .q-num-btn.doubt{background:#facc15!important;color:#422006!important;border-color:#ca8a04!important}
+    .q-num-btn.current{box-shadow:0 0 0 3px #fff,0 0 0 6px #1d4ed8!important;border-color:#1d4ed8!important}
+    .q-num-btn.current:not(.answered):not(.doubt){background:#1d4ed8!important;color:#fff!important}
+    .gtka-question-grid button{background:#fff!important;color:#0f172a!important;border:2px solid #94a3b8!important;font-weight:800}
+    .gtka-question-grid button.answered{background:#15803d!important;color:#fff!important;border-color:#15803d!important}
+    .gtka-question-grid button.doubt{background:#facc15!important;color:#422006!important;border-color:#ca8a04!important}
+    .gtka-question-grid button.active{box-shadow:0 0 0 3px #fff,0 0 0 6px #1d4ed8!important}
+    .gtka-question-grid button.active:not(.answered):not(.doubt){background:#1d4ed8!important;color:#fff!important;border-color:#1d4ed8!important}
+    .gtka-legend-dot{border:2px solid #94a3b8;background:#fff}
+    .gtka-legend-dot.answered{background:#16a34a!important;border-color:#15803d}
+    .gtka-legend-dot.doubt{background:#facc15!important;border-color:#ca8a04}
+    .gtka-legend-dot.active{background:#1d4ed8!important;border-color:#1d4ed8}
+    .option-choice-card{background:#fff!important;color:#0f172a!important;border:2px solid #cbd5e1!important}
+    .option-choice-card.selected{background:#dcfce7!important;color:#14532d!important;border-color:#16a34a!important;box-shadow:inset 0 0 0 1px #16a34a}
+    .option-choice-card.selected *{color:#14532d!important}
+    .exam-progress-track{background:#cbd5e1!important}
+    #runnerProgressFill,.gtka-progress-fill{background:linear-gradient(90deg,#16a34a,#22c55e)!important}
+    html[data-theme="dark"] .q-num-btn,html[data-theme="dark"] .gtka-question-grid button{background:#f8fafc!important;color:#0f172a!important;border-color:#cbd5e1!important}
+    html[data-theme="dark"] .q-num-btn.answered,html[data-theme="dark"] .gtka-question-grid button.answered{background:#15803d!important;color:#fff!important;border-color:#4ade80!important}
+    html[data-theme="dark"] .q-num-btn.doubt,html[data-theme="dark"] .gtka-question-grid button.doubt{background:#facc15!important;color:#422006!important;border-color:#fde047!important}
+    html[data-theme="dark"] .q-num-btn.current,html[data-theme="dark"] .gtka-question-grid button.active{box-shadow:0 0 0 3px #0f172a,0 0 0 6px #60a5fa!important}
+    html[data-theme="dark"] .q-num-btn.current:not(.answered):not(.doubt),html[data-theme="dark"] .gtka-question-grid button.active:not(.answered):not(.doubt){background:#2563eb!important;color:#fff!important;border-color:#93c5fd!important}
+    html[data-theme="dark"] .option-choice-card{background:#1e293b!important;color:#f8fafc!important;border-color:#64748b!important}
+    html[data-theme="dark"] .option-choice-card *{color:#f8fafc!important}
+    html[data-theme="dark"] .option-choice-card.selected{background:#14532d!important;color:#dcfce7!important;border-color:#4ade80!important;box-shadow:inset 0 0 0 1px #4ade80}
+    html[data-theme="dark"] .option-choice-card.selected *{color:#dcfce7!important}
+    html[data-theme="dark"] .exam-progress-track,html[data-theme="dark"] .gtka-progress{background:#475569!important}
+    html[data-theme="dark"] .exam-bottom-bar{background:#0f172a!important;border-top-color:#334155}
+    .exam-bottom-bar .btn{color:#fff!important}
+    .exam-bottom-bar .btn:first-child{background:#b45309!important;border-color:#92400e!important}
+    .exam-bottom-bar .btn:nth-child(2){background:#1d4ed8!important;border-color:#1e40af!important}
+    .exam-bottom-bar .btn:last-child{background:#15803d!important;border-color:#166534!important}
+    .exam-bottom-bar .btn:disabled{opacity:.45;filter:grayscale(.3)}
+    .exam-doubt-label{background:#facc15!important;color:#422006!important;border:2px solid #ca8a04!important}
+    .exam-doubt-label:has(input:checked){background:#eab308!important;color:#111827!important;border-color:#854d0e!important}
+    /* Pilihan password massal */
+    .v201-pw-list{display:grid;gap:8px;max-height:52dvh;overflow-y:auto;padding-right:2px}
+    .v201-pw-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:11px;background:var(--bg-card);color:var(--text-main)}
+    .v201-pw-item input{width:24px;height:24px;flex:0 0 auto;margin-top:2px}
+    .v201-pw-item small{display:block;color:var(--text-muted);margin-top:2px}
   </style>
 </head>
 <body>
@@ -2037,8 +2170,6 @@
       <img id="loginOwnerPhoto" src="data:image/webp;base64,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" alt="Foto Bang Imam" class="login-owner-photo" width="76" height="76" aria-hidden="true">
       <div id="loginSchoolName" class="login-title">CBT PRO ASYARICHIE</div>
       <div id="loginSubtitle" class="login-subtitle">Sistem Ujian Berbasis Komputer Terintegrasi</div>
-      <div class="v20-version-line">Versi aplikasi v20</div>
-      <div class="v20-font-controls" role="group" aria-label="Ukuran font aplikasi"><span style="font-weight:700;font-size:13px">Font</span><button type="button" class="btn btn-outline" data-v20-font-btn="small" aria-pressed="false" onclick="v20SetFontSize('small')">A-</button><button type="button" class="btn btn-outline" data-v20-font-btn="normal" aria-pressed="false" onclick="v20SetFontSize('normal')">A</button><button type="button" class="btn btn-outline" data-v20-font-btn="large" aria-pressed="false" onclick="v20SetFontSize('large')">A+</button></div>
 
       <form id="loginForm" onsubmit="handleLoginSubmit(event)">
         <div class="form-group">
@@ -2074,6 +2205,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
+      <div class="v201-login-version">Versi aplikasi v20.1</div>
     </div>
   </div>
 
@@ -2089,7 +2221,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v20</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v20.1</span>
         </div>
       </div>
 
@@ -2173,7 +2305,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20.1</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2196,7 +2328,8 @@
               <h1>Dashboard Eksekutif CBT</h1>
               <p>Ringkasan data master, bank soal, dan aktivitas pelaksanaan ujian sekolah.</p>
             </div>
-            <div id="dashboardQuickActions" style="display:flex; gap:10px;">
+            <div id="dashboardQuickActions" style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-warning hidden" id="v201FillingJumpBtn" onclick="v201ScrollToFilling()"><i class="fa-solid fa-list-check"></i> Pengisian Nilai</button>
               <button class="btn btn-primary" onclick="switchTeacherTab('tabWordImport')">
                 <i class="fa-solid fa-file-word"></i> Impor Soal Word &amp; Excel
               </button>
@@ -2231,7 +2364,7 @@
 
           <div class="card hidden" id="v20FillingCard">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-list-check" style="color:var(--primary);"></i> Status Pengisian Nilai Rapor (Admin)</div>
+              <div class="card-title"><i class="fa-solid fa-list-check" style="color:var(--primary);"></i> Dashboard Pengisian Nilai Rapor (Admin)</div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadFillingStatus(true)"><i class="fa-solid fa-arrows-rotate"></i> Muat Status Pengisian</button>
             </div>
             <div id="v20FillingBody"><p class="rapor-note">Status pengisian per guru/kelas/mapel dimuat otomatis untuk admin.</p></div>
@@ -2397,7 +2530,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20.1</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -3997,7 +4130,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20.1</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -4346,8 +4479,11 @@
       const w = vv ? vv.width : window.innerWidth;
       if (h > 0) root.setProperty('--visual-vh', h + 'px');
       if (w > 0) root.setProperty('--visual-vw', w + 'px');
-      root.setProperty('--visual-top', (vv ? vv.offsetTop : 0) + 'px');
-      root.setProperty('--visual-left', (vv ? vv.offsetLeft : 0) + 'px');
+      root.setProperty('--visual-top', '0px');
+      root.setProperty('--visual-left', '0px');
+      const kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+      root.setProperty('--keyboard-offset', kb + 'px');
+      document.body.classList.toggle('keyboard-open', kb > 80);
       scheduleFocusedModalFieldScroll();
     }
     updateVisualViewportHeight();
@@ -9133,7 +9269,7 @@
             <li>Waktu hitung mundur berjalan di server begitu Anda menekan tombol Mulai.</li>
             <li>Setiap jawaban yang Anda pilih akan tersimpan secara otomatis ke server.</li>
             <li>Jika halaman tidak sengaja termuat ulang (reload), jawaban Anda tetap aman dan Anda dapat melanjutkan ujian.</li>
-            ${typeof fotoExamPhotoEnabled === 'function' && fotoExamPhotoEnabled(fotoFindExam(examId)) ? '<li><strong>Ujian ini memakai Foto Pengawasan:</strong> setelah menekan Mulai, ada pemberitahuan dan cek kamera depan sebelum soal dibuka.</li>' : ''}
+            ${typeof fotoExamPhotoEnabled === 'function' && fotoExamPhotoEnabled(fotoFindExam(examId)) ? '<li><strong>Ujian ini memakai Foto Pengawasan:</strong> setelah menekan Mulai, kamera wajib diizinkan dan foto awal harus berhasil sebelum soal/timer dibuka. Tanpa izin kamera ujian tidak dapat dimulai.</li>' : ''}
           </ul>
           ${tokenHtml}
         </div>
@@ -9156,7 +9292,7 @@
       }
       closeUniversalModal();
       if (typeof v20FotoEnsureConfig === 'function') await v20FotoEnsureConfig(examId);
-      const fotoCheck = await fotoEnsureBeforeStart(examId, fotoFindExam(examId));
+      const fotoCheck = await fotoEnsureBeforeStart(examId, fotoFindExam(examId), { examToken: tokenVal });
       if (!fotoCheck.proceed) return;
       requestAppFullscreen({ silent: true });
       launchExamSession(examId, tokenVal);
@@ -11363,38 +11499,50 @@
       }
 
       const showSign = document.getElementById('printIncludePrincipalSign') ? document.getElementById('printIncludePrincipalSign').checked : true;
+      const logoSrc = safeImageSrc(s.SCHOOL_LOGO) || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png';
+      const enc = v => encodeURIComponent(String(v === null || v === undefined ? '' : v));
       const html = `<div class="print-card-grid">` + list.map(st => {
         const displayPw = credentialMap[st.StudentID] || '(Reset password untuk mencetak)';
+        const major = getClassMajorById(st.ClassID);
         return `
-        <div class="exam-card-item">
-          <div style="display:flex; align-items:center; gap:10px; border-bottom:2px solid #000; padding-bottom:6px; margin-bottom:8px;">
-            <img src="${escapeHtml(safeImageSrc(s.SCHOOL_LOGO) || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png')}" alt="Logo sekolah" style="width:42px; height:42px; object-fit:contain;">
-            <div style="text-align:center; flex:1;">
-              <div style="font-weight:800; font-size:12px;">KARTU PESERTA UJIAN CBT</div>
-              <div style="font-weight:700; font-size:11px;">${escapeHtml(s.SCHOOL_NAME || '')}</div>
-              <div style="font-size:10px;">TP ${escapeHtml(s.ACADEMIC_YEAR || '')} - Semester ${escapeHtml(s.SEMESTER || '')}</div>
+        <div class="exam-card-item" data-name="${enc(st.FullName)}" data-nis="${enc(st.NIS)}" data-nisn="${enc(st.NISN || '-')}" data-class="${enc(st.ClassName)}" data-major="${enc(major || '')}" data-username="${enc(st.Username)}" data-password="${enc(displayPw)}" data-school="${enc(s.SCHOOL_NAME || '')}" data-year="${enc((s.ACADEMIC_YEAR || '') + ' - Semester ' + (s.SEMESTER || ''))}" data-link="${enc(cardUrl || '')}" data-principal="${enc(showSign ? (s.PRINCIPAL_NAME || '-') : '')}" data-nip="${enc(showSign ? (s.PRINCIPAL_NIP || '-') : '')}" data-logo="${enc(logoSrc)}">
+          <div class="v201-card-head">
+            <img class="v201-card-logo" src="${escapeHtml(logoSrc)}" alt="Logo sekolah">
+            <div class="v201-card-title">
+              <strong>KARTU PESERTA UJIAN CBT</strong>
+              <span>${escapeHtml(s.SCHOOL_NAME || '')}</span>
+              <small>TP ${escapeHtml(s.ACADEMIC_YEAR || '')} - Semester ${escapeHtml(s.SEMESTER || '')}</small>
             </div>
+            ${cardUrl ? `<div class="v201-card-qr" data-qr-link="${escapeHtml(cardUrl)}" title="QR link ujian"></div>` : '<div class="v201-card-qr"></div>'}
           </div>
-          <table style="width:100%; font-size:11.5px; line-height:1.55;">
-            <tr><td style="width:92px;">Nama Peserta</td><td>: <strong>${escapeHtml(st.FullName)}</strong></td></tr>
-            <tr><td>NIS / NISN</td><td>: ${escapeHtml(st.NIS)} / ${escapeHtml(st.NISN || '-')}</td></tr>
-            <tr><td>Kelas</td><td>: <strong>${escapeHtml(st.ClassName)}</strong></td></tr>
-            ${getClassMajorById(st.ClassID) ? `<tr><td>Jurusan</td><td>: ${escapeHtml(getClassMajorById(st.ClassID))}</td></tr>` : ''}
-            <tr><td>Username</td><td>: <code style="font-weight:700;">${escapeHtml(st.Username)}</code></td></tr>
-            <tr><td>Password</td><td>: <code style="font-weight:700;">${escapeHtml(displayPw)}</code></td></tr>
-            ${cardUrl ? `<tr><td>Link Ujian</td><td>: <span style="word-break:break-all;">${escapeHtml(cardUrl)}</span></td></tr>` : ''}
-          </table>
-          ${showSign ? `<div style="margin-top:10px; text-align:right; font-size:10.5px;">
-            <div>Kepala Sekolah,</div>
-            <div style="height:28px;"></div>
-            <div><strong>${escapeHtml(s.PRINCIPAL_NAME || '-')}</strong></div>
-            <div>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div>
-          </div>` : ''}
+          <div class="v201-card-rows">
+            <div class="v201-card-row"><span>Nama Peserta</span><span>:</span><b>${escapeHtml(st.FullName)}</b></div>
+            <div class="v201-card-row"><span>NIS / NISN</span><span>:</span><span>${escapeHtml(st.NIS)} / ${escapeHtml(st.NISN || '-')}</span></div>
+            <div class="v201-card-row"><span>Kelas</span><span>:</span><b>${escapeHtml(st.ClassName)}${major ? ' • ' + escapeHtml(major) : ''}</b></div>
+          </div>
+          <div class="v201-card-cred">
+            <div><small>Username</small><code>${escapeHtml(st.Username)}</code></div>
+            <div><small>Password</small><code>${escapeHtml(displayPw)}</code></div>
+          </div>
+          <div class="v201-card-foot">
+            <div class="v201-card-link">${cardUrl ? 'Link ujian:<br>' + escapeHtml(cardUrl) : 'Simpan kartu ini. Jangan berikan password ke orang lain.'}</div>
+            ${showSign ? `<div class="v201-card-sign"><div>Kepala Sekolah,</div><div class="space"></div><div><strong>${escapeHtml(s.PRINCIPAL_NAME || '-')}</strong></div><div>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div></div>` : ''}
+          </div>
         </div>
       `; }).join('') + `</div>`;
-
       document.getElementById('printArea').innerHTML = html;
       document.getElementById('printPreviewWrapper').classList.remove('hidden');
+      v201RenderCardQrs();
+    }
+    function v201RenderCardQrs() {
+      document.querySelectorAll('#printArea [data-qr-link]').forEach(el => {
+        const link = el.getAttribute('data-qr-link');
+        el.innerHTML = '';
+        if (link && typeof QRCode !== 'undefined') {
+          try { new QRCode(el, { text: link, width: 54, height: 54, correctLevel: QRCode.CorrectLevel.M }); return; } catch (e) {}
+        }
+        el.innerHTML = '<span style="font-size:9px;text-align:center">QR tidak tersedia</span>';
+      });
     }
 
     function prefillBeritaAcaraFields() {
@@ -22554,7 +22702,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v20';
+    const V20_APP_VERSION = 'v20.1';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -22652,17 +22800,82 @@
         '<button type="button" class="btn btn-outline" data-v20-font-btn="large" aria-pressed="false" onclick="v20SetFontSize(\'large\')">A+</button></div>';
     }
 
-    /* --- Password guru massal (admin), tampil sekali --- */
+    function v201ScrollToFilling() {
+      const card = document.getElementById('v20FillingCard');
+      if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); v20LoadFillingStatus(true); }
+    }
+    function v201LabelMobileTables(root) {
+      (root || document).querySelectorAll('#tabStudents table.data-table, #tabTeachers table.data-table, #tabRooms table.data-table').forEach(table => {
+        const heads = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+        table.querySelectorAll('tbody tr').forEach(tr => {
+          Array.from(tr.children).forEach((td, i) => { if (heads[i]) td.setAttribute('data-label', heads[i]); });
+        });
+      });
+    }
+    /* --- Password guru massal aman: pilih nama dulu, tampil sekali --- */
+    let v201TeacherPwCandidates = [];
     async function v20BulkResetTeacherPasswords() {
       if (!isCurrentAdmin()) { showToast('Hanya admin yang dapat membuat password guru massal.', 'warning'); return; }
-      const ok = await confirmAppAction('Buat Password Acak Semua Guru?',
-        'Password acak baru dibuat untuk seluruh guru. Password lama guru diganti, sesi lama dilepas, dan setiap guru wajib mengganti password saat login pertama. Daftar password hanya tampil sekali setelah proses ini — siapkan tempat mencatat/menyalin.',
-        'Ya, Buat Password Massal', 'warning', 'fa-key');
+      let res;
+      try {
+        res = await callV20Backend('listTeacherPasswordCandidates', [STATE.token, {}], 'Memuat daftar guru...');
+      } catch (err) {
+        showToast((err.message || 'Daftar guru gagal dimuat.') + ' Pastikan SQL v20.1 sudah dijalankan di Supabase proyek ini.', 'error');
+        return;
+      }
+      v201TeacherPwCandidates = Array.isArray(res.teachers) ? res.teachers : [];
+      if (!v201TeacherPwCandidates.length) { showToast('Tidak ada data guru.', 'warning'); return; }
+      const items = v201TeacherPwCandidates.map((t, i) => {
+        const disabled = t.IsSelf || t.IsAdmin;
+        const checked = t.EligibleDefault && !disabled;
+        const status = t.IsSelf ? 'Akun Anda sendiri — tidak bisa diacak massal'
+          : t.IsAdmin ? 'Akun admin — tidak ikut password massal'
+          : t.HasActivePassword ? 'Sudah punya password aktif' + (t.IsProctor ? ' • Pengawas ruang' : '') + ' — tidak tercentang; centang manual hanya bila memang mau mengganti'
+          : 'Belum punya password / akun nonaktif' + (t.IsProctor ? ' • Pengawas ruang — tidak tercentang otomatis' : ' — tercentang otomatis');
+        return '<label class="v201-pw-item"><input type="checkbox" class="v201-pw-check" data-idx="' + i + '"' +
+          (checked ? ' checked' : '') + (disabled ? ' disabled' : '') + ' onchange="v201UpdatePwSelection()">' +
+          '<span><strong>' + escapeHtml(t.FullName || '-') + '</strong> <span class="badge badge-blue">' +
+          escapeHtml(v20DisplayUsername(t.Username)) + '</span><small>' + escapeHtml(status) + '</small></span></label>';
+      }).join('');
+      openUniversalModal('Pilih Guru — Password Acak Massal',
+        '<p style="margin-bottom:10px">Default hanya guru <strong>belum punya password/nonaktif</strong> yang tercentang. ' +
+        'Guru yang sudah punya password aktif dan pengawas ruang <strong>tidak</strong> ikut kecuali Anda centang sendiri satu-satu.</p>' +
+        '<div class="v201-pw-list">' + items + '</div>' +
+        '<p id="v201PwSummary" style="margin-top:12px;font-weight:800"></p>',
+        '<button type="button" class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>' +
+        '<button type="button" class="btn btn-warning" id="v201PwGoBtn" onclick="v201ConfirmBulkTeacherPasswords()"><i class="fa-solid fa-key"></i> Lanjut</button>', true);
+      v201UpdatePwSelection();
+    }
+    function v201SelectedTeacherPw() {
+      return Array.from(document.querySelectorAll('.v201-pw-check:checked'))
+        .map(el => v201TeacherPwCandidates[Number(el.getAttribute('data-idx'))]).filter(Boolean);
+    }
+    function v201UpdatePwSelection() {
+      const sel = v201SelectedTeacherPw();
+      const sum = document.getElementById('v201PwSummary');
+      if (sum) sum.textContent = sel.length
+        ? sel.length + ' guru dipilih: ' + sel.map(t => t.FullName).join(', ')
+        : 'Belum ada guru dipilih.';
+      const btn = document.getElementById('v201PwGoBtn');
+      if (btn) btn.disabled = !sel.length;
+    }
+    async function v201ConfirmBulkTeacherPasswords() {
+      const sel = v201SelectedTeacherPw();
+      if (!sel.length) { showToast('Pilih minimal satu guru.', 'warning'); return; }
+      const active = sel.filter(t => t.HasActivePassword);
+      const ok = await confirmAppAction('Buat Password untuk ' + sel.length + ' Guru Ini?',
+        sel.map(t => '• ' + t.FullName + ' (' + v20DisplayUsername(t.Username) + ')' +
+          (t.HasActivePassword ? ' — password aktifnya DIGANTI' : '')).join('\n') +
+        (active.length ? '\n\nAda ' + active.length + ' guru berpassword aktif yang Anda centang manual; password lama mereka tidak bisa dipakai lagi.' : '') +
+        '\n\nSetiap guru wajib mengganti password saat login pertama. Daftar password hanya tampil sekali — siapkan tempat mencatat/menyalin.',
+        'Ya, Buat Password', 'warning', 'fa-key');
       if (!ok) return;
       try {
-        const res = await callV20Backend('bulkResetTeacherPasswords', [STATE.token], 'Membuat password acak guru...');
+        const res = await callV20Backend('bulkResetTeacherPasswords',
+          [STATE.token, { teacherIds: sel.map(t => t.TeacherID), explicitTeacherIds: sel.map(t => t.TeacherID) }],
+          'Membuat password acak guru terpilih...');
         const creds = Array.isArray(res.credentials) ? res.credentials : [];
-        if (!creds.length) { showToast('Server tidak mengembalikan daftar password guru. Periksa SQL v20 lalu coba lagi.', 'error'); return; }
+        if (!creds.length) { showToast('Server tidak mengembalikan daftar password guru. Periksa SQL v20.1 lalu coba lagi.', 'error'); return; }
         const lines = creds.map(c => (c.FullName || '-') + ' | Username: ' + v20DisplayUsername(c.Username) + ' | Password sementara: ' + (c.Password || '-'));
         window._v20BulkCredText = lines.join('\n');
         const rows = creds.map(c => '<tr><td>' + escapeHtml(c.FullName || '-') + '</td><td><code>' +
@@ -22759,6 +22972,8 @@
       if (bulkBtn) bulkBtn.classList.toggle('hidden', !isCurrentAdmin());
       const fillingCard = document.getElementById('v20FillingCard');
       if (fillingCard) fillingCard.classList.toggle('hidden', !isCurrentAdmin());
+      const fillingJump = document.getElementById('v201FillingJumpBtn');
+      if (fillingJump) fillingJump.classList.toggle('hidden', !isCurrentAdmin());
       const auditCard = document.getElementById('v20AuditCard');
       if (auditCard) auditCard.classList.toggle('hidden', !isCurrentAdmin());
     }
@@ -23133,8 +23348,8 @@
       body.innerHTML = '<p class="rapor-note"><strong>' + done + ' dari ' + rows.length + '</strong> penugasan selesai/terkirim.' +
         (note ? ' ' + escapeHtml(note) : '') + '</p>' +
         '<div style="overflow:auto"><table class="v20-filling-table"><thead><tr><th>Guru</th><th>Kelas</th><th>Mapel</th><th>Status</th></tr></thead><tbody>' +
-        rows.map(r => '<tr><td>' + escapeHtml(r.teacher) + '</td><td>' + escapeHtml(r.className) + '</td><td>' +
-          escapeHtml(r.subject) + '</td><td>' + (v20FillingIsComplete(r)
+        rows.map(r => '<tr><td data-label="Guru">' + escapeHtml(r.teacher) + '</td><td data-label="Kelas">' + escapeHtml(r.className) + '</td><td data-label="Mapel">' +
+          escapeHtml(r.subject) + '</td><td data-label="Status">' + (v20FillingIsComplete(r)
             ? '<span class="badge badge-green">' + escapeHtml(v20FillingStatusText(r)) + '</span>'
             : '<span class="badge badge-yellow">' + escapeHtml(v20FillingStatusText(r)) + '</span>') +
           (r.updatedAt ? '<div style="font-size:12px;color:var(--text-muted)">' + escapeHtml(r.updatedAt) + '</div>' : '') +
@@ -23221,25 +23436,72 @@
       const doc = new JsPdf({ unit: 'mm', format: 'a4' });
       const cards = area.querySelectorAll('.exam-card-item');
       if (cards.length) {
-        const colW = 92, gap = 6, margin = 10;
-        let x = margin, y = margin, rowH = 0;
+        const dec = v => { try { return decodeURIComponent(v || ''); } catch (e) { return v || ''; } };
+        const colW = 92, cardH = 64, gapX = 6, gapY = 5, margin = 10;
+        let col = 0, y = margin;
+        const drawWrapped = (text, x, yy, w, size, style, align) => {
+          doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size);
+          const lines = doc.splitTextToSize(String(text || ''), w);
+          lines.forEach((line, i) => doc.text(line, align === 'center' ? x + w / 2 : x, yy + i * (size * 0.42), align === 'center' ? { align: 'center' } : undefined));
+          return lines.length * (size * 0.42);
+        };
         cards.forEach(card => {
-          const lines = String(card.innerText || '').split('\n').map(s => s.trim()).filter(Boolean);
-          doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
-          const wrapped = [];
-          lines.forEach(line => doc.splitTextToSize(line.replace(/\t+/g, ' '), colW - 8).forEach(l => wrapped.push(l)));
-          const h = Math.max(52, wrapped.length * 4.6 + 10);
-          if (y + h > 287) { doc.addPage(); x = margin; y = margin; rowH = 0; } // mulai baris baru di kolom kiri
-          doc.setLineWidth(0.4); doc.rect(x, y, colW, h);
-          wrapped.forEach((line, i) => {
-            doc.setFont('helvetica', i < 2 ? 'bold' : 'normal');
-            doc.text(line, x + 4, y + 7 + i * 4.6);
+          if (y + cardH > 287) { doc.addPage(); col = 0; y = margin; }
+          const x = margin + col * (colW + gapX);
+          const d = card.dataset;
+          doc.setDrawColor(15, 23, 42); doc.setLineWidth(0.45);
+          doc.roundedRect(x, y, colW, cardH, 2.5, 2.5);
+          const logo = dec(d.logo);
+          if (logo && /^data:image\/(png|jpe?g|webp);base64,/i.test(logo)) {
+            try { doc.addImage(logo, logo.includes('png') ? 'PNG' : 'JPEG', x + 3, y + 3, 11, 11); } catch (e) {}
+          }
+          drawWrapped('KARTU PESERTA UJIAN CBT', x + 15, y + 6, 58, 9.5, 'bold', 'center');
+          drawWrapped(dec(d.school), x + 15, y + 10.2, 58, 8, 'bold', 'center');
+          drawWrapped('TP ' + dec(d.year), x + 15, y + 13.8, 58, 7, 'normal', 'center');
+          const qrImg = card.querySelector('.v201-card-qr img, .v201-card-qr canvas');
+          let qrSrc = '';
+          if (qrImg && qrImg.tagName === 'IMG') qrSrc = qrImg.src || '';
+          if (qrImg && qrImg.tagName === 'CANVAS') { try { qrSrc = qrImg.toDataURL('image/png'); } catch (e) {} }
+          if (qrSrc && /^data:image\//.test(qrSrc)) {
+            try { doc.addImage(qrSrc, 'PNG', x + colW - 15, y + 2.5, 12, 12); } catch (e) {}
+          }
+          doc.setLineWidth(0.7); doc.line(x + 3, y + 16, x + colW - 3, y + 16);
+          doc.setLineWidth(0.25); doc.line(x + 3, y + 16.8, x + colW - 3, y + 16.8);
+          let yy = y + 21;
+          [['Nama Peserta', dec(d.name), 'bold'], ['NIS / NISN', dec(d.nis) + ' / ' + dec(d.nisn), 'normal'],
+           ['Kelas', dec(d.class) + (dec(d.major) ? ' • ' + dec(d.major) : ''), 'bold']].forEach(row => {
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+            doc.text(row[0], x + 3, yy); doc.text(':', x + 25, yy);
+            const used = drawWrapped(row[1], x + 27, yy, colW - 30, 8.5, row[2]);
+            yy += Math.max(4.2, used + 0.6);
           });
-          rowH = Math.max(rowH, h);
-          if (x === margin) { x = margin + colW + gap; }
-          else { x = margin; y += rowH + gap; rowH = 0; }
+          yy = Math.max(yy + 1, y + 38);
+          [['USERNAME', dec(d.username)], ['PASSWORD', dec(d.password)]].forEach((cred, i) => {
+            const bx = x + 3 + i * ((colW - 8) / 2 + 2), bw = (colW - 8) / 2;
+            doc.setFillColor(248, 250, 252); doc.setDrawColor(148, 163, 184); doc.setLineWidth(0.25);
+            doc.roundedRect(bx, yy, bw, 11, 1.6, 1.6, 'FD');
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(71, 85, 105);
+            doc.text(cred[0], bx + 2, yy + 3.6);
+            doc.setTextColor(15, 23, 42);
+            drawWrapped(cred[1], bx + 2, yy + 8, bw - 4, 9.5, 'bold');
+          });
+          doc.setTextColor(15, 23, 42);
+          const link = dec(d.link);
+          drawWrapped(link ? 'Link ujian: ' + link : 'Simpan kartu ini. Jangan berikan password ke orang lain.',
+            x + 3, y + 54, 48, 6.8, 'normal');
+          if (dec(d.principal)) {
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
+            doc.text('Kepala Sekolah,', x + colW - 3, y + 53, { align: 'right' });
+            doc.setFont('helvetica', 'bold');
+            doc.text(doc.splitTextToSize(dec(d.principal), 38)[0], x + colW - 3, y + 59.5, { align: 'right' });
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(7);
+            doc.text('NIP. ' + dec(d.nip), x + colW - 3, y + 62.5, { align: 'right' });
+          }
+          col++;
+          if (col > 1) { col = 0; y += cardH + gapY; }
         });
       } else {
+
         let y = 14;
         doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
         String(area.innerText || '').split('\n').forEach(rawLine => {
@@ -23255,7 +23517,7 @@
           });
         });
       }
-      doc.save(kind + '_v20.pdf');
+      doc.save(kind + '_v20.1.pdf');
       showToast('PDF ' + kind.replace(/_/g, ' ') + ' berhasil diunduh.', 'success');
     }
 
@@ -23482,6 +23744,11 @@
       v20ApplyFontSize(savedFont);
       document.querySelectorAll('.v20-saved-indicator').forEach(el => { el.textContent = ''; });
       v20RenderSaveStatus();
+      v201LabelMobileTables(document);
+      try {
+        new MutationObserver(() => v201LabelMobileTables(document))
+          .observe(document.body, { childList: true, subtree: true });
+      } catch (e) {}
       window.addEventListener('online', () => { v20RenderSaveStatus(); v20FlushRaporQueue(false); });
       window.addEventListener('offline', v20RenderSaveStatus);
       // Modal form di atas keyboard: fokus field selalu digeser ke area
@@ -23490,7 +23757,6 @@
         const field = event.target;
         if (!field || !field.closest || !field.closest('.modal-body')) return;
         [60, 220, 480].forEach(delay => setTimeout(() => {
-          try { field.scrollIntoView({ block: 'center', behavior: 'auto' }); } catch (e) {}
           if (typeof scheduleFocusedModalFieldScroll === 'function') scheduleFocusedModalFieldScroll();
         }, delay));
       });
@@ -23681,6 +23947,8 @@ const fotoState = {
   preparedExamId: '',       // ujian yang sudah melewati pemberitahuan awal
   preparedStatus: '',       // granted | denied
   pendingDenied: null,      // {examId, reason} menunggu ujian benar-benar mulai
+  gateSeq: 0,
+  gateVerifiedAt: 0,
   queue: null,              // antrean foto (dimuat malas dari localStorage)
   reports: null,            // antrean laporan kamera ditolak
   sending: false,
@@ -24015,7 +24283,7 @@ function fotoUpdateIndicator() {
     text.textContent = 'Kamera pengawasan: meminta izin kamera…';
   } else {
     bar.classList.add('foto-warn');
-    text.textContent = 'Kamera pengawasan tidak aktif — tercatat untuk guru. Ujian tetap bisa dikerjakan.';
+    text.textContent = 'Kamera pengawasan terputus — tercatat untuk guru. Hubungi pengawas.';
   }
   // Pratinjau kecil ikut indikator agar siswa tahu kamera benar menyala.
   const wrap = document.getElementById('fotoIndicatorVideoWrap');
@@ -24100,7 +24368,7 @@ async function fotoOpenCamera() {
       if (fotoState.timerId) { clearTimeout(fotoState.timerId); fotoState.timerId = null; }
       fotoUpdateIndicator();
       fotoReportDenied(fotoState.examId, 'KAMERA_TERPUTUS');
-      fotoToast('Kamera pengawasan terputus. Ujian tetap bisa dilanjutkan; status ini tercatat untuk guru.', 'warning');
+      fotoToast('Kamera pengawasan terputus dan tercatat untuk guru. Hubungi pengawas ruang.', 'warning');
     };
   });
   return stream;
@@ -24119,34 +24387,43 @@ function fotoCloseCamera() {
   }
 }
 
-/* ---------------- Pemberitahuan + cek kamera sebelum mulai ----------------
-   Dipanggil SEBELUM startOrResumeExam (timer server belum jalan dan
-   deteksi pelanggaran belum aktif, jadi dialog izin sistem tidak
-   terhitung pelanggaran). Mengembalikan:
-     {proceed:true,  enabled:false}                 -> ujian tanpa foto
-     {proceed:true,  enabled:true, camera:'granted'|'denied', reason}
-     {proceed:false, enabled:true}                  -> siswa membatalkan
-   Kamera ditolak BUKAN alasan membatalkan: proceed tetap true. */
+async function fotoCaptureFrameBase64() {
+  const video = fotoEnsureVideoEl();
+  if (video.paused) { try { await video.play(); } catch (e) {} }
+  const started = Date.now();
+  while ((video.readyState < 2 || !video.videoWidth) && Date.now() - started < 4000) {
+    await fotoDelay(150);
+  }
+  if (!video.videoWidth || !video.videoHeight) throw new Error('Frame kamera belum siap. Pastikan wajah terlihat lalu coba lagi.');
+  const attempts = [
+    { width: FOTO_CFG.captureWidth, quality: FOTO_CFG.jpegQuality },
+    { width: FOTO_CFG.captureWidth, quality: 0.45 },
+    { width: 360, quality: 0.5 }
+  ];
+  let base64 = '';
+  for (const attempt of attempts) {
+    const w = Math.min(attempt.width, video.videoWidth);
+    const h = Math.max(1, Math.round(video.videoHeight * (w / video.videoWidth)));
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    canvas.getContext('2d').drawImage(video, 0, 0, w, h);
+    base64 = canvas.toDataURL('image/jpeg', attempt.quality).replace(/^data:image\/jpeg;base64,/, '');
+    if (base64.length <= FOTO_CFG.maxBase64Chars) break;
+  }
+  if (!base64) throw new Error('Foto awal gagal dibuat. Coba lagi.');
+  return base64;
+}
+/* Gerbang kamera wajib v20.1: soal/timer TIDAK dibuka sebelum izin
+   kamera aktif DAN foto awal terverifikasi server (verifyCameraGate).
+   Tanpa izin: tercatat ke server, siswa hanya bisa coba lagi/batal. */
 async function fotoEnsureBeforeStart(examId, examObj, opts) {
   const options = opts || {};
   const exam = examObj || fotoFindExam(examId);
   const known = fotoExamPhotoEnabledKnown(exam);
-  if (known !== true) {
-    // false = memang mati. null = backend belum mengirim PhotoEnabled;
-    // demi privasi anak, anggap mati (lihat syarat data di kepala modul).
-    return { proceed: true, enabled: false, unknown: known === null };
-  }
+  if (known !== true) return { proceed: true, enabled: false, unknown: known === null };
   const session = fotoSession();
   if (session && session.Role && session.Role !== 'SISWA') {
-    return { proceed: true, enabled: false, preview: true }; // pratinjau guru
-  }
-  if (!options.forceNotice && fotoState.preparedExamId === String(examId) &&
-      fotoState.preparedStatus) {
-    return {
-      proceed: true, enabled: true,
-      camera: fotoState.preparedStatus,
-      reason: fotoState.cameraReason || ''
-    };
+    return { proceed: true, enabled: false, preview: true };
   }
   fotoInjectStyles();
   return new Promise(resolve => {
@@ -24155,113 +24432,95 @@ async function fotoEnsureBeforeStart(examId, examObj, opts) {
     overlay.id = 'fotoNoticeOverlay';
     overlay.innerHTML =
       '<div class="foto-box" role="dialog" aria-modal="true" aria-labelledby="fotoNoticeTitle">' +
-        '<h3 id="fotoNoticeTitle"><i class="fa-solid fa-camera"></i> Foto Pengawasan Ujian</h3>' +
-        '<p>Ujian ini memakai foto pengawasan. Kamera depan akan mengambil foto saat ' +
-        'mulai dan beberapa kali secara acak selama ujian, hanya untuk memastikan ' +
-        'kamu sendiri yang mengerjakan. Foto hanya dilihat guru dan pengawas, tidak ' +
-        'direkam sebagai video, dan akan dihapus setelah masa simpan berakhir.</p>' +
+        '<h3 id="fotoNoticeTitle"><i class="fa-solid fa-camera"></i> Kamera Wajib untuk Ujian Ini</h3>' +
+        '<p><strong>Tanpa izin kamera, ujian tidak dapat dimulai</strong> — sama seperti ujian resmi TKA. ' +
+        'Soal dan timer baru dibuka setelah kamera aktif dan foto awal berhasil tersimpan di server.</p>' +
         '<ul style="padding-left:20px;margin:8px 0;">' +
-          '<li>Foto awal + sekitar tiap 5 menit secara acak, maksimal ' +
-            FOTO_CFG.maxPhotos + ' foto. Tanpa video dan tanpa suara.</li>' +
-          '<li>Selama ujian ada tanda terlihat <strong>“Kamera pengawasan aktif”</strong> di layar.</li>' +
-          '<li>HP/browser akan meminta izin kamera <strong>sekali</strong>. Tekan <strong>Izinkan</strong>.</li>' +
-          '<li>Kalau kamera ditolak atau tidak ada, kamu <strong>tetap bisa ujian</strong>; ' +
-            'statusnya tercatat untuk diperiksa guru.</li>' +
+          '<li>Foto awal + sekitar tiap 5 menit secara acak, maksimal ' + FOTO_CFG.maxPhotos + ' foto. Tanpa video dan tanpa suara.</li>' +
+          '<li>Selama ujian ada tanda terlihat <strong>“Kamera pengawasan aktif”</strong>.</li>' +
+          '<li>HP/browser meminta izin kamera <strong>sekali</strong>. Tekan <strong>Izinkan</strong>.</li>' +
+          '<li>Foto hanya dilihat admin, pengawas ruang, dan guru mapel ujian ini, lalu terhapus setelah masa simpan.</li>' +
         '</ul>' +
-        '<div class="foto-preview-wrap" id="fotoNoticePreview">' +
-          '<span>Pratinjau kamera akan muncul di sini setelah izin diberikan.</span>' +
-        '</div>' +
+        '<div class="foto-preview-wrap" id="fotoNoticePreview"><span>Pratinjau kamera muncul setelah izin diberikan.</span></div>' +
         '<div id="fotoNoticeStatus"></div>' +
         '<div class="foto-actions">' +
-          '<button type="button" class="btn btn-primary" id="fotoNoticePrimary">' +
-            '<i class="fa-solid fa-camera"></i> Izinkan Kamera &amp; Periksa</button>' +
-          '<button type="button" class="btn btn-outline" id="fotoNoticeSkip">Mulai Tanpa Kamera</button>' +
-          '<button type="button" class="btn btn-outline" id="fotoNoticeCancel">Batal</button>' +
+          '<button type="button" class="btn btn-primary" id="fotoNoticePrimary"><i class="fa-solid fa-camera"></i> Izinkan Kamera &amp; Periksa</button>' +
+          '<button type="button" class="btn btn-outline hidden" id="fotoNoticeSettings"><i class="fa-solid fa-gear"></i> Cara Membuka Pengaturan Kamera</button>' +
+          '<button type="button" class="btn btn-outline" id="fotoNoticeCancel">Batal — Kembali</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(overlay);
     const primaryBtn = overlay.querySelector('#fotoNoticePrimary');
-    const skipBtn = overlay.querySelector('#fotoNoticeSkip');
+    const settingsBtn = overlay.querySelector('#fotoNoticeSettings');
     const cancelBtn = overlay.querySelector('#fotoNoticeCancel');
     const statusBox = overlay.querySelector('#fotoNoticeStatus');
     const previewWrap = overlay.querySelector('#fotoNoticePreview');
-    let stage = 'notice'; // notice -> checking -> ready | failed
-    let failReason = '';
-
+    let stage = 'notice';
     function setStatus(text, kind) {
-      statusBox.innerHTML = text
-        ? '<div class="foto-status ' + kind + '">' + fotoEsc(text) + '</div>' : '';
+      statusBox.innerHTML = text ? '<div class="foto-status ' + kind + '">' + fotoEsc(text) + '</div>' : '';
     }
     function finish(result) {
       document.removeEventListener('keydown', onKey, true);
       overlay.remove();
       resolve(result);
     }
-    function onKey(event) {
-      if (event.key === 'Escape') { event.preventDefault(); cancel(); }
-    }
+    function onKey(event) { if (event.key === 'Escape') { event.preventDefault(); cancel(); } }
     document.addEventListener('keydown', onKey, true);
     function cancel() {
-      // Batal sebelum ujian: matikan kamera agar lampu kamera padam.
       fotoCloseCamera();
-      fotoState.preparedExamId = '';
-      fotoState.preparedStatus = '';
+      fotoState.preparedExamId = ''; fotoState.preparedStatus = '';
       finish({ proceed: false, enabled: true });
     }
-    function proceedDenied(reason) {
-      fotoState.preparedExamId = String(examId);
-      fotoState.preparedStatus = 'denied';
-      fotoState.cameraStatus = 'denied';
-      fotoState.cameraReason = reason;
-      // Laporan dikirim setelah ujian benar-benar mulai (peserta sudah
-      // tercatat di server), lewat fotoStartSupervision.
-      fotoState.pendingDenied = { examId: String(examId), reason: reason };
-      finish({ proceed: true, enabled: true, camera: 'denied', reason: reason });
-    }
+    settingsBtn.addEventListener('click', () => {
+      setStatus('Buka pengaturan izin kamera: ketuk ikon kunci/gembok atau ikon pengaturan di kiri alamat situs pada browser, pilih Izin situs/Permissions, lalu Kamera → Izinkan. Di HP juga periksa Pengaturan → Aplikasi → browser yang dipakai → Izin → Kamera → Izinkan. Setelah itu kembali ke halaman ini dan tekan Coba Lagi Kamera.', 'warn');
+    });
     primaryBtn.addEventListener('click', async () => {
-      if (stage === 'ready') {
-        fotoState.preparedExamId = String(examId);
-        fotoState.preparedStatus = 'granted';
-        fotoState.cameraStatus = 'granted';
-        fotoState.cameraReason = '';
-        fotoState.pendingDenied = null;
-        finish({ proceed: true, enabled: true, camera: 'granted', reason: '' });
-        return;
-      }
-      if (stage === 'failed') { proceedDenied(failReason); return; }
+      if (stage === 'checking' || stage === 'verifying') return;
       stage = 'checking';
-      primaryBtn.disabled = true;
-      skipBtn.disabled = true;
+      primaryBtn.disabled = true; cancelBtn.disabled = true;
       setStatus('Meminta izin kamera… Jika muncul permintaan sistem HP/browser, tekan Izinkan.', 'warn');
       try {
         await fotoOpenCamera();
         previewWrap.innerHTML = '';
         previewWrap.appendChild(fotoEnsureVideoEl());
-        stage = 'ready';
-        primaryBtn.disabled = false;
-        skipBtn.disabled = false;
-        primaryBtn.innerHTML = '<i class="fa-solid fa-play"></i> Kamera Siap — Mulai Ujian';
-        skipBtn.textContent = 'Mulai Tanpa Kamera';
-        setStatus('Kamera siap. Pastikan wajahmu terlihat jelas, lalu tekan Mulai Ujian. ' +
-          'Foto pertama diambil saat ujian dimulai.', 'ok');
+        stage = 'verifying';
+        primaryBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim Foto Awal…';
+        setStatus('Kamera aktif. Mengambil dan mengirim foto awal ke server…', 'warn');
+        await fotoDelay(700);
+        const imageBase64 = await fotoCaptureFrameBase64();
+        const res = await callFotoBackend('verifyCameraGate', {
+          ExamID: String(examId), ImageBase64: imageBase64,
+          ExamToken: options.examToken || '', IsResume: Boolean(options.isResume)
+        });
+        fotoState.preparedExamId = String(examId);
+        fotoState.preparedStatus = 'granted';
+        fotoState.cameraStatus = 'granted';
+        fotoState.cameraReason = '';
+        fotoState.pendingDenied = null;
+        fotoState.gateSeq = Number(res.seq || res.Seq || 0);
+        fotoState.gateVerifiedAt = Date.now();
+        if (fotoState.gateSeq > 0) {
+          fotoState.count = Math.max(fotoState.count || 0, fotoState.gateSeq);
+          fotoSeqWrite(examId, fotoState.count, Date.now());
+        }
+        finish({ proceed: true, enabled: true, camera: 'granted', gateSeq: fotoState.gateSeq });
       } catch (err) {
-        failReason = fotoCameraReason(err);
+        const reason = fotoCameraReason(err);
+        const serverMsg = err && (err.fotoServerMessage || err.message) ? String(err.fotoServerMessage || err.message) : '';
+        const isCameraErr = ['KAMERA_DITOLAK','TIDAK_ADA_KAMERA','KAMERA_DIPAKAI_APLIKASI_LAIN','TIDAK_DIDUKUNG'].includes(reason) ||
+          /NotAllowed|NotFound|NotReadable|Overconstrained/.test(String(err && err.name || ''));
+        if (isCameraErr) fotoReportDenied(examId, reason);
+        fotoState.preparedExamId = ''; fotoState.preparedStatus = '';
+        fotoState.cameraStatus = 'denied'; fotoState.cameraReason = reason;
         stage = 'failed';
-        primaryBtn.disabled = false;
-        skipBtn.disabled = false;
-        primaryBtn.innerHTML = '<i class="fa-solid fa-play"></i> Tetap Mulai Ujian Tanpa Foto';
-        skipBtn.textContent = 'Coba Lagi Kamera';
-        setStatus(fotoCameraReasonText(failReason) +
-          ' Kamu tetap bisa mengerjakan ujian; status ini akan tercatat untuk guru. ' +
-          'Bila ingin mencoba lagi, periksa izin kamera di pengaturan browser/HP.', 'warn');
-        // Tombol kedua berubah fungsi jadi "coba lagi" pada tahap gagal.
-        skipBtn.onclick = () => { stage = 'notice'; skipBtn.onclick = null; primaryBtn.click(); };
+        primaryBtn.disabled = false; cancelBtn.disabled = false;
+        primaryBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Coba Lagi Kamera';
+        settingsBtn.classList.remove('hidden');
+        setStatus((isCameraErr ? fotoCameraReasonText(reason) + ' ' : '') +
+          'Ujian BELUM dimulai dan soal belum dibuka. ' +
+          (serverMsg && !isCameraErr ? serverMsg + ' ' : '') +
+          'Izinkan kamera lalu tekan Coba Lagi Kamera. Bila izin pernah ditolak, buka pengaturan kamera browser/HP terlebih dahulu.', 'warn');
       }
-    });
-    skipBtn.addEventListener('click', () => {
-      if (stage === 'checking' || stage === 'failed') return; // failed: ditangani onclick di atas
-      fotoCloseCamera();
-      proceedDenied('DILEWATI_SISWA');
     });
     cancelBtn.addEventListener('click', cancel);
     setTimeout(() => { try { primaryBtn.focus(); } catch (e) {} }, 50);
@@ -24439,7 +24698,10 @@ async function fotoStartSupervision(examObjOrId) {
 
   if (fotoState.cameraStatus === 'granted' && fotoState.count < FOTO_CFG.maxPhotos) {
     const sinceLast = Date.now() - seqRec.lastTakenAt;
-    if (seqRec.count > 0 && sinceLast < 60000) {
+    if (fotoState.gateSeq > 0 && Date.now() - Number(fotoState.gateVerifiedAt || 0) < 5 * 60 * 1000) {
+      // Foto awal sudah terverifikasi server sebelum soal dibuka.
+      fotoScheduleNext();
+    } else if (seqRec.count > 0 && sinceLast < 60000) {
       // Resume sangat cepat setelah foto terakhir: jangan bakar kuota.
       fotoScheduleNext();
     } else {
@@ -24635,8 +24897,7 @@ function fotoExamFormCheckboxHtml(exam) {
     '<div style="width:100%;font-size:12px;color:var(--text-muted);line-height:1.55;">' +
       'Default <strong>mati</strong>. Bila dinyalakan: siswa diberi pemberitahuan dan cek kamera ' +
       'sebelum mulai, lalu foto awal + sekitar tiap 5 menit secara acak (maksimal ' +
-      FOTO_CFG.maxPhotos + ' foto, tanpa video/suara). Kamera ditolak tetap bisa ujian dan ' +
-      'tercatat kuning di Monitoring. Foto hanya dilihat admin, pengawas ruang, dan guru mapel ' +
+      FOTO_CFG.maxPhotos + ' foto, tanpa video/suara). Tanpa izin kamera siswa TIDAK dapat mulai ujian (soal/timer tidak dibuka) dan penolakan tercatat di Monitoring. Foto hanya dilihat admin, pengawas ruang, dan guru mapel ' +
       'ujian ini, lalu terhapus setelah masa simpan. Jangan nyalakan untuk semua ujian ' +
       'agar penyimpanan gratis tidak cepat penuh.' +
     '</div>';
