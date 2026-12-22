@@ -1923,6 +1923,86 @@
       .rapor-page *{color:#000}
       table.rapor-print-table th{background:#e5e7eb!important;color:#000!important}
     }
+
+    /* ================= v20 FRONTEND UMUM ================= */
+    .v20-version-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--primary-light);color:var(--primary-dark);font-size:11px;font-weight:800;vertical-align:middle;white-space:nowrap}
+    .v20-version-line{font-size:11.5px;font-weight:700;opacity:.85;margin-top:2px}
+    .v20-font-controls{display:inline-flex;gap:6px;align-items:center;justify-content:center;margin-top:10px}
+    .v20-font-controls .btn{min-width:44px;min-height:44px;padding:8px 10px;font-weight:800}
+    .v20-font-controls .btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    /* Ukuran font aplikasi (tersimpan): skala rem untuk teks utama.
+       Input tetap >=16px agar HP tidak auto-zoom saat fokus. */
+    html[data-v20-font="small"]{font-size:14px}
+    html[data-v20-font="normal"]{font-size:16px}
+    html[data-v20-font="large"]{font-size:18px}
+    body{font-size:1rem}
+    .btn{font-size:.95rem}
+    .nav-btn{font-size:.95rem;min-height:44px}
+    .form-control{font-size:max(16px,1rem)}
+    .data-table{font-size:.92rem}
+    .card p,.card li,.rapor-note{font-size:.95rem}
+    label{font-size:.95rem}
+    /* Target sentuh minimum 44px untuk tombol ikon/kecil */
+    .btn-sm,.pw-eye-btn,.theme-swatch,.theme-chip,.q-editor-toolbar .btn,.editor-align-bar .btn,.modal-header .btn{min-width:44px;min-height:44px}
+    .pw-eye-btn{display:inline-flex;align-items:center;justify-content:center}
+    /* Modal di atas keyboard: backdrop mengikuti visualViewport (CSS var
+       diperbarui JS), body modal satu-satunya area scroll, header/footer
+       flex tetap di luar area scroll sehingga tidak menutupi field. */
+    body.modal-open{overflow:hidden}
+    .modal-backdrop{height:var(--visual-vh,100dvh);max-height:var(--visual-vh,100dvh)}
+    .modal-box{max-height:100%;min-height:0}
+    .modal-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-padding-top:16px;scroll-padding-bottom:88px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+    .modal-body .form-control,.modal-body textarea,.modal-body select{scroll-margin-top:16px;scroll-margin-bottom:88px}
+    .modal-footer{flex:0 0 auto}
+    #universalModal.v20-must-change .modal-header .btn{display:none}
+    /* Penugasan rapor berkelompok minimize + pencarian */
+    .v20-assign-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
+    .v20-assign-tools .form-control{flex:1 1 220px;min-height:48px}
+    details.v20-assign-group{border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--bg-card);overflow:hidden}
+    details.v20-assign-group>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:800;list-style:none}
+    details.v20-assign-group>summary::-webkit-details-marker{display:none}
+    details.v20-assign-group>summary .v20-count{margin-left:auto;font-size:12px;background:var(--primary-light);color:var(--primary-dark);border-radius:999px;padding:2px 9px;white-space:nowrap}
+    .v20-assign-group-body{padding:0 10px 10px}
+    /* Banner status simpan/offline + indikator tersimpan terakhir */
+    #v20SaveStatus{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4900;display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#fffbeb;color:#92400e;border:1px solid #f59e0b;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-lg);font-weight:700;font-size:14px}
+    #v20SaveStatus.show{display:flex}
+    #v20SaveStatus.ok{background:#f0fdf4;color:#166534;border-color:#22c55e}
+    body.exam-focus-mode #v20SaveStatus{display:none!important}
+    .v20-saved-indicator{font-size:12.5px;color:var(--text-muted);margin-top:8px}
+    .v20-semester-warning{background:#fffbeb;border:1px solid #f59e0b;color:#92400e;border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700}
+    html[data-theme="dark"] .v20-semester-warning,html[data-theme="dark"] #v20SaveStatus{background:#451a03;color:#fde68a}
+    html[data-theme="dark"] #v20SaveStatus.ok{background:#052e16;color:#bbf7d0}
+    /* Dashboard pengisian + audit log */
+    .v20-filling-table{width:100%;border-collapse:collapse;font-size:.92rem}
+    .v20-filling-table th,.v20-filling-table td{border:1px solid var(--border);padding:8px;text-align:left;vertical-align:top}
+    .v20-reminder{width:100%;min-height:120px;font-size:16px;line-height:1.5}
+    .v20-audit-list{max-height:420px;overflow:auto}
+    .v20-cred-table{width:100%;border-collapse:collapse;font-size:14px}
+    .v20-cred-table th,.v20-cred-table td{border:1px solid var(--border);padding:8px;text-align:left;word-break:break-word}
+    /* Game TKA kelas 4-5: kartu Simulasi nonaktif dengan penjelasan */
+    .gtka-card.v20-disabled{opacity:.75}
+    .gtka-card.v20-disabled .btn{pointer-events:none}
+    @media print{
+      @page{size:A4;margin:8mm}
+      /* Cetak kartu/daftar hadir/berita acara: sembunyikan total (display)
+         semua selain area dokumen. Cara lama visibility:hidden mempertahankan
+         tinggi aplikasi sehingga muncul halaman kosong. */
+      body.printing-custom-area #loginView,body.printing-custom-area #studentDashboardView,
+      body.printing-custom-area #examRunnerView,body.printing-custom-area #gtkaView,
+      body.printing-custom-area #universalModal,body.printing-custom-area #appConfirmModal,
+      body.printing-custom-area #v20SaveStatus,body.printing-custom-area .sidebar,
+      body.printing-custom-area .sidebar-backdrop,body.printing-custom-area .topbar,
+      body.printing-custom-area .teacher-tab:not(#tabPrintAdmin),
+      body.printing-custom-area #tabPrintAdmin>*:not(#printPreviewWrapper),
+      body.printing-custom-area #printPreviewWrapper>.card-header{display:none!important}
+      body.printing-custom-area .main-area{margin:0!important}
+      body.printing-custom-area .content-container{padding:0!important;max-width:none!important}
+      body.printing-custom-area #printPreviewWrapper{border:none!important;box-shadow:none!important;padding:0!important;margin:0!important}
+      body.printing-custom-area #printArea{position:static!important;width:auto!important;padding:0!important;margin:0!important}
+      body.printing-custom-area .exam-card-item{break-inside:avoid;page-break-inside:avoid}
+      body.printing-custom-area .print-card-grid{gap:10px}
+      body.rapor-printing .rapor-page:last-child{page-break-after:auto!important;break-after:auto!important}
+    }
   </style>
 </head>
 <body>
@@ -1957,6 +2037,8 @@
       <img id="loginOwnerPhoto" src="data:image/webp;base64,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" alt="Foto Bang Imam" class="login-owner-photo" width="76" height="76" aria-hidden="true">
       <div id="loginSchoolName" class="login-title">CBT PRO ASYARICHIE</div>
       <div id="loginSubtitle" class="login-subtitle">Sistem Ujian Berbasis Komputer Terintegrasi</div>
+      <div class="v20-version-line">Versi aplikasi v20</div>
+      <div class="v20-font-controls" role="group" aria-label="Ukuran font aplikasi"><span style="font-weight:700;font-size:13px">Font</span><button type="button" class="btn btn-outline" data-v20-font-btn="small" aria-pressed="false" onclick="v20SetFontSize('small')">A-</button><button type="button" class="btn btn-outline" data-v20-font-btn="normal" aria-pressed="false" onclick="v20SetFontSize('normal')">A</button><button type="button" class="btn btn-outline" data-v20-font-btn="large" aria-pressed="false" onclick="v20SetFontSize('large')">A+</button></div>
 
       <form id="loginForm" onsubmit="handleLoginSubmit(event)">
         <div class="form-group">
@@ -2007,6 +2089,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v20</span>
         </div>
       </div>
 
@@ -2090,7 +2173,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2144,6 +2227,19 @@
               <div class="stat-icon" style="background:var(--success-light); color:var(--success);"><i class="fa-solid fa-satellite-dish"></i></div>
               <div class="stat-info"><h3 id="statActiveExams">0</h3><p>Ujian Sedang Aktif</p></div>
             </div>
+          </div>
+
+          <div class="card hidden" id="v20FillingCard">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-list-check" style="color:var(--primary);"></i> Status Pengisian Nilai Rapor (Admin)</div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadFillingStatus(true)"><i class="fa-solid fa-arrows-rotate"></i> Muat Status Pengisian</button>
+            </div>
+            <div id="v20FillingBody"><p class="rapor-note">Status pengisian per guru/kelas/mapel dimuat otomatis untuk admin.</p></div>
+            <div class="form-group" style="margin-top:14px">
+              <label for="v20FillingReminder">Teks pengingat guru (siap salin)</label>
+              <textarea id="v20FillingReminder" class="form-control v20-reminder" readonly placeholder="Teks pengingat muncul setelah status pengisian dimuat."></textarea>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="v20CopyText(document.getElementById('v20FillingReminder').value, 'Teks pengingat berhasil disalin.')"><i class="fa-solid fa-copy"></i> Salin Teks Pengingat</button>
           </div>
 
           <div class="card">
@@ -2299,6 +2395,13 @@
               </div>
             </div>
           </div>
+        <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20</span></div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
+            </div>
+            <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
+          </div>
         </section>
 
         <!-- ==================== TAB 3: DATA GURU ==================== -->
@@ -2316,6 +2419,9 @@
                 <i class="fa-solid fa-file-excel"></i> Impor Excel Guru
                 <input type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleImportTeachersExcel(event)">
               </label>
+              <button type="button" class="btn btn-warning hidden" id="v20BulkTeacherPasswordBtn" onclick="v20BulkResetTeacherPasswords()">
+                <i class="fa-solid fa-key"></i> Password Acak Massal Guru
+              </button>
               <button class="btn btn-primary" onclick="openTeacherModal()">
                 <i class="fa-solid fa-user-plus"></i> Tambah Guru
               </button>
@@ -3331,7 +3437,7 @@
                 <input type="url" id="printCardExamUrl" class="form-control" placeholder="https://username.github.io/cbt-pro/">
               </div>
               <label style="display:flex;align-items:center;gap:8px;margin:8px 0 12px;cursor:pointer;font-size:12.5px;">
-                <input type="checkbox" id="printCardResetPassword"> Buat password acak 16 karakter, aktifkan akun, dan cetak sekali ini (tanpa centang, kartu menampilkan penanda reset)
+                <input type="checkbox" id="printCardResetPassword"> Buat password mudah dibaca 8 karakter pola 1000+4 angka acak (contoh 10001234), aktifkan akun, dan cetak sekali ini (tanpa centang, kartu menampilkan penanda reset)
               </label>
               <button class="btn btn-primary btn-block" onclick="generateExamCardsPreview()">
                 <i class="fa-solid fa-eye"></i> Tampilkan Preview Kartu Peserta
@@ -3398,9 +3504,14 @@
           <div id="printPreviewWrapper" class="card hidden">
             <div class="card-header no-print">
               <div class="card-title"><i class="fa-solid fa-file-lines"></i> Preview Dokumen Siap Cetak</div>
+              <span style="display:inline-flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="btn btn-success" onclick="v20DownloadPrintPdf()">
+                <i class="fa-solid fa-file-pdf"></i> Unduh PDF Langsung
+              </button>
               <button class="btn btn-primary" onclick="triggerCustomPrintArea()">
                 <i class="fa-solid fa-print"></i> Cetak Sekarang / Simpan PDF
               </button>
+              </span>
             </div>
             <div id="printArea"></div>
           </div>
@@ -3608,6 +3719,7 @@
             <div id="raporGridSummary" class="rapor-summary"></div>
             <div class="rapor-actions">
               <button type="button" class="btn btn-primary" id="raporSaveScoresBtn" onclick="raporSaveScores()"><i class="fa-solid fa-floppy-disk"></i> Simpan Semua Nilai</button>
+              <span class="v20-saved-indicator" aria-live="polite"></span>
             </div>
             <div class="rapor-actions" id="raporStatusActions"></div>
           </div>
@@ -3628,6 +3740,7 @@
             <div id="raporNotesWrap" class="rapor-list"><p class="rapor-note">Belum ada data siswa kelas ini.</p></div>
             <div class="rapor-actions">
               <button type="button" class="btn btn-primary" onclick="raporSaveAttendanceNotes()"><i class="fa-solid fa-floppy-disk"></i> Simpan Absensi &amp; Catatan</button>
+              <span class="v20-saved-indicator" aria-live="polite"></span>
             </div>
           </div>
 
@@ -3884,7 +3997,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -5216,8 +5329,10 @@
       if (typeof gtkaResetState === 'function') gtkaResetState();
       if (typeof raporResetState === 'function') raporResetState();
       applySchoolBranding();
+      try { const info = await callV20Backend('getSessionInfo', [STATE.token, {}], null); if (info && info.success) { STATE.session.MustChangePassword = Boolean(info.MustChangePassword || (info.session && info.session.MustChangePassword)); } } catch (e) {}
       showToast('Selamat datang, ' + STATE.session.FullName + '!', 'success');
       routeByRole();
+      if (typeof v20CheckMustChangePassword === 'function') v20CheckMustChangePassword();
     }
 
     async function handleLogout() {
@@ -5241,6 +5356,7 @@
         if (fsOverlay) fsOverlay.classList.add('hidden');
         if (typeof gtkaResetState === 'function') gtkaResetState();
         if (typeof raporResetState === 'function') raporResetState();
+        if (typeof fotoResetState === 'function') fotoResetState();
         localStorage.removeItem('CBT_PRO_SESSION_TOKEN');
         STATE.token = '';
         STATE.session = null;
@@ -5283,7 +5399,7 @@
           'fa-user-graduate',
           STATE.session.FullName || STATE.session.Username || 'Siswa',
           [STATE.session.ClassName ? 'Kelas ' + STATE.session.ClassName : 'Siswa',
-           STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • ')
+           STATE.session.Username ? '@' + v20DisplayUsername(STATE.session.Username) : ''].filter(Boolean).join(' • ')
         );
         loadStudentDashboard();
       }
@@ -5673,12 +5789,12 @@
         const role = getCurrentRoleInfo();
         renderTopbarIdentity('topbarTeacherName',
           role.isProctorOnly ? 'fa-user-shield' : 'fa-user-tie', display,
-          [role.roleLabel, STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • '),
+          [role.roleLabel, STATE.session.Username ? '@' + v20DisplayUsername(STATE.session.Username) : ''].filter(Boolean).join(' • '),
           p.PhotoURL);
       } else {
         renderTopbarIdentity('studentProfileBadge', 'fa-user-graduate', display,
           [STATE.session.ClassName ? 'Kelas ' + STATE.session.ClassName : 'Siswa',
-           STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • '),
+           STATE.session.Username ? '@' + v20DisplayUsername(STATE.session.Username) : ''].filter(Boolean).join(' • '),
           p.PhotoURL);
       }
     }
@@ -5697,7 +5813,7 @@
     }
     let _profilePendingPhoto = null; // undefined=tetap, ''=hapus, dataUrl=baru
     function profileIdentityRows(p) {
-      const rows = [['Username', '@' + (p.Username || '-')],
+      const rows = [['Username', '@' + v20DisplayUsername(p.Username || '-')],
         ['Peran', p.Role === 'SISWA' ? 'Siswa' : 'Guru']];
       if (p.Role === 'SISWA') {
         rows.push(['NIS', p.NIS || '-'], ['NISN', p.NISN || '-'], ['Kelas', p.ClassName || '-']);
@@ -6083,7 +6199,7 @@
           <tr>
             <td>${escapeHtml(t.NIP || '-')}</td>
             <td><span class="profile-cell">${profileAvatarHtml(t.DisplayName || t.FullName, t.PhotoURL, 34)}<span><strong>${escapeHtml(t.DisplayName || t.FullName)}</strong>${isCombined ? ' <span class="badge badge-green" style="font-size:10px;">Guru Mapel + Pengawas</span>' : ''}</span></span></td>
-            <td><span class="badge badge-blue">${escapeHtml(t.Username)}</span></td>
+            <td><span class="badge badge-blue">${escapeHtml(v20DisplayUsername(t.Username))}</span></td>
             <td>${escapeHtml(sNames)}</td>
             <td>${escapeHtml(t.Phone || '-')}</td>
             <td>
@@ -6118,7 +6234,7 @@
           </div>
           <div class="form-group">
             <label>Username Login *</label>
-            <input type="text" id="mdlTchUser" class="form-control" value="${escapeHtml(t.Username || '')}" required>
+            <input type="text" id="mdlTchUser" class="form-control" value="${escapeHtml(v20DisplayUsername(t.Username || ''))}" required>
           </div>
           <div class="form-group">
             <label for="mdlTchPass">Password ${teacherId ? '(Kosongkan jika tidak diubah)' : '*'}</label>
@@ -6151,7 +6267,7 @@
         TeacherID: teacherId,
         NIP: document.getElementById('mdlTchNip').value.trim(),
         FullName: document.getElementById('mdlTchName').value.trim(),
-        Username: document.getElementById('mdlTchUser').value.trim(),
+        Username: v20TeacherUsernameForSave(teacherId, document.getElementById('mdlTchUser').value),
         Password: document.getElementById('mdlTchPass').value.trim(),
         Phone: document.getElementById('mdlTchPhone').value.trim(),
         SubjectIDs: checkedSubjs.join(',')
@@ -6582,7 +6698,7 @@
           <div class="form-group">
             <label for="mdlStdPass">Password ${studentId ? '(Kosongkan jika tetap)' : '(Kosongkan untuk dibuatkan acak)'}</label>
             <div class="pw-eye-wrap">
-              <input type="password" id="mdlStdPass" class="form-control" autocomplete="new-password" placeholder="${studentId ? 'Kosongkan jika tidak diubah; isi minimal 12 karakter untuk mengganti/mengaktifkan' : 'Kosongkan agar sistem membuat password acak 16 karakter'}">
+              <input type="password" id="mdlStdPass" class="form-control" autocomplete="new-password" placeholder="${studentId ? 'Kosongkan jika tidak diubah; isi minimal 8 karakter untuk mengganti/mengaktifkan' : 'Kosongkan agar sistem membuat password 8 karakter pola 1000+4 angka acak'}">
               ${passwordEyeButtonHtml('mdlStdPass')}
             </div>
             <small style="color:var(--text-muted);">Password manual minimal 12 karakter dan tidak boleh sama dengan NIS/NISN/username. Password acak hanya ditampilkan sekali.</small>
@@ -6671,7 +6787,7 @@
             if (Number(res.inactiveCount || 0) > 0) {
               openUniversalModal('Akun Siswa Nonaktif Setelah Impor',
                 '<p><strong>' + escapeHtml(String(res.inactiveCount)) + ' akun</strong> dibuat nonaktif karena kolom Password kosong, kurang dari 12 karakter, atau sama dengan NIS/NISN/username.</p>'
-                + '<p style="margin-top:10px;">Untuk mengaktifkan, buka <strong>Cetak Kartu Peserta</strong>, pilih kelas, centang pembuatan password baru, lalu cetak/simpan kartu saat itu juga. Password acak 16 karakter hanya ditampilkan sekali.</p>',
+                + '<p style="margin-top:10px;">Untuk mengaktifkan, buka <strong>Cetak Kartu Peserta</strong>, pilih kelas, centang pembuatan password baru, lalu cetak/simpan kartu saat itu juga. Password 8 karakter pola 1000+4 angka acak hanya ditampilkan sekali pada kartu.</p>',
                 '<button class="btn btn-primary" onclick="closeUniversalModal()">Mengerti</button>');
             }
           } else {
@@ -8264,6 +8380,8 @@
       }
 
       const todayStr = new Date().toISOString().substring(0, 10);
+      if (typeof v20FotoEnsureConfig === 'function' && examId) { await v20FotoEnsureConfig(examId); const _fe = STATE.master.exams.find(x => x.ExamID === examId); if (_fe) _fe.PhotoEnabled = v20FotoKnownConfig(examId) ? v20FotoKnownConfig(examId).PhotoEnabled : _fe.PhotoEnabled; }
+      window._examModalFotoPrev = (typeof fotoExamPhotoEnabled === 'function') ? fotoExamPhotoEnabled(STATE.master.exams.find(x => x.ExamID === examId) || {}) : false;
       const ex = STATE.master.exams.find(x => x.ExamID === examId) || {
         ExamTitle: '',
         SubjectID: STATE.master.subjects[0] ? STATE.master.subjects[0].SubjectID : '',
@@ -8419,6 +8537,7 @@
           <label style="display:flex; align-items:center; gap:6px; font-weight:600;">
             <input type="checkbox" id="mdlExShowDisc" ${String(ex.ShowDiscussion).toUpperCase() === 'TRUE' ? 'checked' : ''}> Izinkan Siswa Melihat Pembahasan
           </label>
+          ${typeof fotoExamFormCheckboxHtml === 'function' ? fotoExamFormCheckboxHtml(ex) : ''}
         </div>
       `;
 
@@ -8470,6 +8589,7 @@
     }
 
     async function submitExamModal(examId) {
+      const fotoEnabledWanted = (typeof fotoReadExamFormSetting === 'function') ? fotoReadExamFormSetting() : false;
       const selectedClasses = Array.from(document.querySelectorAll('input[name="exClsChk"]:checked')).map(el => el.value);
       const selectedManualQs = Array.from(document.querySelectorAll('input[name="exManualQChk"]:checked')).map(el => el.value);
 
@@ -8502,6 +8622,8 @@
 
       const res = await callBackend('saveExam', [STATE.token, payload], 'Menyimpan konfigurasi ujian & snapshot soal...');
       if (res.success) {
+        const fotoExamId = examId || res.ExamID || res.examId || (res.exam && res.exam.ExamID) || '';
+        if (typeof fotoApplyExamSetting === 'function') await fotoApplyExamSetting(fotoExamId, fotoEnabledWanted, window._examModalFotoPrev);
         showToast(res.message, 'success');
         closeUniversalModal();
         refreshTeacherData();
@@ -8914,13 +9036,15 @@
         'fa-user-graduate',
         st.FullName || (STATE.session && STATE.session.Username) || 'Siswa',
         [st.ClassName ? 'Kelas ' + st.ClassName : 'Siswa',
-         STATE.session && STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • ')
+         STATE.session && STATE.session.Username ? '@' + v20DisplayUsername(STATE.session.Username) : ''].filter(Boolean).join(' • ')
       );
       document.getElementById('studentWelcomeTitle').textContent = `Selamat Datang, ${st.FullName}!`;
       document.getElementById('studentWelcomeMeta').textContent = `NIS: ${st.NIS} • Kelas: ${st.ClassName} • Silakan pilih ujian yang sedang aktif di bawah ini.`;
 
       const container = document.getElementById('studentAvailableExamsContainer');
       const exams = res.availableExams || [];
+      if (typeof fotoRegisterStudentExams === 'function') fotoRegisterStudentExams(exams);
+      if (typeof v20FotoFetchConfigs === 'function') v20FotoFetchConfigs(exams);
       if (exams.length === 0) {
         container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted);">Belum ada jadwal ujian untuk kelas Anda saat ini.</div>';
       } else {
@@ -8986,8 +9110,11 @@
       }
     }
 
-    function promptStartExam(examId, hasToken, isResume) {
+    async function promptStartExam(examId, hasToken, isResume) {
       if (isResume) {
+        if (typeof v20FotoEnsureConfig === 'function') await v20FotoEnsureConfig(examId);
+        const fotoCheck = await fotoEnsureBeforeStart(examId, fotoFindExam(examId), { isResume: true });
+        if (!fotoCheck.proceed) return;
         requestAppFullscreen({ silent: true });
         launchExamSession(examId, '');
         return;
@@ -9006,6 +9133,7 @@
             <li>Waktu hitung mundur berjalan di server begitu Anda menekan tombol Mulai.</li>
             <li>Setiap jawaban yang Anda pilih akan tersimpan secara otomatis ke server.</li>
             <li>Jika halaman tidak sengaja termuat ulang (reload), jawaban Anda tetap aman dan Anda dapat melanjutkan ujian.</li>
+            ${typeof fotoExamPhotoEnabled === 'function' && fotoExamPhotoEnabled(fotoFindExam(examId)) ? '<li><strong>Ujian ini memakai Foto Pengawasan:</strong> setelah menekan Mulai, ada pemberitahuan dan cek kamera depan sebelum soal dibuka.</li>' : ''}
           </ul>
           ${tokenHtml}
         </div>
@@ -9017,7 +9145,7 @@
       openUniversalModal('Konfirmasi Mulai Ujian', body, footer);
     }
 
-    function confirmLaunchExam(examId, hasToken) {
+    async function confirmLaunchExam(examId, hasToken) {
       let tokenVal = '';
       if (hasToken) {
         tokenVal = document.getElementById('mdlStudentExamToken').value.trim();
@@ -9027,7 +9155,9 @@
         }
       }
       closeUniversalModal();
-      // Masih dalam gestur klik tombol Mulai; kegagalan fullscreen tidak menghalangi ujian.
+      if (typeof v20FotoEnsureConfig === 'function') await v20FotoEnsureConfig(examId);
+      const fotoCheck = await fotoEnsureBeforeStart(examId, fotoFindExam(examId));
+      if (!fotoCheck.proceed) return;
       requestAppFullscreen({ silent: true });
       launchExamSession(examId, tokenVal);
     }
@@ -9035,6 +9165,7 @@
     async function launchExamSession(examId, examToken) {
       const res = await callBackend('startOrResumeExam', [STATE.token, examId, examToken], 'Menyiapkan lembar soal ujian terenkripsi...');
       if (!res.success) {
+        if (typeof fotoStopSupervision === 'function') fotoStopSupervision('gagal-mulai');
         if (res.autoSubmitted) {
           showToast(res.message, 'warning');
           loadStudentDashboard();
@@ -9082,6 +9213,8 @@
       startExamCountdownTimer();
       renderCurrentExamQuestion();
       renderExamNavGrid();
+      if (res.exam && typeof v20FotoKnownConfig === 'function') { const kc = v20FotoKnownConfig(examId); if (kc) res.exam.PhotoEnabled = kc.PhotoEnabled; }
+      if (typeof fotoStartSupervision === 'function') fotoStartSupervision(res.exam);
     }
 
     function startExamCountdownTimer() {
@@ -9561,6 +9694,7 @@
           showToast('Ada jawaban yang belum tersimpan. Periksa koneksi lalu coba kumpulkan lagi.', 'error');
           return;
         }
+        if (typeof fotoFlushQueue === 'function') { try { await fotoFlushQueue({ timeoutMs: isAutoTimeout ? 2000 : 5000 }); } catch (e) {} }
         const res = await callBackend(
           'submitStudentExam',
           [STATE.token, STATE.examRunner.participantId, isAutoTimeout],
@@ -9568,6 +9702,7 @@
         );
 
         if (res && res.success) {
+          if (typeof fotoStopSupervision === 'function') fotoStopSupervision('selesai');
           deactivateExamSecurityV5();
           if (STATE.examRunner.timerInterval) {
             clearInterval(STATE.examRunner.timerInterval);
@@ -10151,6 +10286,7 @@
       const res = await callBackend('getExamMonitoringData', [STATE.token, examId], 'Memuat data monitoring & kecurangan...');
       if (!res || !res.success) return;
       window._monitoringCache = res.monitoring || [];
+      if (typeof fotoOnMonitoringLoaded === 'function') fotoOnMonitoringLoaded(examId);
       renderMonitoringTableFiltered();
       renderProctorSummary();
     }
@@ -10371,7 +10507,7 @@
         return `
           <tr>
             <td><strong>${escapeHtml(s.FullName)}</strong> ${roleBadge}</td>
-            <td><span class="badge badge-blue">${escapeHtml(s.Username)}</span></td>
+            <td><span class="badge badge-blue">${escapeHtml(v20DisplayUsername(s.Username))}</span></td>
             <td><span class="badge ${pMeta.RoomID ? 'badge-green' : 'badge-yellow'}">${escapeHtml(pMeta.RoomName || 'Belum ditugaskan ruang')}</span></td>
             <td>${escapeHtml(s.Phone || '-')}</td>
             <td>
@@ -10391,7 +10527,7 @@
         (cfg.rooms || []).map(r => `<option value="${escapeHtml(r.RoomID)}" ${String(pMeta.RoomID) === String(r.RoomID) ? 'selected' : ''}>${escapeHtml(r.RoomName)}</option>`).join('');
       const tchOpts = '<option value="">-- Pilih Nama Guru --</option>' +
         (STATE.master.teachers || []).filter(t => String(t.Username || '').toLowerCase() !== 'admin' && String(t.NIP || '').indexOf('PROCTOR:') !== 0)
-          .map(t => `<option value="${escapeHtml(t.TeacherID)}">${escapeHtml(t.FullName)} (${escapeHtml(t.Username)})</option>`).join('');
+          .map(t => `<option value="${escapeHtml(t.TeacherID)}">${escapeHtml(t.FullName)} (${escapeHtml(v20DisplayUsername(t.Username))})</option>`).join('');
       const body = `
         ${!supId ? `
         <div class="form-group" style="background:#f8fafc; padding:10px 12px; border-radius:8px; border:1px solid var(--border);">
@@ -10942,6 +11078,7 @@
             }
           }
         }
+        try { await callV20Backend('logAudit', [STATE.token, { action: 'RESTORE_BACKUP', targetType: 'backup', targetId: file.name, details: { mode: mode, restoredRows: totalRestored } }], null); } catch (e) {}
         showToast('Restore database (' + mode + ') berhasil! Total ' + totalRestored + ' baris dipulihkan. Memuat ulang...', 'success');
         setTimeout(() => location.reload(), 1400);
       } catch (err) {
@@ -11210,10 +11347,18 @@
       const resetPwChk = document.getElementById('printCardResetPassword');
       if (resetPwChk && resetPwChk.checked) {
         if (!clsId) { showToast('Pilih satu kelas tertentu sebelum membuat password baru.', 'warning'); return; }
-        if (!await confirmAppAction('Buat Password Acak Kelas Ini?', 'Password acak 16 karakter dibuat untuk seluruh siswa di kelas ini. Password lama diganti, akun diaktifkan, sesi lama dilepas, dan password hanya tampil pada kartu kali ini.', 'Ya, Buat Password Baru', 'warning', 'fa-key')) return;
-        const pwRes = await callBackend('resetStudentPasswords', [STATE.token, clsId], 'Membuat password baru siswa...');
-        if (!pwRes || !pwRes.success) { showToast((pwRes && pwRes.message) ? pwRes.message : 'Gagal membuat password.', 'error'); return; }
-        (pwRes.credentials || []).forEach(c => { credentialMap[c.StudentID] = c.Password; });
+        if (!await confirmAppAction('Buat Password Acak Kelas Ini?', 'Password mudah dibaca 8 karakter pola 1000+4 angka acak dibuat untuk seluruh siswa di kelas ini. Password lama diganti, akun diaktifkan, sesi lama dilepas, dan password hanya tampil pada kartu kali ini.', 'Ya, Buat Password Baru', 'warning', 'fa-key')) return;
+        let pwRes;
+        try {
+          pwRes = await callV20Backend('resetStudentCardPasswords',
+            [STATE.token, { ClassID: clsId, ClassId: clsId, classId: clsId }],
+            'Membuat password kartu siswa (pola 1000+4 angka acak)...');
+        } catch (err) {
+          showToast(err.message || 'Gagal membuat password kartu. Pastikan SQL v20 sudah dijalankan di Supabase proyek ini.', 'error');
+          return;
+        }
+        if (!pwRes || !pwRes.success) { showToast((pwRes && pwRes.message) ? pwRes.message : 'Gagal membuat password kartu (SQL v20).', 'error'); return; }
+        (pwRes.credentials || pwRes.rows || []).forEach(c => { credentialMap[c.StudentID] = c.Password; });
         await refreshTeacherData();
       }
 
@@ -19420,8 +19565,8 @@
       if (undoBtn) undoBtn.disabled = !raporState.gradebook || !katrolOn;
       if (actions) {
         actions.innerHTML = !raporState.gradebook ? '' : sent
-          ? '<button type="button" class="btn btn-warning" onclick="raporSetStatus(\'DRAFT\')"><i class="fa-solid fa-rotate-left"></i> Tarik Kembali (Jadi Draft)</button>'
-          : '<button type="button" class="btn btn-success" onclick="raporSetStatus(\'SENT\')"><i class="fa-solid fa-paper-plane"></i> Kirim ke Wali Kelas</button>';
+          ? '<button type="button" class="btn btn-warning" onclick="raporSetGradebookStatus(\'DRAFT\')"><i class="fa-solid fa-rotate-left"></i> Tarik Kembali (Jadi Draft)</button>'
+          : '<button type="button" class="btn btn-success" onclick="raporSetGradebookStatus(\'SENT\')"><i class="fa-solid fa-paper-plane"></i> Kirim ke Wali Kelas</button>';
       }
     }
 
@@ -19799,7 +19944,8 @@
       } catch (err) { hideLoading(); showToast(err.message || 'Nilai gagal disimpan.', 'error'); }
     }
 
-    async function raporSetStatus(status) {
+    async function raporSetGradebookStatus(status) {
+      if (status !== 'SENT' && status !== 'DRAFT') return;
       if (!raporState.gradebook) { showToast('Pilih kelas dan mata pelajaran terlebih dahulu.', 'warning'); return; }
       if (raporGradebookDirty()) {
         showToast('Ada nilai belum disimpan. Tekan Simpan Semua Nilai dulu sebelum ' +
@@ -21410,11 +21556,14 @@
         (name ? '<div class="rapor-sign-name">' + escapeHtml(name) + '</div>'
           : '<div class="rapor-sign-name">(........................................)</div>') +
         (extra ? '<div>' + escapeHtml(extra) + '</div>' : '') + '</div>';
-      return '<div style="text-align:right;margin-top:18px">' +
-        escapeHtml((city ? city + ', ' : '') + dateText) + '</div>' +
-        '<div class="rapor-sign">' +
-        signBlock('Orang Tua/Wali', '', '') +
-        signBlock('Wali Kelas', wali, '') +
+      return '<div class="rapor-sign" style="margin-top:18px">' +
+        '<div><div>&nbsp;</div>' +
+        '<div>Orang Tua/Wali</div><div class="rapor-sign-space"></div>' +
+        '<div class="rapor-sign-name">(........................................)</div></div>' +
+        '<div><div>' + escapeHtml((city ? city + ', ' : '') + dateText) + '</div>' +
+        '<div>Wali Kelas</div><div class="rapor-sign-space"></div>' +
+        (wali ? '<div class="rapor-sign-name">' + escapeHtml(wali) + '</div>'
+          : '<div class="rapor-sign-name">(........................................)</div>') + '</div>' +
         '</div>' +
         '<div class="rapor-sign" style="justify-content:center">' +
         signBlock('Mengetahui,\nKepala Madrasah', principal, principalNip ? 'NIP. ' + principalNip : '') +
@@ -22019,7 +22168,7 @@
       let city = '';
       try { city = typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : ''; } catch (e) { city = ''; }
       doc.setFont('times', 'normal'); doc.setFontSize(10.5);
-      doc.text((city ? city + ', ' : '') + raporLabelDateText(kind), 198, y + 4, { align: 'right' });
+      doc.text((city ? city + ', ' : '') + raporLabelDateText(kind), 146, y + 4, { align: 'center' });
       y += 6;
       const wali = raporHomeroomName(raporState.waliClassId);
       const block = (center, role, name, extra) => {
@@ -22401,6 +22550,953 @@
 
   </script>
   <script>
+    /* ================= v20 FRONTEND UMUM (bukan foto pengawasan) =================
+       Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
+       (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
+       Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
+    const V20_APP_VERSION = 'v20';
+    let v20MustChangePasswordActive = false;
+    let v20AssignSearch = '';
+    let v20AssignGroupMode = 'kelas';
+    let v20FillingRows = [];
+    let v20FlushingQueue = false;
+
+    function v20DisplayUsername(username, isAdmin) {
+      const u = String(username === null || username === undefined ? '' : username).trim();
+      if (!u) return u;
+      // Placeholder admin lama tidak pernah ditampilkan ke pengguna.
+      if (/^GANTI_USERNAME_ADMIN$/i.test(u)) return 'AsyariChie';
+      return u;
+    }
+    function v20TeacherUsernameForSave(teacherId, inputValue) {
+      const val = String(inputValue || '').trim();
+      const existing = (STATE.master.teachers || []).find(t => String(t.TeacherID) === String(teacherId));
+      // Tampilan AsyariChie untuk placeholder tidak mengubah username login
+      // diam-diam saat admin hanya mengedit data lain.
+      if (existing && /^GANTI_USERNAME_ADMIN$/i.test(String(existing.Username || '')) &&
+          /^AsyariChie$/i.test(val)) return existing.Username;
+      return val;
+    }
+    async function callV20Backend(action, args, loadingMsg) {
+      if (loadingMsg) showLoading(loadingMsg);
+      try {
+        const cfg = getSupabaseConfig();
+        let resp;
+        try {
+          resp = await fetch(cfg.url + '/rest/v1/rpc/v20_api', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key },
+            body: JSON.stringify({ p_action: action, p_args: args || [] })
+          });
+        } catch (netErr) {
+          throw new Error('Koneksi terputus saat menghubungi server v20 (' + action + '). Periksa internet lalu coba lagi.');
+        }
+        const raw = await resp.text();
+        let data = null;
+        try { data = raw ? JSON.parse(raw) : null; } catch (e) { data = null; }
+        if (!resp.ok) {
+          const detail = data && (data.message || data.hint || data.details)
+            ? String(data.message || data.hint || data.details) : raw.slice(0, 200);
+          const missing = resp.status === 404 || /v20_api|function|schema cache|does not exist/i.test(detail);
+          throw new Error(missing
+            ? 'Fitur v20 belum aktif di server: RPC v20_api belum ditemukan. Jalankan SQL v20 di Supabase proyek ini (dummy/asli sesuai proyek yang dibuka), lalu coba lagi. (HTTP ' + resp.status + (detail ? ': ' + detail : '') + ')'
+            : 'Server v20 gagal (' + action + ', HTTP ' + resp.status + ')' + (detail ? ': ' + detail : '') + '.');
+        }
+        if (!data || typeof data !== 'object') throw new Error('Server v20 mengembalikan respons tidak dikenal (' + action + ').');
+        if (data.success === false) throw new Error(data.message || ('Permintaan v20 gagal (' + action + ').'));
+        return data;
+      } finally {
+        if (loadingMsg) hideLoading();
+      }
+    }
+    async function v20CopyText(text, successMsg) {
+      const value = String(text || '');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = value; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
+        }
+        showToast(successMsg || 'Berhasil disalin.', 'success');
+        return true;
+      } catch (e) {
+        showToast('Gagal menyalin otomatis. Tekan lama teksnya lalu pilih Salin.', 'warning');
+        return false;
+      }
+    }
+
+    /* --- Ukuran font aplikasi A-/A/A+ tersimpan di HP ini --- */
+    function v20ApplyFontSize(size) {
+      const valid = ['small', 'normal', 'large'].includes(size) ? size : 'normal';
+      document.documentElement.setAttribute('data-v20-font', valid);
+      document.querySelectorAll('[data-v20-font-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-v20-font-btn') === valid;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      return valid;
+    }
+    function v20SetFontSize(size) {
+      const valid = v20ApplyFontSize(size);
+      try { localStorage.setItem('CBT_V20_FONT_SIZE', valid); } catch (e) {}
+      showToast('Ukuran font: ' + (valid === 'small' ? 'kecil (A-)' : valid === 'large' ? 'besar (A+)' : 'normal (A)') + '.', 'success');
+    }
+    function v20FontControlsHtml() {
+      return '<div class="v20-font-controls" role="group" aria-label="Ukuran font aplikasi">' +
+        '<span style="font-weight:700;font-size:13px">Font</span>' +
+        '<button type="button" class="btn btn-outline" data-v20-font-btn="small" aria-pressed="false" onclick="v20SetFontSize(\'small\')">A-</button>' +
+        '<button type="button" class="btn btn-outline" data-v20-font-btn="normal" aria-pressed="false" onclick="v20SetFontSize(\'normal\')">A</button>' +
+        '<button type="button" class="btn btn-outline" data-v20-font-btn="large" aria-pressed="false" onclick="v20SetFontSize(\'large\')">A+</button></div>';
+    }
+
+    /* --- Password guru massal (admin), tampil sekali --- */
+    async function v20BulkResetTeacherPasswords() {
+      if (!isCurrentAdmin()) { showToast('Hanya admin yang dapat membuat password guru massal.', 'warning'); return; }
+      const ok = await confirmAppAction('Buat Password Acak Semua Guru?',
+        'Password acak baru dibuat untuk seluruh guru. Password lama guru diganti, sesi lama dilepas, dan setiap guru wajib mengganti password saat login pertama. Daftar password hanya tampil sekali setelah proses ini — siapkan tempat mencatat/menyalin.',
+        'Ya, Buat Password Massal', 'warning', 'fa-key');
+      if (!ok) return;
+      try {
+        const res = await callV20Backend('bulkResetTeacherPasswords', [STATE.token], 'Membuat password acak guru...');
+        const creds = Array.isArray(res.credentials) ? res.credentials : [];
+        if (!creds.length) { showToast('Server tidak mengembalikan daftar password guru. Periksa SQL v20 lalu coba lagi.', 'error'); return; }
+        const lines = creds.map(c => (c.FullName || '-') + ' | Username: ' + v20DisplayUsername(c.Username) + ' | Password sementara: ' + (c.Password || '-'));
+        window._v20BulkCredText = lines.join('\n');
+        const rows = creds.map(c => '<tr><td>' + escapeHtml(c.FullName || '-') + '</td><td><code>' +
+          escapeHtml(v20DisplayUsername(c.Username)) + '</code></td><td><code style="font-weight:800">' +
+          escapeHtml(c.Password || '-') + '</code></td></tr>').join('');
+        openUniversalModal('Password Guru — Ditampilkan Sekali',
+          '<p style="margin-bottom:10px"><strong>Salin/simpan sekarang.</strong> Daftar ini tidak ditampilkan lagi. Sampaikan ke masing-masing guru secara pribadi; guru wajib mengganti password saat login pertama.</p>' +
+          '<div style="overflow:auto"><table class="v20-cred-table"><thead><tr><th>Nama Guru</th><th>Username</th><th>Password Sementara</th></tr></thead><tbody>' + rows + '</tbody></table></div>',
+          '<button type="button" class="btn btn-outline" onclick="v20CopyText(window._v20BulkCredText, \'Daftar password guru berhasil disalin.\')"><i class="fa-solid fa-copy"></i> Salin Semua</button>' +
+          '<button type="button" class="btn btn-primary" onclick="window._v20BulkCredText=\'\';closeUniversalModal()">Sudah Saya Simpan</button>', true);
+      } catch (err) {
+        showToast(err.message || 'Gagal membuat password guru massal.', 'error');
+      }
+    }
+
+    /* --- Ganti password sendiri + wajib ganti login pertama --- */
+    function v20OpenChangePasswordModal(mustChange) {
+      v20MustChangePasswordActive = Boolean(mustChange);
+      const eye = id => (typeof passwordEyeButtonHtml === 'function' ? passwordEyeButtonHtml(id) : '');
+      const body =
+        (mustChange ? '<p style="margin-bottom:12px"><strong>Wajib ganti password.</strong> Password sementara dari admin hanya untuk login pertama. Buat password baru Anda sendiri untuk melanjutkan; jendela ini tidak dapat ditutup sebelum password diganti.</p>' : '') +
+        '<div class="form-group"><label for="v20OldPassword">Password saat ini *</label><div class="pw-eye-wrap">' +
+        '<input type="password" id="v20OldPassword" class="form-control" autocomplete="current-password">' + eye('v20OldPassword') + '</div></div>' +
+        '<div class="form-group"><label for="v20NewPassword">Password baru *</label><div class="pw-eye-wrap">' +
+        '<input type="password" id="v20NewPassword" class="form-control" autocomplete="new-password" placeholder="Minimal 8 karakter; guru disarankan 12+ karakter">' + eye('v20NewPassword') + '</div>' +
+        '<small style="color:var(--text-muted)">Jangan sama dengan password lama, username, atau NIP/NIS.</small></div>' +
+        '<div class="form-group"><label for="v20ConfirmPassword">Ulangi password baru *</label><div class="pw-eye-wrap">' +
+        '<input type="password" id="v20ConfirmPassword" class="form-control" autocomplete="new-password">' + eye('v20ConfirmPassword') + '</div></div>';
+      const footer = (mustChange ? '' : '<button type="button" class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>') +
+        '<button type="button" class="btn btn-primary" onclick="v20SubmitChangePassword(' + (mustChange ? 'true' : 'false') + ')"><i class="fa-solid fa-key"></i> Ganti Password</button>';
+      openUniversalModal(mustChange ? 'Wajib Ganti Password' : 'Ganti Password Saya', body, footer);
+      const modal = document.getElementById('universalModal');
+      if (modal) modal.classList.toggle('v20-must-change', Boolean(mustChange));
+    }
+    async function v20SubmitChangePassword(mustChange) {
+      const oldPw = String((document.getElementById('v20OldPassword') || {}).value || '');
+      const newPw = String((document.getElementById('v20NewPassword') || {}).value || '');
+      const confirmPw = String((document.getElementById('v20ConfirmPassword') || {}).value || '');
+      if (!oldPw) { showToast('Isi password saat ini terlebih dahulu.', 'warning'); return; }
+      if (newPw.length < 8) { showToast('Password baru minimal 8 karakter (guru disarankan 12 karakter atau lebih).', 'warning'); return; }
+      if (newPw === oldPw) { showToast('Password baru tidak boleh sama dengan password saat ini.', 'warning'); return; }
+      if (newPw !== confirmPw) { showToast('Ulangi password baru tidak sama. Periksa lagi.', 'warning'); return; }
+      try {
+        const res = await callV20Backend('changeOwnPassword',
+          [STATE.token, { OldPassword: oldPw, NewPassword: newPw }], 'Mengganti password...');
+        v20MustChangePasswordActive = false;
+        if (STATE.session) STATE.session.MustChangePassword = false;
+        const modal = document.getElementById('universalModal');
+        if (modal) modal.classList.remove('v20-must-change');
+        closeUniversalModal();
+        showToast((res && res.message) || 'Password berhasil diganti. Gunakan password baru pada login berikutnya.', 'success');
+        if (!mustChange && typeof openMyProfile === 'function') setTimeout(() => openMyProfile(), 250);
+      } catch (err) {
+        showToast(err.message || 'Password gagal diganti.', 'error');
+      }
+    }
+    function v20CheckMustChangePassword() {
+      if (STATE.session && STATE.session.MustChangePassword === true && !v20MustChangePasswordActive) {
+        setTimeout(() => v20OpenChangePasswordModal(true), 350);
+      }
+    }
+
+    /* --- Monitoring hanya admin/proktor --- */
+    function v20CanSeeMonitoring() {
+      if (!STATE.session || STATE.session.Role !== 'GURU') return false;
+      const role = getCurrentRoleInfo();
+      return Boolean(role.isAdmin || role.isProctor);
+    }
+    function v20ApplyMonitoringVisibility() {
+      if (!STATE.session || STATE.session.Role !== 'GURU') return;
+      const can = v20CanSeeMonitoring();
+      document.querySelectorAll('.sidebar-nav .nav-btn[data-tab="tabMonitoring"]').forEach(btn => {
+        btn.classList.toggle('hidden', !can);
+      });
+      if (!can) {
+        const sec = document.getElementById('tabMonitoring');
+        if (sec && !sec.classList.contains('hidden')) switchTeacherTab('tabDashboard');
+        // Guru/wali tanpa mapel di SubjectIDs sebelumnya terkunci hanya di
+        // Monitoring; sekarang menu guru non-admin tetap tampil (server yang
+        // membatasi data), Monitoring saja yang disembunyikan.
+        const role = getCurrentRoleInfo();
+        if (role.isRestricted && !role.isAdmin) {
+          const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin'];
+          document.querySelectorAll('.sidebar-nav .nav-btn').forEach(btn => {
+            const t = btn.getAttribute('data-tab');
+            btn.classList.toggle('hidden', t === 'tabMonitoring' || adminOnlyTabs.includes(t));
+          });
+          document.querySelectorAll('.sidebar-nav .nav-section-label').forEach(lbl => lbl.classList.remove('hidden'));
+          const quick = document.getElementById('dashboardQuickActions');
+          if (quick) quick.classList.remove('hidden');
+        }
+      }
+      const bulkBtn = document.getElementById('v20BulkTeacherPasswordBtn');
+      if (bulkBtn) bulkBtn.classList.toggle('hidden', !isCurrentAdmin());
+      const fillingCard = document.getElementById('v20FillingCard');
+      if (fillingCard) fillingCard.classList.toggle('hidden', !isCurrentAdmin());
+      const auditCard = document.getElementById('v20AuditCard');
+      if (auditCard) auditCard.classList.toggle('hidden', !isCurrentAdmin());
+    }
+
+    /* --- Game TKA per tingkat kelas siswa --- */
+    function v20StudentGradeLevel() {
+      const sess = STATE.session || {};
+      const direct = Number(sess.GradeLevel || sess.ClassLevel || sess.Grade || sess.Tingkat || 0);
+      if (direct >= 1 && direct <= 12) return direct;
+      const name = String(sess.ClassName || (STATE.profile && STATE.profile.ClassName) || '').toUpperCase();
+      const digit = name.match(/(?:KELAS\s*)?([1-9]|1[0-2])(?![0-9])/);
+      if (digit) return Number(digit[1]);
+      const roman = [['XII', 12], ['XI', 11], ['X', 10], ['IX', 9], ['VIII', 8], ['VII', 7],
+        ['VI', 6], ['IV', 4], ['V', 5], ['III', 3], ['II', 2], ['I', 1]];
+      for (const pair of roman) {
+        if (new RegExp('(^|[^A-Z])' + pair[0] + '([^A-Z]|$)').test(name)) return pair[1];
+      }
+      return 0;
+    }
+    function v20ApplyStudentGameGating() {
+      if (!STATE.session || STATE.session.Role === 'GURU') return;
+      const title = document.getElementById('gtkaStudentTitle');
+      const section = title ? title.closest('section') : null;
+      if (!section) return;
+      const grade = v20StudentGradeLevel();
+      if (grade >= 1 && grade <= 3) { section.classList.add('hidden'); return; }
+      section.classList.remove('hidden');
+      let note = document.getElementById('v20GameGradeNote');
+      if (!note) {
+        note = document.createElement('div');
+        note.id = 'v20GameGradeNote';
+        note.className = 'gtka-status info';
+        const status = document.getElementById('gtkaStudentStatus');
+        if (status && status.parentNode) status.parentNode.insertBefore(note, status.nextSibling);
+      }
+      const latihanOnly = grade === 4 || grade === 5;
+      note.textContent = latihanOnly
+        ? 'Kelas ' + grade + ': Game TKA hanya mode Latihan. Simulasi TKA khusus kelas 6.'
+        : (grade === 6 ? 'Kelas 6: Latihan dan Simulasi TKA tersedia.' : '');
+      note.classList.toggle('hidden', !note.textContent);
+      ['simulasi', 'kuis', 'rocket', 'misi'].forEach(mode => {
+        section.querySelectorAll('button[onclick*="gtkaOpen(\'' + mode + '\'"]').forEach(btn => {
+          const card = btn.closest('.gtka-card');
+          if (card) card.classList.toggle('hidden', latihanOnly);
+          btn.disabled = latihanOnly;
+        });
+      });
+      ['gtkaStudentSimulasi', 'gtkaStudentDaily', 'gtkaStudentMissions'].forEach(id => {
+        const el = document.getElementById(id);
+        const details = el ? el.closest('details') : null;
+        if (details) details.classList.toggle('hidden', latihanOnly);
+      });
+    }
+    function v20StudentGameAllowed(mode) {
+      if (!STATE.session || STATE.session.Role === 'GURU') return true;
+      const grade = v20StudentGradeLevel();
+      if (grade >= 1 && grade <= 3) {
+        showToast('Game TKA untuk kelas 4, 5, dan 6. Menu ini tidak tersedia untuk kelas ' + grade + '.', 'warning');
+        return false;
+      }
+      if ((grade === 4 || grade === 5) && mode !== 'latihan') {
+        showToast('Kelas ' + grade + ' hanya mode Latihan Game TKA. Simulasi TKA khusus kelas 6.', 'warning');
+        return false;
+      }
+      return true;
+    }
+
+    /* --- Edit soal/bank TKA: admin atau guru MTK/BI kelas 6 --- */
+    function v20IsTkaSubjectName(name, code) {
+      const n = String(name || '').toLowerCase();
+      const c = String(code || '').trim().toUpperCase();
+      return /matematika/.test(n) || /bahasa\s*indonesia/.test(n) ||
+        ['MTK', 'MAT', 'BI', 'BIND', 'B.IND', 'BIN'].includes(c);
+    }
+    function v20SubjectByIdAny(id) {
+      const fromMaster = (STATE.master.subjects || []).find(s => String(s.SubjectID) === String(id));
+      if (fromMaster) return fromMaster;
+      if (typeof raporState !== 'undefined' && Array.isArray(raporState.subjects)) {
+        return raporState.subjects.find(s => String(raporSubjectId(s)) === String(id)) || null;
+      }
+      return null;
+    }
+    function v20CanEditTka() {
+      if (!STATE.session || STATE.session.Role !== 'GURU') return false;
+      if (isCurrentAdmin()) return true;
+      // Utama: penugasan rapor guru ini, mapel MTK/BI, kelas tingkat 6.
+      if (typeof raporState !== 'undefined' && raporState.loaded) {
+        const mine = typeof raporMyAssignments === 'function' ? raporMyAssignments() : [];
+        const eligible = mine.some(a => {
+          const subj = v20SubjectByIdAny(raporAssignSubjectId(a));
+          const subjName = (subj && (subj.SubjectName || raporSubjectName(subj))) || a.SubjectName || '';
+          const subjCode = subj && (subj.SubjectCode || subj.Code || '');
+          const level = typeof raporClassGradeLevel === 'function'
+            ? raporClassGradeLevel(raporAssignClassId(a)) : 0;
+          return v20IsTkaSubjectName(subjName, subjCode) && Number(level) === 6;
+        });
+        if (eligible) return true;
+        if (mine.length) return false;
+      }
+      // Cadangan bila data penugasan rapor belum dimuat di frontend:
+      // guru mapel MTK/BI (SubjectIDs sesi) boleh, guru lain tidak.
+      // Server tetap penentu akhir (enforce di backend v20).
+      const role = getCurrentRoleInfo();
+      return (role.subjects || []).some(id => {
+        const subj = v20SubjectByIdAny(id);
+        return subj && v20IsTkaSubjectName(subj.SubjectName, subj.SubjectCode || subj.Code);
+      });
+    }
+    function v20IsTkaBankOrQuestion(item) {
+      if (!item) return false;
+      const level = Number(item.ClassLevel || item.GradeLevel || 0);
+      return level === 6 && v20IsTkaSubjectName(item.SubjectName, item.SubjectCode || item.Code);
+    }
+    function v20ApplyTkaEditGating() {
+      if (!STATE.session || STATE.session.Role !== 'GURU' || v20CanEditTka()) return;
+      document.querySelectorAll('#banksTableBody tr').forEach(row => {
+        const titleCell = row.querySelector('td strong');
+        const bank = (STATE.master.banks || []).find(b => titleCell && b.BankTitle === titleCell.textContent.trim());
+        if (bank && v20IsTkaBankOrQuestion(bank)) {
+          row.querySelectorAll('button[onclick*="openBankModal"],button[onclick*="confirmDeleteBank"]').forEach(btn => btn.classList.add('hidden'));
+        }
+      });
+      document.querySelectorAll('button[onclick*="openQuestionModal("],button[onclick*="confirmDeleteQuestion("],button[onclick*="openMoveQuestionModal("]').forEach(btn => {
+        const match = String(btn.getAttribute('onclick') || '').match(/\("([^"]+)"\)|\('([^']+)'\)/);
+        const qid = match ? (match[1] || match[2]) : '';
+        const q = (STATE.questionsList || []).find(x => String(x.QuestionID) === String(qid));
+        if (q && v20IsTkaBankOrQuestion(q)) btn.classList.add('hidden');
+      });
+    }
+
+    /* --- Penugasan rapor: minimize per kelas/guru + pencarian --- */
+    function v20RenderAssignmentGroups() {
+      const list = document.getElementById('raporAssignmentList');
+      if (!list || typeof raporPeriodAssignments !== 'function') return;
+      const rowsAll = raporPeriodAssignments();
+      const q = v20AssignSearch.trim().toLowerCase();
+      const decorated = rowsAll.map(a => ({
+        a: a,
+        teacher: raporTeacherLabel(raporAssignTeacherId(a), a.TeacherName),
+        subject: raporSubjectLabel(raporAssignSubjectId(a), a.SubjectName),
+        className: raporClassLabel(raporAssignClassId(a), a.ClassName)
+      })).filter(x => !q || (x.teacher + ' ' + x.subject + ' ' + x.className).toLowerCase().includes(q));
+      const groups = new Map();
+      decorated.forEach(x => {
+        const key = v20AssignGroupMode === 'guru' ? x.teacher : x.className;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(x);
+      });
+      const groupHtml = Array.from(groups.entries())
+        .sort((a, b) => String(a[0]).localeCompare(String(b[0]), 'id', { numeric: true }))
+        .map(entry => {
+          const items = entry[1].sort((a, b) =>
+            (a.teacher + a.subject).localeCompare(b.teacher + b.subject, 'id'));
+          return '<details class="v20-assign-group"' + (q ? ' open' : '') + '><summary>' +
+            '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i> ' +
+            escapeHtml((v20AssignGroupMode === 'guru' ? 'Guru ' : 'Kelas ') + entry[0]) +
+            '<span class="v20-count">' + items.length + ' penugasan</span></summary>' +
+            '<div class="v20-assign-group-body">' + items.map(x =>
+              '<div class="rapor-list-item"><div><strong>' + escapeHtml(x.teacher) + '</strong>' +
+              '<div class="rapor-student-meta">' + escapeHtml(x.subject) + ' • Kelas ' + escapeHtml(x.className) + '</div></div>' +
+              '<button type="button" class="btn btn-danger btn-sm" onclick="raporDeleteAssignment(' + jsStringArg(raporAssignId(x.a)) + ')">' +
+              '<i class="fa-solid fa-trash"></i> Hapus</button></div>').join('') + '</div></details>';
+        }).join('');
+      list.innerHTML =
+        '<div class="v20-assign-tools">' +
+        '<input type="search" id="v20AssignSearchInput" class="form-control" placeholder="Cari guru, mapel, atau kelas..." value="' + escapeHtml(v20AssignSearch) + '" oninput="v20OnAssignSearch(this.value)" aria-label="Cari penugasan">' +
+        '<select id="v20AssignGroupMode" class="form-control" style="flex:0 1 190px;min-height:48px" onchange="v20OnAssignGroupMode(this.value)" aria-label="Kelompokkan penugasan">' +
+        '<option value="kelas"' + (v20AssignGroupMode === 'kelas' ? ' selected' : '') + '>Per Kelas</option>' +
+        '<option value="guru"' + (v20AssignGroupMode === 'guru' ? ' selected' : '') + '>Per Guru</option></select>' +
+        '<span class="rapor-note">' + decorated.length + ' dari ' + rowsAll.length + ' penugasan</span></div>' +
+        (groupHtml || '<p class="rapor-note">' + (rowsAll.length ? 'Tidak ada penugasan yang cocok dengan pencarian.' : 'Belum ada penugasan guru mapel pada periode ini.') + '</p>');
+    }
+    function v20OnAssignSearch(value) {
+      v20AssignSearch = String(value || '');
+      v20RenderAssignmentGroups();
+      const input = document.getElementById('v20AssignSearchInput');
+      if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+    }
+    function v20OnAssignGroupMode(value) {
+      v20AssignGroupMode = value === 'guru' ? 'guru' : 'kelas';
+      v20RenderAssignmentGroups();
+    }
+
+    /* --- Peringatan beda semester periode rapor vs identitas --- */
+    function v20CheckSemesterMismatch() {
+      const status = document.getElementById('raporStatus');
+      if (!status || typeof raporCurrentPeriod !== 'function') return;
+      let warn = document.getElementById('v20SemesterWarning');
+      if (!warn) {
+        warn = document.createElement('div');
+        warn.id = 'v20SemesterWarning';
+        warn.className = 'v20-semester-warning hidden';
+        warn.setAttribute('role', 'alert');
+        status.parentNode.insertBefore(warn, status.nextSibling);
+      }
+      const period = raporCurrentPeriod();
+      const periodSemester = period ? raporPeriodSemester(period) : '';
+      const schoolSemester = String((STATE.settings || {}).SEMESTER || '').trim();
+      const mismatch = Boolean(periodSemester && schoolSemester &&
+        periodSemester.toLowerCase() !== schoolSemester.toLowerCase());
+      warn.classList.toggle('hidden', !mismatch);
+      if (mismatch) {
+        warn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Peringatan: periode rapor aktif Semester <strong>' +
+          escapeHtml(periodSemester) + '</strong>, tetapi Identitas Sekolah masih Semester <strong>' +
+          escapeHtml(schoolSemester) + '</strong>. Samakan dulu agar kop/kartu/rapor tidak berbeda semester.';
+      }
+    }
+
+    /* --- Indikator tersimpan terakhir + antrean offline input nilai --- */
+    function v20QueueRead() {
+      try {
+        const rows = JSON.parse(localStorage.getItem('CBT_V20_RAPOR_QUEUE') || '[]');
+        return Array.isArray(rows) ? rows : [];
+      } catch (e) { return []; }
+    }
+    function v20QueueWrite(rows) {
+      try { localStorage.setItem('CBT_V20_RAPOR_QUEUE', JSON.stringify(rows)); } catch (e) {}
+      v20RenderSaveStatus();
+    }
+    function v20QueueOwner() {
+      return STATE.session ? String(STATE.session.Username || STATE.session.RefID || '') : '';
+    }
+    function v20EnqueueRaporSave(type, payload, label) {
+      const owner = v20QueueOwner();
+      const key = [owner, type, payload.PeriodID || '', payload.ClassID || '', payload.SubjectID || ''].join('|');
+      const rows = v20QueueRead().filter(r => r.key !== key);
+      rows.push({ key: key, owner: owner, type: type, payload: payload, label: label, queuedAt: new Date().toISOString() });
+      v20QueueWrite(rows);
+      showToast('Offline: ' + label + ' masuk antrean di HP ini dan akan dikirim otomatis saat internet kembali. Jangan hapus data browser sebelum terkirim.', 'warning');
+    }
+    function v20MarkSaved(label) {
+      const now = new Date();
+      try { localStorage.setItem('CBT_V20_LAST_SAVED', JSON.stringify({ label: label || 'Data', at: now.toISOString() })); } catch (e) {}
+      v20RenderSaveStatus();
+    }
+    function v20RenderSaveStatus() {
+      let banner = document.getElementById('v20SaveStatus');
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'v20SaveStatus';
+        banner.setAttribute('role', 'status');
+        banner.setAttribute('aria-live', 'polite');
+        document.body.appendChild(banner);
+      }
+      const owner = v20QueueOwner();
+      const queue = v20QueueRead().filter(r => !owner || r.owner === owner);
+      const offline = navigator.onLine === false;
+      let lastSaved = null;
+      try { lastSaved = JSON.parse(localStorage.getItem('CBT_V20_LAST_SAVED') || 'null'); } catch (e) {}
+      const lastText = lastSaved && lastSaved.at
+        ? 'Tersimpan terakhir: ' + (lastSaved.label || 'Data') + ' • ' +
+          new Date(lastSaved.at).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+        : '';
+      document.querySelectorAll('.v20-saved-indicator').forEach(el => { el.textContent = lastText; });
+      if (!STATE.session || (!offline && !queue.length)) {
+        banner.className = ''; banner.innerHTML = ''; return;
+      }
+      banner.className = 'show' + (!offline && !queue.length ? ' ok' : '');
+      banner.innerHTML = '<span style="flex:1 1 220px"><i class="fa-solid fa-' + (offline ? 'wifi' : 'clock') + '"></i> ' +
+        (offline ? 'Anda sedang offline. ' : '') +
+        (queue.length ? queue.length + ' simpan nilai/absensi menunggu terkirim (' +
+          escapeHtml(queue.map(r => r.label).join('; ')) + ').' : 'Perubahan baru akan masuk antrean bila koneksi putus.') +
+        (lastText ? '<br><small>' + escapeHtml(lastText) + '</small>' : '') + '</span>' +
+        (queue.length ? '<button type="button" class="btn btn-primary btn-sm" onclick="v20FlushRaporQueue(true)">Kirim Sekarang</button>' : '');
+    }
+    async function v20FlushRaporQueue(manual) {
+      if (v20FlushingQueue || !STATE.token || !STATE.session) return;
+      if (navigator.onLine === false) {
+        if (manual) showToast('Masih offline. Antrean tetap aman di HP ini.', 'warning');
+        v20RenderSaveStatus(); return;
+      }
+      const owner = v20QueueOwner();
+      let rows = v20QueueRead();
+      const mine = rows.filter(r => r.owner === owner);
+      if (!mine.length) { v20RenderSaveStatus(); return; }
+      v20FlushingQueue = true;
+      let sent = 0;
+      try {
+        for (const item of mine) {
+          await callRaporBackend(item.type, item.payload);
+          rows = rows.filter(r => r.key !== item.key);
+          v20QueueWrite(rows);
+          sent++;
+          v20MarkSaved(item.label);
+        }
+        if (sent) {
+          showToast(sent + ' antrean simpan rapor berhasil terkirim ke server.', 'success');
+          if (typeof raporLoadGradebook === 'function' && raporState.gradebook) {
+            try { await raporLoadGradebook(); } catch (e) {}
+          }
+        }
+      } catch (err) {
+        showToast('Antrean rapor belum terkirim: ' + (err.message || err) + ' Antrean tetap disimpan di HP ini.', 'error');
+      } finally {
+        v20FlushingQueue = false;
+        v20RenderSaveStatus();
+      }
+    }
+    function v20CollectScorePayload() {
+      const gb = raporState.gradebook;
+      if (!gb) return null;
+      const rows = [];
+      gb.students.forEach((st, idx) => {
+        document.querySelectorAll('.rapor-score[data-rapor-idx="' + idx + '"]').forEach(inp => {
+          const raw = raporStr(inp.value);
+          rows.push({
+            StudentID: raporStudentId(st), Kind: inp.dataset.raporKind,
+            MaterialID: inp.dataset.raporKind === 'SUMATIF' ? inp.dataset.raporMaterial : null,
+            Score: raw === '' ? null : raporNumOrNull(raw)
+          });
+        });
+      });
+      return { PeriodID: raporState.periodId, ClassID: raporState.gbClassId, SubjectID: raporState.gbSubjectId, rows: rows };
+    }
+    function v20CollectAttendancePayload() {
+      const report = raporState.classReport;
+      if (!report || !raporState.waliClassId) return null;
+      const rows = report.students.map((st, idx) => {
+        const f = raporReadNoteInputs(idx);
+        return {
+          StudentID: raporStudentId(st), Sick: f.sick, Sakit: f.sick,
+          Permission: f.permission, Permit: f.permission, Izin: f.permission,
+          Absent: f.absent, Alpha: f.absent, TanpaKeterangan: f.absent,
+          Note: f.note, Catatan: f.note, CatatanWali: f.note, HomeroomNote: f.note,
+          Kokurikuler: f.kokurikuler, CoCurricular: f.kokurikuler,
+          Ekskul: f.ekskul, Extracurricular: f.ekskul, Ekstrakurikuler: f.ekskul,
+          Prestasi: f.prestasi, Achievement: f.prestasi
+        };
+      });
+      return { PeriodID: raporState.periodId, ClassID: raporState.waliClassId, rows: rows };
+    }
+
+    /* --- Dashboard admin: status pengisian nilai + teks pengingat --- */
+    function v20NormalizeFillingRows(res) {
+      const raw = (res && (res.rows || res.data || res.items || res.status || res.fillingStatus)) || [];
+      return (Array.isArray(raw) ? raw : []).map(r => ({
+        teacher: String(r.TeacherName || r.FullName || r.Guru || r.teacher || '-'),
+        className: String(r.ClassName || r.Kelas || r.className || '-'),
+        subject: String(r.SubjectName || r.Mapel || r.subject || '-'),
+        status: String(r.Status || r.status || ''),
+        filled: r.FilledCount !== undefined ? r.FilledCount : (r.filled !== undefined ? r.filled : ''),
+        total: r.TotalCount !== undefined ? r.TotalCount : (r.total !== undefined ? r.total : ''),
+        percent: r.Percent !== undefined ? r.Percent : (r.Percentage !== undefined ? r.Percentage : ''),
+        updatedAt: String(r.UpdatedAt || r.LastSavedAt || r.updatedAt || '')
+      }));
+    }
+    function v20FillingIsComplete(row) {
+      const s = String(row.status || '').toUpperCase();
+      if (['SENT', 'SELESAI', 'COMPLETE', 'COMPLETED', 'TERKIRIM'].includes(s)) return true;
+      const pct = Number(row.percent);
+      return Number.isFinite(pct) && pct >= 100;
+    }
+    function v20FillingStatusText(row) {
+      if (v20FillingIsComplete(row)) return 'Selesai/terkirim';
+      const s = String(row.status || '').toUpperCase();
+      if (s === 'DRAFT') return 'Draft (belum dikirim)';
+      if (row.filled !== '' && row.total !== '') return 'Terisi ' + row.filled + '/' + row.total;
+      if (row.percent !== '') return 'Terisi ' + row.percent + '%';
+      return row.status || 'Belum diketahui';
+    }
+    function v20RenderFillingStatus(note) {
+      const body = document.getElementById('v20FillingBody');
+      const reminder = document.getElementById('v20FillingReminder');
+      if (!body) return;
+      const rows = v20FillingRows;
+      if (!rows.length) {
+        body.innerHTML = '<p class="rapor-note">' + escapeHtml(note || 'Belum ada data status pengisian. Tekan Muat Status Pengisian.') + '</p>';
+        if (reminder) reminder.value = '';
+        return;
+      }
+      const done = rows.filter(v20FillingIsComplete).length;
+      body.innerHTML = '<p class="rapor-note"><strong>' + done + ' dari ' + rows.length + '</strong> penugasan selesai/terkirim.' +
+        (note ? ' ' + escapeHtml(note) : '') + '</p>' +
+        '<div style="overflow:auto"><table class="v20-filling-table"><thead><tr><th>Guru</th><th>Kelas</th><th>Mapel</th><th>Status</th></tr></thead><tbody>' +
+        rows.map(r => '<tr><td>' + escapeHtml(r.teacher) + '</td><td>' + escapeHtml(r.className) + '</td><td>' +
+          escapeHtml(r.subject) + '</td><td>' + (v20FillingIsComplete(r)
+            ? '<span class="badge badge-green">' + escapeHtml(v20FillingStatusText(r)) + '</span>'
+            : '<span class="badge badge-yellow">' + escapeHtml(v20FillingStatusText(r)) + '</span>') +
+          (r.updatedAt ? '<div style="font-size:12px;color:var(--text-muted)">' + escapeHtml(r.updatedAt) + '</div>' : '') +
+          '</td></tr>').join('') + '</tbody></table></div>';
+      const incomplete = rows.filter(r => !v20FillingIsComplete(r));
+      if (reminder) {
+        reminder.value = incomplete.length
+          ? 'Assalamu\'alaikum Bapak/Ibu guru, mohon dibantu melengkapi dan mengirim nilai rapor berikut:\n' +
+            incomplete.map((r, i) => (i + 1) + '. ' + r.teacher + ' — ' + r.subject + ' kelas ' + r.className +
+              ' (' + v20FillingStatusText(r) + ')').join('\n') +
+            '\nSetelah lengkap, tekan Simpan Semua Nilai lalu Kirim ke Wali Kelas. Terima kasih.'
+          : 'Alhamdulillah, semua nilai rapor sudah lengkap dan terkirim. Terima kasih Bapak/Ibu guru.';
+      }
+    }
+    let v20LastFillingLoadAt = 0;
+    async function v20LoadFillingStatus(manual) {
+      if (!isCurrentAdmin()) return;
+      if (!manual && Date.now() - v20LastFillingLoadAt < 60000) return;
+      v20LastFillingLoadAt = Date.now();
+      const periodId = (typeof raporState !== 'undefined' && raporState.periodId) || '';
+      try {
+        const res = await callV20Backend('getRaporFillingStatus', [STATE.token, { PeriodID: periodId }],
+          manual ? 'Memuat status pengisian nilai...' : null);
+        v20FillingRows = v20NormalizeFillingRows(res);
+        v20RenderFillingStatus(v20FillingRows.length ? '' : 'Server belum mengembalikan baris status pengisian untuk periode ini.');
+      } catch (err) {
+        // Cadangan dari data rapor yang sudah dimuat di frontend.
+        if (typeof raporState !== 'undefined' && raporState.loaded && raporPeriodAssignments().length) {
+          v20FillingRows = raporPeriodAssignments().map(a => ({
+            teacher: raporTeacherLabel(raporAssignTeacherId(a), a.TeacherName),
+            className: raporClassLabel(raporAssignClassId(a), a.ClassName),
+            subject: raporSubjectLabel(raporAssignSubjectId(a), a.SubjectName),
+            status: a.Status || '', filled: '', total: '', percent: '', updatedAt: ''
+          }));
+          v20RenderFillingStatus('Status rinci dari server v20 belum tersedia (' + err.message + '), daftar penugasan dari Modul Rapor ditampilkan.');
+        } else {
+          v20FillingRows = [];
+          v20RenderFillingStatus(err.message || 'Status pengisian belum dapat dimuat.');
+        }
+        if (manual) showToast(err.message || 'Status pengisian belum dapat dimuat.', 'warning');
+      }
+    }
+
+    /* --- Audit log admin sederhana --- */
+    async function v20LoadAuditLogs() {
+      if (!isCurrentAdmin()) { showToast('Audit log hanya untuk admin.', 'warning'); return; }
+      const body = document.getElementById('v20AuditBody');
+      try {
+        const res = await callV20Backend('listAuditLogs', [STATE.token, { Limit: 100, limit: 100 }], 'Memuat audit log...');
+        const raw = res.rows || res.logs || res.data || res.items || [];
+        const rows = Array.isArray(raw) ? raw : [];
+        if (!body) return;
+        body.innerHTML = rows.length
+          ? '<div style="overflow:auto"><table class="v20-filling-table"><thead><tr><th>Waktu</th><th>Pengguna</th><th>Aksi</th><th>Keterangan</th></tr></thead><tbody>' +
+            rows.map(r => '<tr><td>' + escapeHtml(r.CreatedAt || r.Time || r.Timestamp || r.created_at || '-') + '</td><td>' +
+              escapeHtml(v20DisplayUsername(r.ActorUsername || r.Username || r.Actor || r.FullName || '-')) + '</td><td>' +
+              escapeHtml(r.Action || r.action || '-') + '</td><td>' +
+              escapeHtml(r.Detail || r.Message || r.Description || r.detail || '') + '</td></tr>').join('') +
+            '</tbody></table></div>'
+          : '<p class="rapor-note">Belum ada catatan audit log.</p>';
+      } catch (err) {
+        if (body) body.innerHTML = '<p class="rapor-note">' + escapeHtml(err.message || 'Audit log belum dapat dimuat.') + '</p>';
+        showToast(err.message || 'Audit log belum dapat dimuat.', 'warning');
+      }
+    }
+
+    /* --- Unduh PDF langsung kartu/daftar hadir/berita acara (jsPDF) --- */
+    function v20DownloadPrintPdf() {
+      const area = document.getElementById('printArea');
+      if (!area || !String(area.innerText || '').trim()) {
+        showToast('Tampilkan preview dokumen terlebih dahulu, lalu tekan Unduh PDF.', 'warning');
+        return;
+      }
+      const JsPdf = window.jspdf && window.jspdf.jsPDF;
+      if (!JsPdf) {
+        showToast('Library jsPDF belum termuat. Gunakan Cetak Sekarang / Simpan PDF sebagai cadangan.', 'warning');
+        triggerCustomPrintArea();
+        return;
+      }
+      const textAll = String(area.innerText || '');
+      const kind = /KARTU PESERTA/i.test(textAll) ? 'Kartu_Peserta'
+        : /DAFTAR HADIR/i.test(textAll) ? 'Daftar_Hadir'
+        : /BERITA ACARA/i.test(textAll) ? 'Berita_Acara' : 'Dokumen_Cetak';
+      const doc = new JsPdf({ unit: 'mm', format: 'a4' });
+      const cards = area.querySelectorAll('.exam-card-item');
+      if (cards.length) {
+        const colW = 92, gap = 6, margin = 10;
+        let x = margin, y = margin, rowH = 0;
+        cards.forEach(card => {
+          const lines = String(card.innerText || '').split('\n').map(s => s.trim()).filter(Boolean);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+          const wrapped = [];
+          lines.forEach(line => doc.splitTextToSize(line.replace(/\t+/g, ' '), colW - 8).forEach(l => wrapped.push(l)));
+          const h = Math.max(52, wrapped.length * 4.6 + 10);
+          if (y + h > 287) { doc.addPage(); x = margin; y = margin; rowH = 0; } // mulai baris baru di kolom kiri
+          doc.setLineWidth(0.4); doc.rect(x, y, colW, h);
+          wrapped.forEach((line, i) => {
+            doc.setFont('helvetica', i < 2 ? 'bold' : 'normal');
+            doc.text(line, x + 4, y + 7 + i * 4.6);
+          });
+          rowH = Math.max(rowH, h);
+          if (x === margin) { x = margin + colW + gap; }
+          else { x = margin; y += rowH + gap; rowH = 0; }
+        });
+      } else {
+        let y = 14;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
+        String(area.innerText || '').split('\n').forEach(rawLine => {
+          const line = rawLine.replace(/\t+/g, ' | ').trim();
+          if (!line) { y += 3; return; }
+          const isTitle = /BERITA ACARA|DAFTAR HADIR|KARTU PESERTA/.test(line) && line.length < 90;
+          doc.setFont('helvetica', isTitle ? 'bold' : 'normal');
+          doc.setFontSize(isTitle ? 13 : 10.5);
+          doc.splitTextToSize(line, 190).forEach(part => {
+            if (y > 285) { doc.addPage(); y = 14; }
+            doc.text(part, isTitle ? 105 : 10, y, isTitle ? { align: 'center' } : undefined);
+            y += isTitle ? 7 : 5.2;
+          });
+        });
+      }
+      doc.save(kind + '_v20.pdf');
+      showToast('PDF ' + kind.replace(/_/g, ' ') + ' berhasil diunduh.', 'success');
+    }
+
+    /* --- Bungkus fungsi lama (perilaku lama tetap fondasi) --- */
+    (function v20WrapExisting() {
+      const origCloseUniversalModal = closeUniversalModal;
+      closeUniversalModal = function () {
+        if (v20MustChangePasswordActive) {
+          showToast('Ganti password terlebih dahulu untuk melanjutkan.', 'warning');
+          const input = document.getElementById('v20OldPassword');
+          if (input) input.focus();
+          return;
+        }
+        return origCloseUniversalModal.apply(this, arguments);
+      };
+
+      const origSwitchTeacherTab = switchTeacherTab;
+      switchTeacherTab = function (tabId) {
+        if (tabId === 'tabMonitoring' && STATE.session && STATE.session.Role === 'GURU' && !v20CanSeeMonitoring()) {
+          const dash = document.getElementById('tabDashboard');
+          if (!dash || dash.classList.contains('hidden')) {
+            showToast('Menu Monitoring hanya untuk admin dan pengawas ruang.', 'warning');
+          }
+          tabId = 'tabDashboard';
+        }
+        const result = origSwitchTeacherTab.call(this, tabId);
+        v20ApplyMonitoringVisibility();
+        v20ApplyTkaEditGating();
+        return result;
+      };
+
+      const origApplyTeacherRoleUI = applyTeacherRoleUI;
+      applyTeacherRoleUI = function () {
+        const role = origApplyTeacherRoleUI.apply(this, arguments);
+        v20ApplyMonitoringVisibility();
+        return role;
+      };
+
+      const origRouteByRole = routeByRole;
+      routeByRole = function () {
+        const result = origRouteByRole.apply(this, arguments);
+        v20ApplyMonitoringVisibility();
+        v20ApplyStudentGameGating();
+        v20CheckMustChangePassword();
+        v20RenderSaveStatus();
+        setTimeout(() => v20FlushRaporQueue(false), 1200);
+        return result;
+      };
+
+      const origRefreshTeacherData = refreshTeacherData;
+      refreshTeacherData = async function () {
+        const result = await origRefreshTeacherData.apply(this, arguments);
+        v20ApplyMonitoringVisibility();
+        v20ApplyTkaEditGating();
+        v20CheckMustChangePassword();
+        if (isCurrentAdmin()) v20LoadFillingStatus(false);
+        return result;
+      };
+
+      const origOpenProfileModal = openProfileModal;
+      openProfileModal = function (p, isSelf) {
+        const result = origOpenProfileModal.apply(this, arguments);
+        if (isSelf) {
+          const body = document.getElementById('universalModalBody');
+          if (body && !document.getElementById('v20ProfilePasswordBtn')) {
+            const wrap = document.createElement('div');
+            wrap.className = 'profile-identity';
+            wrap.style.marginTop = '14px';
+            wrap.innerHTML = '<div class="profile-identity-title"><i class="fa-solid fa-key"></i> Keamanan Akun</div>' +
+              '<p class="profile-hint">Ganti password Anda sendiri. Password lama wajib diisi.</p>' +
+              '<button type="button" id="v20ProfilePasswordBtn" class="btn btn-outline" onclick="v20OpenChangePasswordModal(false)"><i class="fa-solid fa-key"></i> Ganti Password Saya</button>';
+            body.appendChild(wrap);
+          }
+        }
+        return result;
+      };
+
+      const origToggleThemePanel = toggleThemePanel;
+      toggleThemePanel = function () {
+        const result = origToggleThemePanel.apply(this, arguments);
+        const panel = document.getElementById('cbtThemePanel');
+        if (panel && !panel.querySelector('[data-v20-font-btn]')) {
+          const holder = document.createElement('div');
+          holder.innerHTML = '<h4>Ukuran Font</h4>' + v20FontControlsHtml();
+          panel.insertBefore(holder, panel.lastElementChild);
+          v20ApplyFontSize(document.documentElement.getAttribute('data-v20-font') || 'normal');
+        }
+        return result;
+      };
+
+      const origGtkaOpen = gtkaOpen;
+      gtkaOpen = function (mode, fromTeacher, options) {
+        const isStudentPath = STATE.session && STATE.session.Role !== 'GURU';
+        if (isStudentPath && !v20StudentGameAllowed(mode)) return false;
+        return origGtkaOpen.apply(this, arguments);
+      };
+      if (typeof gtkaLoadStudentGame === 'function') {
+        const origGtkaLoadStudentGame = gtkaLoadStudentGame;
+        gtkaLoadStudentGame = async function () {
+          const result = await origGtkaLoadStudentGame.apply(this, arguments);
+          v20ApplyStudentGameGating();
+          return result;
+        };
+      }
+      if (typeof loadStudentDashboard === 'function') {
+        const origLoadStudentDashboard = loadStudentDashboard;
+        loadStudentDashboard = async function () {
+          const result = await origLoadStudentDashboard.apply(this, arguments);
+          v20ApplyStudentGameGating();
+          v20CheckMustChangePassword();
+          return result;
+        };
+      }
+
+      const origRenderBanksTable = renderBanksTable;
+      renderBanksTable = function () {
+        const result = origRenderBanksTable.apply(this, arguments);
+        v20ApplyTkaEditGating();
+        return result;
+      };
+      if (typeof renderQuestionsTable === 'function') {
+        const origRenderQuestionsTable = renderQuestionsTable;
+        renderQuestionsTable = function () {
+          const result = origRenderQuestionsTable.apply(this, arguments);
+          v20ApplyTkaEditGating();
+          return result;
+        };
+      }
+      const origOpenQuestionModal = openQuestionModal;
+      openQuestionModal = function (questionId) {
+        const q = questionId
+          ? (STATE.questionsList || []).find(x => String(x.QuestionID) === String(questionId))
+          : null;
+        if (q && v20IsTkaBankOrQuestion(q) && !v20CanEditTka()) {
+          showToast('Soal TKA Matematika/Bahasa Indonesia kelas 6 hanya dapat diedit guru MTK/BI kelas 6 atau admin.', 'warning');
+          return;
+        }
+        return origOpenQuestionModal.apply(this, arguments);
+      };
+      const origOpenBankModal = openBankModal;
+      openBankModal = function (bankId) {
+        const bank = bankId
+          ? (STATE.master.banks || []).find(x => String(x.BankID) === String(bankId))
+          : null;
+        if (bank && v20IsTkaBankOrQuestion(bank) && !v20CanEditTka()) {
+          showToast('Bank soal TKA Matematika/Bahasa Indonesia kelas 6 hanya dapat diedit guru MTK/BI kelas 6 atau admin.', 'warning');
+          return;
+        }
+        return origOpenBankModal.apply(this, arguments);
+      };
+
+      const origRaporRenderAdmin = raporRenderAdmin;
+      raporRenderAdmin = function () {
+        const result = origRaporRenderAdmin.apply(this, arguments);
+        v20RenderAssignmentGroups();
+        v20CheckSemesterMismatch();
+        v20ApplyTkaEditGating();
+        return result;
+      };
+      const origRaporLoad = raporLoad;
+      raporLoad = async function () {
+        const result = await origRaporLoad.apply(this, arguments);
+        v20CheckSemesterMismatch();
+        v20RenderAssignmentGroups();
+        v20ApplyTkaEditGating();
+        v20RenderSaveStatus();
+        if (isCurrentAdmin()) v20LoadFillingStatus(false);
+        return result;
+      };
+      if (typeof raporOnPeriodChange === 'function') {
+        const origRaporOnPeriodChange = raporOnPeriodChange;
+        raporOnPeriodChange = async function () {
+          const result = await origRaporOnPeriodChange.apply(this, arguments);
+          v20CheckSemesterMismatch();
+          v20RenderAssignmentGroups();
+          if (isCurrentAdmin()) v20LoadFillingStatus(false);
+          return result;
+        };
+      }
+      const origCallRaporBackend = callRaporBackend;
+      callRaporBackend = async function (action, payload) {
+        const result = await origCallRaporBackend.apply(this, arguments);
+        if (/^(save|setStatus|import|delete)/.test(String(action || ''))) {
+          v20MarkSaved('Modul Rapor (' + action + ')');
+        }
+        return result;
+      };
+      const origRaporSaveScores = raporSaveScores;
+      raporSaveScores = async function () {
+        const payload = v20CollectScorePayload();
+        const label = 'Nilai ' + raporSubjectLabel(raporState.gbSubjectId) + ' kelas ' + raporClassLabel(raporState.gbClassId);
+        const settingsPayload = payload && typeof raporSettingsFromForm === 'function'
+          ? Object.assign({ PeriodID: raporState.periodId, ClassID: raporState.gbClassId, SubjectID: raporState.gbSubjectId }, raporSettingsFromForm())
+          : null;
+        if (payload && navigator.onLine === false) {
+          if (settingsPayload) v20EnqueueRaporSave('saveSettings', settingsPayload, 'Bobot/KKM ' + label);
+          v20EnqueueRaporSave('saveScores', payload, label);
+          return;
+        }
+        const result = await origRaporSaveScores.apply(this, arguments);
+        if (payload && raporState.dirty) {
+          if (settingsPayload) v20EnqueueRaporSave('saveSettings', settingsPayload, 'Bobot/KKM ' + label);
+          v20EnqueueRaporSave('saveScores', payload, label);
+        }
+        v20RenderSaveStatus();
+        return result;
+      };
+      const origRaporSaveAttendanceNotes = raporSaveAttendanceNotes;
+      raporSaveAttendanceNotes = async function () {
+        const payload = v20CollectAttendancePayload();
+        const label = 'Absensi/catatan kelas ' + raporClassLabel(raporState.waliClassId);
+        if (payload && navigator.onLine === false) { v20EnqueueRaporSave('saveAttendanceNotes', payload, label); return; }
+        const result = await origRaporSaveAttendanceNotes.apply(this, arguments);
+        if (payload && raporState.dirtyNotes) v20EnqueueRaporSave('saveAttendanceNotes', payload, label);
+        v20RenderSaveStatus();
+        return result;
+      };
+    })();
+
+    /* --- Inisialisasi v20 --- */
+    (function v20Init() {
+      let savedFont = 'normal';
+      try { savedFont = localStorage.getItem('CBT_V20_FONT_SIZE') || 'normal'; } catch (e) {}
+      v20ApplyFontSize(savedFont);
+      document.querySelectorAll('.v20-saved-indicator').forEach(el => { el.textContent = ''; });
+      v20RenderSaveStatus();
+      window.addEventListener('online', () => { v20RenderSaveStatus(); v20FlushRaporQueue(false); });
+      window.addEventListener('offline', v20RenderSaveStatus);
+      // Modal form di atas keyboard: fokus field selalu digeser ke area
+      // terlihat modal-body (visualViewport sudah memperbarui CSS var).
+      document.addEventListener('focusin', event => {
+        const field = event.target;
+        if (!field || !field.closest || !field.closest('.modal-body')) return;
+        [60, 220, 480].forEach(delay => setTimeout(() => {
+          try { field.scrollIntoView({ block: 'center', behavior: 'auto' }); } catch (e) {}
+          if (typeof scheduleFocusedModalFieldScroll === 'function') scheduleFocusedModalFieldScroll();
+        }, delay));
+      });
+    })();
+  </script>
+  <script>
     /* PWA: hanya aktif di http/https. Dibuka sebagai file:// tetap aman tanpa error.
        Service worker hanya meng-cache app shell + CDN statis, bukan data Supabase. */
     (function () {
@@ -22498,5 +23594,1509 @@
       });
     })();
   </script>
+  <script>
+/* ===== FOTO PENGAWASAN v20 ===== */
+/* =====================================================================
+   MODUL FOTO PENGAWASAN CBT v20 (frontend)
+   MI MA'ARIF KEDUNGBOTO — rancangan 21-22 Desember 2026
+
+   CARA TEMPEL: salin seluruh isi file ini ke dalam <script> utama
+   app/index.html, tepat SEBELUM penutup script utama (setelah
+   "AKHIR MODUL RAPOR TAHAP 1", sebelum script PWA). Modul memakai
+   helper global yang sudah ada di monolit:
+     STATE, escapeHtml, showToast, confirmAppAction, isCurrentAdmin,
+     getSupabaseConfig, jsStringArg (opsional), _examAutoSaveQueues
+     (opsional, untuk prioritas jawaban).
+   Semua pemakaian helper dijaga typeof, jadi modul tidak meledak
+   bila salah satu helper belum ada.
+
+   CATATAN callBackend: callBackend() di monolit mengirim ke RPC
+   cbt_api, BUKAN v20_api. Karena itu modul ini punya pemanggil
+   sendiri callFotoBackend() meniru pola callRaporBackend()
+   (fetch ke /rest/v1/rpc/v20_api, body {p_action, p_args:[token, payload]}).
+
+   KONTRAK BACKEND yang diasumsikan (RPC v20_api):
+     setExamPhotoEnabled    [token, {ExamID, Enabled}]
+     registerSupervisionPhoto [token, {ExamID, Seq, ImageBase64,
+                                QuestionNo, TakenAt}]
+     reportCameraDenied     [token, {ExamID, Reason}]
+     listExamPhotos         [token, {ExamID}]
+        -> {success, enabled?, photos:[{StudentID, StudentName, Seq,
+            TakenAt, CameraStatus, ImageBase64, QuestionNo?, Reason?}]}
+     deleteExamPhotos       [token, {ExamID}]        (admin saja)
+     photoStorageStats      [token, {ExamID}]        (opsional ditampilkan)
+
+   SYARAT DATA dari backend (tanpa ini frontend tidak tahu ujian mana
+   yang foto-aktif, dan default-nya MATI demi privasi anak):
+   objek ujian harus membawa field PhotoEnabled (true/false atau
+   'TRUE'/'FALSE') di:
+     - getStudentDashboardBundle -> availableExams[]
+     - startOrResumeExam -> res.exam
+     - daftar ujian guru STATE.master.exams[] (untuk centang form edit)
+   Nama field lain yang juga diterima modul: FotoPengawasan,
+   PhotoSupervisionEnabled, SupervisionPhotoEnabled, ExamPhotoEnabled.
+
+   PRINSIP (sesuai rancangan):
+   - Bukan video, tanpa suara. Hanya foto diam kamera depan.
+   - Pemberitahuan + cek kamera SEBELUM ujian dimulai (timer server
+     belum jalan), izin sistem browser/HP muncul sekali.
+   - Indikator terlihat selama ujian: "Kamera pengawasan aktif".
+   - Foto awal + sekitar tiap 5 menit acak (jitter +/-60 detik),
+     maksimal 10 foto termasuk foto awal.
+   - Kamera ditolak/tidak ada: siswa TETAP bisa ujian, status
+     dilaporkan ke server dan tampil kuning di Monitoring.
+   - Foto antre offline di HP, terkirim saat online; jawaban ujian
+     selalu prioritas, foto tidak pernah memblokir autosave/submit.
+   ===================================================================== */
+
+/* ---------------- Konfigurasi ---------------- */
+const FOTO_CFG = {
+  maxPhotos: 10,                 // termasuk foto awal
+  intervalMs: 5 * 60 * 1000,     // sekitar tiap 5 menit
+  jitterMs: 60 * 1000,           // acak +/- 60 detik
+  captureWidth: 480,             // lebar foto hasil kompres (px)
+  jpegQuality: 0.6,              // kualitas JPEG awal
+  maxBase64Chars: 180000,        // ~135 KB biner; di atas ini kompres ulang
+  sendAsDataUrl: false,          // false = ImageBase64 mentah tanpa prefix
+                                 // "data:image/jpeg;base64,". Ubah ke true
+                                 // HANYA bila backend v20 memintanya.
+  queueKey: 'CBT_FOTO_QUEUE_V1',
+  reportKey: 'CBT_FOTO_REPORT_V1',
+  seqKey: 'CBT_FOTO_SEQ_V1',
+  queueMaxChars: 2500000,        // batas aman localStorage (~2,5 MB teks)
+  queueMaxAgeMs: 24 * 60 * 60 * 1000, // antrean foto kedaluwarsa 24 jam
+  flushDelayAfterCaptureMs: 2500,      // beri jalan autosave jawaban dulu
+  flushGapMs: 700                      // jeda antar kiriman foto
+};
+
+const fotoState = {
+  active: false,            // sesi pengawasan sedang berjalan
+  examId: '',
+  cameraStatus: 'unknown',  // granted | denied | unavailable | unknown
+  cameraReason: '',
+  stream: null,
+  videoEl: null,
+  count: 0,                 // foto yang sudah diambil sesi ujian ini
+  timerId: null,
+  preparedExamId: '',       // ujian yang sudah melewati pemberitahuan awal
+  preparedStatus: '',       // granted | denied
+  pendingDenied: null,      // {examId, reason} menunggu ujian benar-benar mulai
+  queue: null,              // antrean foto (dimuat malas dari localStorage)
+  reports: null,            // antrean laporan kamera ditolak
+  sending: false,
+  flushPromise: null,
+  retryTimerId: null,
+  studentExams: {},         // registry availableExams siswa (ExamID -> objek)
+  monitoring: { examId: '', photos: [], groups: [], loadedAt: 0, enabled: null },
+  listenersWired: false
+};
+
+/* ---------------- Helper kecil (pakai helper monolit bila ada) ---------------- */
+function fotoEsc(value) {
+  if (typeof escapeHtml === 'function') return escapeHtml(value);
+  return String(value === null || value === undefined ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function fotoToast(message, type) {
+  if (typeof showToast === 'function') showToast(message, type || 'info');
+}
+function fotoSession() {
+  return (typeof STATE !== 'undefined' && STATE && STATE.session) ? STATE.session : null;
+}
+function fotoToken() {
+  return (typeof STATE !== 'undefined' && STATE && STATE.token) ? STATE.token : '';
+}
+function fotoOwnerKey() {
+  const s = fotoSession();
+  if (!s) return '';
+  return String(s.RefID || s.Username || '');
+}
+function fotoIsAdmin() {
+  if (typeof isCurrentAdmin === 'function') return isCurrentAdmin();
+  const s = fotoSession();
+  return Boolean(s && s.IsAdmin === true);
+}
+function fotoTruthy(value) {
+  if (value === true || value === 1) return true;
+  if (typeof value === 'string') {
+    return ['TRUE', '1', 'YA', 'AKTIF', 'YES'].includes(value.trim().toUpperCase());
+  }
+  return false;
+}
+/* true/false bila field-nya ada; null bila backend belum mengirim field apa pun. */
+function fotoExamPhotoEnabledKnown(exam) {
+  if (!exam || typeof exam !== 'object') return null;
+  const fields = ['PhotoEnabled', 'FotoPengawasan', 'PhotoSupervisionEnabled',
+    'SupervisionPhotoEnabled', 'ExamPhotoEnabled', 'photoEnabled', 'fotoPengawasan'];
+  for (const f of fields) {
+    if (exam[f] !== undefined && exam[f] !== null && exam[f] !== '') {
+      return fotoTruthy(exam[f]);
+    }
+  }
+  return null;
+}
+function fotoExamPhotoEnabled(exam) {
+  return fotoExamPhotoEnabledKnown(exam) === true; // tidak diketahui = MATI
+}
+function fotoFindExam(examId) {
+  const id = String(examId || '');
+  if (!id) return null;
+  if (fotoState.studentExams[id]) return fotoState.studentExams[id];
+  if (typeof STATE !== 'undefined' && STATE) {
+    if (STATE.examRunner && STATE.examRunner.exam &&
+        String(STATE.examRunner.exam.ExamID) === id) return STATE.examRunner.exam;
+    const list = (STATE.master && STATE.master.exams) || [];
+    const found = list.find(x => String(x.ExamID) === id);
+    if (found) return found;
+  }
+  return null;
+}
+/* Dipanggil dari loadStudentDashboard() agar promptStartExam tahu
+   ujian mana yang foto-aktif sebelum ujian dimulai. */
+function fotoRegisterStudentExams(exams) {
+  (exams || []).forEach(ex => {
+    if (ex && ex.ExamID) fotoState.studentExams[String(ex.ExamID)] = ex;
+  });
+}
+function fotoFormatBytes(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB';
+  return (n / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
+}
+function fotoFormatTime(value) {
+  if (!value) return '-';
+  const s = String(value).trim();
+  // String lokal tanpa zona waktu dari server: tampilkan apa adanya,
+  // jangan digeser zona waktu oleh Date.parse.
+  const naive = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (naive) return naive[4] + ':' + naive[5] + (naive[6] ? ':' + naive[6] : '') +
+    ' • ' + naive[3] + '/' + naive[2] + '/' + naive[1];
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return s;
+  try {
+    return d.toLocaleString('id-ID', {
+      timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit',
+      day: '2-digit', month: '2-digit', year: 'numeric'
+    }).replace(/\./g, ':');
+  } catch (e) {
+    return d.toLocaleString('id-ID');
+  }
+}
+function fotoDelay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+/* ---------------- Pemanggil RPC v20_api ----------------
+   Meniru callRaporBackend: tanpa overlay loading, tanpa toast
+   (pengiriman foto latar belakang tidak boleh mengganggu siswa). */
+async function callFotoBackend(action, payload) {
+  if (typeof getSupabaseConfig !== 'function') {
+    throw new Error('getSupabaseConfig tidak ditemukan; modul foto harus ditempel di dalam script utama index.html.');
+  }
+  const cfg = getSupabaseConfig();
+  let resp;
+  try {
+    resp = await fetch(cfg.url + '/rest/v1/rpc/v20_api', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': cfg.key,
+        'Authorization': 'Bearer ' + cfg.key
+      },
+      body: JSON.stringify({ p_action: action, p_args: [fotoToken(), payload || {}] })
+    });
+  } catch (err) {
+    const e = new Error('Koneksi terputus saat menghubungi server foto pengawasan.');
+    e.fotoNetwork = true;
+    e.cause = err;
+    throw e;
+  }
+  const raw = await resp.text();
+  let data = null;
+  try { data = raw ? JSON.parse(raw) : null; } catch (e) { data = null; }
+  if (!resp.ok) {
+    const detail = data && (data.message || data.hint || data.details)
+      ? String(data.message || data.hint || data.details) : raw.slice(0, 200);
+    const missingFn = resp.status === 404 || /v20_api|function|schema cache/i.test(detail);
+    const e = new Error(missingFn
+      ? 'Modul Foto Pengawasan belum aktif di server (RPC v20_api belum dipasang).'
+      : 'Server foto pengawasan gagal (HTTP ' + resp.status + ')' + (detail ? ': ' + detail : ''));
+    e.status = resp.status;
+    e.fotoServerMessage = detail;
+    throw e;
+  }
+  if (!data || typeof data !== 'object') {
+    throw new Error('Server foto pengawasan mengembalikan respons tidak dikenal.');
+  }
+  if (data.success === false) {
+    const e = new Error(data.message || 'Permintaan foto pengawasan ditolak server.');
+    e.fotoServerMessage = data.message || '';
+    e.fotoRejected = true;
+    throw e;
+  }
+  return data;
+}
+
+/* ---------------- Penyimpanan lokal: antrean, laporan, nomor urut ----------------
+   Foto antre disimpan sebagai base64 di localStorage. Ukuran dijaga:
+   1 foto target 50-80 KB biner (~70-110 ribu karakter base64),
+   10 foto ~1 MB teks. Batas simpan 2,5 MB teks; bila penuh, salinan
+   di localStorage membuang yang tertua (salinan memori tetap utuh
+   selama halaman tidak dimuat ulang). Antrean diberi tanda pemilik
+   (RefID/username siswa) dan HANYA dikirim saat siswa yang sama
+   login lagi — foto anak lain tidak pernah terkirim atas nama
+   akun berikutnya di HP bersama. Token tidak pernah disimpan. */
+function fotoStorageRead(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed === null || parsed === undefined ? fallback : parsed;
+  } catch (e) { return fallback; }
+}
+function fotoStorageWrite(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch (e) { return false; }
+}
+function fotoQueueLoad() {
+  if (fotoState.queue) return fotoState.queue;
+  const now = Date.now();
+  const raw = fotoStorageRead(FOTO_CFG.queueKey, []);
+  fotoState.queue = (Array.isArray(raw) ? raw : []).filter(item =>
+    item && item.ExamID && item.ImageBase64 &&
+    (now - Number(item.queuedAt || 0)) < FOTO_CFG.queueMaxAgeMs);
+  return fotoState.queue;
+}
+function fotoQueuePersist() {
+  const queue = fotoQueueLoad();
+  let copy = queue.slice();
+  while (copy.length > 1 && JSON.stringify(copy).length > FOTO_CFG.queueMaxChars) {
+    copy = copy.slice(1); // buang tertua dari salinan simpan saja
+  }
+  if (!fotoStorageWrite(FOTO_CFG.queueKey, copy) && copy.length > 1) {
+    // Kuota penuh (data aplikasi lain): coba separuhnya.
+    fotoStorageWrite(FOTO_CFG.queueKey, copy.slice(Math.ceil(copy.length / 2)));
+  }
+}
+function fotoQueueAdd(item) {
+  const queue = fotoQueueLoad();
+  const idx = queue.findIndex(q =>
+    String(q.ExamID) === String(item.ExamID) &&
+    Number(q.Seq) === Number(item.Seq) &&
+    String(q.owner || '') === String(item.owner || ''));
+  if (idx >= 0) queue[idx] = item; else queue.push(item);
+  fotoQueuePersist();
+}
+function fotoQueueRemove(item) {
+  const queue = fotoQueueLoad();
+  const idx = queue.indexOf(item);
+  if (idx >= 0) queue.splice(idx, 1);
+  fotoQueuePersist();
+}
+function fotoReportsLoad() {
+  if (fotoState.reports) return fotoState.reports;
+  const raw = fotoStorageRead(FOTO_CFG.reportKey, []);
+  fotoState.reports = Array.isArray(raw) ? raw.filter(r => r && r.ExamID) : [];
+  return fotoState.reports;
+}
+function fotoReportsPersist() { fotoStorageWrite(FOTO_CFG.reportKey, fotoReportsLoad()); }
+
+function fotoSeqKeyFor(examId) { return fotoOwnerKey() + '|' + String(examId || ''); }
+function fotoSeqRead(examId) {
+  const store = fotoStorageRead(FOTO_CFG.seqKey, {});
+  const rec = (store && typeof store === 'object') ? store[fotoSeqKeyFor(examId)] : null;
+  return {
+    count: rec ? Math.max(0, Number(rec.count) || 0) : 0,
+    lastTakenAt: rec ? Number(rec.lastTakenAt) || 0 : 0
+  };
+}
+function fotoSeqWrite(examId, count, lastTakenAt) {
+  let store = fotoStorageRead(FOTO_CFG.seqKey, {});
+  if (!store || typeof store !== 'object' || Array.isArray(store)) store = {};
+  store[fotoSeqKeyFor(examId)] = { count: count, lastTakenAt: lastTakenAt, updatedAt: Date.now() };
+  // Pangkas catatan lama agar tidak menumpuk di HP bersama.
+  const keys = Object.keys(store);
+  if (keys.length > 50) {
+    keys.sort((a, b) => Number(store[a].updatedAt || 0) - Number(store[b].updatedAt || 0));
+    keys.slice(0, keys.length - 50).forEach(k => { delete store[k]; });
+  }
+  fotoStorageWrite(FOTO_CFG.seqKey, store);
+}
+
+/* ---------------- Gaya tampilan modul ---------------- */
+function fotoInjectStyles() {
+  if (document.getElementById('fotoPengawasanStyles')) return;
+  const style = document.createElement('style');
+  style.id = 'fotoPengawasanStyles';
+  style.textContent = [
+    '.foto-indicator{display:flex;align-items:center;gap:8px;padding:5px 12px;',
+    'font-size:12px;font-weight:700;background:#ecfdf5;color:#166534;',
+    'border-bottom:1px solid #a7f3d0;min-height:34px}',
+    '.foto-indicator.foto-warn{background:#fef3c7;color:#92400e;border-bottom-color:#fcd34d}',
+    'html[data-theme="dark"] .foto-indicator{background:#052e16;color:#86efac;border-bottom-color:#166534}',
+    'html[data-theme="dark"] .foto-indicator.foto-warn{background:#451a03;color:#fcd34d;border-bottom-color:#92400e}',
+    '.foto-dot{width:9px;height:9px;border-radius:50%;background:#16a34a;flex:0 0 auto;',
+    'box-shadow:0 0 0 3px rgba(22,163,74,.25)}',
+    '.foto-indicator.foto-warn .foto-dot{background:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.25)}',
+    '.foto-indicator video{width:42px;height:30px;object-fit:cover;border-radius:6px;',
+    'transform:scaleX(-1);background:#0f172a;flex:0 0 auto}',
+    '.foto-overlay{position:fixed;inset:0;z-index:12000;background:rgba(2,6,23,.62);',
+    'display:flex;align-items:center;justify-content:center;padding:16px}',
+    '.foto-box{background:var(--bg-card,#fff);color:var(--text-main,#0f172a);',
+    'border-radius:16px;max-width:440px;width:100%;max-height:92dvh;overflow-y:auto;',
+    'padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}',
+    '.foto-box h3{margin:0 0 10px;font-size:17px}',
+    '.foto-box p,.foto-box li{font-size:13.5px;line-height:1.6}',
+    '.foto-preview-wrap{margin:12px 0;border:1px dashed var(--border,#cbd5e1);',
+    'border-radius:12px;min-height:150px;display:flex;align-items:center;',
+    'justify-content:center;overflow:hidden;background:#0f172a;color:#cbd5e1;',
+    'font-size:12.5px;text-align:center;padding:10px}',
+    '.foto-preview-wrap video{width:100%;max-height:240px;object-fit:cover;',
+    'transform:scaleX(-1);border-radius:8px}',
+    '.foto-status{font-size:13px;font-weight:700;border-radius:10px;padding:10px 12px;margin:10px 0}',
+    '.foto-status.ok{background:#dcfce7;color:#166534}',
+    '.foto-status.warn{background:#fef3c7;color:#92400e}',
+    'html[data-theme="dark"] .foto-status.ok{background:#052e16;color:#86efac}',
+    'html[data-theme="dark"] .foto-status.warn{background:#451a03;color:#fcd34d}',
+    '.foto-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}',
+    '.foto-actions .btn{min-height:48px;font-weight:800}',
+    '.foto-mon-grid{display:flex;flex-direction:column;gap:10px;margin-top:12px}',
+    '.foto-mon-student{border:1px solid var(--border,#e2e8f0);border-radius:12px;padding:10px 12px}',
+    '.foto-mon-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}',
+    '.foto-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}',
+    '.foto-thumb{border:0;background:none;padding:0;cursor:pointer;text-align:center;',
+    'color:var(--text-muted,#64748b);font-size:10.5px;line-height:1.35}',
+    '.foto-thumb img{width:84px;height:63px;object-fit:cover;border-radius:8px;',
+    'border:1px solid var(--border,#e2e8f0);display:block;background:#0f172a}',
+    '.foto-lightbox-img{max-width:92vw;max-height:76dvh;border-radius:12px;display:block;margin:0 auto}',
+    '@media print{.foto-indicator,#fotoMonitoringPanel{display:none!important}}'
+  ].join('');
+  document.head.appendChild(style);
+}
+
+/* ---------------- Indikator terlihat selama ujian ---------------- */
+function fotoEnsureIndicator() {
+  fotoInjectStyles();
+  let bar = document.getElementById('fotoIndicatorBar');
+  if (bar) return bar;
+  bar = document.createElement('div');
+  bar.id = 'fotoIndicatorBar';
+  bar.className = 'foto-indicator hidden';
+  bar.setAttribute('role', 'status');
+  bar.innerHTML = '<span class="foto-dot" aria-hidden="true"></span>' +
+    '<span id="fotoIndicatorText" style="flex:1;min-width:0;">Kamera pengawasan aktif</span>' +
+    '<span id="fotoIndicatorVideoWrap"></span>';
+  const runner = document.getElementById('examRunnerView');
+  const header = runner ? runner.querySelector('.exam-header') : null;
+  if (runner && header && header.parentNode === runner) {
+    runner.insertBefore(bar, header.nextSibling);
+  } else if (runner) {
+    runner.insertBefore(bar, runner.firstChild);
+  } else {
+    bar.style.cssText = 'position:fixed;left:10px;right:10px;bottom:76px;z-index:9000;border-radius:10px;';
+    document.body.appendChild(bar);
+  }
+  return bar;
+}
+function fotoUpdateIndicator() {
+  const bar = fotoEnsureIndicator();
+  const text = document.getElementById('fotoIndicatorText');
+  if (!fotoState.active) { bar.classList.add('hidden'); return; }
+  bar.classList.remove('hidden');
+  const queued = fotoQueueLoad().filter(q =>
+    String(q.ExamID) === String(fotoState.examId) &&
+    String(q.owner || '') === fotoOwnerKey()).length;
+  if (fotoState.cameraStatus === 'granted') {
+    bar.classList.remove('foto-warn');
+    text.textContent = 'Kamera pengawasan aktif • Foto ' + fotoState.count + '/' +
+      FOTO_CFG.maxPhotos + (queued ? ' • ' + queued + ' foto menunggu terkirim' : '');
+  } else if (fotoState.cameraStatus === 'unknown') {
+    bar.classList.add('foto-warn');
+    text.textContent = 'Kamera pengawasan: meminta izin kamera…';
+  } else {
+    bar.classList.add('foto-warn');
+    text.textContent = 'Kamera pengawasan tidak aktif — tercatat untuk guru. Ujian tetap bisa dikerjakan.';
+  }
+  // Pratinjau kecil ikut indikator agar siswa tahu kamera benar menyala.
+  const wrap = document.getElementById('fotoIndicatorVideoWrap');
+  if (wrap && fotoState.videoEl && fotoState.cameraStatus === 'granted' &&
+      fotoState.videoEl.parentNode !== wrap) {
+    wrap.appendChild(fotoState.videoEl);
+    // Video yang baru pindah dari modal pratinjau bisa ter-pause;
+    // nyalakan lagi agar frame foto berikutnya tidak kosong.
+    try { fotoState.videoEl.play(); } catch (e) {}
+  }
+  if (wrap && fotoState.cameraStatus !== 'granted') wrap.innerHTML = '';
+}
+
+/* ---------------- Kamera ---------------- */
+function fotoEnsureVideoEl() {
+  if (fotoState.videoEl) return fotoState.videoEl;
+  const video = document.createElement('video');
+  video.autoplay = true;
+  video.muted = true;
+  video.setAttribute('playsinline', '');
+  video.setAttribute('aria-label', 'Pratinjau kamera pengawasan');
+  fotoState.videoEl = video;
+  return video;
+}
+function fotoCameraReason(err) {
+  const name = err && err.name ? String(err.name) : '';
+  if (err && err.fotoReason) return err.fotoReason;
+  if (name === 'NotAllowedError' || name === 'SecurityError') return 'KAMERA_DITOLAK';
+  if (name === 'NotFoundError' || name === 'OverconstrainedError' ||
+      name === 'DevicesNotFoundError') return 'TIDAK_ADA_KAMERA';
+  if (name === 'NotReadableError' || name === 'AbortError' ||
+      name === 'TrackStartError') return 'KAMERA_DIPAKAI_APLIKASI_LAIN';
+  return 'KAMERA_GAGAL' + (name ? '_' + name.toUpperCase() : '');
+}
+function fotoCameraReasonText(reason) {
+  const map = {
+    KAMERA_DITOLAK: 'Izin kamera ditolak.',
+    TIDAK_ADA_KAMERA: 'Kamera depan tidak ditemukan di HP ini.',
+    KAMERA_DIPAKAI_APLIKASI_LAIN: 'Kamera sedang dipakai aplikasi lain.',
+    TIDAK_DIDUKUNG: 'Browser/HP ini tidak mendukung kamera untuk aplikasi web (perlu HTTPS).',
+    DILEWATI_SISWA: 'Siswa memilih mulai tanpa kamera.',
+    KAMERA_TERPUTUS: 'Kamera terputus di tengah ujian.'
+  };
+  return map[reason] || 'Kamera tidak dapat digunakan (' + reason + ').';
+}
+async function fotoOpenCamera() {
+  if (fotoState.stream && fotoState.stream.active) return fotoState.stream;
+  if (!window.isSecureContext || !navigator.mediaDevices ||
+      typeof navigator.mediaDevices.getUserMedia !== 'function') {
+    const e = new Error('Kamera web memerlukan HTTPS dan browser yang mendukung.');
+    e.fotoReason = 'TIDAK_DIDUKUNG';
+    throw e;
+  }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false
+    });
+  } catch (err) {
+    if (err && (err.name === 'OverconstrainedError' || err.name === 'NotFoundError')) {
+      // Kamera depan tidak ketemu dengan syarat di atas: coba kamera apa pun.
+      stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    } else {
+      throw err;
+    }
+  }
+  fotoState.stream = stream;
+  const video = fotoEnsureVideoEl();
+  video.srcObject = stream;
+  try { await video.play(); } catch (e) { /* autoplay muted biasanya lolos */ }
+  // Tunggu frame pertama agar foto awal tidak hitam.
+  const started = Date.now();
+  while ((video.readyState < 2 || !video.videoWidth) && Date.now() - started < 4000) {
+    await fotoDelay(150);
+  }
+  stream.getVideoTracks().forEach(track => {
+    track.onended = () => {
+      if (!fotoState.active || fotoState.cameraStatus !== 'granted') return;
+      fotoState.cameraStatus = 'unavailable';
+      fotoState.cameraReason = 'KAMERA_TERPUTUS';
+      if (fotoState.timerId) { clearTimeout(fotoState.timerId); fotoState.timerId = null; }
+      fotoUpdateIndicator();
+      fotoReportDenied(fotoState.examId, 'KAMERA_TERPUTUS');
+      fotoToast('Kamera pengawasan terputus. Ujian tetap bisa dilanjutkan; status ini tercatat untuk guru.', 'warning');
+    };
+  });
+  return stream;
+}
+function fotoCloseCamera() {
+  if (fotoState.stream) {
+    fotoState.stream.getTracks().forEach(track => {
+      try { track.onended = null; track.stop(); } catch (e) {}
+    });
+    fotoState.stream = null;
+  }
+  if (fotoState.videoEl) {
+    try { fotoState.videoEl.pause(); } catch (e) {}
+    fotoState.videoEl.srcObject = null;
+    if (fotoState.videoEl.parentNode) fotoState.videoEl.parentNode.removeChild(fotoState.videoEl);
+  }
+}
+
+/* ---------------- Pemberitahuan + cek kamera sebelum mulai ----------------
+   Dipanggil SEBELUM startOrResumeExam (timer server belum jalan dan
+   deteksi pelanggaran belum aktif, jadi dialog izin sistem tidak
+   terhitung pelanggaran). Mengembalikan:
+     {proceed:true,  enabled:false}                 -> ujian tanpa foto
+     {proceed:true,  enabled:true, camera:'granted'|'denied', reason}
+     {proceed:false, enabled:true}                  -> siswa membatalkan
+   Kamera ditolak BUKAN alasan membatalkan: proceed tetap true. */
+async function fotoEnsureBeforeStart(examId, examObj, opts) {
+  const options = opts || {};
+  const exam = examObj || fotoFindExam(examId);
+  const known = fotoExamPhotoEnabledKnown(exam);
+  if (known !== true) {
+    // false = memang mati. null = backend belum mengirim PhotoEnabled;
+    // demi privasi anak, anggap mati (lihat syarat data di kepala modul).
+    return { proceed: true, enabled: false, unknown: known === null };
+  }
+  const session = fotoSession();
+  if (session && session.Role && session.Role !== 'SISWA') {
+    return { proceed: true, enabled: false, preview: true }; // pratinjau guru
+  }
+  if (!options.forceNotice && fotoState.preparedExamId === String(examId) &&
+      fotoState.preparedStatus) {
+    return {
+      proceed: true, enabled: true,
+      camera: fotoState.preparedStatus,
+      reason: fotoState.cameraReason || ''
+    };
+  }
+  fotoInjectStyles();
+  return new Promise(resolve => {
+    const overlay = document.createElement('div');
+    overlay.className = 'foto-overlay';
+    overlay.id = 'fotoNoticeOverlay';
+    overlay.innerHTML =
+      '<div class="foto-box" role="dialog" aria-modal="true" aria-labelledby="fotoNoticeTitle">' +
+        '<h3 id="fotoNoticeTitle"><i class="fa-solid fa-camera"></i> Foto Pengawasan Ujian</h3>' +
+        '<p>Ujian ini memakai foto pengawasan. Kamera depan akan mengambil foto saat ' +
+        'mulai dan beberapa kali secara acak selama ujian, hanya untuk memastikan ' +
+        'kamu sendiri yang mengerjakan. Foto hanya dilihat guru dan pengawas, tidak ' +
+        'direkam sebagai video, dan akan dihapus setelah masa simpan berakhir.</p>' +
+        '<ul style="padding-left:20px;margin:8px 0;">' +
+          '<li>Foto awal + sekitar tiap 5 menit secara acak, maksimal ' +
+            FOTO_CFG.maxPhotos + ' foto. Tanpa video dan tanpa suara.</li>' +
+          '<li>Selama ujian ada tanda terlihat <strong>“Kamera pengawasan aktif”</strong> di layar.</li>' +
+          '<li>HP/browser akan meminta izin kamera <strong>sekali</strong>. Tekan <strong>Izinkan</strong>.</li>' +
+          '<li>Kalau kamera ditolak atau tidak ada, kamu <strong>tetap bisa ujian</strong>; ' +
+            'statusnya tercatat untuk diperiksa guru.</li>' +
+        '</ul>' +
+        '<div class="foto-preview-wrap" id="fotoNoticePreview">' +
+          '<span>Pratinjau kamera akan muncul di sini setelah izin diberikan.</span>' +
+        '</div>' +
+        '<div id="fotoNoticeStatus"></div>' +
+        '<div class="foto-actions">' +
+          '<button type="button" class="btn btn-primary" id="fotoNoticePrimary">' +
+            '<i class="fa-solid fa-camera"></i> Izinkan Kamera &amp; Periksa</button>' +
+          '<button type="button" class="btn btn-outline" id="fotoNoticeSkip">Mulai Tanpa Kamera</button>' +
+          '<button type="button" class="btn btn-outline" id="fotoNoticeCancel">Batal</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    const primaryBtn = overlay.querySelector('#fotoNoticePrimary');
+    const skipBtn = overlay.querySelector('#fotoNoticeSkip');
+    const cancelBtn = overlay.querySelector('#fotoNoticeCancel');
+    const statusBox = overlay.querySelector('#fotoNoticeStatus');
+    const previewWrap = overlay.querySelector('#fotoNoticePreview');
+    let stage = 'notice'; // notice -> checking -> ready | failed
+    let failReason = '';
+
+    function setStatus(text, kind) {
+      statusBox.innerHTML = text
+        ? '<div class="foto-status ' + kind + '">' + fotoEsc(text) + '</div>' : '';
+    }
+    function finish(result) {
+      document.removeEventListener('keydown', onKey, true);
+      overlay.remove();
+      resolve(result);
+    }
+    function onKey(event) {
+      if (event.key === 'Escape') { event.preventDefault(); cancel(); }
+    }
+    document.addEventListener('keydown', onKey, true);
+    function cancel() {
+      // Batal sebelum ujian: matikan kamera agar lampu kamera padam.
+      fotoCloseCamera();
+      fotoState.preparedExamId = '';
+      fotoState.preparedStatus = '';
+      finish({ proceed: false, enabled: true });
+    }
+    function proceedDenied(reason) {
+      fotoState.preparedExamId = String(examId);
+      fotoState.preparedStatus = 'denied';
+      fotoState.cameraStatus = 'denied';
+      fotoState.cameraReason = reason;
+      // Laporan dikirim setelah ujian benar-benar mulai (peserta sudah
+      // tercatat di server), lewat fotoStartSupervision.
+      fotoState.pendingDenied = { examId: String(examId), reason: reason };
+      finish({ proceed: true, enabled: true, camera: 'denied', reason: reason });
+    }
+    primaryBtn.addEventListener('click', async () => {
+      if (stage === 'ready') {
+        fotoState.preparedExamId = String(examId);
+        fotoState.preparedStatus = 'granted';
+        fotoState.cameraStatus = 'granted';
+        fotoState.cameraReason = '';
+        fotoState.pendingDenied = null;
+        finish({ proceed: true, enabled: true, camera: 'granted', reason: '' });
+        return;
+      }
+      if (stage === 'failed') { proceedDenied(failReason); return; }
+      stage = 'checking';
+      primaryBtn.disabled = true;
+      skipBtn.disabled = true;
+      setStatus('Meminta izin kamera… Jika muncul permintaan sistem HP/browser, tekan Izinkan.', 'warn');
+      try {
+        await fotoOpenCamera();
+        previewWrap.innerHTML = '';
+        previewWrap.appendChild(fotoEnsureVideoEl());
+        stage = 'ready';
+        primaryBtn.disabled = false;
+        skipBtn.disabled = false;
+        primaryBtn.innerHTML = '<i class="fa-solid fa-play"></i> Kamera Siap — Mulai Ujian';
+        skipBtn.textContent = 'Mulai Tanpa Kamera';
+        setStatus('Kamera siap. Pastikan wajahmu terlihat jelas, lalu tekan Mulai Ujian. ' +
+          'Foto pertama diambil saat ujian dimulai.', 'ok');
+      } catch (err) {
+        failReason = fotoCameraReason(err);
+        stage = 'failed';
+        primaryBtn.disabled = false;
+        skipBtn.disabled = false;
+        primaryBtn.innerHTML = '<i class="fa-solid fa-play"></i> Tetap Mulai Ujian Tanpa Foto';
+        skipBtn.textContent = 'Coba Lagi Kamera';
+        setStatus(fotoCameraReasonText(failReason) +
+          ' Kamu tetap bisa mengerjakan ujian; status ini akan tercatat untuk guru. ' +
+          'Bila ingin mencoba lagi, periksa izin kamera di pengaturan browser/HP.', 'warn');
+        // Tombol kedua berubah fungsi jadi "coba lagi" pada tahap gagal.
+        skipBtn.onclick = () => { stage = 'notice'; skipBtn.onclick = null; primaryBtn.click(); };
+      }
+    });
+    skipBtn.addEventListener('click', () => {
+      if (stage === 'checking' || stage === 'failed') return; // failed: ditangani onclick di atas
+      fotoCloseCamera();
+      proceedDenied('DILEWATI_SISWA');
+    });
+    cancelBtn.addEventListener('click', cancel);
+    setTimeout(() => { try { primaryBtn.focus(); } catch (e) {} }, 50);
+  });
+}
+
+/* ---------------- Pengambilan foto ---------------- */
+function fotoCurrentQuestionNo() {
+  if (typeof STATE !== 'undefined' && STATE && STATE.examRunner) {
+    return Math.max(1, Number(STATE.examRunner.currentIndex || 0) + 1);
+  }
+  return 1;
+}
+function fotoRunnerStillOpen() {
+  const runner = document.getElementById('examRunnerView');
+  if (runner && runner.classList.contains('hidden')) return false;
+  if (typeof STATE !== 'undefined' && STATE && STATE.examRunner && STATE.examRunner.exam) {
+    return String(STATE.examRunner.exam.ExamID) === String(fotoState.examId);
+  }
+  return true;
+}
+async function fotoCaptureNow(kind) {
+  if (!fotoState.active || fotoState.cameraStatus !== 'granted') return null;
+  if (fotoState.count >= FOTO_CFG.maxPhotos) return null;
+  if (!fotoRunnerStillOpen()) { fotoStopSupervision('runner-tertutup'); return null; }
+  const video = fotoEnsureVideoEl();
+  if (video.paused) { try { await video.play(); } catch (e) {} }
+  const started = Date.now();
+  while ((video.readyState < 2 || !video.videoWidth) && Date.now() - started < 2500) {
+    await fotoDelay(150);
+  }
+  if (!video.videoWidth || !video.videoHeight) {
+    console.warn('[FotoPengawasan] Frame kamera belum siap, foto ' + kind + ' dilewati.');
+    return null;
+  }
+  // Kompres di HP: lebar 480, JPEG ~0,6. Bila masih besar, turunkan
+  // kualitas lalu lebar, target 50-80 KB per foto.
+  const attempts = [
+    { width: FOTO_CFG.captureWidth, quality: FOTO_CFG.jpegQuality },
+    { width: FOTO_CFG.captureWidth, quality: 0.45 },
+    { width: 360, quality: 0.5 }
+  ];
+  let base64 = '';
+  for (const attempt of attempts) {
+    const w = Math.min(attempt.width, video.videoWidth);
+    const h = Math.max(1, Math.round(video.videoHeight * (w / video.videoWidth)));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext('2d').drawImage(video, 0, 0, w, h);
+    const dataUrl = canvas.toDataURL('image/jpeg', attempt.quality);
+    base64 = dataUrl.replace(/^data:image\/jpeg;base64,/, '');
+    if (base64.length <= FOTO_CFG.maxBase64Chars) break;
+  }
+  if (!base64) return null;
+  const seq = fotoState.count + 1;
+  const item = {
+    ExamID: String(fotoState.examId),
+    Seq: seq,
+    ImageBase64: FOTO_CFG.sendAsDataUrl ? 'data:image/jpeg;base64,' + base64 : base64,
+    QuestionNo: fotoCurrentQuestionNo(),
+    TakenAt: new Date().toISOString(),
+    owner: fotoOwnerKey(),
+    queuedAt: Date.now(),
+    attempts: 0,
+    nextRetryAt: 0
+  };
+  fotoState.count = seq;
+  fotoSeqWrite(fotoState.examId, seq, Date.now());
+  fotoQueueAdd(item);
+  fotoUpdateIndicator();
+  // Jawaban prioritas: foto baru dikirim beberapa detik kemudian,
+  // dan pengiriman menunggu autosave jawaban yang sedang jalan.
+  setTimeout(() => { fotoFlushQueue(); }, FOTO_CFG.flushDelayAfterCaptureMs);
+  return item;
+}
+function fotoScheduleNext() {
+  if (fotoState.timerId) { clearTimeout(fotoState.timerId); fotoState.timerId = null; }
+  if (!fotoState.active || fotoState.cameraStatus !== 'granted') return;
+  if (fotoState.count >= FOTO_CFG.maxPhotos) { fotoUpdateIndicator(); return; }
+  let delay = FOTO_CFG.intervalMs +
+    Math.round((Math.random() * 2 - 1) * FOTO_CFG.jitterMs);
+  // Ujian singkat: jangan jadwalkan foto melewati akhir ujian.
+  // Foto terakhir boleh dimajukan ke ~45 detik sebelum waktu habis
+  // bila jaraknya masih masuk akal (>= 60 detik dari sekarang).
+  const remaining = (typeof STATE !== 'undefined' && STATE && STATE.examRunner)
+    ? Number(STATE.examRunner.remainingSeconds) : 0;
+  if (remaining > 0) {
+    if (remaining <= 75) return;
+    delay = Math.min(delay, (remaining - 45) * 1000);
+    if (delay < 60000) {
+      if (remaining > 120) delay = 60000; else return;
+    }
+  }
+  fotoState.timerId = setTimeout(async () => {
+    fotoState.timerId = null;
+    await fotoCaptureNow('acak');
+    fotoScheduleNext();
+  }, delay);
+}
+
+/* ---------------- Mulai / berhenti sesi pengawasan ----------------
+   Dipanggil dari launchExamSession SETELAH startOrResumeExam sukses
+   dan runner tampil. Foto awal diambil di sini (peserta sudah
+   tercatat di server, nomor soal diketahui). */
+async function fotoStartSupervision(examObjOrId) {
+  const exam = (examObjOrId && typeof examObjOrId === 'object')
+    ? examObjOrId : fotoFindExam(examObjOrId);
+  const examId = exam ? String(exam.ExamID) : String(examObjOrId || '');
+  if (!examId) return false;
+  const known = fotoExamPhotoEnabledKnown(exam);
+  const prepared = fotoState.preparedExamId === examId && fotoState.preparedStatus;
+  if (known === false || (known === null && !prepared)) {
+    fotoStopSupervision('tidak-aktif');
+    return false;
+  }
+  const session = fotoSession();
+  if (session && session.Role && session.Role !== 'SISWA') return false;
+  if (typeof STATE !== 'undefined' && STATE && STATE.examRunner &&
+      STATE.examRunner.isPreview) return false;
+
+  fotoState.active = true;
+  fotoState.examId = examId;
+  const seqRec = fotoSeqRead(examId);
+  // Nomor urut tidak mulai dari 1 lagi setelah reload/resume, dan
+  // total foto satu ujian tidak pernah melewati batas.
+  const queuedMax = fotoQueueLoad()
+    .filter(q => String(q.ExamID) === examId && String(q.owner || '') === fotoOwnerKey())
+    .reduce((max, q) => Math.max(max, Number(q.Seq) || 0), 0);
+  fotoState.count = Math.min(FOTO_CFG.maxPhotos, Math.max(seqRec.count, queuedMax));
+
+  if (prepared) {
+    fotoState.cameraStatus = fotoState.preparedStatus;
+    if (fotoState.cameraStatus === 'granted' &&
+        (!fotoState.stream || !fotoState.stream.active)) {
+      // Izin sudah pernah diberikan tetapi stream mati (reload/resume/
+      // runner sempat tertutup): buka lagi, biasanya tanpa dialog izin.
+      try {
+        await fotoOpenCamera();
+      } catch (err) {
+        fotoState.cameraStatus = 'denied';
+        fotoState.cameraReason = fotoCameraReason(err);
+        fotoState.preparedStatus = 'denied';
+        fotoState.pendingDenied = { examId: examId, reason: fotoState.cameraReason };
+      }
+    }
+  } else if (fotoState.cameraStatus !== 'granted') {
+    // Jalur cadangan bila hook sebelum mulai terlewat (mis. resume
+    // tanpa data ujian): tetap beri tahu siswa, lalu minta izin.
+    // Timer ujian sudah jalan pada jalur ini — hook utama tetap
+    // fotoEnsureBeforeStart sebelum startOrResumeExam.
+    fotoState.cameraStatus = 'unknown';
+    fotoUpdateIndicator();
+    fotoToast('Ujian ini memakai foto pengawasan. Kamera depan akan mengambil foto ' +
+      'saat mulai dan beberapa kali secara acak selama ujian (maksimal ' +
+      FOTO_CFG.maxPhotos + ' foto, tanpa video/suara).', 'warning');
+    try {
+      await fotoOpenCamera();
+      fotoState.cameraStatus = 'granted';
+      fotoState.preparedExamId = examId;
+      fotoState.preparedStatus = 'granted';
+    } catch (err) {
+      fotoState.cameraStatus = 'denied';
+      fotoState.cameraReason = fotoCameraReason(err);
+      fotoState.pendingDenied = { examId: examId, reason: fotoState.cameraReason };
+    }
+  }
+  fotoUpdateIndicator();
+
+  if (fotoState.pendingDenied && fotoState.pendingDenied.examId === examId) {
+    fotoReportDenied(examId, fotoState.pendingDenied.reason);
+    fotoState.pendingDenied = null;
+  }
+  fotoFlushQueue();
+
+  if (fotoState.cameraStatus === 'granted' && fotoState.count < FOTO_CFG.maxPhotos) {
+    const sinceLast = Date.now() - seqRec.lastTakenAt;
+    if (seqRec.count > 0 && sinceLast < 60000) {
+      // Resume sangat cepat setelah foto terakhir: jangan bakar kuota.
+      fotoScheduleNext();
+    } else {
+      // Foto awal (atau foto masuk kembali setelah resume): beri
+      // kamera ~1,2 detik menyesuaikan cahaya agar tidak hitam.
+      setTimeout(async () => {
+        await fotoCaptureNow(seqRec.count > 0 ? 'masuk-kembali' : 'awal');
+        fotoScheduleNext();
+      }, 1200);
+    }
+  }
+  return true;
+}
+async function fotoStopSupervision(reason, opts) {
+  const options = opts || {};
+  if (fotoState.timerId) { clearTimeout(fotoState.timerId); fotoState.timerId = null; }
+  const wasActive = fotoState.active;
+  fotoState.active = false;
+  // Kesempatan terakhir mengirim antrean sebelum submit/logout;
+  // dibatasi waktu agar tidak pernah menahan pengumpulan jawaban.
+  if (options.flushTimeoutMs) {
+    try { await fotoFlushQueue({ timeoutMs: options.flushTimeoutMs }); } catch (e) {}
+  }
+  fotoCloseCamera(); // lampu kamera padam begitu ujian selesai
+  const bar = document.getElementById('fotoIndicatorBar');
+  if (bar) bar.classList.add('hidden');
+  if (reason === 'selesai' || reason === 'logout' || reason === 'tidak-aktif') {
+    fotoState.preparedExamId = '';
+    fotoState.preparedStatus = '';
+    fotoState.pendingDenied = null;
+    fotoState.cameraStatus = 'unknown';
+    fotoState.cameraReason = '';
+  }
+  return wasActive;
+}
+function fotoResetState() {
+  fotoStopSupervision('logout');
+  fotoState.monitoring = { examId: '', photos: [], groups: [], loadedAt: 0, enabled: null };
+  const overlay = document.getElementById('fotoNoticeOverlay');
+  if (overlay) overlay.remove();
+  const lightbox = document.getElementById('fotoLightboxOverlay');
+  if (lightbox) lightbox.remove();
+  // Antrean foto/laporan SENGAJA tidak dihapus saat logout: foto yang
+  // belum terkirim karena offline harus menyusul saat siswa yang sama
+  // login lagi. Antrean bertanda pemilik + kedaluwarsa 24 jam.
+}
+
+/* ---------------- Laporan kamera ditolak ---------------- */
+function fotoReportDenied(examId, reason) {
+  if (!examId) return;
+  const reports = fotoReportsLoad();
+  const owner = fotoOwnerKey();
+  const exists = reports.some(r =>
+    String(r.ExamID) === String(examId) &&
+    String(r.Reason) === String(reason) &&
+    String(r.owner || '') === owner);
+  if (!exists) {
+    reports.push({
+      ExamID: String(examId), Reason: String(reason || 'KAMERA_DITOLAK'),
+      owner: owner, queuedAt: Date.now(), attempts: 0, nextRetryAt: 0
+    });
+    fotoReportsPersist();
+  }
+  fotoFlushQueue();
+}
+
+/* ---------------- Pengiriman antrean (jawaban selalu prioritas) ---------------- */
+async function fotoWaitAnswersPriority() {
+  // _examAutoSaveQueues adalah const di script utama; bila modul
+  // ditempel di script yang sama, nama ini bisa dirujuk langsung.
+  try {
+    if (typeof _examAutoSaveQueues !== 'undefined' && _examAutoSaveQueues) {
+      const pending = Object.values(_examAutoSaveQueues);
+      if (pending.length) {
+        await Promise.race([
+          Promise.allSettled(pending),
+          fotoDelay(2500) // jawaban macet tidak menahan foto selamanya
+        ]);
+      }
+    }
+  } catch (e) { /* prioritas jawaban bersifat best-effort */ }
+  await fotoDelay(300);
+}
+function fotoScheduleRetry() {
+  if (fotoState.retryTimerId) return;
+  fotoState.retryTimerId = setTimeout(() => {
+    fotoState.retryTimerId = null;
+    fotoFlushQueue();
+  }, 45000);
+}
+function fotoFlushQueue(opts) {
+  const options = opts || {};
+  if (!fotoState.flushPromise) {
+    fotoState.flushPromise = fotoFlushQueueInner()
+      .catch(err => { console.warn('[FotoPengawasan] Kirim antrean gagal:', err); })
+      .finally(() => { fotoState.flushPromise = null; });
+  }
+  if (options.timeoutMs) {
+    return Promise.race([fotoState.flushPromise, fotoDelay(options.timeoutMs)]);
+  }
+  return fotoState.flushPromise;
+}
+async function fotoFlushQueueInner() {
+  if (fotoState.sending) return;
+  if (!fotoToken()) return;              // belum login: antrean menunggu
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    fotoScheduleRetry();
+    return;
+  }
+  fotoState.sending = true;
+  try {
+    const owner = fotoOwnerKey();
+    // 1) Laporan kamera ditolak (kecil, kirim duluan).
+    const reports = fotoReportsLoad();
+    for (let i = reports.length - 1; i >= 0; i--) {
+      const report = reports[i];
+      if (String(report.owner || '') !== owner) continue;
+      if (Number(report.nextRetryAt || 0) > Date.now()) continue;
+      await fotoWaitAnswersPriority();
+      try {
+        await callFotoBackend('reportCameraDenied', {
+          ExamID: report.ExamID, Reason: report.Reason,
+          status: /TIDAK_ADA|TIDAK_DIDUKUNG/.test(String(report.Reason||'')) ? 'UNAVAILABLE' : (/DIPAKAI|TERPUTUS/.test(String(report.Reason||'')) ? 'ERROR' : 'DENIED')
+        });
+        reports.splice(i, 1);
+        fotoReportsPersist();
+      } catch (err) {
+        report.attempts = Number(report.attempts || 0) + 1;
+        report.nextRetryAt = Date.now() +
+          Math.min(120000, 15000 * Math.pow(2, report.attempts - 1));
+        fotoReportsPersist();
+        if (err && err.fotoNetwork) { fotoScheduleRetry(); return; }
+      }
+    }
+    // 2) Foto satu per satu, urut nomor, jeda antar kiriman.
+    while (true) {
+      const now = Date.now();
+      const item = fotoQueueLoad().find(q =>
+        String(q.owner || '') === owner && Number(q.nextRetryAt || 0) <= now);
+      if (!item) break;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) break;
+      await fotoWaitAnswersPriority();
+      try {
+        await callFotoBackend('registerPhoto', {
+          ExamID: item.ExamID,
+          Seq: item.Seq,
+          ImageBase64: item.ImageBase64,
+          QuestionNo: item.QuestionNo,
+          TakenAt: item.TakenAt
+        });
+        fotoQueueRemove(item);
+        fotoUpdateIndicator();
+      } catch (err) {
+        const message = String((err && (err.fotoServerMessage || err.message)) || '');
+        item.attempts = Number(item.attempts || 0) + 1;
+        if (/sudah|duplicate|duplikat|exists|terdaftar/i.test(message)) {
+          fotoQueueRemove(item); // server sudah punya foto ini: selesai
+          continue;
+        }
+        if (/tidak aktif|ditutup|selesai|bukan peserta|tidak ditemukan|tidak berhak/i.test(message) ||
+            item.attempts >= 8) {
+          // Ujian sudah ditutup / ditolak permanen: jangan simpan
+          // foto anak di HP lebih lama dari perlu.
+          console.warn('[FotoPengawasan] Foto seq ' + item.Seq +
+            ' tidak terkirim dan dibuang dari antrean:', message);
+          fotoQueueRemove(item);
+          continue;
+        }
+        item.nextRetryAt = Date.now() +
+          Math.min(120000, 15000 * Math.pow(2, item.attempts - 1));
+        fotoQueuePersist();
+        fotoScheduleRetry();
+        break; // jangan hajar server saat koneksi bermasalah
+      }
+      await fotoDelay(FOTO_CFG.flushGapMs);
+    }
+    if (fotoQueueLoad().some(q => String(q.owner || '') === owner) ||
+        fotoReportsLoad().some(r => String(r.owner || '') === owner)) {
+      fotoScheduleRetry();
+    }
+  } finally {
+    fotoState.sending = false;
+    fotoUpdateIndicator();
+  }
+}
+
+/* ---------------- Form ujian guru: centang Foto pengawasan ---------------- */
+function fotoExamFormCheckboxHtml(exam) {
+  const checked = fotoExamPhotoEnabled(exam) ? 'checked' : '';
+  return '<label style="display:flex;align-items:center;gap:6px;font-weight:600;">' +
+      '<input type="checkbox" id="mdlExFotoPengawasan" ' + checked + '> ' +
+      'Foto Pengawasan (kamera depan siswa)</label>' +
+    '<div style="width:100%;font-size:12px;color:var(--text-muted);line-height:1.55;">' +
+      'Default <strong>mati</strong>. Bila dinyalakan: siswa diberi pemberitahuan dan cek kamera ' +
+      'sebelum mulai, lalu foto awal + sekitar tiap 5 menit secara acak (maksimal ' +
+      FOTO_CFG.maxPhotos + ' foto, tanpa video/suara). Kamera ditolak tetap bisa ujian dan ' +
+      'tercatat kuning di Monitoring. Foto hanya dilihat admin, pengawas ruang, dan guru mapel ' +
+      'ujian ini, lalu terhapus setelah masa simpan. Jangan nyalakan untuk semua ujian ' +
+      'agar penyimpanan gratis tidak cepat penuh.' +
+    '</div>';
+}
+function fotoReadExamFormSetting() {
+  const el = document.getElementById('mdlExFotoPengawasan');
+  return Boolean(el && el.checked);
+}
+/* Dipanggil setelah saveExam sukses. Hanya menghubungi v20_api bila
+   pengaturannya berubah (atau ujian baru dicentang), supaya menyimpan
+   ujian biasa tidak ikut gagal selama backend v20 belum dipasang.
+   Tidak pernah melempar error: ujian sudah tersimpan. */
+async function fotoApplyExamSetting(examId, enabled, prevEnabled) {
+  const want = Boolean(enabled);
+  if (!examId) {
+    if (want) {
+      fotoToast('Ujian tersimpan, tetapi Foto pengawasan belum bisa dinyalakan karena ' +
+        'ID ujian baru tidak dikembalikan server. Buka Edit Ujian, centang Foto ' +
+        'Pengawasan, lalu simpan lagi.', 'warning');
+    }
+    return { ok: false, skipped: true, reason: 'exam-id-kosong' };
+  }
+  if (prevEnabled !== undefined && prevEnabled !== null &&
+      Boolean(prevEnabled) === want) {
+    return { ok: true, skipped: true };
+  }
+  if (!want && (prevEnabled === undefined || prevEnabled === null || !prevEnabled)) {
+    return { ok: true, skipped: true }; // default mati, tidak perlu panggil server
+  }
+  try {
+    await callFotoBackend('setExamPhotoEnabled', {
+      ExamID: String(examId), Enabled: want
+    });
+    fotoToast(want
+      ? 'Foto pengawasan DIAKTIFKAN untuk ujian ini.'
+      : 'Foto pengawasan dimatikan untuk ujian ini.', 'success');
+    return { ok: true, skipped: false };
+  } catch (err) {
+    fotoToast('Ujian tersimpan, tetapi pengaturan Foto pengawasan gagal: ' +
+      (err && err.message ? err.message : err) +
+      ' Buka Edit Ujian lalu simpan lagi untuk mencoba ulang.', 'warning');
+    return { ok: false, skipped: false, error: err };
+  }
+}
+
+/* ---------------- Monitoring: deretan foto per siswa ---------------- */
+function fotoEnsureMonitoringPanel() {
+  fotoInjectStyles();
+  let panel = document.getElementById('fotoMonitoringPanel');
+  if (!panel) {
+    const tab = document.getElementById('tabMonitoring');
+    if (!tab) return null;
+    panel = document.createElement('div');
+    panel.id = 'fotoMonitoringPanel';
+    panel.className = 'card';
+    panel.style.marginTop = '18px';
+    panel.innerHTML = fotoMonitoringPanelInnerHtml();
+    tab.appendChild(panel);
+  }
+  if (!panel.dataset.fotoWired) {
+    panel.dataset.fotoWired = '1';
+    const loadBtn = panel.querySelector('#fotoMonLoadBtn');
+    if (loadBtn) loadBtn.addEventListener('click', () =>
+      fotoLoadMonitoringPhotos(null, { manual: true, force: true }));
+    const deleteBtn = panel.querySelector('#fotoMonDeleteBtn');
+    if (deleteBtn) deleteBtn.addEventListener('click', () => fotoDeleteExamPhotos());
+    const search = panel.querySelector('#fotoMonSearch');
+    if (search) search.addEventListener('input', () => fotoRenderMonitoringPhotos());
+    const body = panel.querySelector('#fotoMonBody');
+    if (body) body.addEventListener('click', event => {
+      const thumb = event.target.closest('[data-foto-thumb]');
+      if (thumb) fotoOpenPhotoLightbox(Number(thumb.getAttribute('data-foto-thumb')));
+    });
+  }
+  const deleteBtn = panel.querySelector('#fotoMonDeleteBtn');
+  if (deleteBtn) deleteBtn.classList.toggle('hidden', !fotoIsAdmin());
+  return panel;
+}
+function fotoMonitoringPanelInnerHtml() {
+  return '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">' +
+      '<div style="font-weight:800;"><i class="fa-solid fa-camera"></i> Foto Pengawasan</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+        '<input type="text" id="fotoMonSearch" class="form-control" ' +
+          'style="width:170px;padding:6px 10px;font-size:12.5px;" placeholder="Cari nama siswa...">' +
+        '<button type="button" class="btn btn-primary btn-sm" id="fotoMonLoadBtn">' +
+          '<i class="fa-solid fa-arrows-rotate"></i> Muat Foto</button>' +
+        '<button type="button" class="btn btn-danger btn-sm hidden" id="fotoMonDeleteBtn">' +
+          '<i class="fa-solid fa-trash"></i> Hapus Foto Ujian Ini</button>' +
+      '</div>' +
+    '</div>' +
+    '<div id="fotoMonStats" style="font-size:12.5px;color:var(--text-muted);margin-top:8px;"></div>' +
+    '<div id="fotoMonBody" style="font-size:13px;margin-top:6px;">' +
+      'Pilih satu ujian pada filter di atas, lalu tekan Muat Foto.</div>';
+}
+/* Potongan HTML siap sisip (opsional; panel juga dibuat otomatis
+   oleh fotoEnsureMonitoringPanel bila potongan ini tidak disisipkan). */
+function fotoMonitoringPanelHtml() {
+  return '<div id="fotoMonitoringPanel" class="card" style="margin-top:18px;">' +
+    fotoMonitoringPanelInnerHtml() + '</div>';
+}
+function fotoMonitoringBadgeHtml(studentId) {
+  // Opsional disisipkan di sel nama renderMonitoringTableFiltered;
+  // isinya diisi fotoUpdateMonitoringRowBadges setelah foto dimuat.
+  return ' <span class="badge badge-gray" data-foto-student-badge="' +
+    fotoEsc(studentId) + '" style="font-size:10px;"></span>';
+}
+function fotoNormalizePhotoSrc(imageBase64) {
+  const s = String(imageBase64 || '').trim();
+  if (!s) return '';
+  if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(s)) return s;
+  if (/^[A-Za-z0-9+/]+={0,2}$/.test(s)) return 'data:image/jpeg;base64,' + s;
+  return '';
+}
+function fotoIsDeniedEntry(photo) {
+  const status = String(photo.CameraStatus || photo.Status || '');
+  if (/^(DENIED|UNAVAILABLE|ERROR)$/i.test(status)) return true;
+  return !fotoNormalizePhotoSrc(photo.ImageBase64) && photo.HasImage !== true &&
+    /denied|ditolak|tidak|unavailable|gagal|terputus|dilewati/i.test(status + ' ' + (photo.Reason || ''));
+}
+async function fotoLoadMonitoringPhotos(examId, opts) {
+  const options = opts || {};
+  const panel = fotoEnsureMonitoringPanel();
+  if (!panel) return null;
+  const select = document.getElementById('monitoringExamSelect');
+  const id = String(examId || (select ? select.value : '') || '');
+  const body = panel.querySelector('#fotoMonBody');
+  const stats = panel.querySelector('#fotoMonStats');
+  if (!id) {
+    fotoState.monitoring = { examId: '', photos: [], groups: [], loadedAt: 0, enabled: null };
+    if (stats) stats.textContent = '';
+    if (body) body.innerHTML = 'Pilih <strong>satu ujian</strong> pada filter Monitoring di atas ' +
+      'untuk melihat foto pengawasannya. Foto tidak dimuat untuk pilihan “Semua Ujian”.';
+    if (options.manual) fotoToast('Pilih satu ujian terlebih dahulu untuk melihat foto pengawasan.', 'warning');
+    return null;
+  }
+  if (!options.force && fotoState.monitoring.examId === id &&
+      Date.now() - fotoState.monitoring.loadedAt < 20000) {
+    fotoRenderMonitoringPhotos();
+    return fotoState.monitoring;
+  }
+  if (body) body.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memuat foto pengawasan...';
+  try {
+    const [res, statsRes] = await Promise.all([
+      callFotoBackend('listExamPhotos', { ExamID: id }),
+      callFotoBackend('photoStorageStats', { ExamID: id }).catch(() => null)
+    ]);
+    const photos = Array.isArray(res.photos) ? res.photos
+      : (Array.isArray(res.Photos) ? res.Photos
+      : (Array.isArray(res.data) ? res.data : []));
+    const enabled = res.enabled !== undefined ? fotoTruthy(res.enabled)
+      : (res.Enabled !== undefined ? fotoTruthy(res.Enabled)
+      : (res.PhotoEnabled !== undefined ? fotoTruthy(res.PhotoEnabled) : null));
+    fotoState.monitoring = {
+      examId: id, photos: photos, groups: fotoGroupMonitoringPhotos(id, photos),
+      loadedAt: Date.now(), enabled: enabled, stats: statsRes
+    };
+    fotoRenderMonitoringPhotos();
+    fotoUpdateMonitoringRowBadges();
+    return fotoState.monitoring;
+  } catch (err) {
+    fotoState.monitoring = { examId: id, photos: [], groups: [], loadedAt: Date.now(), enabled: null };
+    if (stats) stats.textContent = '';
+    if (body) {
+      body.innerHTML = '<div class="foto-status warn">' + fotoEsc(err && err.message ? err.message : err) +
+        ' Periksa apakah backend v20 sudah dipasang dan akun Anda berhak melihat foto ujian ini ' +
+        '(admin, pengawas ruang tugasnya, atau guru mapel ujian ini).</div>';
+    }
+    if (options.manual) fotoToast('Foto pengawasan gagal dimuat: ' + (err && err.message ? err.message : err), 'error');
+    return null;
+  }
+}
+function fotoGroupMonitoringPhotos(examId, photos) {
+  const groups = {};
+  (photos || []).forEach(photo => {
+    const sid = String(photo.StudentID || photo.StudentId || '');
+    if (!sid) return;
+    if (!groups[sid]) {
+      groups[sid] = {
+        studentId: sid,
+        name: photo.StudentName || photo.DisplayName || sid,
+        className: photo.ClassName || '',
+        photos: [], denied: []
+      };
+    }
+    if (photo.StudentName) groups[sid].name = photo.StudentName;
+    if (fotoIsDeniedEntry(photo)) groups[sid].denied.push(photo);
+    else if (fotoNormalizePhotoSrc(photo.ImageBase64) || photo.HasImage === true || String(photo.CameraStatus||'').toUpperCase() === 'OK') groups[sid].photos.push(photo);
+    else groups[sid].denied.push(photo); // catatan tanpa gambar = perlu diperiksa guru
+  });
+  // Siswa di tabel Monitoring yang belum punya catatan foto sama sekali
+  // tetap ditampilkan sebagai "Tanpa foto" (kuning), bukan dianggap curang.
+  const roster = (typeof window !== 'undefined' && Array.isArray(window._monitoringCache))
+    ? window._monitoringCache : [];
+  roster.forEach(row => {
+    if (row.ExamID && String(row.ExamID) !== String(examId)) return;
+    const sid = String(row.StudentID || '');
+    if (!sid || groups[sid]) {
+      if (sid && groups[sid] && !groups[sid].className) groups[sid].className = row.ClassName || '';
+      return;
+    }
+    groups[sid] = {
+      studentId: sid,
+      name: row.DisplayName || row.StudentName || sid,
+      className: row.ClassName || '',
+      photos: [], denied: []
+    };
+  });
+  const list = Object.values(groups);
+  list.forEach(g => {
+    g.photos.sort((a, b) => (Number(a.Seq) || 0) - (Number(b.Seq) || 0));
+    g.status = g.photos.length ? 'ada-foto' : (g.denied.length ? 'ditolak' : 'tanpa-foto');
+  });
+  list.sort((a, b) => String(a.name).localeCompare(String(b.name), 'id'));
+  return list;
+}
+function fotoRenderMonitoringPhotos() {
+  const panel = fotoEnsureMonitoringPanel();
+  if (!panel) return;
+  const body = panel.querySelector('#fotoMonBody');
+  const stats = panel.querySelector('#fotoMonStats');
+  const mon = fotoState.monitoring;
+  if (!mon.examId) return;
+  if (mon.enabled === false) {
+    if (stats) stats.textContent = '';
+    if (body) body.innerHTML = 'Foto pengawasan <strong>tidak aktif</strong> untuk ujian ini. ' +
+      'Aktifkan lewat Edit Ujian → centang Foto Pengawasan.';
+    return;
+  }
+  const groups = mon.groups || [];
+  const totalPhotos = groups.reduce((n, g) => n + g.photos.length, 0);
+  const withPhoto = groups.filter(g => g.status === 'ada-foto').length;
+  const denied = groups.filter(g => g.status === 'ditolak').length;
+  const noPhoto = groups.filter(g => g.status === 'tanpa-foto').length;
+  const approxBytes = (mon.photos || []).reduce((n, p) =>
+    n + (Number(p.ByteSize) || Math.floor(String(p.ImageBase64 || '').replace(/^data:[^,]+,/, '').length * 3 / 4)), 0);
+  let statsText = totalPhotos + ' foto dari ' + withPhoto + ' siswa • ' +
+    denied + ' kamera ditolak/tidak tersedia • ' + noPhoto + ' tanpa foto • ' +
+    'perkiraan ukuran ujian ini ±' + fotoFormatBytes(approxBytes);
+  const s = mon.stats && (mon.stats.stats || mon.stats);
+  if (s && typeof s === 'object') {
+    const totalBytes = s.totalBytes !== undefined ? s.totalBytes
+      : (s.TotalBytes !== undefined ? s.TotalBytes
+      : (s.storageBytes !== undefined ? s.storageBytes : s.bytes));
+    const totalCount = s.totalPhotos !== undefined ? s.totalPhotos
+      : (s.TotalPhotos !== undefined ? s.TotalPhotos : s.photoCount);
+    if (totalBytes !== undefined || totalCount !== undefined) {
+      statsText += ' • total penyimpanan foto: ' +
+        (totalCount !== undefined ? totalCount + ' foto' : '') +
+        (totalBytes !== undefined ? ' ±' + fotoFormatBytes(totalBytes) : '');
+    }
+  }
+  if (stats) stats.textContent = statsText;
+
+  const searchEl = panel.querySelector('#fotoMonSearch');
+  const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+  const visible = groups.filter(g => !query ||
+    String(g.name).toLowerCase().includes(query) ||
+    String(g.className).toLowerCase().includes(query));
+  if (!visible.length) {
+    body.innerHTML = groups.length
+      ? 'Tidak ada siswa yang cocok dengan pencarian.'
+      : 'Belum ada peserta/foto untuk ujian ini. Bila ujian sedang berjalan, ' +
+        'pastikan Foto pengawasan aktif dan siswa sudah menekan Mulai.';
+    return;
+  }
+  // Indeks global untuk lightbox (tanpa menaruh base64 di onclick).
+  fotoState.monitoringFlat = [];
+  body.innerHTML = '<div class="foto-mon-grid">' + visible.map(g => {
+    const badge = g.status === 'ada-foto'
+      ? '<span class="badge badge-green">' + g.photos.length + ' foto</span>'
+      : (g.status === 'ditolak'
+        ? '<span class="badge badge-yellow"><i class="fa-solid fa-triangle-exclamation"></i> Kamera ditolak/tidak tersedia</span>'
+        : '<span class="badge badge-yellow"><i class="fa-solid fa-triangle-exclamation"></i> Tanpa foto</span>');
+    const deniedText = g.denied.length
+      ? '<div style="font-size:12px;color:var(--warning);margin-top:4px;">' +
+        fotoEsc(g.denied.map(d => fotoCameraReasonText(String(d.Reason || d.CameraStatus || 'KAMERA_DITOLAK')) +
+          (d.TakenAt ? ' (' + fotoFormatTime(d.TakenAt) + ')' : '')).join(' ')) + '</div>'
+      : '';
+    const thumbs = g.photos.map(photo => {
+      const idx = fotoState.monitoringFlat.length;
+      fotoState.monitoringFlat.push({
+        name: g.name, seq: photo.Seq, takenAt: photo.TakenAt, photoId: photo.PhotoID || '',
+        questionNo: photo.QuestionNo, src: fotoNormalizePhotoSrc(photo.ImageBase64)
+      });
+      return '<button type="button" class="foto-thumb" data-foto-thumb="' + idx + '" ' +
+        'title="Perbesar foto ke-' + fotoEsc(photo.Seq) + '">' +
+        '<img data-foto-photo-id="' + fotoEsc(photo.PhotoID || '') + '" data-foto-flat="' + idx + '" src="' + fotoNormalizePhotoSrc(photo.ImageBase64) + '" alt="Foto pengawasan ' +
+          fotoEsc(g.name) + ' ke-' + fotoEsc(photo.Seq) + '" loading="lazy">' +
+        'Ke-' + fotoEsc(photo.Seq) + '<br>' + fotoEsc(fotoFormatTime(photo.TakenAt)) +
+        (photo.QuestionNo ? '<br>Soal ' + fotoEsc(photo.QuestionNo) : '') +
+      '</button>';
+    }).join('');
+    return '<div class="foto-mon-student">' +
+      '<div class="foto-mon-head"><div><strong>' + fotoEsc(g.name) + '</strong>' +
+        (g.className ? ' <span class="badge badge-blue">' + fotoEsc(g.className) + '</span>' : '') +
+      '</div>' + badge + '</div>' + deniedText +
+      (thumbs ? '<div class="foto-thumbs">' + thumbs + '</div>' : '') +
+    '</div>';
+  }).join('') + '</div>';
+  // Backend v20: listExamPhotos hanya metadata; gambar diambil satu per satu.
+  body.querySelectorAll('img[data-foto-photo-id]').forEach(function(img) {
+    const pid = img.getAttribute('data-foto-photo-id');
+    if (!pid || img.getAttribute('src')) return;
+    callFotoBackend('getExamPhoto', { PhotoID: pid }).then(function(r) {
+      const src = (r && (r.imageDataUrl || r.ImageDataUrl)) || '';
+      if (src) { img.src = src; const fi = Number(img.getAttribute('data-foto-flat')); if (fotoState.monitoringFlat[fi]) fotoState.monitoringFlat[fi].src = src; }
+    }).catch(function() { img.alt = 'Foto gagal dimuat'; });
+  });
+}
+function fotoUpdateMonitoringRowBadges() {
+  const byId = {};
+  (fotoState.monitoring.groups || []).forEach(g => { byId[g.studentId] = g; });
+  document.querySelectorAll('[data-foto-student-badge]').forEach(el => {
+    const g = byId[el.getAttribute('data-foto-student-badge')];
+    if (!g) { el.textContent = ''; el.className = 'badge badge-gray'; return; }
+    if (g.status === 'ada-foto') {
+      el.className = 'badge badge-green';
+      el.textContent = 'Foto: ' + g.photos.length;
+    } else if (g.status === 'ditolak') {
+      el.className = 'badge badge-yellow';
+      el.textContent = 'Kamera ditolak';
+    } else {
+      el.className = 'badge badge-yellow';
+      el.textContent = 'Tanpa foto';
+    }
+  });
+}
+/* Hook dari loadMonitoringData(): muat foto ujian terpilih tanpa
+   mengganggu tabel monitoring yang sudah tampil. */
+function fotoOnMonitoringLoaded(examId) {
+  const panel = fotoEnsureMonitoringPanel();
+  if (!panel) return;
+  if (!examId) {
+    fotoState.monitoring = { examId: '', photos: [], groups: [], loadedAt: 0, enabled: null };
+    const body = panel.querySelector('#fotoMonBody');
+    const stats = panel.querySelector('#fotoMonStats');
+    if (stats) stats.textContent = '';
+    if (body) body.innerHTML = 'Pilih <strong>satu ujian</strong> pada filter Monitoring di atas ' +
+      'untuk melihat foto pengawasannya.';
+    return;
+  }
+  fotoLoadMonitoringPhotos(examId, { manual: false });
+}
+async function fotoDeleteExamPhotos() {
+  if (!fotoIsAdmin()) {
+    fotoToast('Hanya admin yang boleh menghapus foto pengawasan.', 'warning');
+    return;
+  }
+  const select = document.getElementById('monitoringExamSelect');
+  const examId = String(fotoState.monitoring.examId || (select ? select.value : '') || '');
+  if (!examId) {
+    fotoToast('Pilih satu ujian terlebih dahulu.', 'warning');
+    return;
+  }
+  let confirmed = false;
+  if (typeof confirmAppAction === 'function') {
+    confirmed = await confirmAppAction(
+      'Hapus Semua Foto Ujian Ini?',
+      'Seluruh foto pengawasan ujian terpilih akan dihapus permanen dari server ' +
+      'dan tidak bisa dikembalikan. Nilai dan jawaban siswa tidak ikut terhapus.',
+      'Ya, Hapus Foto', 'danger', 'fa-trash');
+  }
+  if (!confirmed) return;
+  try {
+    await callFotoBackend('deleteExamPhotos', { ExamID: examId });
+    fotoToast('Foto pengawasan ujian ini sudah dihapus.', 'success');
+    fotoState.monitoring.loadedAt = 0;
+    await fotoLoadMonitoringPhotos(examId, { manual: false, force: true });
+  } catch (err) {
+    fotoToast('Gagal menghapus foto: ' + (err && err.message ? err.message : err), 'error');
+  }
+}
+function fotoOpenPhotoLightbox(index) {
+  const item = (fotoState.monitoringFlat || [])[index];
+  if (!item || !item.src) return;
+  fotoInjectStyles();
+  const old = document.getElementById('fotoLightboxOverlay');
+  if (old) old.remove();
+  const overlay = document.createElement('div');
+  overlay.className = 'foto-overlay';
+  overlay.id = 'fotoLightboxOverlay';
+  overlay.innerHTML =
+    '<div class="foto-box" role="dialog" aria-modal="true" style="max-width:640px;text-align:center;">' +
+      '<h3 style="text-align:left;">' + fotoEsc(item.name) + '</h3>' +
+      '<img class="foto-lightbox-img" src="' + item.src + '" alt="Foto pengawasan ' + fotoEsc(item.name) + '">' +
+      '<p style="color:var(--text-muted);">Foto ke-' + fotoEsc(item.seq) + ' • ' +
+        fotoEsc(fotoFormatTime(item.takenAt)) +
+        (item.questionNo ? ' • saat membuka soal ' + fotoEsc(item.questionNo) : '') + '</p>' +
+      '<div class="foto-actions"><button type="button" class="btn btn-primary" id="fotoLightboxClose">Tutup</button></div>' +
+    '</div>';
+  document.body.appendChild(overlay);
+  function close() {
+    document.removeEventListener('keydown', onKey, true);
+    overlay.remove();
+  }
+  function onKey(event) { if (event.key === 'Escape') close(); }
+  document.addEventListener('keydown', onKey, true);
+  overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+  overlay.querySelector('#fotoLightboxClose').addEventListener('click', close);
+}
+
+/* ---------------- Pemicu kirim ulang otomatis ---------------- */
+function fotoWireGlobalListeners() {
+  if (fotoState.listenersWired || typeof window === 'undefined') return;
+  fotoState.listenersWired = true;
+  window.addEventListener('online', () => { fotoFlushQueue(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') fotoFlushQueue();
+  });
+  // Antrean sisa sesi sebelumnya (siswa yang sama): kirim setelah
+  // halaman tenang, jangan berebut dengan login/dashboard.
+  setTimeout(() => { fotoFlushQueue(); }, 6000);
+}
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fotoWireGlobalListeners);
+  } else {
+    fotoWireGlobalListeners();
+  }
+}
+
+/* Namespace ringkas untuk pemanggilan dari konsol/uji dummy. */
+const FotoPengawasan = {
+  cfg: FOTO_CFG,
+  state: fotoState,
+  ensureBeforeStart: fotoEnsureBeforeStart,
+  startSupervision: fotoStartSupervision,
+  stopSupervision: fotoStopSupervision,
+  flushQueue: fotoFlushQueue,
+  loadMonitoringPhotos: fotoLoadMonitoringPhotos,
+  applyExamSetting: fotoApplyExamSetting,
+  examPhotoEnabled: fotoExamPhotoEnabled
+};
+if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
+/* ================= AKHIR MODUL FOTO PENGAWASAN v20 ================= */
+
+
+    /* ===== v20 glue: konfigurasi foto per ujian dari backend ===== */
+    window._v20FotoConfigCache = window._v20FotoConfigCache || {};
+    function v20FotoKnownConfig(examId) { return window._v20FotoConfigCache[String(examId||'')] || null; }
+    async function v20FotoEnsureConfig(examId) {
+      const id = String(examId || ''); if (!id || !STATE.token) return null;
+      if (window._v20FotoConfigCache[id]) return window._v20FotoConfigCache[id];
+      try {
+        const r = await callFotoBackend('getExamPhotoConfig', { ExamID: id });
+        if (r && r.success) {
+          window._v20FotoConfigCache[id] = r;
+          const apply = function(ex) { if (ex && String(ex.ExamID) === id) { ex.PhotoEnabled = r.PhotoEnabled; ex.PhotoMaxCount = r.PhotoMaxCount; ex.PhotoIntervalSeconds = r.PhotoIntervalSeconds; } };
+          (STATE.master.exams || []).forEach(apply);
+          if (typeof fotoRegisterStudentExams === 'function') fotoRegisterStudentExams([{ ExamID: id, PhotoEnabled: r.PhotoEnabled }]);
+          return r;
+        }
+      } catch (e) {}
+      return null;
+    }
+    function v20FotoFetchConfigs(exams) {
+      (exams || []).slice(0, 30).forEach(function(ex) { if (ex && ex.ExamID && ex.PhotoEnabled === undefined) v20FotoEnsureConfig(ex.ExamID).then(function(r){ if (r) ex.PhotoEnabled = r.PhotoEnabled; }); });
+    }
+
+  </script>
+
 </body>
 </html>
