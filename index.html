@@ -2136,6 +2136,52 @@
     .v201-pw-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:11px;background:var(--bg-card);color:var(--text-main)}
     .v201-pw-item input{width:24px;height:24px;flex:0 0 auto;margin-top:2px}
     .v201-pw-item small{display:block;color:var(--text-muted);margin-top:2px}
+
+    /* ================= v20.2 perbaikan uji dummy ================= */
+    /* Avatar: inisial di belakang, foto eager menutupnya; gagal muat -> inisial */
+    .profile-avatar-wrap{position:relative;display:inline-flex;flex:0 0 auto;border-radius:50%;overflow:hidden;background:var(--primary);vertical-align:middle}
+    .profile-avatar-wrap .profile-avatar-initial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900}
+    .profile-avatar-wrap img.profile-avatar{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;opacity:1}
+    .profile-avatar-wrap img.profile-avatar.avatar-failed{display:none}
+    /* Dashboard pengisian minimize */
+    .v202-filling-head{cursor:pointer;user-select:none}
+    .v202-filling-toggle{margin-left:auto;flex:0 0 auto}
+    #v20FillingCard.v202-collapsed .v202-filling-body-wrap{display:none}
+    .v202-chevron{transition:transform .2s}
+    #v20FillingCard:not(.v202-collapsed) .v202-chevron{transform:rotate(180deg)}
+    /* Urutan ujian terbaru */
+    .v202-exam-sort{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .v202-exam-sort select{min-height:44px;border-radius:10px;padding:6px 10px;font-weight:700;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border)}
+    /* Rincian jawaban kartu per soal */
+    .v202-detail-head{margin-bottom:14px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg-soft,#f8fafc);color:var(--text-main);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .v202-detail-list{display:grid;gap:12px}
+    .v202-detail-card{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--bg-card);color:var(--text-main);overflow-wrap:anywhere}
+    .v202-detail-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    .v202-detail-no{font-weight:900;font-size:16px}
+    .v202-detail-q{line-height:1.65;margin-bottom:10px}
+    .v202-detail-q img,.v202-detail-card .statement-image{max-width:100%;height:auto;border-radius:10px}
+    .v202-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .v202-detail-cell{border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg-soft,#f8fafc);min-width:0;overflow-wrap:anywhere}
+    .v202-detail-cell small{display:block;font-weight:800;color:var(--text-muted);text-transform:uppercase;font-size:11px;margin-bottom:4px}
+    .v202-detail-disc{margin-top:10px;border-top:1px dashed var(--border);padding-top:10px;line-height:1.65}
+    @media(max-width:640px){.v202-detail-grid{grid-template-columns:1fr}}
+    /* Tab aktif: warna solid jelas terang & gelap */
+    .rapor-subnav .btn.rapor-tab-active,
+    [data-gtka-teacher-tab][aria-pressed="true"],
+    #raporLeggerModeSts[aria-pressed="true"],#raporLeggerModeSas[aria-pressed="true"],
+    .theme-chip.active,.v20-font-controls .btn.active{
+      background:#1d4ed8!important;color:#fff!important;border:2px solid #1e40af!important;
+      box-shadow:0 4px 14px rgba(29,78,216,.35)!important;font-weight:900!important}
+    html[data-theme="dark"] .rapor-subnav .btn.rapor-tab-active,
+    html[data-theme="dark"] [data-gtka-teacher-tab][aria-pressed="true"],
+    html[data-theme="dark"] #raporLeggerModeSts[aria-pressed="true"],
+    html[data-theme="dark"] #raporLeggerModeSas[aria-pressed="true"],
+    html[data-theme="dark"] .theme-chip.active,
+    html[data-theme="dark"] .v20-font-controls .btn.active{
+      background:#2563eb!important;color:#fff!important;border-color:#93c5fd!important;
+      box-shadow:0 0 0 2px rgba(147,197,253,.45),0 4px 14px rgba(37,99,235,.4)!important}
+    .nav-btn.active{background:#1d4ed8!important;color:#fff!important}
+    html[data-theme="dark"] .nav-btn.active{background:#2563eb!important;color:#fff!important}
   </style>
 </head>
 <body>
@@ -2205,7 +2251,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v20.1</div>
+      <div class="v201-login-version">Versi aplikasi v20.2</div>
     </div>
   </div>
 
@@ -2221,7 +2267,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v20.1</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v20.2</span>
         </div>
       </div>
 
@@ -2305,7 +2351,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20.1</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20.2</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2362,23 +2408,33 @@
             </div>
           </div>
 
-          <div class="card hidden" id="v20FillingCard">
-            <div class="card-header">
+          <div class="card hidden v202-collapsed" id="v20FillingCard">
+            <div class="card-header v202-filling-head" onclick="v202ToggleFilling(event)" role="button" tabindex="0" aria-expanded="false" aria-controls="v202FillingBodyWrap" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v202ToggleFilling(event);}">
               <div class="card-title"><i class="fa-solid fa-list-check" style="color:var(--primary);"></i> Dashboard Pengisian Nilai Rapor (Admin)</div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadFillingStatus(true)"><i class="fa-solid fa-arrows-rotate"></i> Muat Status Pengisian</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="event.stopPropagation();v20LoadFillingStatus(true)"><i class="fa-solid fa-arrows-rotate"></i> Muat Status Pengisian</button>
+              <span class="v202-filling-toggle" aria-hidden="true"><i class="fa-solid fa-chevron-down v202-chevron"></i></span>
             </div>
+            <div class="v202-filling-body-wrap" id="v202FillingBodyWrap">
             <div id="v20FillingBody"><p class="rapor-note">Status pengisian per guru/kelas/mapel dimuat otomatis untuk admin.</p></div>
             <div class="form-group" style="margin-top:14px">
               <label for="v20FillingReminder">Teks pengingat guru (siap salin)</label>
               <textarea id="v20FillingReminder" class="form-control v20-reminder" readonly placeholder="Teks pengingat muncul setelah status pengisian dimuat."></textarea>
             </div>
             <button type="button" class="btn btn-primary" onclick="v20CopyText(document.getElementById('v20FillingReminder').value, 'Teks pengingat berhasil disalin.')"><i class="fa-solid fa-copy"></i> Salin Teks Pengingat</button>
+            </div>
           </div>
 
           <div class="card">
             <div class="card-header">
               <div class="card-title"><i class="fa-solid fa-calendar-check" style="color:var(--primary);"></i> Daftar Ujian Terbaru</div>
-              <button class="btn btn-outline btn-sm" onclick="switchTeacherTab('tabExams')">Lihat Semua Ujian</button>
+              <span class="v202-exam-sort">
+                <label for="v202ExamSort" style="font-weight:700">Urutan</label>
+                <select id="v202ExamSort" onchange="v202SetExamSort(this.value)">
+                  <option value="newest">Terbaru ke Terlama</option>
+                  <option value="oldest">Terlama ke Terbaru</option>
+                </select>
+                <button class="btn btn-outline btn-sm" onclick="switchTeacherTab('tabExams')">Lihat Semua Ujian</button>
+              </span>
             </div>
             <div class="table-responsive">
               <table class="data-table">
@@ -2530,7 +2586,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20.1</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20.2</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4130,7 +4186,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20.1</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20.2</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -5890,12 +5946,20 @@
     function profileAvatarHtml(name, photoUrl, size) {
       const px = Number(size) || 34;
       const src = safeImageSrc(photoUrl || '');
+      const fs = Math.max(11, Math.round(px * 0.38));
       if (src) {
-        return '<img class="profile-avatar" src="' + escapeHtml(src) + '" alt="Foto profil ' +
-          escapeHtml(name || 'pengguna') + '" style="width:' + px + 'px;height:' + px + 'px;">';
+        // Eager + decode sinkron agar foto langsung nampak tanpa ditekan;
+        // inisial di belakang hanya terlihat bila foto gagal dimuat.
+        return '<span class="profile-avatar-wrap" style="width:' + px + 'px;height:' + px + 'px;">' +
+          '<span class="profile-avatar-initial" aria-hidden="true" style="font-size:' + fs + 'px;">' +
+          escapeHtml(profileInitials(name)) + '</span>' +
+          '<img class="profile-avatar" src="' + escapeHtml(src) + '" alt="Foto profil ' +
+          escapeHtml(name || 'pengguna') + '" width="' + px + '" height="' + px +
+          '" loading="eager" decoding="sync" fetchpriority="high" ' +
+          'onerror="this.classList.add(\'avatar-failed\')"></span>';
       }
       return '<span class="profile-avatar profile-avatar-initial" aria-hidden="true" style="width:' + px +
-        'px;height:' + px + 'px;font-size:' + Math.max(11, Math.round(px * 0.38)) + 'px;">' +
+        'px;height:' + px + 'px;font-size:' + fs + 'px;">' +
         escapeHtml(profileInitials(name)) + '</span>';
     }
     async function callProfileBackend(action, payload, loadingMsg) {
@@ -8427,9 +8491,21 @@
     }
 
     /* ================= CRUD 7: MANAJEMEN UJIAN ================= */
+    function v202ExamSortMode() {
+      try { return localStorage.getItem('CBT_V202_EXAM_SORT') === 'oldest' ? 'oldest' : 'newest'; }
+      catch (e) { return 'newest'; }
+    }
+    function v202SetExamSort(mode) {
+      try { localStorage.setItem('CBT_V202_EXAM_SORT', mode === 'oldest' ? 'oldest' : 'newest'); } catch (e) {}
+      renderDashboardExamsTable();
+    }
     function renderDashboardExamsTable() {
       const tbody = document.getElementById('dashboardExamsTableBody');
-      const list = STATE.master.exams.slice().reverse().slice(0, 8);
+      const sortSel = document.getElementById('v202ExamSort');
+      if (sortSel) sortSel.value = v202ExamSortMode();
+      const ordered = STATE.master.exams.slice();
+      if (v202ExamSortMode() === 'newest') ordered.reverse();
+      const list = ordered.slice(0, 8);
       if (list.length === 0) {
         tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px;">Belum ada jadwal ujian yang dibuat.</td></tr>';
         return;
@@ -9100,7 +9176,9 @@
       const s = res.summary;
       const details = (res.details || []).slice().sort((a, b) =>
         Number(a.DisplayNumber || a.Number || 0) - Number(b.DisplayNumber || b.Number || 0));
-      const rowsHtml = details.map((d, detailIndex) => {
+      const typeLabel = t => ({ PG: 'Pilihan Ganda', PGK: 'Pilihan Ganda Kompleks',
+        BENAR_SALAH: 'Benar / Salah', MENJODOHKAN: 'Menjodohkan', ESSAY: 'Essay' })[t] || t;
+      const cardsHtml = details.map((d, detailIndex) => {
         const isEssay = d.QuestionType === 'ESSAY';
         const stuAnsStr = isEssay
           ? String(d.StudentAnswer || '-')
@@ -9118,40 +9196,38 @@
             ? `<img class="statement-image" src="${escapeHtml(safeImageSrc(option.PairImageURL))}" alt="Gambar pasangan ${shownLabel}">` : '';
           return `<div class="gtka-review-option"><strong>${shownLabel}.</strong> <span${scriptAttrs(option.OptionText)}>${formatRichText(option.OptionText || '')}</span>${optionImg}${pairImg}</div>`;
         }).join('');
+        const score = safeNumber(d.ScoreObtained, 0), maxScore = safeNumber(d.MaxScore, 0);
+        const verdict = isEssay
+          ? '<span class="badge badge-yellow">Koreksi Manual</span>'
+          : (maxScore > 0 && score >= maxScore
+              ? '<span class="badge badge-green"><i class="fa-solid fa-check"></i> Benar</span>'
+              : (score > 0
+                  ? '<span class="badge badge-yellow">Sebagian Benar</span>'
+                  : '<span class="badge badge-red"><i class="fa-solid fa-xmark"></i> Salah</span>'));
         return `
-          <tr>
-            <td><strong>#${escapeHtml(d.DisplayNumber || d.Number || detailIndex + 1)}</strong></td>
-            <td><span class="badge ${isEssay ? 'badge-yellow' : 'badge-blue'}">${escapeHtml(d.QuestionType)}</span></td>
-            <td>${d.StimulusText ? `<div${scriptAttrs(d.StimulusText, 'gtka-stimulus')}>${d.StimulusGroupID ? `<strong>Stimulus: ${escapeHtml(d.StimulusGroupID)}</strong><br>` : ''}${formatRichText(d.StimulusText)}</div>` : ''}${richTextBlock(d.QuestionText)}${qImg}${optionsHtml ? `<div class="gtka-review-options">${optionsHtml}</div>` : ''}</td>
-            <td style="${isEssay ? 'white-space:pre-wrap; min-width:220px; background:#fefce8;' : ''}"><strong>${escapeHtml(stuAnsStr)}</strong></td>
-            <td>${isEssay ? '<span class="badge badge-yellow">Koreksi Manual</span>' : `<span class="badge badge-green">${escapeHtml(keyStr)}</span>`}</td>
-            <td>${isEssay ? '<span class="badge badge-gray">Manual</span>' : `<strong>${safeNumber(d.ScoreObtained, 0)} / ${safeNumber(d.MaxScore, 0)}</strong>`}</td>
-            <td style="font-size:12px;">${richTextBlock(discussionForDisplayLabels(d, d.Discussion || ''))}</td>
-          </tr>
+          <article class="v202-detail-card">
+            <div class="v202-detail-top">
+              <span class="v202-detail-no">Soal ${escapeHtml(d.DisplayNumber || d.Number || detailIndex + 1)}</span>
+              <span class="badge ${isEssay ? 'badge-yellow' : 'badge-blue'}">${escapeHtml(typeLabel(d.QuestionType))}</span>
+              ${verdict}
+              <span class="badge badge-gray">Skor ${isEssay ? 'Manual' : score + ' / ' + maxScore}</span>
+            </div>
+            <div class="v202-detail-q">${d.StimulusText ? `<div${scriptAttrs(d.StimulusText, 'gtka-stimulus')}>${d.StimulusGroupID ? `<strong>Stimulus: ${escapeHtml(d.StimulusGroupID)}</strong><br>` : ''}${formatRichText(d.StimulusText)}</div>` : ''}${richTextBlock(d.QuestionText)}${qImg}${optionsHtml ? `<div class="gtka-review-options">${optionsHtml}</div>` : ''}</div>
+            <div class="v202-detail-grid">
+              <div class="v202-detail-cell"><small>Jawaban Siswa</small><strong style="white-space:pre-wrap">${escapeHtml(stuAnsStr)}</strong></div>
+              <div class="v202-detail-cell"><small>Kunci Jawaban</small>${isEssay ? '<span class="badge badge-yellow">Koreksi Manual</span>' : `<strong>${escapeHtml(keyStr)}</strong>`}</div>
+            </div>
+            ${d.Discussion ? `<div class="v202-detail-disc"><strong>Pembahasan</strong>${richTextBlock(discussionForDisplayLabels(d, d.Discussion || ''))}</div>` : ''}
+          </article>
         `;
       }).join('');
 
       const body = `
-        <div style="margin-bottom:14px; padding:12px; background:#f8fafc; border-radius:8px; display:flex; justify-content:space-between; flex-wrap:wrap;">
+        <div class="v202-detail-head">
           <div><strong>Nama Peserta:</strong> ${escapeHtml(s.StudentName)} (${escapeHtml(s.NIS)}) - ${escapeHtml(s.ClassName)}</div>
           <div><strong>Nilai Akhir:</strong> <span class="badge badge-blue" style="font-size:14px;">${s.FinalGrade} (${escapeHtml(s.IsPassed)})</span></div>
         </div>
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>Jenis</th>
-                <th>Pertanyaan</th>
-                <th>Jawaban Siswa</th>
-                <th>Kunci Jawaban</th>
-                <th>Skor</th>
-                <th>Pembahasan</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>
+        <div class="v202-detail-list">${cardsHtml || '<p class="rapor-note">Belum ada rincian jawaban.</p>'}</div>
       `;
       const footer = `<button class="btn btn-primary" onclick="closeUniversalModal()">Tutup Rincian</button>`;
       openUniversalModal('Rincian Jawaban & Pembahasan: ' + escapeHtml(res.exam.ExamTitle), body, footer, true);
@@ -11472,7 +11548,12 @@
 
       const s = STATE.settings || {};
       const urlInputEl = document.getElementById('printCardExamUrl');
-      const cardUrl = urlInputEl ? urlInputEl.value.trim() : (s.EXAM_PORTAL_URL || '');
+      let cardUrl = urlInputEl ? urlInputEl.value.trim() : (s.EXAM_PORTAL_URL || '');
+      if (!cardUrl) {
+        // QR tetap tampil: pakai alamat aplikasi yang sedang dibuka.
+        try { cardUrl = window.location.origin + window.location.pathname; } catch (e) { cardUrl = ''; }
+        if (urlInputEl && cardUrl) urlInputEl.value = cardUrl;
+      }
       if (cardUrl && cardUrl !== (s.EXAM_PORTAL_URL || '')) {
         callBackend('saveSchoolSettings', [STATE.token, { EXAM_PORTAL_URL: cardUrl }], null)
           .then(r => { if (r && r.success && r.settings) STATE.settings = r.settings; })
@@ -22702,7 +22783,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v20.1';
+    const V20_APP_VERSION = 'v20.2';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -22800,9 +22881,24 @@
         '<button type="button" class="btn btn-outline" data-v20-font-btn="large" aria-pressed="false" onclick="v20SetFontSize(\'large\')">A+</button></div>';
     }
 
+    function v202ToggleFilling(ev) {
+      const card = document.getElementById('v20FillingCard');
+      if (!card) return;
+      const collapsed = card.classList.toggle('v202-collapsed');
+      const head = card.querySelector('.v202-filling-head');
+      if (head) head.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      if (!collapsed) v20LoadFillingStatus(false);
+    }
+    function v202OpenFilling() {
+      const card = document.getElementById('v20FillingCard');
+      if (!card) return;
+      card.classList.remove('v202-collapsed');
+      const head = card.querySelector('.v202-filling-head');
+      if (head) head.setAttribute('aria-expanded', 'true');
+    }
     function v201ScrollToFilling() {
       const card = document.getElementById('v20FillingCard');
-      if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); v20LoadFillingStatus(true); }
+      if (card) { v202OpenFilling(); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); v20LoadFillingStatus(true); }
     }
     function v201LabelMobileTables(root) {
       (root || document).querySelectorAll('#tabStudents table.data-table, #tabTeachers table.data-table, #tabRooms table.data-table').forEach(table => {
@@ -23517,7 +23613,7 @@
           });
         });
       }
-      doc.save(kind + '_v20.1.pdf');
+      doc.save(kind + '_v20.2.pdf');
       showToast('PDF ' + kind.replace(/_/g, ' ') + ' berhasil diunduh.', 'success');
     }
 
@@ -24203,8 +24299,10 @@ function fotoInjectStyles() {
     '.foto-indicator.foto-warn{background:#fef3c7;color:#92400e;border-bottom-color:#fcd34d}',
     'html[data-theme="dark"] .foto-indicator{background:#052e16;color:#86efac;border-bottom-color:#166534}',
     'html[data-theme="dark"] .foto-indicator.foto-warn{background:#451a03;color:#fcd34d;border-bottom-color:#92400e}',
-    '.foto-dot{width:9px;height:9px;border-radius:50%;background:#16a34a;flex:0 0 auto;',
-    'box-shadow:0 0 0 3px rgba(22,163,74,.25)}',
+    '.foto-dot{width:11px;height:11px;border-radius:50%;background:#dc2626;flex:0 0 auto;',
+    'box-shadow:0 0 0 3px rgba(220,38,38,.25);animation:fotoBlink 1.1s ease-in-out infinite}',
+    '@keyframes fotoBlink{0%,100%{opacity:1}50%{opacity:.25}}',
+    '#fotoIndicatorText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}',
     '.foto-indicator.foto-warn .foto-dot{background:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.25)}',
     '.foto-indicator video{width:42px;height:30px;object-fit:cover;border-radius:6px;',
     'transform:scaleX(-1);background:#0f172a;flex:0 0 auto}',
@@ -24251,8 +24349,8 @@ function fotoEnsureIndicator() {
   bar.id = 'fotoIndicatorBar';
   bar.className = 'foto-indicator hidden';
   bar.setAttribute('role', 'status');
-  bar.innerHTML = '<span class="foto-dot" aria-hidden="true"></span>' +
-    '<span id="fotoIndicatorText" style="flex:1;min-width:0;">Kamera pengawasan aktif</span>' +
+  bar.innerHTML = '<span class="foto-dot" role="img" aria-label="Kamera aktif" title="Kamera aktif"></span>' +
+    '<span id="fotoIndicatorText" style="flex:1;min-width:0;"></span>' +
     '<span id="fotoIndicatorVideoWrap"></span>';
   const runner = document.getElementById('examRunnerView');
   const header = runner ? runner.querySelector('.exam-header') : null;
@@ -24274,16 +24372,23 @@ function fotoUpdateIndicator() {
   const queued = fotoQueueLoad().filter(q =>
     String(q.ExamID) === String(fotoState.examId) &&
     String(q.owner || '') === fotoOwnerKey()).length;
+  const identityEl = document.getElementById('runnerStudentIdentity');
+  const identity = identityEl ? String(identityEl.textContent || '').replace(/^Peserta:\s*/, '').trim() : '';
+  const sess = (typeof STATE !== 'undefined' && STATE.session) || {};
+  const participantLabel = identity && identity !== '-'
+    ? identity
+    : [sess.FullName || sess.Username || 'Peserta', sess.ClassName ? 'Kelas ' + sess.ClassName : '']
+        .filter(Boolean).join(' • ');
   if (fotoState.cameraStatus === 'granted') {
     bar.classList.remove('foto-warn');
-    text.textContent = 'Kamera pengawasan aktif • Foto ' + fotoState.count + '/' +
-      FOTO_CFG.maxPhotos + (queued ? ' • ' + queued + ' foto menunggu terkirim' : '');
+    text.textContent = participantLabel;
+    text.title = participantLabel;
   } else if (fotoState.cameraStatus === 'unknown') {
     bar.classList.add('foto-warn');
-    text.textContent = 'Kamera pengawasan: meminta izin kamera…';
+    text.textContent = participantLabel + ' • meminta izin kamera…';
   } else {
     bar.classList.add('foto-warn');
-    text.textContent = 'Kamera pengawasan terputus — tercatat untuk guru. Hubungi pengawas.';
+    text.textContent = participantLabel + ' • kamera terputus, hubungi pengawas';
   }
   // Pratinjau kecil ikut indikator agar siswa tahu kamera benar menyala.
   const wrap = document.getElementById('fotoIndicatorVideoWrap');
@@ -24437,7 +24542,7 @@ async function fotoEnsureBeforeStart(examId, examObj, opts) {
         'Soal dan timer baru dibuka setelah kamera aktif dan foto awal berhasil tersimpan di server.</p>' +
         '<ul style="padding-left:20px;margin:8px 0;">' +
           '<li>Foto awal + sekitar tiap 5 menit secara acak, maksimal ' + FOTO_CFG.maxPhotos + ' foto. Tanpa video dan tanpa suara.</li>' +
-          '<li>Selama ujian ada tanda terlihat <strong>“Kamera pengawasan aktif”</strong>.</li>' +
+          '<li>Selama ujian ada <strong>titik merah berkedip</strong> di bar nama peserta sebagai tanda kamera aktif.</li>' +
           '<li>HP/browser meminta izin kamera <strong>sekali</strong>. Tekan <strong>Izinkan</strong>.</li>' +
           '<li>Foto hanya dilihat admin, pengawas ruang, dan guru mapel ujian ini, lalu terhapus setelah masa simpan.</li>' +
         '</ul>' +
