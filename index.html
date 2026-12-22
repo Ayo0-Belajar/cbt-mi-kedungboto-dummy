@@ -2183,7 +2183,7 @@
     .nav-btn.active{background:#1d4ed8!important;color:#fff!important}
     html[data-theme="dark"] .nav-btn.active{background:#2563eb!important;color:#fff!important}
 
-    /* ================= v20.3 header ujian ringkas + offline ================= */
+    /* ================= v20.4 header ujian ringkas + offline ================= */
     #printPreviewWrapper{scroll-margin-top:84px}
     .exam-header{padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));gap:10px}
     #runnerExamTitle{font-size:16px;line-height:1.25}
@@ -2291,7 +2291,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v20.3</div>
+      <div class="v201-login-version">Versi aplikasi v20.4</div>
     </div>
   </div>
 
@@ -2307,7 +2307,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v20.3</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v20.4</span>
         </div>
       </div>
 
@@ -2391,7 +2391,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20.3</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20.4</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2626,7 +2626,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20.3</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20.4</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4226,7 +4226,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20.3</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20.4</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -4787,7 +4787,7 @@
       const el = document.getElementById(elementId);
       if (!el) return;
       const cleanName = String(name || '').trim() || 'Pengguna';
-      // v20.3: render ulang header (mis. refreshTeacherData) tanpa foto
+      // v20.4: render ulang header (mis. refreshTeacherData) tanpa foto
       // tidak boleh menimpa foto profil yang sudah termuat jadi inisial.
       if (photoUrl === undefined || photoUrl === null || photoUrl === '') {
         photoUrl = (typeof STATE !== 'undefined' && STATE.profile && STATE.profile.PhotoURL) || '';
@@ -9333,7 +9333,12 @@
       document.getElementById('studentWelcomeMeta').textContent = `NIS: ${st.NIS} • Kelas: ${st.ClassName} • Silakan pilih ujian yang sedang aktif di bawah ini.`;
 
       const container = document.getElementById('studentAvailableExamsContainer');
-      const exams = res.availableExams || [];
+      const exams = (res.availableExams || []).slice().sort((a,b)=>{
+        const rank=e=> e.HasActiveAttempt?0:((e.IsScheduleOpen && e.AttemptsUsed<e.MaxAttempts)?1:((e.AttemptsUsed>=e.MaxAttempts)?3:2));
+        const d=rank(a)-rank(b); if(d) return d;
+        const ka=String(a.ExamDate||'')+' '+String(a.StartTime||''), kb=String(b.ExamDate||'')+' '+String(b.StartTime||'');
+        return kb.localeCompare(ka);
+      });
       if (typeof fotoRegisterStudentExams === 'function') fotoRegisterStudentExams(exams);
       if (typeof v20FotoFetchConfigs === 'function') v20FotoFetchConfigs(exams);
       if (exams.length === 0) {
@@ -9886,7 +9891,7 @@
     }
 
 
-    /* ================= v20.3 antrean jawaban offline + popup/strip ================= */
+    /* ================= v20.4 antrean jawaban offline + popup/strip ================= */
     const V203_PENDING_KEY = 'CBT_EXAM_PENDING_ANSWERS_V1';
     let _v203OfflineEpisode = false;      // popup sudah tampil untuk episode ini
     let _v203OnlineStableTimer = null;
@@ -23061,7 +23066,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v20.3';
+    const V20_APP_VERSION = 'v20.4';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -23688,25 +23693,38 @@
         className: String(r.ClassName || r.Kelas || r.className || '-'),
         subject: String(r.SubjectName || r.Mapel || r.subject || '-'),
         status: String(r.Status || r.status || ''),
-        filled: r.FilledCount !== undefined ? r.FilledCount : (r.filled !== undefined ? r.filled : ''),
-        total: r.TotalCount !== undefined ? r.TotalCount : (r.total !== undefined ? r.total : ''),
-        percent: r.Percent !== undefined ? r.Percent : (r.Percentage !== undefined ? r.Percentage : ''),
-        updatedAt: String(r.UpdatedAt || r.LastSavedAt || r.updatedAt || '')
+        filled: r.ScoreCount !== undefined ? r.ScoreCount : (r.FilledCount !== undefined ? r.FilledCount : (r.filled !== undefined ? r.filled : '')),
+        total: r.ExpectedScoreCount !== undefined ? r.ExpectedScoreCount : (r.TotalCount !== undefined ? r.TotalCount : (r.total !== undefined ? r.total : '')),
+        percent: r.FillPercent !== undefined ? r.FillPercent : (r.Percent !== undefined ? r.Percent : (r.Percentage !== undefined ? r.Percentage : '')),
+        updatedAt: String(r.SentAt || r.LastSavedAt || r.UpdatedAt || r.updatedAt || '')
       }));
     }
     function v20FillingIsComplete(row) {
       const s = String(row.status || '').toUpperCase();
-      if (['SENT', 'SELESAI', 'COMPLETE', 'COMPLETED', 'TERKIRIM'].includes(s)) return true;
-      const pct = Number(row.percent);
-      return Number.isFinite(pct) && pct >= 100;
+      return ['SUDAH_KIRIM','SENT','SELESAI','COMPLETE','COMPLETED','TERKIRIM'].includes(s);
     }
     function v20FillingStatusText(row) {
-      if (v20FillingIsComplete(row)) return 'Selesai/terkirim';
       const s = String(row.status || '').toUpperCase();
-      if (s === 'DRAFT') return 'Draft (belum dikirim)';
-      if (row.filled !== '' && row.total !== '') return 'Terisi ' + row.filled + '/' + row.total;
-      if (row.percent !== '') return 'Terisi ' + row.percent + '%';
-      return row.status || 'Belum diketahui';
+      const prog = (row.filled !== '' && row.total !== '' && Number(row.total)>0) ? ' (' + row.filled + '/' + row.total + ')' : '';
+      if (s==='SUDAH_KIRIM'||s==='SENT'||s==='TERKIRIM') return 'Sudah Kirim';
+      if (s==='BELUM_ISI') return 'Belum Isi';
+      if (s==='SEBAGIAN') return 'Sebagian Terisi' + prog;
+      if (s==='LENGKAP_BELUM_KIRIM') return 'Lengkap, Belum Kirim';
+      if (s==='DRAFT') return 'Draft (belum dikirim)';
+      if (v20FillingIsComplete(row)) return 'Sudah Kirim';
+      return prog ? 'Terisi' + prog : (row.status || 'Belum diketahui');
+    }
+    function v20FillingBadgeClass(row) {
+      const s = String(row.status || '').toUpperCase();
+      if (s==='SUDAH_KIRIM'||s==='SENT'||s==='TERKIRIM') return 'badge-green';
+      if (s==='BELUM_ISI') return 'badge-red';
+      if (s==='LENGKAP_BELUM_KIRIM') return 'badge-blue';
+      return 'badge-yellow';
+    }
+    function v20FormatTanggalID(value) {
+      const d = new Date(value);
+      if (isNaN(d)) return String(value||'');
+      return d.toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(/\./g,':');
     }
     function v20RenderFillingStatus(note) {
       const body = document.getElementById('v20FillingBody');
@@ -23723,10 +23741,8 @@
         (note ? ' ' + escapeHtml(note) : '') + '</p>' +
         '<div style="overflow:auto"><table class="v20-filling-table"><thead><tr><th>Guru</th><th>Kelas</th><th>Mapel</th><th>Status</th></tr></thead><tbody>' +
         rows.map(r => '<tr><td data-label="Guru">' + escapeHtml(r.teacher) + '</td><td data-label="Kelas">' + escapeHtml(r.className) + '</td><td data-label="Mapel">' +
-          escapeHtml(r.subject) + '</td><td data-label="Status">' + (v20FillingIsComplete(r)
-            ? '<span class="badge badge-green">' + escapeHtml(v20FillingStatusText(r)) + '</span>'
-            : '<span class="badge badge-yellow">' + escapeHtml(v20FillingStatusText(r)) + '</span>') +
-          (r.updatedAt ? '<div style="font-size:12px;color:var(--text-muted)">' + escapeHtml(r.updatedAt) + '</div>' : '') +
+          escapeHtml(r.subject) + '</td><td data-label="Status"><span class="badge ' + v20FillingBadgeClass(r) + '">' + escapeHtml(v20FillingStatusText(r)) + '</span>' +
+          (r.updatedAt ? '<div style="font-size:12px;color:var(--text-muted)">' + escapeHtml(v20FormatTanggalID(r.updatedAt)) + '</div>' : '') +
           '</td></tr>').join('') + '</tbody></table></div>';
       const incomplete = rows.filter(r => !v20FillingIsComplete(r));
       if (reminder) {
@@ -23891,7 +23907,7 @@
           });
         });
       }
-      doc.save(kind + '_v20.3.pdf');
+      doc.save(kind + '_v20.4.pdf');
       showToast('PDF ' + kind.replace(/_/g, ' ') + ' berhasil diunduh.', 'success');
     }
 
@@ -24162,7 +24178,9 @@
         return bar;
       }
       function updateOfflineBanner() {
-        if (!navigator.onLine) {
+        var examEl=document.getElementById('examRunnerView');
+        var inExam=Boolean(examEl && !examEl.classList.contains('hidden'));
+        if (!navigator.onLine && !inExam) {
           pwaBanner('pwaOfflineBanner',
             'Mode offline: aplikasi dan demo lokal Latihan/Rocket dapat dibuka. Login, data tersinkron, dan ujian resmi membutuhkan internet dan tidak tersimpan offline.',
             'Mengerti', function () {
@@ -24179,6 +24197,7 @@
       window.addEventListener('offline',syncOfflineLoginPhoto);
       syncOfflineLoginPhoto();
       window.addEventListener('offline', updateOfflineBanner);
+      setInterval(function(){var e=document.getElementById('examRunnerView');if(e&&!e.classList.contains('hidden')){var b=document.getElementById('pwaOfflineBanner');if(b)b.remove();}},1000);
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', updateOfflineBanner);
       } else { updateOfflineBanner(); }
