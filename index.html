@@ -2182,6 +2182,46 @@
       box-shadow:0 0 0 2px rgba(147,197,253,.45),0 4px 14px rgba(37,99,235,.4)!important}
     .nav-btn.active{background:#1d4ed8!important;color:#fff!important}
     html[data-theme="dark"] .nav-btn.active{background:#2563eb!important;color:#fff!important}
+
+    /* ================= v20.3 header ujian ringkas + offline ================= */
+    #printPreviewWrapper{scroll-margin-top:84px}
+    .exam-header{padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));gap:10px}
+    #runnerExamTitle{font-size:16px;line-height:1.25}
+    #runnerExamTitle.title-long{font-size:14.5px}
+    #runnerExamTitle.title-xlong{font-size:13px}
+    .exam-header .fullscreen-toggle-label{display:none}
+    .exam-header .fullscreen-toggle{min-width:42px;min-height:42px;padding:8px}
+    .exam-timer-box{background:#166534;color:#fff;padding:8px 12px;box-shadow:none}
+    .exam-timer-box.timer-warn{background:#f59e0b!important;color:#111827!important;animation:none}
+    .exam-timer-box.timer-danger{background:#dc2626!important;color:#fff!important;animation:v203TimerBlink 1.6s ease-in-out infinite}
+    @keyframes v203TimerBlink{0%,100%{opacity:1}50%{opacity:.55}}
+    @media (prefers-reduced-motion:reduce){.exam-timer-box.timer-danger{animation:none}}
+    .exam-question-meta{padding-bottom:10px;margin-bottom:10px}
+    .exam-doubt-label{flex:0 1 auto;min-height:38px;padding:6px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+    .exam-doubt-label input{width:16px;height:16px}
+    .exam-progress-wrap{margin:0 0 14px}
+    .v203-offline-strip{display:none;align-items:center;justify-content:space-between;gap:10px;background:#fef3c7;color:#92400e;padding:7px 12px;font-size:13px;font-weight:800;border-bottom:1px solid #fcd34d}
+    .v203-offline-strip.show{display:flex}
+    html[data-theme="dark"] .v203-offline-strip{background:#451a03;color:#fcd34d;border-bottom-color:#92400e}
+    .v203-offline-overlay{position:fixed;inset:0;z-index:12500;background:rgba(2,6,23,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+    .v203-offline-box{background:#fffbeb;color:#78350f;border:2px solid #f59e0b;border-radius:18px;max-width:420px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+    .v203-offline-box .v203-offline-icon{font-size:36px;line-height:1}
+    .v203-offline-box h3{margin:8px 0 8px;font-size:20px;font-weight:900;color:#92400e}
+    .v203-offline-box p{margin:0;font-size:14.5px;line-height:1.6}
+    .v203-offline-box button{margin-top:16px;background:#f59e0b;color:#111827;border:0;border-radius:12px;padding:13px 20px;font-weight:900;font-size:15px;min-height:50px;cursor:pointer;width:100%}
+    @media(max-width:768px){
+      .exam-header{padding:calc(8px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px));gap:8px}
+      #runnerExamTitle{font-size:15px}
+      #runnerExamTitle.title-long{font-size:14px}
+      #runnerExamTitle.title-xlong{font-size:12.5px}
+      .exam-header-actions{display:flex;gap:6px}
+      .exam-header .fullscreen-toggle{min-width:42px;min-height:42px;padding:8px}
+      .exam-timer-box{padding:8px 10px;font-size:16px}
+      .exam-doubt-label{flex:0 1 auto;justify-content:center}
+      .exam-bottom-bar{padding:10px max(10px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+      .exam-body{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+    }
+    @media print{.v203-offline-strip,.v203-offline-overlay{display:none!important}}
   </style>
 </head>
 <body>
@@ -2251,7 +2291,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v20.2</div>
+      <div class="v201-login-version">Versi aplikasi v20.3</div>
     </div>
   </div>
 
@@ -2267,7 +2307,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v20.2</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v20.3</span>
         </div>
       </div>
 
@@ -2351,7 +2391,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20.2</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20.3</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2586,7 +2626,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20.2</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20.3</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4186,7 +4226,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20.2</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20.3</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -4334,7 +4374,6 @@
     <header class="exam-header">
       <div class="exam-header-main">
         <div id="runnerExamTitle">UJIAN SEKOLAH</div>
-        <div id="runnerStudentIdentity">Peserta: -</div>
       </div>
       <div class="exam-header-actions">
         <div id="cheatWarningBadge" class="exam-status-pill hidden">
@@ -4363,12 +4402,12 @@
           </div>
           <label class="exam-doubt-label">
             <input type="checkbox" id="runnerDoubtCheckbox" onchange="handleToggleDoubtCurrentQuestion()">
-            <i class="fa-solid fa-flag"></i> Tandai Ragu-Ragu
+            <i class="fa-solid fa-flag"></i> Ragu-Ragu
           </label>
         </div>
 
         <div class="exam-progress-wrap" aria-label="Progress pengerjaan ujian">
-          <div class="exam-progress-text"><span id="runnerProgressText">Progress 0 dari 0 soal</span><span id="runnerAnsweredText">Terjawab 0</span></div>
+          <div class="exam-progress-text"><span id="runnerProgressText">Terjawab 0/0</span><span id="runnerAnsweredText">0%</span></div>
           <div class="exam-progress-track"><div id="runnerProgressFill"></div></div>
         </div>
 
@@ -4748,6 +4787,11 @@
       const el = document.getElementById(elementId);
       if (!el) return;
       const cleanName = String(name || '').trim() || 'Pengguna';
+      // v20.3: render ulang header (mis. refreshTeacherData) tanpa foto
+      // tidak boleh menimpa foto profil yang sudah termuat jadi inisial.
+      if (photoUrl === undefined || photoUrl === null || photoUrl === '') {
+        photoUrl = (typeof STATE !== 'undefined' && STATE.profile && STATE.profile.PhotoURL) || '';
+      }
       const cleanMeta = String(meta || '').trim();
       el.title = 'Profil Saya — ' + (cleanMeta ? cleanName + ' • ' + cleanMeta : cleanName);
       el.setAttribute('aria-label', el.title);
@@ -5421,6 +5465,7 @@
         try {
           const res = await callBackend('validateSessionToken', [STATE.token], 'Memeriksa sesi login...');
           if (res && res.success) {
+            v203RemovePending(participantId, questionId);
             STATE.session = res.session;
             STATE.settings = res.settings || {};
             applySchoolBranding();
@@ -5998,17 +6043,51 @@
           p.PhotoURL);
       }
     }
-    async function loadMyProfile(silent) {
+    function v203ProfileCacheKey() {
+      const u = STATE.session && STATE.session.Username;
+      return u ? 'CBT_PROFILE_PHOTO_' + String(u).toLowerCase() : '';
+    }
+    function v203CacheMyProfilePhoto() {
+      try {
+        const key = v203ProfileCacheKey();
+        if (!key || !STATE.profile) return;
+        if (STATE.profile.PhotoURL) {
+          localStorage.setItem(key, JSON.stringify({
+            PhotoURL: STATE.profile.PhotoURL,
+            DisplayName: STATE.profile.DisplayName || ''
+          }));
+        } else localStorage.removeItem(key);
+      } catch (e) {}
+    }
+    function v203ApplyCachedProfilePhoto() {
+      try {
+        const key = v203ProfileCacheKey();
+        if (!key || (STATE.profile && STATE.profile.PhotoURL)) return;
+        const raw = localStorage.getItem(key);
+        if (!raw) return;
+        const cached = JSON.parse(raw);
+        if (cached && cached.PhotoURL) {
+          STATE.profile = Object.assign({}, STATE.profile || {}, cached);
+          applyMyProfileToHeader();
+        }
+      } catch (e) {}
+    }
+    async function loadMyProfile(silent, isRetry) {
       if (!STATE.token || !STATE.session) return null;
+      v203ApplyCachedProfilePhoto();
       try {
         const res = await callProfileBackend('getMyProfile', {}, silent ? null : 'Memuat profil...');
         if (res && res.success && res.profile) {
           STATE.profile = res.profile;
+          v203CacheMyProfilePhoto();
           applyMyProfileToHeader();
           return res.profile;
         }
         if (!silent && res && res.message) showToast(res.message, 'warning');
-      } catch (e) { /* header tetap memakai nama sesi */ }
+      } catch (e) { /* header tetap memakai nama sesi/foto cache */ }
+      if (!isRetry) {
+        setTimeout(() => { if (STATE.token && STATE.session) loadMyProfile(true, true); }, 1800);
+      }
       return null;
     }
     let _profilePendingPhoto = null; // undefined=tetap, ''=hapus, dataUrl=baru
@@ -6129,7 +6208,7 @@
         if (res && res.success) {
           showToast(res.message || 'Profil berhasil disimpan.', 'success');
           closeUniversalModal();
-          if (isSelf) { STATE.profile = res.profile; applyMyProfileToHeader(); }
+          if (isSelf) { STATE.profile = res.profile; v203CacheMyProfilePhoto(); applyMyProfileToHeader(); }
           else refreshTeacherData();
         } else {
           showToast((res && res.message) || 'Profil gagal disimpan.', 'error');
@@ -9405,8 +9484,17 @@
       document.getElementById('studentDashboardView').classList.add('hidden');
       document.getElementById('examRunnerView').classList.remove('hidden');
 
-      document.getElementById('runnerExamTitle').textContent = `${res.exam.ExamTitle} (${res.exam.SubjectName})`;
-      document.getElementById('runnerStudentIdentity').textContent = `Peserta: ${res.student.FullName} (${res.student.NIS} - ${res.student.ClassName})`;
+      const runnerTitle = `${res.exam.ExamTitle} (${res.exam.SubjectName})`;
+      const runnerTitleEl = document.getElementById('runnerExamTitle');
+      runnerTitleEl.textContent = runnerTitle;
+      runnerTitleEl.title = runnerTitle;
+      runnerTitleEl.classList.toggle('title-long', runnerTitle.length > 34 && runnerTitle.length <= 55);
+      runnerTitleEl.classList.toggle('title-xlong', runnerTitle.length > 55);
+      STATE.examRunner.studentLabel = [res.student.FullName, res.student.ClassName]
+        .filter(Boolean).join(' • ');
+      if (typeof v203OverlayPendingAnswers === 'function') v203OverlayPendingAnswers();
+      if (typeof v203RenderOfflineStrip === 'function') v203RenderOfflineStrip();
+      if (navigator.onLine !== false && typeof v203FlushPendingAnswers === 'function') v203FlushPendingAnswers();
 
       _cheatCount = Number(res.cheatCount || 0);
       _softCheatCount = Number(res.softCheatCount || 0);
@@ -9454,6 +9542,12 @@
       const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
       const s = String(sec % 60).padStart(2, '0');
       document.getElementById('runnerCountdownText').textContent = `${h}:${m}:${s}`;
+      const timerBox = document.querySelector('.exam-timer-box');
+      if (timerBox) {
+        const active = !STATE.examRunner.isPreview && Boolean(STATE.examRunner.exam);
+        timerBox.classList.toggle('timer-danger', active && sec <= 60);
+        timerBox.classList.toggle('timer-warn', active && sec > 60 && sec <= 300);
+      }
 
       if (!STATE.examRunner.isPreview && STATE.examRunner.exam) {
         const finBtn = document.getElementById('btnRunnerFinishExam');
@@ -9490,9 +9584,10 @@
       const text = document.getElementById('runnerProgressText');
       const answeredText = document.getElementById('runnerAnsweredText');
       const fill = document.getElementById('runnerProgressFill');
-      if (text) text.textContent = `Progress soal ${current} dari ${total}`;
-      if (answeredText) answeredText.textContent = `Terjawab ${answered}/${total}`;
-      if (fill) fill.style.width = (total ? Math.round((answered / total) * 100) : 0) + '%';
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      if (text) text.textContent = `Terjawab ${answered}/${total}`;
+      if (answeredText) answeredText.textContent = pct + '%';
+      if (fill) fill.style.width = pct + '%';
     }
 
     function renderExamNavGrid() {
@@ -9537,9 +9632,9 @@
 
       const saved = STATE.examRunner.answers[q.QuestionID] || { answer: null, isDoubt: false };
 
-      document.getElementById('runnerQNumberBadge').textContent = `SOAL NO. ${idx + 1} DARI ${qs.length}`;
+      document.getElementById('runnerQNumberBadge').textContent = `SOAL ${idx + 1}/${qs.length}`;
       const typeLabels = {
-        PG: 'PILIHAN GANDA (1 Jawaban Benar)',
+        PG: 'PILIHAN GANDA',
         PGK: 'PILIHAN GANDA KOMPLEKS (Bisa Pilih Lebih dari 1)',
         MENJODOHKAN: 'MENJODOHKAN PASANGAN',
         BENAR_SALAH: 'PERNYATAAN BENAR / SALAH',
@@ -9790,6 +9885,157 @@
       triggerAutoSaveAnswer(q.QuestionID);
     }
 
+
+    /* ================= v20.3 antrean jawaban offline + popup/strip ================= */
+    const V203_PENDING_KEY = 'CBT_EXAM_PENDING_ANSWERS_V1';
+    let _v203OfflineEpisode = false;      // popup sudah tampil untuk episode ini
+    let _v203OnlineStableTimer = null;
+    let _v203Flushing = false;
+    function v203PendingLoad() {
+      try {
+        const raw = localStorage.getItem(V203_PENDING_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function v203PendingSave(list) {
+      try { localStorage.setItem(V203_PENDING_KEY, JSON.stringify(list.slice(-200))); } catch (e) {}
+    }
+    function v203PendingForCurrent() {
+      const pid = STATE.examRunner && STATE.examRunner.participantId;
+      if (!pid) return [];
+      return v203PendingLoad().filter(e => String(e.participantId) === String(pid));
+    }
+    function v203EnqueueAnswer(participantId, questionId, snapshot) {
+      if (!participantId || !questionId) return;
+      const list = v203PendingLoad().filter(e =>
+        !(String(e.participantId) === String(participantId) &&
+          String(e.questionId) === String(questionId)));
+      list.push({ participantId: participantId, questionId: questionId,
+        answer: snapshot ? snapshot.answer : null,
+        isDoubt: Boolean(snapshot && snapshot.isDoubt), savedAt: Date.now() });
+      v203PendingSave(list);
+      v203RenderOfflineStrip();
+    }
+    function v203RemovePending(participantId, questionId) {
+      v203PendingSave(v203PendingLoad().filter(e =>
+        !(String(e.participantId) === String(participantId) &&
+          String(e.questionId) === String(questionId))));
+      v203RenderOfflineStrip();
+    }
+    function v203EnsureOfflineStrip() {
+      let strip = document.getElementById('v203OfflineStrip');
+      if (strip) return strip;
+      strip = document.createElement('div');
+      strip.id = 'v203OfflineStrip';
+      strip.className = 'v203-offline-strip';
+      strip.setAttribute('role', 'status');
+      strip.innerHTML = '<span>📶 Offline • jawaban aman di HP</span>' +
+        '<span id="v203OfflineCount"></span>';
+      const runner = document.getElementById('examRunnerView');
+      const fotoBar = document.getElementById('fotoIndicatorBar');
+      const header = runner ? runner.querySelector('.exam-header') : null;
+      if (runner && fotoBar && fotoBar.parentNode === runner) {
+        runner.insertBefore(strip, fotoBar.nextSibling);
+      } else if (runner && header && header.parentNode === runner) {
+        runner.insertBefore(strip, header.nextSibling);
+      } else if (runner) runner.insertBefore(strip, runner.firstChild);
+      return strip;
+    }
+    function v203RenderOfflineStrip() {
+      const strip = v203EnsureOfflineStrip();
+      const pending = v203PendingForCurrent().length;
+      const show = Boolean(STATE.examRunner && STATE.examRunner.participantId) &&
+        !STATE.examRunner.isPreview &&
+        (navigator.onLine === false || pending > 0);
+      strip.classList.toggle('show', show);
+      const count = document.getElementById('v203OfflineCount');
+      if (count) count.textContent = pending > 0 ? pending + ' menunggu kirim' : '';
+    }
+    function v203ShowOfflinePopup() {
+      if (_v203OfflineEpisode) return;
+      if (!STATE.examRunner || !STATE.examRunner.participantId || STATE.examRunner.isPreview) return;
+      _v203OfflineEpisode = true;
+      if (document.getElementById('v203OfflineOverlay')) return;
+      const overlay = document.createElement('div');
+      overlay.id = 'v203OfflineOverlay';
+      overlay.className = 'v203-offline-overlay';
+      overlay.innerHTML = '<div class="v203-offline-box" role="alertdialog" aria-modal="true" aria-labelledby="v203OfflineTitle">' +
+        '<div class="v203-offline-icon" aria-hidden="true">📶</div>' +
+        '<h3 id="v203OfflineTitle">Koneksi Terputus</h3>' +
+        '<p>Tenang, jawabanmu aman tersimpan di HP.<br>Tetap kerjakan soal, jawaban dikirim otomatis saat internet kembali.</p>' +
+        '<button type="button" id="v203OfflineOk">Mengerti, Lanjut Ujian</button></div>';
+      document.body.appendChild(overlay);
+      const btn = document.getElementById('v203OfflineOk');
+      if (btn) {
+        btn.addEventListener('click', () => overlay.remove());
+        btn.focus();
+      }
+      v203RenderOfflineStrip();
+    }
+    function v203HandleConnectionLost() {
+      if (_v203OnlineStableTimer) { clearTimeout(_v203OnlineStableTimer); _v203OnlineStableTimer = null; }
+      v203ShowOfflinePopup();
+      v203RenderOfflineStrip();
+    }
+    async function v203FlushPendingAnswers() {
+      if (_v203Flushing || navigator.onLine === false) return false;
+      const pending = v203PendingForCurrent();
+      if (!pending.length) { v203RenderOfflineStrip(); return true; }
+      _v203Flushing = true;
+      let allOk = true;
+      try {
+        for (const entry of pending) {
+          try {
+            const res = await callBackend('saveStudentAnswer', [STATE.token, {
+              participantId: entry.participantId,
+              questionId: entry.questionId,
+              answer: entry.answer,
+              isDoubt: entry.isDoubt
+            }], null);
+            if (res && res.success) v203RemovePending(entry.participantId, entry.questionId);
+            else { allOk = false; break; }
+          } catch (e) { allOk = false; break; }
+        }
+      } finally {
+        _v203Flushing = false;
+        v203RenderOfflineStrip();
+      }
+      return allOk && v203PendingForCurrent().length === 0;
+    }
+    function v203OverlayPendingAnswers() {
+      // Jawaban lokal yang belum terkirim lebih baru daripada salinan server.
+      v203PendingForCurrent().forEach(entry => {
+        STATE.examRunner.answers[entry.questionId] = {
+          answer: entry.answer, isDoubt: Boolean(entry.isDoubt)
+        };
+      });
+    }
+    function v203HandleOnline() {
+      v203RenderOfflineStrip();
+      const hadPending = v203PendingForCurrent().length > 0;
+      const wasEpisode = _v203OfflineEpisode;
+      v203FlushPendingAnswers().then(ok => {
+        if (ok && (hadPending || wasEpisode) &&
+            STATE.examRunner && STATE.examRunner.participantId) {
+          showToast('Koneksi kembali. Jawaban berhasil dikirim.', 'success');
+          const indicator = document.getElementById('autoSaveIndicator');
+          if (indicator) indicator.innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> Jawaban Tersimpan Otomatis';
+        }
+        v203RenderOfflineStrip();
+      });
+      // Popup boleh tampil lagi hanya setelah online stabil 5 detik,
+      // agar putus-nyambung cepat tidak memunculkan popup berulang.
+      if (_v203OnlineStableTimer) clearTimeout(_v203OnlineStableTimer);
+      _v203OnlineStableTimer = setTimeout(() => {
+        if (navigator.onLine !== false) _v203OfflineEpisode = false;
+        _v203OnlineStableTimer = null;
+      }, 5000);
+    }
+    window.addEventListener('offline', v203HandleConnectionLost);
+    window.addEventListener('online', v203HandleOnline);
+
     const _examAutoSaveQueues = {};
     const _examAutoSaveSequences = {};
     let _examSubmitInProgress = false;
@@ -9803,6 +10049,12 @@
       _examAutoSaveSequences[questionId] = seq;
       const entrySnapshot = JSON.parse(JSON.stringify(STATE.examRunner.answers[questionId] || { answer: null, isDoubt: false }));
       const participantId = STATE.examRunner.participantId;
+      if (navigator.onLine === false) {
+        v203EnqueueAnswer(participantId, questionId, entrySnapshot);
+        indicator.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Offline, jawaban aman di HP';
+        v203HandleConnectionLost();
+        return Promise.resolve(false);
+      }
       indicator.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan jawaban...';
       const previous = _examAutoSaveQueues[questionId] || Promise.resolve(true);
       const task = previous.catch(() => false).then(async () => {
@@ -9830,10 +10082,14 @@
             handleAutoTimeoutSubmit();
             return false;
           }
-          indicator.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Gagal menyimpan jawaban';
+          v203EnqueueAnswer(participantId, questionId, entrySnapshot);
+          indicator.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Belum terkirim, jawaban aman di HP';
+          v203HandleConnectionLost();
           return false;
         } catch (e) {
-          indicator.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Gagal menyimpan, periksa koneksi';
+          v203EnqueueAnswer(participantId, questionId, entrySnapshot);
+          indicator.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Offline, jawaban aman di HP';
+          v203HandleConnectionLost();
           return false;
         }
       });
@@ -9846,7 +10102,8 @@
         await flushEssayAutoSave(current.QuestionID);
       }
       const results = await Promise.all(Object.values(_examAutoSaveQueues));
-      return results.every(Boolean);
+      const pendingOk = await v203FlushPendingAnswers();
+      return results.every(Boolean) && pendingOk;
     }
 
     async function confirmFinishExam() {
@@ -9914,6 +10171,12 @@
         );
 
         if (res && res.success) {
+          v203PendingSave(v203PendingLoad().filter(e =>
+            String(e.participantId) !== String(STATE.examRunner.participantId)));
+          _v203OfflineEpisode = false;
+          const _ov = document.getElementById('v203OfflineOverlay');
+          if (_ov) _ov.remove();
+          v203RenderOfflineStrip();
           if (typeof fotoStopSupervision === 'function') fotoStopSupervision('selesai');
           deactivateExamSecurityV5();
           if (STATE.examRunner.timerInterval) {
@@ -11614,6 +11877,14 @@
       document.getElementById('printArea').innerHTML = html;
       document.getElementById('printPreviewWrapper').classList.remove('hidden');
       v201RenderCardQrs();
+      v203ScrollToPrintPreview();
+    }
+    function v203ScrollToPrintPreview() {
+      const wrap = document.getElementById('printPreviewWrapper');
+      if (!wrap) return;
+      requestAnimationFrame(() => {
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
     function v201RenderCardQrs() {
       document.querySelectorAll('#printArea [data-qr-link]').forEach(el => {
@@ -11694,6 +11965,7 @@
         </div>` : ''}
       `;
       document.getElementById('printPreviewWrapper').classList.remove('hidden');
+      v203ScrollToPrintPreview();
     }
 
     function generateAttendanceSheetPreview() {
@@ -11759,6 +12031,7 @@
         </div>
       `;
       document.getElementById('printPreviewWrapper').classList.remove('hidden');
+      v203ScrollToPrintPreview();
     }
 
     /* --- PREVIEW SOAL REALTIME DI MODAL EDITOR --- */
@@ -12135,8 +12408,13 @@
       document.getElementById('teacherAppView').classList.add('hidden');
       document.getElementById('examRunnerView').classList.remove('hidden');
 
-      document.getElementById('runnerExamTitle').textContent = `[PREVIEW SISWA] ${title} (${subjectName})`;
-      document.getElementById('runnerStudentIdentity').textContent = `Mode Pratinjau Guru: ${STATE.session.FullName} — Jawaban simulasi tidak disimpan`;
+      const previewTitle = `[PREVIEW SISWA] ${title} (${subjectName})`;
+      const previewTitleEl = document.getElementById('runnerExamTitle');
+      previewTitleEl.textContent = previewTitle;
+      previewTitleEl.title = previewTitle;
+      previewTitleEl.classList.toggle('title-long', previewTitle.length > 34 && previewTitle.length <= 55);
+      previewTitleEl.classList.toggle('title-xlong', previewTitle.length > 55);
+      STATE.examRunner.studentLabel = 'Mode Pratinjau Guru';
       document.getElementById('runnerCountdownText').textContent = 'PREVIEW';
       document.getElementById('autoSaveIndicator').innerHTML = '<i class="fa-solid fa-eye"></i> Mode Preview Guru (Simulasi Lokal)';
       const cheatBadge = document.getElementById('cheatWarningBadge');
@@ -22783,7 +23061,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v20.2';
+    const V20_APP_VERSION = 'v20.3';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -23613,7 +23891,7 @@
           });
         });
       }
-      doc.save(kind + '_v20.2.pdf');
+      doc.save(kind + '_v20.3.pdf');
       showToast('PDF ' + kind.replace(/_/g, ' ') + ' berhasil diunduh.', 'success');
     }
 
@@ -24372,13 +24650,12 @@ function fotoUpdateIndicator() {
   const queued = fotoQueueLoad().filter(q =>
     String(q.ExamID) === String(fotoState.examId) &&
     String(q.owner || '') === fotoOwnerKey()).length;
-  const identityEl = document.getElementById('runnerStudentIdentity');
-  const identity = identityEl ? String(identityEl.textContent || '').replace(/^Peserta:\s*/, '').trim() : '';
   const sess = (typeof STATE !== 'undefined' && STATE.session) || {};
-  const participantLabel = identity && identity !== '-'
-    ? identity
-    : [sess.FullName || sess.Username || 'Peserta', sess.ClassName ? 'Kelas ' + sess.ClassName : '']
-        .filter(Boolean).join(' • ');
+  const runnerLabel = (typeof STATE !== 'undefined' && STATE.examRunner &&
+    STATE.examRunner.studentLabel) || '';
+  const participantLabel = runnerLabel ||
+    [sess.FullName || sess.Username || 'Peserta', sess.ClassName || '']
+      .filter(Boolean).join(' • ');
   if (fotoState.cameraStatus === 'granted') {
     bar.classList.remove('foto-warn');
     text.textContent = participantLabel;
