@@ -2275,7 +2275,25 @@
       .v21-card-table td::before{content:attr(data-label);display:block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-bottom:2px}
       .v21-card-table td[data-label=""]::before{display:none}
     }
-    @media print{.v21-offline-strip,.v21-sim-camera-bar{display:none!important}}
+
+    /* ================= v21.1 audit preview ujian + Pengaturan AI ================= */
+    #gtkaSessionProgress,#gtkaSimCheatStatus{display:none!important}
+    #autoSaveIndicator{display:none!important}
+    #cheatWarningBadge{border-radius:999px;padding:4px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+    #runnerExamTitle{-webkit-line-clamp:2!important}
+    .gtka-session-heading strong{-webkit-line-clamp:2}
+    .v211-cheat-standalone{display:inline-block;background:#92400e;color:#fde68a;border:1px solid #f59e0b;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:900;margin:8px 0 0}
+    .v211-cheat-standalone.hidden{display:none!important}
+    .v211-ai-settings{margin-top:14px}
+    .v211-ai-status{font-weight:800;margin:6px 0}
+    .v211-ai-status.ok{color:#15803d} html[data-theme="dark"] .v211-ai-status.ok{color:#4ade80}
+    .v211-ai-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .v211-ai-actions .btn{min-height:44px}
+    .v211-cheat-card{border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:10px 0;overflow-wrap:anywhere}
+    .v211-cheat-log{margin:8px 0 0;padding-left:18px}
+    .v211-cheat-log li{margin:4px 0}
+    @media(max-width:768px){.exam-question-meta{gap:7px}.exam-doubt-label{padding:6px 10px}}
+    @media print{.v21-offline-strip,.v21-sim-camera-bar,.v211-cheat-standalone{display:none!important}}
   </style>
 </head>
 <body>
@@ -2345,7 +2363,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21</div>
+      <div class="v201-login-version">Versi aplikasi v21.1</div>
     </div>
   </div>
 
@@ -3141,35 +3159,13 @@
           </div>
 
           <div class="card">
-            <div class="card-header"><div class="card-title">1. API Key Gemini Guru</div></div>
+            <div class="card-header"><div class="card-title">1. Pengaturan AI (satu tempat untuk seluruh aplikasi)</div></div>
             <div class="ai-note" style="margin-bottom:12px;">
-              Key hanya dipakai di browser ini selama sesi dan <strong>tidak disimpan</strong> ke database, kode aplikasi, atau penyimpanan browser.
-              Key dikirim langsung ke Gemini API resmi, tidak ke Supabase. Jangan upload data pribadi siswa sebagai materi referensi.
+              API key dan model Gemini diatur sekali di <strong>Profil Saya → Pengaturan AI</strong>, lalu dipakai AI Pembuat Soal, AI Revisi Soal, dan Analisis AI.
+              Key hanya di memori sesi browser ini, <strong>tidak disimpan</strong> ke server, backup, atau penyimpanan browser; hilang saat logout/reload.
             </div>
-            <div class="ai-grid">
-              <div class="form-group">
-                <label for="aiGeminiKey">API Key Gemini *</label>
-                <div class="ai-key-row">
-                  <input type="password" id="aiGeminiKey" class="form-control" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tempel API key guru di sini">
-                  <button type="button" class="btn btn-outline" style="min-width:48px" onclick="togglePasswordVisibility('aiGeminiKey', this, 'API key')" id="aiKeyToggleBtn" aria-label="Tampilkan API key" aria-pressed="false" title="Tampilkan API key"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="aiGeminiModel">Model Gemini</label>
-                <select id="aiGeminiModel" class="form-control" onchange="aiModelChanged()">
-                  <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite — Pilihan utama (hemat kuota)</option>
-                  <option value="gemini-3.8-flash">Gemini 3.8 Flash — Terbaik</option>
-                  <option value="gemini-3.6-flash">Gemini 3.6 Flash — Alternatif</option>
-                  <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite — Alternatif hemat</option>
-                  <option value="custom">Model lain (isi sendiri)</option>
-                </select>
-                <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;">Kuota gratis mengikuti proyek Google AI Studio guru dan dapat berubah. Pilih Flash-Lite bila ingin lebih hemat kuota.</div>
-              </div>
-              <div class="form-group hidden" id="aiCustomModelWrap">
-                <label for="aiGeminiModelCustom">Nama Model</label>
-                <input type="text" id="aiGeminiModelCustom" class="form-control" autocomplete="off" placeholder="contoh: gemini-3.5-flash-lite">
-              </div>
-            </div>
+            <div class="v211-ai-status" id="v211AiCardStatus">Memeriksa status API key…</div>
+            <button type="button" class="btn btn-outline" style="min-height:44px" onclick="v211OpenAiSettings()"><i class="fa-solid fa-gear"></i> Buka Pengaturan AI di Profil</button>
           </div>
 
           <div class="card">
@@ -4148,7 +4144,6 @@
               <div class="gtka-field"><label for="gtkaCreateFilterDifficulty">Saring kesulitan</label><select id="gtkaCreateFilterDifficulty" onchange="gtkaRenderCreateQuestions()"><option value="">Semua kesulitan</option><option value="Mudah">Mudah</option><option value="Sedang">Sedang</option><option value="Sukar">Sukar</option></select></div>
               <div class="gtka-field"><label for="gtkaCreateCount">Ambil soal pertama sebanyak</label><input id="gtkaCreateCount" type="number" min="1" max="200" value="10" oninput="gtkaRenderCreateMetadataSummary()"></div>
             </div>
-            <div id="gtkaCreateSimulationWarning" class="gtka-sim-standard-warning hidden" role="alert" aria-live="assertive"></div>
             <details class="gtka-details">
               <summary>Kelas yang boleh mengakses (opsional)</summary>
               <div class="gtka-details-body">
@@ -4411,6 +4406,7 @@
           <span class="v21-cheat-badge hidden" id="v21SimCheatBadge"></span>
           <span class="v21-cam-thumb" id="v21SimCamThumb"></span>
         </div>
+        <span id="v211SimCheatBadgeStandalone" class="v211-cheat-standalone hidden" role="status"></span>
         <div id="v21SimOfflineStrip" class="v21-offline-strip" role="status"><span>📶 Offline • jawaban aman di HP</span><span id="v21SimOfflineCount"></span></div>
         <h2 id="gtkaLatihanHeading">Latihan TKA</h2>
         <div id="gtkaPracticeMeta" aria-live="polite"></div>
@@ -4437,9 +4433,7 @@
         <div id="runnerExamTitle">UJIAN SEKOLAH</div>
       </div>
       <div class="exam-header-actions">
-        <div id="cheatWarningBadge" class="exam-status-pill hidden">
-          <i class="fa-solid fa-triangle-exclamation"></i> Pelanggaran: <span id="cheatBadgeCount">0 keras • lunak 0/3</span>
-        </div>
+        <div id="cheatWarningBadge" class="exam-status-pill hidden" title="Anti-curang aktif">🛡 <span id="cheatBadgeCount">0</span></div>
         <div id="autoSaveIndicator" class="exam-status-pill">
           <i class="fa-solid fa-circle-check"></i> Jawaban Tersimpan Otomatis
         </div>
@@ -4463,8 +4457,9 @@
           </div>
           <label class="exam-doubt-label">
             <input type="checkbox" id="runnerDoubtCheckbox" onchange="handleToggleDoubtCurrentQuestion()">
-            <i class="fa-solid fa-flag"></i> Ragu-Ragu
+            <i class="fa-solid fa-flag"></i> ⚑ Ragu-Ragu
           </label>
+          <button type="button" class="v21-badge daftar" onclick="var p=document.querySelector('.question-nav-panel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});">☰ Daftar Soal</button>
         </div>
 
         <div class="exam-progress-wrap" aria-label="Progress pengerjaan ujian">
@@ -5668,7 +5663,7 @@
         syncModalBodyLock();
         document.getElementById('loginView').classList.remove('hidden');
         document.getElementById('loginPassword').value = '';
-        const aiKeyInput = document.getElementById('aiGeminiKey'); if (aiKeyInput) aiKeyInput.value = '';
+        if (typeof v211ClearAiKey === 'function') v211ClearAiKey();
       } finally {
         // Logout backend hanya best-effort; kegagalannya tidak boleh
         // mengembalikan token/view/timer yang sudah dibersihkan di atas.
@@ -9578,8 +9573,10 @@
       const isSecurityOn = (parseV51Config().sec !== 0);
       const cheatBadge = document.getElementById('cheatWarningBadge');
       if (cheatBadge) cheatBadge.classList.add('hidden');
+      _cheatListenerActive = false;
       if (isSecurityOn) {
         _cheatListenerActive = true;
+        updateCheatBadge();
         document.body.classList.add('exam-focus-mode');
         document.body.classList.remove('privacy-blur');
         activateExamSecurityV5();
@@ -10303,10 +10300,10 @@
       const badge = document.getElementById('cheatWarningBadge');
       const countEl = document.getElementById('cheatBadgeCount');
       if (!badge || !countEl) return;
-      if (_cheatCount > 0 || _softCheatCount > 0) {
-        countEl.textContent = (maxCheat > 0 ? _cheatCount + '/' + maxCheat : _cheatCount) + ' keras • lunak ' + _softCheatCount + '/3';
-        badge.classList.remove('hidden');
-      } else badge.classList.add('hidden');
+      countEl.textContent = maxCheat > 0 ? _cheatCount + '/' + maxCheat : String(_cheatCount);
+      badge.title = 'Anti-curang aktif • Pelanggaran keras ' + _cheatCount +
+        (maxCheat > 0 ? '/' + maxCheat : '') + ' • lunak ' + _softCheatCount + '/3';
+      badge.classList.toggle('hidden', !_cheatListenerActive);
     }
 
     function handleExamCheatEvent(reason) {
@@ -12641,8 +12638,12 @@
       header.classList.toggle('local', timer.kind === 'local');
       header.classList.toggle('warn', timer.kind !== 'local' && remaining <= 300 && remaining > 60);
       header.classList.toggle('danger', timer.kind !== 'local' && remaining <= 60);
-      document.getElementById('gtkaSessionTitle').textContent = timer.title;
-      document.getElementById('gtkaSessionProgress').textContent = timer.progressText || '';
+      const titleEl = document.getElementById('gtkaSessionTitle');
+      titleEl.textContent = timer.title;
+      titleEl.title = timer.title;
+      titleEl.classList.toggle('title-long', String(timer.title || '').length > 34 && String(timer.title || '').length <= 55);
+      titleEl.classList.toggle('title-xlong', String(timer.title || '').length > 55);
+      document.getElementById('gtkaSessionProgress').textContent = '';
       document.getElementById('gtkaSessionTimerLabel').textContent =
         timer.kind === 'local' ? 'Waktu berjalan' :
         (remaining <= 60 ? 'Segera selesai' : (remaining <= 300 ? 'Waktu hampir habis' : 'Sisa waktu'));
@@ -12672,16 +12673,12 @@
     }
     function gtkaRemoteSessionTitle(session) {
       session = session || {};
-      if (session.Mode === 'KUIS_HARIAN') {
-        return 'Kuis Harian' + (session.DailyTitle ? ' • ' + session.DailyTitle : '');
-      }
-      if (session.Mode === 'REMEDIAL') {
-        return 'Misi Perbaikan' + (session.PackageTitle ? ' • ' + session.PackageTitle : '');
-      }
-      if (session.Mode === 'SIMULASI_TKA') {
-        return 'Simulasi TKA' + (session.PackageTitle ? ' • ' + session.PackageTitle : '');
-      }
-      return 'Latihan TKA' + (session.PackageTitle ? ' • ' + session.PackageTitle : '');
+      const title = String(session.PackageTitle || session.DailyTitle || '').trim();
+      if (title) return title;
+      if (session.Mode === 'KUIS_HARIAN') return 'Kuis Harian';
+      if (session.Mode === 'REMEDIAL') return 'Misi Perbaikan';
+      if (session.Mode === 'SIMULASI_TKA') return 'Simulasi TKA';
+      return 'Latihan TKA';
     }
     function gtkaSyncRemotePracticeTimer(progressText) {
       const state = gtkaRemotePractice;
@@ -12705,7 +12702,7 @@
         if (header) {
           header.classList.remove('hidden', 'warn', 'danger', 'local');
           document.getElementById('gtkaSessionTitle').textContent = gtkaRemoteSessionTitle(state.session);
-          document.getElementById('gtkaSessionProgress').textContent = progressText || '';
+          document.getElementById('gtkaSessionProgress').textContent = '';
           document.getElementById('gtkaSessionTimerLabel').textContent = 'Sisa waktu';
           document.getElementById('gtkaSessionTimerText').textContent = '--:--';
         }
@@ -13563,15 +13560,7 @@
     }
     function gtkaUpdateSimCheatStatus() {
       const el = document.getElementById('gtkaSimCheatStatus');
-      if (!el) return;
-      const state = gtkaRemotePractice;
-      const show = Boolean(state && gtkaIsSimulation(state) && state.session.AntiCheatEnabled);
-      el.classList.toggle('hidden', !show);
-      if (!show) { el.textContent = ''; return; }
-      const max = gtkaNum(state.session.MaxCheatViolations, 0);
-      el.textContent = 'Anti-curang aktif • Pelanggaran: ' +
-        gtkaNum(state.cheatHardCount, 0) + (max > 0 ? '/' + max : '') +
-        ' keras • lunak ' + gtkaNum(state.cheatSoftCount, 0) + '/3';
+      if (el) { el.classList.add('hidden'); el.textContent = ''; }
       if (typeof v21UpdateCheatBadge === 'function') v21UpdateCheatBadge();
     }
     function gtkaSimCheatReasonLabel(reason) {
@@ -13879,7 +13868,7 @@
         'SOAL ' + (state.index + 1) + '/' + state.questions.length));
       badgeRow.appendChild(gtkaEl('span', 'v21-badge tipe',
         gtkaText(q.QuestionType).replace('_', ' ')));
-      if (isSim) {
+      {
         const topDoubt = gtkaButton(q.IsDoubt ? '⚑ Ragu-ragu ✓' : '⚑ Ragu-ragu',
           'v21-badge ragu gtka-doubt-btn', function(){
             q.IsDoubt = !q.IsDoubt;
@@ -13887,8 +13876,7 @@
               b.textContent = q.IsDoubt ? '⚑ Ragu-ragu ✓' : '⚑ Ragu-ragu';
               b.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
             });
-            gtkaSimQueueSave(q);
-            gtkaUpdateSimProgressText();
+            if (isSim) { gtkaSimQueueSave(q); gtkaUpdateSimProgressText(); }
             if (typeof v21RenderSimOffline === 'function') v21RenderSimOffline();
           });
         topDoubt.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
@@ -13902,9 +13890,7 @@
       const progLine = gtkaEl('div', 'v21-progress-line');
       progLine.appendChild(gtkaEl('span', '',
         'Terjawab ' + answeredCount + '/' + state.questions.length +
-        (isSim ? ' • Ragu ' + counts.doubt : ' • ' +
-          gtkaText(q.TopicName || q.TopicID, 'Tanpa topik') + ' • Level ' +
-          gtkaText(q.CognitiveLevel, 'UNSPECIFIED'))));
+        ' • Ragu ' + counts.doubt));
       const saveSpan = gtkaEl('span', 'gtka-save-state', '');
       if (isSim) { saveSpan.id = 'gtkaSimSaveState'; saveSpan.setAttribute('aria-live', 'polite'); }
       else saveSpan.textContent = pct + '%';
@@ -15737,7 +15723,11 @@
       if (aiEl('aiTopic')) aiEl('aiTopic').value = AIQ.analysisContext.topicName;
       if (aiEl('aiClassLevel') && /^[1-9]$|^1[0-2]$/.test(AIqClassLevelValue())) aiEl('aiClassLevel').value = AIqClassLevelValue();
       aiRenderAnalysisContext();
-      showToast('Konteks analisis anonim dimuat ke AI Pembuat Soal. Pilih tujuan lalu Generate.', 'success');
+      if (typeof v211AiKeyValue === 'function' && v211AiKeyValue()) {
+        showToast('Konteks analisis anonim dimuat ke AI Pembuat Soal. Pilih tujuan lalu Generate.', 'success');
+      } else if (typeof v211RequireAiKey === 'function') {
+        v211RequireAiKey('Konteks analisis sudah dimuat. Pasang API key dulu di Pengaturan AI, lalu Generate.');
+      }
     }
     function AIqClassLevelValue() {
       return String((AIQ.analysisContext && AIQ.analysisContext.classLevel) || '').replace(/\D/g,'');
@@ -16115,7 +16105,7 @@
         'Paket tetap boleh diterbitkan untuk uji coba.';
     }
     function gtkaRenderSimulationStandardWarnings(state) {
-      ['gtkaCreateSimulationWarning','gtkaCreateSimulationWarningBottom'].forEach(function(id) {
+      ['gtkaCreateSimulationWarningBottom'].forEach(function(id) {
         const box = document.getElementById(id);
         if (!box) return;
         box.replaceChildren();
@@ -16800,7 +16790,17 @@
       const q = GTKA_QUESTIONS[gtkaPractice.index];
       const body = document.getElementById('gtkaPracticeBody');
       const pct = Math.round((gtkaPractice.index / GTKA_QUESTIONS.length) * 100);
-      document.getElementById('gtkaPracticeMeta').textContent = 'Soal ' + (gtkaPractice.index + 1) + ' dari ' + GTKA_QUESTIONS.length + ' • ' + q.subject + ' • ' + q.topic + ' • Level ' + q.level + ' • ' + q.type.replace('_','/');
+      if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(true);
+      const localMeta = document.getElementById('gtkaPracticeMeta');
+      localMeta.replaceChildren();
+      const localBadges = gtkaEl('div', 'v21-meta-badges');
+      localBadges.appendChild(gtkaEl('span', 'v21-badge soal', 'SOAL ' + (gtkaPractice.index + 1) + '/' + GTKA_QUESTIONS.length));
+      localBadges.appendChild(gtkaEl('span', 'v21-badge tipe', q.type.replace('_', ' ')));
+      localMeta.appendChild(localBadges);
+      const localProg = gtkaEl('div', 'v21-progress-line');
+      localProg.appendChild(gtkaEl('span', '', 'Terjawab ' + gtkaPractice.results.length + '/' + GTKA_QUESTIONS.length));
+      localProg.appendChild(gtkaEl('span', '', pct + '%'));
+      localMeta.appendChild(localProg);
       document.getElementById('gtkaProgressBar').style.width = pct + '%';
       document.getElementById('gtkaProgressWrap').setAttribute('aria-valuenow', String(pct));
       body.replaceChildren();
@@ -17252,12 +17252,12 @@
 
     function aiEl(id) { return document.getElementById(id); }
     function aiModelChanged() {
-      aiEl('aiCustomModelWrap').classList.toggle('hidden', aiEl('aiGeminiModel').value !== 'custom');
+      if (typeof v211AiModelChangedFromSettings === 'function') v211AiModelChangedFromSettings();
     }
     function aiSelectedModel() {
-      const v = aiEl('aiGeminiModel').value;
-      const model = v === 'custom' ? aiEl('aiGeminiModelCustom').value.trim() : v;
-      if (!/^[A-Za-z0-9._-]{3,80}$/.test(model)) throw new Error('Nama model Gemini tidak valid. Gunakan contoh gemini-3.5-flash-lite.');
+      const model = (typeof v211AiModelValue === 'function')
+        ? v211AiModelValue() : 'gemini-3.5-flash-lite';
+      if (!/^[A-Za-z0-9._-]{3,80}$/.test(model)) throw new Error('Nama model Gemini tidak valid. Periksa Pengaturan AI di Profil, contoh gemini-3.5-flash-lite.');
       return model;
     }
     function aiCounts() {
@@ -17378,8 +17378,11 @@
     }
 
     async function aiCallGemini(prompt) {
-      const key = aiEl('aiGeminiKey').value.trim();
-      if (!key) throw new Error('Masukkan API key Gemini guru terlebih dahulu.');
+      const key = (typeof v211AiKeyValue === 'function') ? v211AiKeyValue() : '';
+      if (!key) {
+        if (typeof v211RequireAiKey === 'function') v211RequireAiKey();
+        throw new Error('API key Gemini belum terpasang. Buka Profil Saya → Pengaturan AI, tempel key sekali, lalu coba lagi.');
+      }
       const model = aiSelectedModel();
       const parts = [{ text: prompt }];
       if (AIQ.referenceAttachment) parts.push({ inlineData: { mimeType: AIQ.referenceAttachment.mimeType, data: AIQ.referenceAttachment.data } });
@@ -17399,10 +17402,10 @@
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok) {
         const msg = String((data.error && data.error.message) || '');
-        if (resp.status === 400 && /api key/i.test(msg)) throw new Error('API key Gemini tidak valid. Periksa key dari Google AI Studio.');
+        if (resp.status === 400 && /api key/i.test(msg)) throw new Error('API key Gemini tidak valid. Periksa key di Profil → Pengaturan AI, pastikan tersalin utuh dari Google AI Studio.');
         if (resp.status === 401 || resp.status === 403) throw new Error('API key ditolak Gemini. Pastikan key aktif dan Gemini API diizinkan untuk proyek tersebut.');
         if (resp.status === 404) throw new Error('Model "' + model + '" tidak ditemukan atau tidak tersedia untuk key ini. Pilih model lain.');
-        if (resp.status === 429) throw new Error('Kuota Gemini habis atau terlalu banyak permintaan. Tunggu sebentar atau periksa kuota akun guru.');
+        if (resp.status === 429) throw new Error('Kuota Gemini habis atau terlalu banyak permintaan. Tunggu sebentar, pilih model Flash-Lite di Pengaturan AI, atau periksa kuota akun guru.');
         throw new Error('Gemini mengembalikan error ' + resp.status + (msg ? ': ' + msg.slice(0, 180) : '.'));
       }
       const text = (((data.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || '').join('') || '';
@@ -17410,13 +17413,54 @@
       return aiParseGeminiJson(text);
     }
     function aiParseGeminiJson(text) {
-      let clean = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
-      const start = clean.indexOf('{'), end = clean.lastIndexOf('}');
-      if (start >= 0 && end > start) clean = clean.slice(start, end + 1);
-      let parsed;
-      try { parsed = JSON.parse(clean); } catch (e) { throw new Error('Jawaban AI bukan JSON valid. Generate ulang.'); }
-      const list = Array.isArray(parsed) ? parsed : parsed.questions;
-      if (!Array.isArray(list) || !list.length) throw new Error('Jawaban AI tidak berisi daftar soal.');
+      const raw = String(text || '').trim();
+      const candidates = [];
+      const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenced) candidates.push(fenced[1].trim());
+      candidates.push(raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim());
+      // Teks pembuka/penutup di luar JSON: potong dari kurung pertama yang
+      // seimbang sampai penutup pasangannya (array maupun object).
+      for (let i = 0; i < raw.length; i++) {
+        if (raw[i] !== '{' && raw[i] !== '[') continue;
+        const open = raw[i], close = open === '{' ? '}' : ']';
+        let depth = 0, inStr = false, esc = false;
+        for (let j = i; j < raw.length; j++) {
+          const ch = raw[j];
+          if (inStr) {
+            if (esc) esc = false;
+            else if (ch === '\\') esc = true;
+            else if (ch === '"') inStr = false;
+            continue;
+          }
+          if (ch === '"') inStr = true;
+          else if (ch === open) depth++;
+          else if (ch === close) {
+            depth--;
+            if (depth === 0) { candidates.push(raw.slice(i, j + 1)); break; }
+          }
+        }
+        break;
+      }
+      let parsed = null, parsedOk = false;
+      for (const c of candidates) {
+        if (!c) continue;
+        try { parsed = JSON.parse(c); parsedOk = true; break; } catch (e) {}
+      }
+      if (!parsedOk) throw new Error('Jawaban AI belum berbentuk soal yang dapat dibaca. Coba generate ulang; bila berulang, ganti model di Pengaturan AI.');
+      const asList = function(v) {
+        if (Array.isArray(v)) return v;
+        if (v && typeof v === 'object') {
+          if (v.QuestionText || v.questionText || v.Options || v.options) return [v];
+          for (const k of ['questions','question','soal','items','data','result','results','daftarSoal','list']) {
+            if (v[k] !== undefined) { const inner = asList(v[k]); if (inner.length) return inner; }
+          }
+          const vals = Object.values(v).filter(x => x && typeof x === 'object');
+          if (vals.length && vals.every(x => x.QuestionText || x.questionText || x.Options || x.options)) return vals;
+        }
+        return [];
+      };
+      const list = asList(parsed).filter(x => x && typeof x === 'object');
+      if (!list.length) throw new Error('Jawaban AI belum berisi soal. Coba generate ulang; bila berulang, ganti model di Pengaturan AI.');
       return list;
     }
 
@@ -23198,7 +23242,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v20.5';
+    const V20_APP_VERSION = 'v21.1';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -23739,7 +23783,8 @@
           new Date(lastSaved.at).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
         : '';
       document.querySelectorAll('.v20-saved-indicator').forEach(el => { el.textContent = lastText; });
-      if (!STATE.session || (!offline && !queue.length)) {
+      const inSession = typeof v211InExamSession === 'function' && v211InExamSession();
+      if (!STATE.session || inSession || (!offline && !queue.length)) {
         banner.className = ''; banner.innerHTML = ''; return;
       }
       banner.className = 'show' + (!offline && !queue.length ? ' ok' : '');
@@ -24311,7 +24356,8 @@
       }
       function updateOfflineBanner() {
         var examEl=document.getElementById('examRunnerView');
-        var inExam=Boolean(examEl && !examEl.classList.contains('hidden'));
+        var sessEl=document.getElementById('gtkaSessionHeader');
+        var inExam=Boolean((examEl && !examEl.classList.contains('hidden')) || (sessEl && !sessEl.classList.contains('hidden')));
         if (!navigator.onLine && !inExam) {
           pwaBanner('pwaOfflineBanner',
             'Mode offline: aplikasi dan demo lokal Latihan/Rocket dapat dibuka. Login, data tersinkron, dan ujian resmi membutuhkan internet dan tidak tersimpan offline.',
@@ -24329,7 +24375,7 @@
       window.addEventListener('offline',syncOfflineLoginPhoto);
       syncOfflineLoginPhoto();
       window.addEventListener('offline', updateOfflineBanner);
-      setInterval(function(){var e=document.getElementById('examRunnerView');if(e&&!e.classList.contains('hidden')){var b=document.getElementById('pwaOfflineBanner');if(b)b.remove();}},1000);
+      setInterval(function(){var e=document.getElementById('examRunnerView');var g=document.getElementById('gtkaSessionHeader');if((e&&!e.classList.contains('hidden'))||(g&&!g.classList.contains('hidden'))){var b=document.getElementById('pwaOfflineBanner');if(b)b.remove();}},1000);
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', updateOfflineBanner);
       } else { updateOfflineBanner(); }
@@ -25934,15 +25980,21 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     }
     function v21UpdateCheatBadge() {
       const badge = document.getElementById('v21SimCheatBadge');
+      const standalone = document.getElementById('v211SimCheatBadgeStandalone');
       const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
-      if (!badge) return;
       const show = Boolean(state && gtkaIsSimulation(state) && state.session.AntiCheatEnabled);
-      badge.classList.toggle('hidden', !show);
-      if (show) {
-        const max = gtkaNum(state.session.MaxCheatViolations, 0);
-        badge.textContent = '🛡 ' + gtkaNum(state.cheatHardCount, 0) + (max > 0 ? '/' + max : '');
-        badge.title = 'Anti-curang aktif • Pelanggaran keras ' + gtkaNum(state.cheatHardCount, 0) +
-          (max > 0 ? '/' + max : '') + ' • lunak ' + gtkaNum(state.cheatSoftCount, 0) + '/3';
+      const max = show ? gtkaNum(state.session.MaxCheatViolations, 0) : 0;
+      const label = show ? '🛡 ' + gtkaNum(state.cheatHardCount, 0) + (max > 0 ? '/' + max : '') : '';
+      const title = show ? 'Anti-curang aktif • Pelanggaran keras ' + gtkaNum(state.cheatHardCount, 0) +
+        (max > 0 ? '/' + max : '') + ' • lunak ' + gtkaNum(state.cheatSoftCount, 0) + '/3' : '';
+      if (badge) {
+        badge.classList.toggle('hidden', !show);
+        if (show) { badge.textContent = label; badge.title = title; }
+      }
+      if (standalone) {
+        const showStandalone = show && !v21SimCam.active;
+        standalone.classList.toggle('hidden', !showStandalone);
+        if (showStandalone) { standalone.textContent = label; standalone.title = title; }
       }
     }
 
@@ -26317,7 +26369,10 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         const viewBtn = gtkaButton('Lihat Foto Simulasi', 'btn btn-outline', function() {
           v21ShowSimPhotos(pkg);
         });
-        box.appendChild(label); box.appendChild(saveBtn); box.appendChild(viewBtn);
+        const cheatBtn = gtkaButton('Detail Kecurangan', 'btn btn-outline', function() {
+          if (typeof v211ShowSimCheatDetail === 'function') v211ShowSimCheatDetail(pkg);
+        });
+        box.appendChild(label); box.appendChild(saveBtn); box.appendChild(viewBtn); box.appendChild(cheatBtn);
         const actions = row.querySelector('.gtka-inline-actions');
         if (actions) row.insertBefore(box, actions); else row.appendChild(box);
         v21PackagePhotoEnabled(pkg.PackageID).then(function(enabled) {
@@ -26434,27 +26489,23 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         '<p>' + escapeHtml(snap.Discussion || '') + '</p></div>' +
         '<div class="v21-compare-card new" id="v21RevisionNewCard"><h4>Usulan Soal Baru (AI)</h4>' +
         '<p>Tekan <strong>Buat Usulan Revisi AI</strong>. Usulan belum tersimpan; guru memeriksa dan mengedit dulu. ' +
-        'API key Gemini hanya dipakai di sesi browser ini, tidak disimpan.</p>' +
-        '<label>API Key Gemini Guru *<input type="password" id="v21GeminiKey" autocomplete="off" placeholder="Tempel API key guru di sini"></label>' +
+        'API key memakai Pengaturan AI di Profil (satu tempat untuk seluruh aplikasi).</p>' +
+        '<div class="v211-ai-status" id="v21RevisionAiStatus"></div>' +
         '<div id="v21RevisionStatus" style="margin-top:8px;"></div></div></div>';
       const footer = '<button class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>' +
         '<button class="btn" style="background:#7c3aed;color:#fff;" id="v21RevisionGenerateBtn" onclick="v21GenerateRevision()">✨ Buat Usulan Revisi AI</button>' +
         '<button class="btn btn-success hidden" id="v21RevisionSaveBtn" onclick="v21SaveRevision()">Simpan Soal Revisi</button>';
       openUniversalModal('AI Revisi Soal #' + questionNumber, body, footer, true);
+      if (typeof v211SyncAiStatus === 'function') v211SyncAiStatus();
     }
     async function v21GenerateRevision() {
       if (!_v21Revision) return;
-      const keyEl = document.getElementById('v21GeminiKey');
       const status = document.getElementById('v21RevisionStatus');
-      const btn = document.getElementById('v21RevisionGenerateBtn');
       const item = _v21Revision.item, snap = _v21Revision.snap;
-      // Pakai kolom key AI Pembuat Soal bila guru sudah mengisinya di sana.
-      const sharedKey = document.getElementById('aiGeminiKey');
-      if (keyEl && !keyEl.value.trim() && sharedKey && sharedKey.value.trim()) {
-        keyEl.value = sharedKey.value.trim();
-      }
-      if (!keyEl || !keyEl.value.trim()) {
-        status.textContent = 'Masukkan API key Gemini guru terlebih dahulu.';
+      const btn = document.getElementById('v21RevisionGenerateBtn');
+      if (typeof v211AiKeyValue !== 'function' || !v211AiKeyValue()) {
+        if (typeof v211RequireAiKey === 'function') v211RequireAiKey();
+        status.textContent = 'API key belum terpasang. Buka Profil Saya → Pengaturan AI, tempel key sekali, lalu kembali ke soal ini.';
         return;
       }
       btn.disabled = true;
@@ -26470,7 +26521,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
           'Pertahankan jenis soal, topik, level kognitif, dan materi yang sama. Perbaiki kalimat ambigu, ' +
           'pastikan hanya satu kunci yang dapat dipertahankan (sesuai jenis soal), ganti pengecoh mati/tidak dipilih ' +
           'dengan pengecoh masuk akal, dan sesuaikan kesulitan agar P mendekati 0,30-0,70 serta daya pembeda D membaik. ' +
-          'Jangan menyebut soal sebelumnya. Kembalikan HANYA JSON array berisi satu objek dengan field: ' +
+          'Jangan menyebut soal sebelumnya. Kembalikan HANYA JSON valid berbentuk {"questions":[satu objek soal]} dengan field: ' +
           'QuestionType, Topic, CognitiveLevel, Difficulty, Weight, StimulusGroupID, StimulusText, QuestionText, ' +
           'Options (array {OptionLabel, OptionText, PairText, IsCorrect}), AnswerKeyRaw, Discussion. ' +
           'AnswerKeyRaw harus sama persis dengan label IsCorrect=true.\n' +
@@ -26493,8 +26544,6 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
               ? JSON.stringify(snap.AnswerKey) : String(snap.AnswerKey || ''),
             Discussion: snap.Discussion || ''
           });
-        // aiCallGemini membaca key dari kolom AI Pembuat Soal; salin sesi saja.
-        if (sharedKey) sharedKey.value = keyEl.value.trim();
         const list = await aiCallGemini(prompt);
         const proposal = aiNormalizeItem(list[0], 0, 'id');
         proposal.Topic = proposal.Topic || snap.TopicName || snap.TopicNameSnapshot || item.Topic || '';
@@ -26623,5 +26672,400 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
 
   </script>
 
+  <script>
+    /* ================= v21.1: Pengaturan AI satu tempat, urutan paket,
+       detail kecurangan Simulasi, banner sesi ================= */
+    let _v211AiKey = ''; // memori sesi saja; tidak storage/server/backup
+    const V211_AI_MODEL_KEY = 'CBT_AI_MODEL_V1';
+    function v211AiKeyValue() { return _v211AiKey; }
+    function v211ClearAiKey() {
+      _v211AiKey = '';
+      const input = document.getElementById('v211AiKeyInput');
+      if (input) input.value = '';
+      v211SyncAiStatus();
+    }
+    function v211AiModelSetting() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(V211_AI_MODEL_KEY) || 'null');
+        if (raw && typeof raw === 'object') return {
+          model: String(raw.model || 'gemini-3.5-flash-lite'),
+          custom: String(raw.custom || '')
+        };
+      } catch (e) {}
+      return { model: 'gemini-3.5-flash-lite', custom: '' };
+    }
+    function v211AiModelValue() {
+      const set = v211AiModelSetting();
+      return set.model === 'custom' ? set.custom.trim() : set.model;
+    }
+    function v211AiModelLabel() {
+      const labels = {
+        'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite',
+        'gemini-3.8-flash': 'Gemini 3.8 Flash',
+        'gemini-3.6-flash': 'Gemini 3.6 Flash',
+        'gemini-3.1-flash-lite': 'Gemini 3.1 Flash-Lite'
+      };
+      const model = v211AiModelValue();
+      return labels[model] || model || 'belum dipilih';
+    }
+    function v211SyncAiStatus() {
+      const installed = Boolean(_v211AiKey);
+      const text = installed
+        ? '✅ API key terpasang untuk sesi ini • Model: ' + v211AiModelLabel()
+        : '⚠️ API key belum terpasang • Model: ' + v211AiModelLabel();
+      ['v211AiCardStatus', 'v21RevisionAiStatus', 'v211AiProfileStatus'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = text; el.classList.toggle('ok', installed); }
+      });
+      const input = document.getElementById('v211AiKeyInput');
+      if (input) input.placeholder = installed
+        ? 'API key sudah terpasang — tempel di sini bila ingin mengganti'
+        : 'Tempel API key Gemini di sini';
+    }
+    function v211OpenAiSettings() {
+      if (typeof openMyProfile !== 'function') return;
+      Promise.resolve(openMyProfile()).then(function() {
+        setTimeout(function() {
+          const box = document.getElementById('v211AiSettingsBox');
+          if (box) {
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const input = document.getElementById('v211AiKeyInput');
+            if (input && !_v211AiKey) input.focus();
+          }
+          v211SyncAiStatus();
+        }, 250);
+      });
+    }
+    async function v211RequireAiKey(message) {
+      const go = await showAppConfirm({
+        tone: 'warning', icon: 'fa-key',
+        title: 'API Key Belum Terpasang',
+        message: (message ? message + ' ' : '') +
+          'Tempel API key Gemini sekali di Profil Saya → Pengaturan AI. Setelah itu key dipakai AI Pembuat Soal, AI Revisi Soal, dan Analisis AI selama sesi ini. Key tidak disimpan ke server/backup.',
+        cancelText: 'Nanti Saja', confirmText: 'Buka Pengaturan AI'
+      });
+      if (go) v211OpenAiSettings();
+      return false;
+    }
+    function v211SaveAiKeyFromProfile() {
+      const input = document.getElementById('v211AiKeyInput');
+      const value = input ? input.value.trim() : '';
+      if (!value) {
+        showToast(_v211AiKey
+          ? 'API key lama tetap terpasang. Tempel key baru bila ingin mengganti.'
+          : 'Tempel API key Gemini terlebih dahulu.', 'warning');
+        return;
+      }
+      _v211AiKey = value;
+      input.value = '';
+      input.type = 'password';
+      v211SyncAiStatus();
+      showToast('API key terpasang untuk sesi ini dan berlaku untuk seluruh aplikasi.', 'success');
+    }
+    function v211DeleteAiKey() {
+      if (!_v211AiKey) { showToast('Belum ada API key terpasang.', 'warning'); return; }
+      v211ClearAiKey();
+      showToast('API key dihapus dari sesi ini.', 'success');
+    }
+    function v211AiModelChangedFromSettings() {
+      const select = document.getElementById('v211AiModel');
+      const custom = document.getElementById('v211AiModelCustom');
+      const wrap = document.getElementById('v211AiCustomWrap');
+      if (!select) return;
+      if (wrap) wrap.classList.toggle('hidden', select.value !== 'custom');
+      try {
+        localStorage.setItem(V211_AI_MODEL_KEY, JSON.stringify({
+          model: select.value, custom: custom ? custom.value.trim() : ''
+        }));
+      } catch (e) {}
+      v211SyncAiStatus();
+    }
+    async function v211TestAiKey() {
+      const input = document.getElementById('v211AiKeyInput');
+      if (input && input.value.trim()) v211SaveAiKeyFromProfile();
+      if (!_v211AiKey) { v211RequireAiKey(); return; }
+      let model;
+      try { model = aiSelectedModel(); } catch (err) { showToast(err.message, 'error'); return; }
+      const btn = document.getElementById('v211AiTestBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Menguji…'; }
+      try {
+        const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' +
+          encodeURIComponent(model) + ':generateContent', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': _v211AiKey },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: 'Balas hanya: OK' }] }],
+              generationConfig: { temperature: 0, maxOutputTokens: 16 }
+            })
+          });
+        const data = await resp.json().catch(function() { return {}; });
+        if (!resp.ok) {
+          const msg = String((data.error && data.error.message) || '');
+          if (resp.status === 400 && /api key/i.test(msg)) throw new Error('API key tidak valid. Pastikan tersalin utuh dari Google AI Studio.');
+          if (resp.status === 401 || resp.status === 403) throw new Error('API key ditolak Gemini. Pastikan key aktif dan Gemini API diizinkan untuk proyek tersebut.');
+          if (resp.status === 404) throw new Error('Model ' + model + ' tidak tersedia untuk key ini. Pilih model lain di Pengaturan AI.');
+          if (resp.status === 429) throw new Error('Kuota Gemini habis atau terlalu banyak permintaan. Tunggu sebentar atau pilih model Flash-Lite.');
+          throw new Error('Gemini mengembalikan error ' + resp.status + '. Coba lagi sebentar.');
+        }
+        showToast('✅ API key berfungsi dengan model ' + v211AiModelLabel() + '.', 'success');
+      } catch (err) {
+        showToast(/Failed to fetch|NetworkError/i.test(String(err && err.message))
+          ? 'Tidak dapat menghubungi Gemini. Periksa koneksi internet lalu coba lagi.'
+          : err.message, 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-plug-circle-check"></i> Tes API Key'; }
+      }
+    }
+    // Pengaturan AI hanya di Profil Saya guru/admin.
+    (function v211WrapProfile() {
+      if (typeof openProfileModal !== 'function') return;
+      const orig = openProfileModal;
+      openProfileModal = function(p, isSelf) {
+        const result = orig.apply(this, arguments);
+        const isTeacher = p && p.Role !== 'SISWA' &&
+          STATE.session && STATE.session.Role === 'GURU';
+        if (isSelf && isTeacher) {
+          const body = document.getElementById('universalModalBody');
+          if (body && !document.getElementById('v211AiSettingsBox')) {
+            const set = v211AiModelSetting();
+            const wrap = document.createElement('div');
+            wrap.className = 'profile-identity v211-ai-settings';
+            wrap.id = 'v211AiSettingsBox';
+            wrap.innerHTML =
+              '<div class="profile-identity-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Pengaturan AI</div>' +
+              '<p class="profile-hint">Satu tempat untuk seluruh aplikasi: AI Pembuat Soal, AI Revisi Soal, dan Analisis AI. ' +
+              'Tempel API key Gemini sekali per sesi; key hanya di memori browser ini, tidak disimpan ke server, backup, atau penyimpanan browser, dan hilang saat logout/reload.</p>' +
+              '<div class="v211-ai-status" id="v211AiProfileStatus"></div>' +
+              '<div class="form-group"><label for="v211AiKeyInput">API Key Gemini</label>' +
+              '<div class="ai-key-row" style="display:flex;gap:8px;">' +
+              '<input type="password" id="v211AiKeyInput" class="form-control" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tempel API key Gemini di sini" style="flex:1;">' +
+              '<button type="button" class="btn btn-outline" style="min-width:48px;min-height:44px" onclick="togglePasswordVisibility(\'v211AiKeyInput\', this, \'API key\')" aria-label="Tampilkan API key" aria-pressed="false" title="Tampilkan API key"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>' +
+              '</div></div>' +
+              '<div class="form-group"><label for="v211AiModel">Model Gemini (seluruh aplikasi)</label>' +
+              '<select id="v211AiModel" class="form-control" onchange="v211AiModelChangedFromSettings()">' +
+              '<option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite — Pilihan utama (hemat kuota)</option>' +
+              '<option value="gemini-3.8-flash">Gemini 3.8 Flash — Terbaik</option>' +
+              '<option value="gemini-3.6-flash">Gemini 3.6 Flash — Alternatif</option>' +
+              '<option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite — Alternatif hemat</option>' +
+              '<option value="custom">Model lain (isi sendiri)</option></select>' +
+              '<div class="profile-hint">Kuota gratis mengikuti proyek Google AI Studio guru dan dapat berubah. Pilih Flash-Lite bila ingin lebih hemat kuota.</div></div>' +
+              '<div class="form-group' + (set.model === 'custom' ? '' : ' hidden') + '" id="v211AiCustomWrap">' +
+              '<label for="v211AiModelCustom">Nama Model</label>' +
+              '<input type="text" id="v211AiModelCustom" class="form-control" autocomplete="off" placeholder="contoh: gemini-3.5-flash-lite" value="' + escapeHtml(set.custom) + '" onchange="v211AiModelChangedFromSettings()"></div>' +
+              '<div class="v211-ai-actions">' +
+              '<button type="button" class="btn btn-primary" onclick="v211SaveAiKeyFromProfile()"><i class="fa-solid fa-key"></i> Simpan API Key</button>' +
+              '<button type="button" class="btn btn-outline" id="v211AiTestBtn" onclick="v211TestAiKey()"><i class="fa-solid fa-plug-circle-check"></i> Tes API Key</button>' +
+              '<button type="button" class="btn btn-outline" onclick="v211DeleteAiKey()"><i class="fa-solid fa-trash"></i> Hapus API Key</button>' +
+              '</div>';
+            body.appendChild(wrap);
+            const select = document.getElementById('v211AiModel');
+            if (select) select.value = ['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.6-flash','gemini-3.1-flash-lite','custom'].includes(set.model)
+              ? set.model : 'gemini-3.5-flash-lite';
+          }
+        }
+        v211SyncAiStatus();
+        return result;
+      };
+    })();
+
+    /* ---------- backend v21.1 ---------- */
+    async function callV211Backend(action, payload) {
+      const cfg = getSupabaseConfig();
+      let resp;
+      try {
+        resp = await fetch(cfg.url + '/rest/v1/rpc/v21_1_api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': cfg.key,
+            'Authorization': 'Bearer ' + cfg.key },
+          body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
+        });
+      } catch (e) {
+        throw new Error('Koneksi terputus saat menghubungi server. Periksa internet lalu coba lagi.');
+      }
+      const raw = await resp.text();
+      let data = null;
+      try { data = raw ? JSON.parse(raw) : null; } catch (e) {}
+      if (!resp.ok) {
+        const detail = data && (data.message || data.hint || data.details)
+          ? String(data.message || data.hint || data.details) : raw.slice(0, 200);
+        throw new Error(resp.status === 404 || /v21_1_api|function|schema cache/i.test(detail)
+          ? 'Backend v21.1 belum dipasang. Jalankan upgrade_v21_1.sql di Supabase (dummy dulu), lalu coba lagi.'
+          : 'Server gagal (HTTP ' + resp.status + ')' + (detail ? ': ' + detail : ''));
+      }
+      if (!data || typeof data !== 'object') throw new Error('Respons server tidak dikenal.');
+      if (data.success === false) throw new Error(data.message || 'Permintaan ditolak server.');
+      return data;
+    }
+
+    /* ---------- paket rilis terbaru paling atas ---------- */
+    function v211PackageReleaseTime(pkg) {
+      const raw = pkg && (pkg.PublishedAt || pkg.UpdatedAt || pkg.CreatedAt);
+      const t = raw ? Date.parse(raw) : NaN;
+      return Number.isFinite(t) ? t : 0;
+    }
+    function v211SortPackages(list) {
+      if (!Array.isArray(list)) return list;
+      list.sort(function(a, b) {
+        const diff = v211PackageReleaseTime(b) - v211PackageReleaseTime(a);
+        if (diff) return diff;
+        return String(a.Title || '').localeCompare(String(b.Title || ''), 'id');
+      });
+      return list;
+    }
+    let _v211DatesAt = 0;
+    async function v211RefreshPackageDates(force) {
+      if (!STATE.token || !STATE.session) return;
+      if (!force && Date.now() - _v211DatesAt < 60000) return;
+      try {
+        const r = await callV211Backend('listPackageReleaseDates', {});
+        _v211DatesAt = Date.now();
+        const byId = {};
+        (r.packages || []).forEach(function(p) { byId[String(p.PackageID)] = p; });
+        [gtkaBackendState.simulationPackages, gtkaBackendState.packages,
+         gtkaBackendState.teacherPackages].forEach(function(list) {
+          (list || []).forEach(function(pkg) {
+            const d = byId[String(pkg.PackageID)];
+            if (d) {
+              pkg.PublishedAt = d.PublishedAt; pkg.UpdatedAt = d.UpdatedAt;
+              pkg.CreatedAt = d.CreatedAt;
+            }
+          });
+          v211SortPackages(list);
+        });
+      } catch (e) {
+        // SQL v21.1 belum dipasang: urutan lama tetap dipakai, aplikasi jalan.
+        _v211DatesAt = Date.now();
+        [gtkaBackendState.simulationPackages, gtkaBackendState.packages,
+         gtkaBackendState.teacherPackages].forEach(v211SortPackages);
+      }
+    }
+    (function v211WrapPackageLoads() {
+      if (typeof gtkaRenderStudentPackages === 'function') {
+        const origStudent = gtkaRenderStudentPackages;
+        gtkaRenderStudentPackages = function(container, inGameView, listMode) {
+          v211SortPackages(listMode === 'SIMULASI'
+            ? gtkaBackendState.simulationPackages : gtkaBackendState.packages);
+          return origStudent.apply(this, arguments);
+        };
+      }
+      if (typeof gtkaRenderTeacherPackages === 'function') {
+        const origTeacher = gtkaRenderTeacherPackages;
+        gtkaRenderTeacherPackages = function() {
+          v211SortPackages(gtkaBackendState.teacherPackages);
+          return origTeacher.apply(this, arguments);
+        };
+      }
+      if (typeof gtkaLoadStudentGame === 'function') {
+        const origLoadStudent = gtkaLoadStudentGame;
+        gtkaLoadStudentGame = async function() {
+          const result = await origLoadStudent.apply(this, arguments);
+          await v211RefreshPackageDates(false);
+          const sim = document.getElementById('gtkaStudentSimulasi');
+          const lat = document.getElementById('gtkaStudentPackages');
+          if (sim && sim.children.length) gtkaRenderStudentPackages(sim, false, 'SIMULASI');
+          if (lat && lat.children.length) gtkaRenderStudentPackages(lat, false, 'LATIHAN');
+          return result;
+        };
+      }
+      if (typeof gtkaLoadTeacherGame === 'function') {
+        const origLoadTeacher = gtkaLoadTeacherGame;
+        gtkaLoadTeacherGame = async function() {
+          const result = await origLoadTeacher.apply(this, arguments);
+          await v211RefreshPackageDates(false);
+          if (document.getElementById('gtkaTeacherPackages')) gtkaRenderTeacherPackages();
+          return result;
+        };
+      }
+    })();
+
+    /* ---------- detail kecurangan Simulasi guru ---------- */
+    function v211CheatReasonLabel(reason) {
+      const labels = {
+        PINDAH_TAB_ATAU_MINIMIZE: 'Pindah tab / minimize',
+        KELUAR_JENDELA_UJIAN: 'Keluar jendela ujian',
+        KELUAR_FULLSCREEN: 'Keluar layar penuh',
+        RESIZE_ATAU_SPLIT_SCREEN: 'Ubah ukuran / layar belah',
+        SPLIT_SCREEN_ATAU_FLOATING_APP: 'Layar belah / aplikasi melayang',
+        SPLIT_SCREEN_ANDROID: 'Layar belah Android',
+        KURSOR_KELUAR_LAYAR: 'Kursor keluar layar',
+        BLOKIR_COPY: 'Mencoba menyalin (copy)',
+        BLOKIR_CUT: 'Mencoba memotong (cut)',
+        BLOKIR_PASTE: 'Mencoba menempel (paste)',
+        BLOKIR_CONTEXTMENU: 'Klik kanan / menu konteks',
+        BLOKIR_DRAGSTART: 'Mencoba menyeret isi',
+        BLOKIR_DROP: 'Mencoba menjatuhkan isi',
+        SHORTCUT_DIBLOKIR: 'Shortcut terlarang'
+      };
+      const key = String(reason || '').trim().toUpperCase();
+      return labels[key] || key.replace(/_/g, ' ').toLowerCase() || 'Pelanggaran';
+    }
+    function v211DateTimeText(raw) {
+      if (!raw) return '-';
+      const d = new Date(raw);
+      if (isNaN(d.getTime())) return String(raw).replace('T', ' ').slice(0, 19);
+      return d.toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    async function v211ShowSimCheatDetail(pkg) {
+      showLoading('Memuat detail kecurangan Simulasi…');
+      try {
+        const r = await callV211Backend('getSimulationCheatDetail', { PackageID: pkg.PackageID });
+        hideLoading();
+        const sessions = r.sessions || [];
+        let html = '<p>Paket: <strong>' + escapeHtml(gtkaText(pkg.Title)) + '</strong> • ' +
+          sessions.length + ' sesi siswa. Urutan sesi terbaru di atas.</p>';
+        if (!sessions.length) html += '<p>Belum ada siswa yang memulai Simulasi paket ini.</p>';
+        sessions.forEach(function(sn) {
+          const log = Array.isArray(sn.CheatLog) ? sn.CheatLog : [];
+          html += '<div class="v211-cheat-card">' +
+            '<strong>' + escapeHtml(sn.StudentName || 'Siswa') + '</strong>' +
+            (sn.ClassName ? ' • ' + escapeHtml(sn.ClassName) : '') +
+            ' • ' + escapeHtml(sn.Status === 'SUBMITTED' ? 'Selesai' : 'Sedang berjalan') +
+            '<div>🛡 Keras: <strong>' + Number(sn.CheatHardCount || 0) +
+            (Number(sn.MaxCheatViolations || 0) > 0 ? '/' + Number(sn.MaxCheatViolations) : '') +
+            '</strong> • Lunak: <strong>' + Number(sn.CheatSoftCount || 0) + '/3</strong>' +
+            (sn.LastCheatType ? ' • Terakhir: ' + escapeHtml(v211CheatReasonLabel(sn.LastCheatType)) : '') + '</div>' +
+            '<div class="gtka-muted">Mulai: ' + escapeHtml(v211DateTimeText(sn.StartedAt)) +
+            ' • Selesai: ' + escapeHtml(v211DateTimeText(sn.FinishedAt)) + '</div>';
+          if (log.length) {
+            html += '<ul class="v211-cheat-log">' + log.map(function(entry) {
+              const kind = String(entry.severity || entry.kind || entry.Kind || '').toUpperCase();
+              return '<li>' + escapeHtml(v211DateTimeText(entry.at || entry.At)) + ' — ' +
+                escapeHtml(v211CheatReasonLabel(entry.type || entry.reason || entry.Reason)) +
+                ' (' + (kind === 'SOFT' ? 'lunak' : 'keras') + ')' +
+                (entry.hardCount !== undefined
+                  ? ' • keras ' + Number(entry.hardCount || 0) + ', lunak ' + Number(entry.softCount || 0) + '/3'
+                  : '') + '</li>';
+            }).join('') + '</ul>';
+          } else {
+            html += '<div class="gtka-muted">Tidak ada pelanggaran tercatat pada sesi ini.</div>';
+          }
+          html += '</div>';
+        });
+        openUniversalModal('Detail Kecurangan Simulasi', html,
+          '<button class="btn btn-outline" onclick="closeUniversalModal()">Tutup</button>', true);
+      } catch (err) {
+        hideLoading();
+        showToast(err.message, 'error');
+      }
+    }
+
+    /* ---------- banner lama tidak dobel selama sesi ---------- */
+    function v211InExamSession() {
+      const exam = document.getElementById('examRunnerView');
+      const sess = document.getElementById('gtkaSessionHeader');
+      return Boolean((exam && !exam.classList.contains('hidden')) ||
+        (sess && !sess.classList.contains('hidden')));
+    }
+    setInterval(function() {
+      if (!v211InExamSession()) return;
+      const blue = document.getElementById('pwaOfflineBanner');
+      if (blue) blue.remove();
+      const brown = document.getElementById('v20SaveStatus');
+      if (brown && brown.className) { brown.className = ''; brown.innerHTML = ''; }
+    }, 500);
+    document.addEventListener('DOMContentLoaded', function() { v211SyncAiStatus(); });
+    v211SyncAiStatus();
+  </script>
 </body>
 </html>
