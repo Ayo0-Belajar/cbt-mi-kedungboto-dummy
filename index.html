@@ -2183,7 +2183,7 @@
     .nav-btn.active{background:#1d4ed8!important;color:#fff!important}
     html[data-theme="dark"] .nav-btn.active{background:#2563eb!important;color:#fff!important}
 
-    /* ================= v20.4 header ujian ringkas + offline ================= */
+    /* ================= v20.5 header ujian ringkas + offline ================= */
     #printPreviewWrapper{scroll-margin-top:84px}
     .exam-header{padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));gap:10px}
     #runnerExamTitle{font-size:16px;line-height:1.25}
@@ -2291,7 +2291,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v20.4</div>
+      <div class="v201-login-version">Versi aplikasi v20.5</div>
     </div>
   </div>
 
@@ -2307,7 +2307,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v20.4</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v20.5</span>
         </div>
       </div>
 
@@ -2391,7 +2391,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20.4</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20.5</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2626,7 +2626,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20.4</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20.5</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4226,7 +4226,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20.4</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20.5</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -4787,7 +4787,7 @@
       const el = document.getElementById(elementId);
       if (!el) return;
       const cleanName = String(name || '').trim() || 'Pengguna';
-      // v20.4: render ulang header (mis. refreshTeacherData) tanpa foto
+      // v20.5: render ulang header (mis. refreshTeacherData) tanpa foto
       // tidak boleh menimpa foto profil yang sudah termuat jadi inisial.
       if (photoUrl === undefined || photoUrl === null || photoUrl === '') {
         photoUrl = (typeof STATE !== 'undefined' && STATE.profile && STATE.profile.PhotoURL) || '';
@@ -9618,11 +9618,13 @@
       STATE.examRunner.currentIndex = idx;
       renderCurrentExamQuestion();
       renderExamNavGrid();
+      // v20.5: kembali ke atas mentok agar badge SOAL, tipe soal,
+      // Ragu-Ragu, dan progress terlihat di bawah header+bar kamera.
       const examBody = document.querySelector('#examRunnerView .exam-body');
-      const stage = document.querySelector('#examRunnerView .question-stage');
-      if (examBody && stage) {
-        examBody.scrollTo({top:Math.max(0, stage.offsetTop - 12), behavior:'auto'});
-      }
+      window.requestAnimationFrame(function() {
+        if (examBody) examBody.scrollTop = 0;
+        window.scrollTo(0, 0);
+      });
     }
 
     function navigateExamQuestion(delta) {
@@ -9891,7 +9893,7 @@
     }
 
 
-    /* ================= v20.4 antrean jawaban offline + popup/strip ================= */
+    /* ================= v20.5 antrean jawaban offline + popup/strip ================= */
     const V203_PENDING_KEY = 'CBT_EXAM_PENDING_ANSWERS_V1';
     let _v203OfflineEpisode = false;      // popup sudah tampil untuk episode ini
     let _v203OnlineStableTimer = null;
@@ -13698,7 +13700,10 @@
         ' • Terjawab ' + counts.answered + ' • Ragu ' + counts.doubt);
     }
     function gtkaScrollToCurrentQuestion() {
-      const body = document.getElementById('gtkaPracticeBody');
+      // v20.5: target meta soal (nomor/terjawab/ragu) agar meta,
+      // progress, toolbar Ragu-Ragu, dan instruksi tipe soal terlihat.
+      const body = document.getElementById('gtkaPracticeMeta') ||
+        document.getElementById('gtkaPracticeBody');
       if (!body) return;
       const header = document.getElementById('gtkaSessionHeader');
       const headerVisible = Boolean(header && !header.classList.contains('hidden') &&
@@ -13792,6 +13797,19 @@
           fontBox.appendChild(fb);
         });
         toolbar.appendChild(fontBox);
+        const topDoubtBtn = gtkaButton(q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu',
+          'btn gtka-doubt-btn', function(){
+            q.IsDoubt = !q.IsDoubt;
+            document.querySelectorAll('.gtka-doubt-btn').forEach(function(b){
+              b.textContent = q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu';
+              b.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
+            });
+            gtkaSimQueueSave(q);
+            gtkaUpdateSimProgressText();
+          });
+        topDoubtBtn.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
+        topDoubtBtn.disabled = Boolean(state.locked);
+        toolbar.appendChild(topDoubtBtn);
         if (state.session.AntiCheatEnabled) {
           const fsBtn = gtkaButton('Layar Penuh Anti-Curang', 'btn btn-outline', function(){
             requestAppFullscreen().catch(function(){
@@ -13991,8 +14009,10 @@
       if (isSim) {
         const doubtBtn = gtkaButton(q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu', 'btn gtka-doubt-btn', function(){
           q.IsDoubt = !q.IsDoubt;
-          doubtBtn.textContent = q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu';
-          doubtBtn.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
+          document.querySelectorAll('.gtka-doubt-btn').forEach(function(b){
+            b.textContent = q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu';
+            b.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
+          });
           gtkaSimQueueSave(q);
           gtkaUpdateSimProgressText();
         });
@@ -23066,7 +23086,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v20.4';
+    const V20_APP_VERSION = 'v20.5';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -23907,7 +23927,7 @@
           });
         });
       }
-      doc.save(kind + '_v20.4.pdf');
+      doc.save(kind + '_v20.5.pdf');
       showToast('PDF ' + kind.replace(/_/g, ' ') + ' berhasil diunduh.', 'success');
     }
 
