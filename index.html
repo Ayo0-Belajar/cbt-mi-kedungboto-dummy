@@ -2222,6 +2222,60 @@
       .exam-body{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
     }
     @media print{.v203-offline-strip,.v203-offline-overlay{display:none!important}}
+
+    /* ================= v21 Simulasi ringkas + kamera + kartu HP ================= */
+    .gtka-session-header{background:linear-gradient(135deg,#1d4ed8,#2563eb);border-color:#1d4ed8;color:#fff;padding:10px 12px;margin-bottom:0;border-radius:16px 16px 0 0}
+    .gtka-session-heading strong{font-size:16px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .gtka-session-heading strong.title-long{font-size:14.5px}.gtka-session-heading strong.title-xlong{font-size:13px}
+    .gtka-session-heading span{color:#dbeafe}
+    .gtka-session-header.warn{background:linear-gradient(135deg,#1d4ed8,#2563eb);border-color:#1d4ed8}
+    .gtka-session-header.danger{background:linear-gradient(135deg,#1d4ed8,#2563eb);border-color:#1d4ed8}
+    .gtka-session-header.warn .gtka-session-timer{background:#f59e0b;color:#111827;animation:none}
+    .gtka-session-header.danger .gtka-session-timer{background:#dc2626;color:#fff;animation:v203TimerBlink 1.6s ease-in-out infinite}
+    @media (prefers-reduced-motion:reduce){.gtka-session-header.danger .gtka-session-timer{animation:none}}
+    .gtka-session-timer{background:#1e40af;padding:7px 10px}
+    .gtka-session-timer strong{font-size:21px}
+    .v21-sim-camera-bar{display:flex;align-items:center;gap:9px;background:#052e16;color:#dcfce7;padding:7px 12px;border-radius:0 0 14px 14px;margin:0 0 12px}
+    .v21-sim-camera-bar.hidden{display:none!important}
+    .v21-cam-dot{width:11px;height:11px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 5px rgba(239,68,68,.25);flex:none;animation:v203TimerBlink 1.6s ease-in-out infinite}
+    .v21-cam-name{flex:1;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+    .v21-cam-name b{color:#86efac}.v21-cam-name span{color:#bbf7d0}
+    .v21-cheat-badge{background:#92400e;color:#fde68a;border:1px solid #f59e0b;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900;flex:none;white-space:nowrap}
+    .v21-cam-thumb{width:52px;height:36px;border-radius:8px;overflow:hidden;flex:none;background:#334155}
+    .v21-cam-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+    .v21-meta-badges{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+    .v21-badge{border-radius:999px;padding:6px 11px;font-weight:800;font-size:13px;border:0}
+    .v21-badge.soal{background:#2563eb;color:#fff}
+    .v21-badge.tipe{background:#475569;color:#fff;font-size:12px}
+    .v21-badge.ragu{background:#facc15;color:#111827;cursor:pointer;min-height:36px}
+    .v21-badge.ragu[aria-pressed="true"]{background:#eab308;box-shadow:inset 0 0 0 2px #854d0e}
+    .v21-badge.daftar{background:#1e293b;color:#fff;border:1px solid #475569;cursor:pointer;min-height:36px}
+    html[data-theme="dark"] .v21-badge.daftar{background:#0f172a;border-color:#64748b}
+    .v21-progress-line{display:flex;justify-content:space-between;gap:10px;color:var(--text-muted);font-size:13px;font-weight:700;margin:0 0 6px}
+    .gtka-option[aria-pressed="true"]{background:#14532d!important;color:#dcfce7!important;border-color:#22c55e!important;box-shadow:inset 0 0 0 2px #22c55e}
+    .gtka-option[aria-pressed="true"] *{color:#dcfce7!important}
+    .gtka-option[aria-pressed="true"] .gtka-option-label{background:#22c55e!important;color:#052e16!important}
+    .option-choice-card.selected{box-shadow:inset 0 0 0 2px #16a34a,0 0 0 2px rgba(34,197,94,.35)!important}
+    .v21-offline-strip{display:none;align-items:center;justify-content:space-between;gap:10px;background:#fef3c7;color:#92400e;padding:7px 12px;font-size:13px;font-weight:800;border-radius:10px;margin:0 0 10px}
+    .v21-offline-strip.show{display:flex}
+    html[data-theme="dark"] .v21-offline-strip{background:#451a03;color:#fcd34d}
+    .gtka-actions{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+    .v21-ai-revise-btn{background:#7c3aed;color:#fff;border:0;border-radius:10px;padding:9px 12px;font-weight:900;cursor:pointer;min-height:44px;margin-top:8px;width:100%}
+    .v21-compare{display:grid;gap:12px}
+    @media(min-width:760px){.v21-compare{grid-template-columns:1fr 1fr}}
+    .v21-compare-card{border:1px solid var(--border);border-radius:14px;padding:14px;min-width:0;overflow-wrap:anywhere}
+    .v21-compare-card.new{border-color:#22c55e}
+    .v21-compare-card textarea,.v21-compare-card input{width:100%;border:1px solid var(--border);border-radius:10px;padding:9px;font:inherit;background:var(--bg-card,#fff);color:var(--text-main)}
+    .badge-arsip{background:#475569;color:#fff}
+    @media(max-width:768px){
+      .v21-card-table thead{display:none}
+      .v21-card-table,.v21-card-table tbody,.v21-card-table tr,.v21-card-table td{display:block;width:100%}
+      .v21-card-table tr{border:1px solid var(--border);border-radius:14px;margin:0 0 12px;padding:8px 12px;background:var(--bg-card,#fff)}
+      .v21-card-table td{border:0!important;padding:7px 0!important;max-width:none!important}
+      .v21-card-table td::before{content:attr(data-label);display:block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-bottom:2px}
+      .v21-card-table td[data-label=""]::before{display:none}
+    }
+    @media print{.v21-offline-strip,.v21-sim-camera-bar{display:none!important}}
   </style>
 </head>
 <body>
@@ -2291,7 +2345,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v20.5</div>
+      <div class="v201-login-version">Versi aplikasi v21</div>
     </div>
   </div>
 
@@ -2307,7 +2361,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v20.5</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21</span>
         </div>
       </div>
 
@@ -2391,7 +2445,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v20.5</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2490,7 +2544,7 @@
                     <th>Peserta Selesai</th>
                   </tr>
                 </thead>
-                <tbody id="dashboardExamsTableBody"></tbody>
+                <tbody id="dashboardExamsTableBody" class="v21-card-tbody"></tbody>
               </table>
             </div>
           </div>
@@ -2626,7 +2680,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v20.5</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -3521,7 +3575,7 @@
                       <th>Catatan Metodologi</th>
                     </tr>
                   </thead>
-                  <tbody id="itemAnalysisTableBody"></tbody>
+                  <tbody id="itemAnalysisTableBody" class="v21-card-tbody"></tbody>
                 </table>
               </div>
               <div id="anlSignatureBlock" class="print-only-signature">
@@ -4226,7 +4280,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v20.5</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -4351,8 +4405,15 @@
             <strong id="gtkaSessionTimerText">--:--</strong>
           </div>
         </div>
+        <div id="v21SimCameraBar" class="v21-sim-camera-bar hidden" role="status" aria-label="Kamera pengawasan Simulasi aktif">
+          <span class="v21-cam-dot" role="img" aria-label="Kamera aktif" title="Kamera aktif"></span>
+          <span class="v21-cam-name" id="v21SimCamName"></span>
+          <span class="v21-cheat-badge hidden" id="v21SimCheatBadge"></span>
+          <span class="v21-cam-thumb" id="v21SimCamThumb"></span>
+        </div>
+        <div id="v21SimOfflineStrip" class="v21-offline-strip" role="status"><span>📶 Offline • jawaban aman di HP</span><span id="v21SimOfflineCount"></span></div>
         <h2 id="gtkaLatihanHeading">Latihan TKA</h2>
-        <p id="gtkaPracticeMeta" aria-live="polite"></p>
+        <div id="gtkaPracticeMeta" aria-live="polite"></div>
         <div class="gtka-progress" role="progressbar" aria-label="Progres latihan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gtkaProgressWrap"><div id="gtkaProgressBar" style="width:0%"></div></div>
         <div id="gtkaPracticeBody"></div>
       </section>
@@ -8580,9 +8641,14 @@
     }
     function renderDashboardExamsTable() {
       const tbody = document.getElementById('dashboardExamsTableBody');
+      if (tbody && tbody.closest('table')) tbody.closest('table').classList.add('v21-card-table');
       const sortSel = document.getElementById('v202ExamSort');
       if (sortSel) sortSel.value = v202ExamSortMode();
-      const ordered = STATE.master.exams.slice();
+      const ordered = STATE.master.exams.slice().sort(function(a, b) {
+        const ka = String(a.ExamDate || '') + ' ' + String(a.StartTime || '');
+        const kb = String(b.ExamDate || '') + ' ' + String(b.StartTime || '');
+        return ka < kb ? -1 : (ka > kb ? 1 : 0);
+      });
       if (v202ExamSortMode() === 'newest') ordered.reverse();
       const list = ordered.slice(0, 8);
       if (list.length === 0) {
@@ -8591,14 +8657,14 @@
       }
       tbody.innerHTML = list.map(ex => `
         <tr>
-          <td><strong>${escapeHtml(ex.ExamTitle)}</strong></td>
-          <td>${escapeHtml(ex.SubjectName)}</td>
-          <td>${escapeHtml(ex.ExamDate)} (${escapeHtml(ex.StartTime)} - ${escapeHtml(ex.EndTime)})</td>
-          <td>${safeNumber(ex.DurationMinutes, 0)} Menit</td>
-          <td>${safeNumber(ex.QuestionCount, 0)} Soal</td>
-          <td>${ex.Token ? `<span class="badge badge-blue">${escapeHtml(ex.Token)}</span>` : '<span class="badge badge-gray">Nonaktif</span>'}</td>
-          <td>${renderExamStatusBadge(ex.Status)}</td>
-          <td><strong>${safeNumber(ex.CompletedCount, 0)}</strong> Siswa</td>
+          <td data-label="Nama Ujian"><strong>${escapeHtml(ex.ExamTitle)}</strong></td>
+          <td data-label="Mata Pelajaran">${escapeHtml(ex.SubjectName)}</td>
+          <td data-label="Tanggal & Jam">${escapeHtml(ex.ExamDate)} (${escapeHtml(ex.StartTime)} - ${escapeHtml(ex.EndTime)})</td>
+          <td data-label="Durasi">${safeNumber(ex.DurationMinutes, 0)} Menit</td>
+          <td data-label="Jumlah Soal">${safeNumber(ex.QuestionCount, 0)} Soal</td>
+          <td data-label="Token">${ex.Token ? `<span class="badge badge-blue">${escapeHtml(ex.Token)}</span>` : '<span class="badge badge-gray">Nonaktif</span>'}</td>
+          <td data-label="Status">${renderExamStatusBadge(ex.Status)}</td>
+          <td data-label="Peserta Selesai"><strong>${safeNumber(ex.CompletedCount, 0)}</strong> Siswa</td>
         </tr>
       `).join('');
     }
@@ -8868,11 +8934,13 @@
         return;
       }
       const preselected = window._examPreselectedQuestionIds || [];
+      const archivedIds = (typeof v21ArchivedIds === 'function')
+        ? await v21ArchivedIds(bankId) : new Set();
       listEl.innerHTML = qList.map((q, idx) => `
         <label style="display:flex; align-items:flex-start; gap:8px; padding:8px; border-bottom:1px solid var(--border); cursor:pointer;">
           <input type="checkbox" name="exManualQChk" value="${escapeHtml(q.QuestionID)}" ${preselected.includes(q.QuestionID) || preselected.length === 0 ? 'checked' : ''} style="margin-top:4px;">
           <div>
-            <span class="badge badge-blue">#${idx + 1} - ${escapeHtml(q.QuestionType)}</span>
+            <span class="badge badge-blue">#${idx + 1} - ${escapeHtml(q.QuestionType)}</span>${archivedIds.has(String(q.QuestionID)) ? ' <span class="badge badge-arsip">Arsip Revisi</span>' : ''}
             <span${scriptAttrs(q.QuestionText)} style="font-size:12.5px; margin-left:6px;">${escapeHtml(q.QuestionText.substring(0, 120))}</span>
           </div>
         </label>
@@ -8911,6 +8979,8 @@
         ShowDiscussion: document.getElementById('mdlExShowDisc').checked
       };
 
+      if (typeof v21GuardExamSelection === 'function' &&
+          !await v21GuardExamSelection(payload)) return;
       const res = await callBackend('saveExam', [STATE.token, payload], 'Menyimpan konfigurasi ujian & snapshot soal...');
       if (res.success) {
         const fotoExamId = examId || res.ExamID || res.examId || (res.exam && res.exam.ExamID) || '';
@@ -9044,6 +9114,7 @@
     }
 
     function renderItemAnalysisView(data) {
+      window._v21AnalysisData = data;
       document.getElementById('subjectAnalysisContainer').classList.add('hidden');
       document.getElementById('itemAnalysisContentContainer').classList.remove('hidden');
 
@@ -9093,6 +9164,7 @@
 
       // Render Tabel Detail Butir Soal
       const tbody = document.getElementById('itemAnalysisTableBody');
+      if (tbody && tbody.closest('table')) tbody.closest('table').classList.add('v21-card-table');
       tbody.innerHTML = items.map(item => {
         const keyStr = typeof item.AnswerKey === 'object' ? JSON.stringify(item.AnswerKey) : String(item.AnswerKey);
 
@@ -9115,24 +9187,24 @@
 
         return `
           <tr>
-            <td><strong>#${item.QuestionNumber}</strong></td>
-            <td><span class="badge badge-blue">${escapeHtml(item.QuestionType)}</span></td>
-            <td style="max-width:250px;">
+            <td data-label="No"><strong>#${item.QuestionNumber}</strong></td>
+            <td data-label="Jenis"><span class="badge badge-blue">${escapeHtml(item.QuestionType)}</span></td>
+            <td data-label="Cuplikan Soal & Kunci" style="max-width:250px;">
               <div${scriptAttrs(item.QuestionText)} style="font-size:12.5px;">${escapeHtml(item.QuestionText.substring(0, 110))}</div>
               <div style="font-size:11px; color:var(--primary-dark); font-weight:700; margin-top:4px;">Kunci: ${escapeHtml(keyStr)}</div>
             </td>
-            <td>${safeNumber(item.FullCorrectCount, 0)} / ${safeNumber(item.TotalParticipants, 0)}</td>
-            <td>
+            <td data-label="Benar Penuh (B/JS)">${safeNumber(item.FullCorrectCount, 0)} / ${safeNumber(item.TotalParticipants, 0)}</td>
+            <td data-label="Indeks Kesukaran (P)">
               <strong>P = ${item.DifficultyIndexP}</strong>
               <div><span class="badge badge-gray">${escapeHtml(item.DifficultyCategory)}</span></div>
             </td>
-            <td>
+            <td data-label="Daya Pembeda (D)">
               <strong>D = ${item.DiscIndexD}</strong>
               <div><span class="badge badge-blue">${escapeHtml(item.DiscCategory)}</span></div>
             </td>
-            <td>${distHtml}</td>
-            <td><span class="badge ${recBadge}">${escapeHtml(item.Recommendation)}</span></td>
-            <td style="font-size:11.5px; color:var(--text-muted); max-width:240px;">${escapeHtml(item.AnalysisNote)}</td>
+            <td data-label="Distribusi Pemilih Opsi & Pengecoh">${distHtml}</td>
+            <td data-label="Rekomendasi"><span class="badge ${recBadge}">${escapeHtml(item.Recommendation)}</span>${(item.Recommendation === 'Direvisi' || item.Recommendation === 'Dibuang') ? `<button type="button" class="v21-ai-revise-btn" onclick="v21AiReviseFromAnalysis(${item.QuestionNumber})">✨ AI Revisi Soal</button>` : ''}</td>
+            <td data-label="Catatan Metodologi" style="font-size:11.5px; color:var(--text-muted); max-width:240px;">${escapeHtml(item.AnalysisNote)}</td>
           </tr>
         `;
       }).join('');
@@ -12844,6 +12916,8 @@
       return true;
     }
     function gtkaClose() {
+      if (typeof v21StopSimCamera === 'function') v21StopSimCamera('close');
+      if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(false);
       gtkaSimAntiCheatArmed = false;
       gtkaUpdateSimCheatStatus();
       const returnTarget = gtkaReturnTarget;
@@ -13241,6 +13315,8 @@
 
     /* ---------- Latihan tersinkron ---------- */
     async function gtkaOpenRemotePracticeChooser() {
+      if (typeof v21StopSimCamera === 'function') v21StopSimCamera('chooser');
+      if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(false);
       gtkaStopPracticeTimer();
       gtkaPracticeSource = 'remote';
       gtkaSetModeBadge('LATIHAN TERSINKRON — skor dari server, bukan nilai resmi', 'sync');
@@ -13270,6 +13346,8 @@
         : 'Belum ada paket tersinkron yang dapat dimulai.';
     }
     async function gtkaOpenRemoteSimulationChooser() {
+      if (typeof v21StopSimCamera === 'function') v21StopSimCamera('chooser');
+      if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(false);
       gtkaStopPracticeTimer();
       gtkaPracticeSource = 'remote';
       gtkaSetModeBadge('SIMULASI TKA TERSINKRON — kunci setelah selesai, bukan nilai resmi', 'sync');
@@ -13313,11 +13391,26 @@
       const body = document.getElementById('gtkaPracticeBody');
       body.replaceChildren(gtkaEl('div', 'gtka-status info', 'Memulai atau melanjutkan sesi simulasi di server…'));
       try {
+        if (typeof v21EnsureSimCameraBeforeStart === 'function') {
+          const gate = await v21EnsureSimCameraBeforeStart(packageId);
+          if (!gate.ok) {
+            body.replaceChildren(gtkaEl('div', 'gtka-status warn', gate.message));
+            const gateActions = gtkaEl('div', 'gtka-actions');
+            gateActions.appendChild(gtkaButton('Coba Lagi Kamera', 'btn btn-primary', function(){ gtkaStartRemoteSimulation(packageId, true, antiCheatEnabled); }));
+            gateActions.appendChild(gtkaButton('Kembali ke Daftar Simulasi', 'btn btn-outline', gtkaOpenRemoteSimulationChooser));
+            body.appendChild(gateActions);
+            return;
+          }
+        }
         const state = await callGameBackend('startSimulationSession', {
           PackageID:packageId,
           clientRequestId:gtkaRequestId('simulasi-start')
         });
         gtkaAdoptRemotePracticeState(state);
+        if (typeof v21AfterSimSessionStart === 'function') {
+          const camOk = await v21AfterSimSessionStart(packageId);
+          if (!camOk) return;
+        }
       } catch (err) {
         gtkaStopPracticeTimer();
         body.replaceChildren(gtkaEl('div', 'gtka-status error', 'Simulasi gagal dimulai: ' + err.message));
@@ -13479,6 +13572,7 @@
       el.textContent = 'Anti-curang aktif • Pelanggaran: ' +
         gtkaNum(state.cheatHardCount, 0) + (max > 0 ? '/' + max : '') +
         ' keras • lunak ' + gtkaNum(state.cheatSoftCount, 0) + '/3';
+      if (typeof v21UpdateCheatBadge === 'function') v21UpdateCheatBadge();
     }
     function gtkaSimCheatReasonLabel(reason) {
       return String(reason || '').replace(/_/g, ' ').toLowerCase();
@@ -13647,6 +13741,15 @@
     function gtkaSimQueueSave(q) {
       const state = gtkaRemotePractice;
       if (!gtkaIsSimulation(state) || state.locked || state.session.Status === 'SUBMITTED') return;
+      if (typeof v21SimEnqueueAnswer === 'function' && navigator.onLine === false) {
+        v21SimEnqueueAnswer(q);
+        q.StudentAnswer = gtkaSimCurrentAnswer(q);
+        q.Answered = q.StudentAnswer !== null;
+        state.saveState = 'error';
+        gtkaUpdateSimSaveIndicator();
+        gtkaUpdateSimProgressText();
+        return;
+      }
       const answer = gtkaSimCurrentAnswer(q);
       const isDoubt = Boolean(q.IsDoubt);
       // Optimistis lokal; server tetap sumber kebenaran saat resume/finish.
@@ -13666,11 +13769,13 @@
         }).then(function(res) {
           q.Answered = Boolean(res.answered);
           q.IsDoubt = Boolean(res.isDoubt);
+          if (typeof v21SimRemovePending === 'function') v21SimRemovePending(q);
           if (state.saveState === 'saving') state.saveState = 'saved';
         }).catch(function(err) {
           state.saveState = 'error';
           state.saveError = err.message;
-          showToast('Jawaban belum tersimpan di server: ' + err.message, 'error');
+          if (typeof v21SimEnqueueAnswer === 'function') v21SimEnqueueAnswer(q);
+          else showToast('Jawaban belum tersimpan di server: ' + err.message, 'error');
         }).finally(function() {
           state.saving = false;
           gtkaUpdateSimSaveIndicator();
@@ -13766,61 +13871,49 @@
       const counts = gtkaQuestionCounts(state);
       const answeredCount = counts.answered;
       const pct = state.questions.length ? Math.round(answeredCount / state.questions.length * 100) : 0;
-      document.getElementById('gtkaPracticeMeta').textContent = isSim
-        ? 'Soal nomor ' + (state.index + 1) + ' dari ' + state.questions.length +
-          ' • Terjawab ' + answeredCount + ' • Ragu-ragu ' + counts.doubt +
-          ' • Belum ' + counts.unanswered
-        : 'Soal ' + (state.index + 1) + ' dari ' + state.questions.length +
-          ' • Terjawab ' + answeredCount +
-          ' • ' + gtkaText(q.TopicName || q.TopicID, 'Tanpa topik') +
-          ' • Level ' + gtkaText(q.CognitiveLevel, 'UNSPECIFIED') +
-          ' • ' + gtkaText(q.QuestionType).replace('_', '/');
-      document.getElementById('gtkaProgressBar').style.width = pct + '%';
-      document.getElementById('gtkaProgressWrap').setAttribute('aria-valuenow', String(pct));
-      body.replaceChildren();
-      const fontSize = gtkaSimFontSize();
+      if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(true);
+      const metaEl = document.getElementById('gtkaPracticeMeta');
+      metaEl.replaceChildren();
+      const badgeRow = gtkaEl('div', 'v21-meta-badges');
+      badgeRow.appendChild(gtkaEl('span', 'v21-badge soal',
+        'SOAL ' + (state.index + 1) + '/' + state.questions.length));
+      badgeRow.appendChild(gtkaEl('span', 'v21-badge tipe',
+        gtkaText(q.QuestionType).replace('_', ' ')));
       if (isSim) {
-        const toolbar = gtkaEl('div', 'gtka-sim-toolbar');
-        const gridBtn = gtkaButton('Daftar Soal', 'btn btn-outline', gtkaOpenQuestionGrid);
-        gridBtn.disabled = Boolean(state.locked);
-        toolbar.appendChild(gridBtn);
-        const saveEl = gtkaEl('span', 'gtka-save-state', '');
-        saveEl.id = 'gtkaSimSaveState';
-        saveEl.setAttribute('aria-live', 'polite');
-        toolbar.appendChild(saveEl);
-        const fontBox = gtkaEl('span', 'gtka-font-controls');
-        fontBox.setAttribute('aria-label', 'Ukuran huruf soal');
-        [['small','A−'],['normal','A'],['large','A+']].forEach(function(pair) {
-          const fb = gtkaButton(pair[1], '', function(){ gtkaSetSimFontSize(pair[0]); });
-          fb.setAttribute('aria-pressed', fontSize === pair[0] ? 'true' : 'false');
-          fb.setAttribute('aria-label', 'Ukuran huruf ' + pair[0]);
-          fontBox.appendChild(fb);
-        });
-        toolbar.appendChild(fontBox);
-        const topDoubtBtn = gtkaButton(q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu',
-          'btn gtka-doubt-btn', function(){
+        const topDoubt = gtkaButton(q.IsDoubt ? '⚑ Ragu-ragu ✓' : '⚑ Ragu-ragu',
+          'v21-badge ragu gtka-doubt-btn', function(){
             q.IsDoubt = !q.IsDoubt;
             document.querySelectorAll('.gtka-doubt-btn').forEach(function(b){
-              b.textContent = q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu';
+              b.textContent = q.IsDoubt ? '⚑ Ragu-ragu ✓' : '⚑ Ragu-ragu';
               b.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
             });
             gtkaSimQueueSave(q);
             gtkaUpdateSimProgressText();
+            if (typeof v21RenderSimOffline === 'function') v21RenderSimOffline();
           });
-        topDoubtBtn.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
-        topDoubtBtn.disabled = Boolean(state.locked);
-        toolbar.appendChild(topDoubtBtn);
-        if (state.session.AntiCheatEnabled) {
-          const fsBtn = gtkaButton('Layar Penuh Anti-Curang', 'btn btn-outline', function(){
-            requestAppFullscreen().catch(function(){
-              showToast('Browser menolak layar penuh. Anti-curang tetap aktif.', 'warning');
-            });
-          });
-          fsBtn.disabled = Boolean(state.locked);
-          toolbar.appendChild(fsBtn);
-        }
-        body.appendChild(toolbar);
+        topDoubt.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
+        topDoubt.disabled = Boolean(state.locked);
+        badgeRow.appendChild(topDoubt);
+        const gridTop = gtkaButton('☰ Daftar Soal', 'v21-badge daftar', gtkaOpenQuestionGrid);
+        gridTop.disabled = Boolean(state.locked);
+        badgeRow.appendChild(gridTop);
       }
+      metaEl.appendChild(badgeRow);
+      const progLine = gtkaEl('div', 'v21-progress-line');
+      progLine.appendChild(gtkaEl('span', '',
+        'Terjawab ' + answeredCount + '/' + state.questions.length +
+        (isSim ? ' • Ragu ' + counts.doubt : ' • ' +
+          gtkaText(q.TopicName || q.TopicID, 'Tanpa topik') + ' • Level ' +
+          gtkaText(q.CognitiveLevel, 'UNSPECIFIED'))));
+      const saveSpan = gtkaEl('span', 'gtka-save-state', '');
+      if (isSim) { saveSpan.id = 'gtkaSimSaveState'; saveSpan.setAttribute('aria-live', 'polite'); }
+      else saveSpan.textContent = pct + '%';
+      progLine.appendChild(saveSpan);
+      metaEl.appendChild(progLine);
+      document.getElementById('gtkaProgressBar').style.width = pct + '%';
+      document.getElementById('gtkaProgressWrap').setAttribute('aria-valuenow', String(pct));
+      body.replaceChildren();
+      const fontSize = 'normal';
       const layout = gtkaEl('div', 'gtka-sim-layout gtka-sim-font-' + fontSize +
         (q.StimulusText ? ' has-stimulus' : ''));
       if (q.StimulusText) {
@@ -14006,20 +14099,6 @@
       prevBtn.disabled = Boolean(state.index === 0 || (!isSim && state.busy) || state.locked);
       prevBtn.setAttribute('aria-label', 'Soal sebelumnya');
       actions.appendChild(prevBtn);
-      if (isSim) {
-        const doubtBtn = gtkaButton(q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu', 'btn gtka-doubt-btn', function(){
-          q.IsDoubt = !q.IsDoubt;
-          document.querySelectorAll('.gtka-doubt-btn').forEach(function(b){
-            b.textContent = q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu';
-            b.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
-          });
-          gtkaSimQueueSave(q);
-          gtkaUpdateSimProgressText();
-        });
-        doubtBtn.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
-        doubtBtn.disabled = Boolean(state.locked);
-        actions.appendChild(doubtBtn);
-      }
       if (!isSim && !q.Answered && !state.locked) {
         const checkBtn = gtkaButton(state.busy ? 'Mengirim…' :
           (state.session.Mode === 'KUIS_HARIAN' ? 'Kirim Jawaban Final' : 'Periksa Jawaban ke Server'),
@@ -14038,7 +14117,7 @@
       actions.appendChild(nextBtn);
       const finishBtn = gtkaButton(state.session.Mode === 'KUIS_HARIAN'
           ? 'Selesaikan Kuis & Lihat Hasil'
-          : isSim ? 'Selesai Simulasi & Lihat Hasil' : 'Selesaikan Sesi & Lihat Ringkasan',
+          : isSim ? 'Selesai Simulasi' : 'Selesaikan Sesi & Lihat Ringkasan',
           'btn btn-primary', gtkaFinishRemotePractice);
       finishBtn.disabled = Boolean((!isSim && state.busy) || state.locked);
       actions.appendChild(finishBtn);
@@ -14249,6 +14328,9 @@
     async function gtkaFinishRemotePractice() {
       const state = gtkaRemotePractice;
       if (!state || state.busy || state.locked) return;
+      if (gtkaIsSimulation(state) && typeof v21FlushSimPending === 'function') {
+        await v21FlushSimPending();
+      }
       if (gtkaIsSimulation(state) && state.saveChain) {
         // Pastikan simpanan terakhir sampai ke server sebelum konfirmasi.
         try { await state.saveChain; } catch (e) {}
@@ -14301,6 +14383,8 @@
       });
     }
     function gtkaRenderRemotePracticeSummary(summary, profile) {
+      if (typeof v21StopSimCamera === 'function') v21StopSimCamera('finish');
+      if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(false);
       gtkaSimAntiCheatArmed = false;
       gtkaUpdateSimCheatStatus();
       gtkaStopPracticeTimer();
@@ -15856,6 +15940,11 @@
         container.appendChild(row);
       });
     }
+    const _gtkaRenderTeacherPackagesV21 = gtkaRenderTeacherPackages;
+    gtkaRenderTeacherPackages = function() {
+      _gtkaRenderTeacherPackagesV21();
+      if (typeof v21InjectPackageCameraControls === 'function') v21InjectPackageCameraControls();
+    };
     async function gtkaTeacherPackageAction(action, packageId) {
       try {
         await callGameBackend(action, {PackageID:packageId});
@@ -16151,6 +16240,15 @@
     }
     function gtkaRenderCreateQuestions() {
       const container = document.getElementById('gtkaCreateQuestions');
+      const createBank = (typeof gtkaSelectedCreateBank === 'function') ? gtkaSelectedCreateBank() : null;
+      if (createBank && typeof v21ArchivedIds === 'function' &&
+          window._v21CreateArchivedBankId !== String(createBank.BankID)) {
+        window._v21CreateArchivedBankId = String(createBank.BankID);
+        v21ArchivedIds(createBank.BankID).then(function(ids) {
+          window._v21CreateArchivedIds = ids;
+          if (ids.size) gtkaRenderCreateQuestions();
+        });
+      }
       if (!container) return;
       const questions = gtkaBackendState.createQuestions;
       if (!questions.length) {
@@ -16187,8 +16285,12 @@
         label.appendChild(input);
         const meta = (gtkaQuestionTopic(q) || 'Tanpa topik') + ' • ' +
           gtkaQuestionLevel(q) + ' • ' + gtkaQuestionDifficulty(q);
+        const isArchived = q.RevisionStatus === 'ARSIP_REVISI' ||
+          (window._v21CreateArchivedIds && window._v21CreateArchivedIds.has(String(q.QuestionID)));
+        input.dataset.v21Archived = isArchived ? '1' : '';
         const text = gtkaEl('span', '', (index + 1) + '. [' + gtkaText(q.QuestionType) + '] ' +
           gtkaText(q.QuestionText, '(soal bergambar)') + ' — ' + meta +
+          (isArchived ? ' — ⚠ Arsip Revisi (sudah direvisi)' : '') +
           (isSupported ? '' : ' — tidak didukung latihan otomatis'));
         label.appendChild(text);
         container.appendChild(label);
@@ -16199,7 +16301,7 @@
       const count = Math.max(1, Math.min(200, gtkaNum(document.getElementById('gtkaCreateCount').value, 10)));
       let selected = 0;
       document.querySelectorAll('[data-gtka-create-question]').forEach(function(input){
-        input.checked = !input.disabled && selected < count;
+        input.checked = !input.disabled && !input.dataset.v21Archived && selected < count;
         if (input.checked) selected++;
       });
       gtkaSyncCreateSelection();
@@ -16221,6 +16323,16 @@
       const level = document.getElementById('gtkaCreateLevel').value;
       gtkaSyncCreateSelection();
       const selectedQuestions = gtkaSelectedCreateQuestions();
+      const archivedChosen = selectedQuestions.filter(function(q){
+        return q.RevisionStatus === 'ARSIP_REVISI' ||
+          (window._v21CreateArchivedIds && window._v21CreateArchivedIds.has(String(q.QuestionID)));
+      });
+      if (archivedChosen.length && !await showAppConfirm({
+        tone: 'warning', icon: 'fa-triangle-exclamation',
+        title: 'Ada Soal Arsip Revisi Terpilih',
+        message: archivedChosen.length + ' soal yang dipilih manual sudah direvisi (Arsip Revisi). Sebaiknya pakai soal penggantinya.',
+        cancelText: 'Kembali Perbaiki', confirmText: 'Tetap Pakai Soal Lama'
+      })) return;
       if (!title || !classLevel) { showToast('Judul dan tingkat kelas wajib diisi.', 'warning'); return; }
       if (!selectedQuestions.length) { showToast('Muat dan centang minimal satu soal dari bank.', 'warning'); return; }
       if (selectedQuestions.length > 200) { showToast('Paket maksimal 200 soal.', 'warning'); return; }
@@ -25776,6 +25888,737 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     }
     function v20FotoFetchConfigs(exams) {
       (exams || []).slice(0, 30).forEach(function(ex) { if (ex && ex.ExamID && ex.PhotoEnabled === undefined) v20FotoEnsureConfig(ex.ExamID).then(function(r){ if (r) ex.PhotoEnabled = r.PhotoEnabled; }); });
+    }
+
+
+    /* ================= v21: Simulasi berkamera, offline, AI Revisi ================= */
+    async function callV21Backend(action, payload) {
+      const cfg = getSupabaseConfig();
+      let resp;
+      try {
+        resp = await fetch(cfg.url + '/rest/v1/rpc/v21_api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': cfg.key,
+            'Authorization': 'Bearer ' + cfg.key },
+          body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
+        });
+      } catch (e) {
+        throw new Error('Koneksi terputus saat menghubungi server v21. Jalankan upgrade_v21.sql di Supabase bila belum.');
+      }
+      const raw = await resp.text();
+      let data = null;
+      try { data = raw ? JSON.parse(raw) : null; } catch (e) {}
+      if (!resp.ok) {
+        const detail = data && (data.message || data.hint || data.details)
+          ? String(data.message || data.hint || data.details) : raw.slice(0, 200);
+        throw new Error(resp.status === 404 || /v21_api|function|schema cache/i.test(detail)
+          ? 'Backend v21 belum dipasang. Jalankan upgrade_v21.sql di Supabase (dummy dulu), lalu coba lagi.'
+          : 'Server v21 gagal (HTTP ' + resp.status + ')' + (detail ? ': ' + detail : ''));
+      }
+      if (!data || typeof data !== 'object') throw new Error('Respons server v21 tidak dikenal.');
+      if (data.success === false) throw new Error(data.message || 'Permintaan v21 ditolak server.');
+      return data;
+    }
+
+    function v21CompactSessionChrome(on) {
+      const top = document.querySelector('#gtkaView .gtka-top');
+      const heading = document.getElementById('gtkaLatihanHeading');
+      if (top) top.classList.toggle('hidden', Boolean(on));
+      if (heading) heading.classList.toggle('hidden', Boolean(on));
+      if (!on) {
+        const bar = document.getElementById('v21SimCameraBar');
+        if (bar) bar.classList.add('hidden');
+        const strip = document.getElementById('v21SimOfflineStrip');
+        if (strip) strip.classList.remove('show');
+      }
+    }
+    function v21UpdateCheatBadge() {
+      const badge = document.getElementById('v21SimCheatBadge');
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      if (!badge) return;
+      const show = Boolean(state && gtkaIsSimulation(state) && state.session.AntiCheatEnabled);
+      badge.classList.toggle('hidden', !show);
+      if (show) {
+        const max = gtkaNum(state.session.MaxCheatViolations, 0);
+        badge.textContent = '🛡 ' + gtkaNum(state.cheatHardCount, 0) + (max > 0 ? '/' + max : '');
+        badge.title = 'Anti-curang aktif • Pelanggaran keras ' + gtkaNum(state.cheatHardCount, 0) +
+          (max > 0 ? '/' + max : '') + ' • lunak ' + gtkaNum(state.cheatSoftCount, 0) + '/3';
+      }
+    }
+
+    /* ---------- kamera Simulasi (mekanisme sama ujian resmi) ---------- */
+    const v21SimCam = { packageId: '', sessionId: '', enabled: false, active: false,
+      count: 0, timerId: null, configCache: {} };
+    async function v21PackagePhotoEnabled(packageId) {
+      const id = String(packageId || '');
+      if (v21SimCam.configCache[id] !== undefined) return v21SimCam.configCache[id];
+      const pkg = ((gtkaBackendState.simulationPackages || [])
+        .concat(gtkaBackendState.packages || [], gtkaBackendState.teacherPackages || []))
+        .find(function(p){ return String(p.PackageID) === id; });
+      if (pkg && pkg.PhotoEnabled !== undefined) {
+        v21SimCam.configCache[id] = Boolean(pkg.PhotoEnabled);
+        return v21SimCam.configCache[id];
+      }
+      try {
+        const r = await callV21Backend('getPackagePhotoConfig', { PackageID: id });
+        v21SimCam.configCache[id] = Boolean(r.PhotoEnabled);
+      } catch (e) {
+        // Backend v21 belum dipasang: kamera Simulasi dianggap mati agar
+        // Simulasi lama tetap jalan; guru diberi tahu saat mengatur kamera.
+        v21SimCam.configCache[id] = false;
+      }
+      return v21SimCam.configCache[id];
+    }
+    async function v21EnsureSimCameraBeforeStart(packageId) {
+      const enabled = await v21PackagePhotoEnabled(packageId);
+      v21SimCam.enabled = enabled;
+      v21SimCam.packageId = String(packageId || '');
+      if (!enabled) return { ok: true, enabled: false };
+      if (STATE.session && STATE.session.Role && STATE.session.Role !== 'SISWA') {
+        return { ok: true, enabled: false, preview: true };
+      }
+      if (typeof fotoInjectStyles === 'function') fotoInjectStyles();
+      return new Promise(function(resolve) {
+        const overlay = document.createElement('div');
+        overlay.className = 'foto-overlay';
+        overlay.innerHTML =
+          '<div class="foto-box" role="dialog" aria-modal="true" aria-labelledby="v21CamTitle">' +
+          '<h3 id="v21CamTitle"><i class="fa-solid fa-camera"></i> Kamera Wajib untuk Simulasi Ini</h3>' +
+          '<p><strong>Tanpa izin kamera, Simulasi tidak dapat dimulai atau dilanjutkan</strong> — sama seperti ujian resmi TKA. ' +
+          'Soal dan timer baru dibuka setelah kamera aktif dan foto awal tersimpan di server.</p>' +
+          '<ul style="padding-left:20px;margin:8px 0;">' +
+          '<li>Foto awal + sekitar tiap 5 menit, maksimal 10 foto. Tanpa video dan tanpa suara.</li>' +
+          '<li>Titik merah berkedip di bar nama peserta tanda kamera aktif.</li>' +
+          '<li>HP/browser meminta izin kamera <strong>sekali</strong>. Tekan <strong>Izinkan</strong>.</li>' +
+          '<li>Foto hanya dilihat admin dan guru terkait, terhapus otomatis setelah 7 hari.</li></ul>' +
+          '<div class="foto-preview-wrap" id="v21CamPreview"><span>Pratinjau kamera muncul setelah izin diberikan.</span></div>' +
+          '<div id="v21CamStatus"></div>' +
+          '<div class="foto-actions">' +
+          '<button type="button" class="btn btn-primary" id="v21CamPrimary"><i class="fa-solid fa-camera"></i> Izinkan Kamera &amp; Periksa</button>' +
+          '<button type="button" class="btn btn-outline hidden" id="v21CamSettings"><i class="fa-solid fa-gear"></i> Cara Membuka Pengaturan Kamera</button>' +
+          '<button type="button" class="btn btn-outline" id="v21CamCancel">Batal — Kembali</button>' +
+          '</div></div>';
+        document.body.appendChild(overlay);
+        const primary = overlay.querySelector('#v21CamPrimary');
+        const settings = overlay.querySelector('#v21CamSettings');
+        const cancel = overlay.querySelector('#v21CamCancel');
+        const status = overlay.querySelector('#v21CamStatus');
+        const preview = overlay.querySelector('#v21CamPreview');
+        let busy = false;
+        function setStatus(t, k) {
+          status.innerHTML = t ? '<div class="foto-status ' + k + '">' + escapeHtml(t) + '</div>' : '';
+        }
+        function finish(r) { overlay.remove(); resolve(r); }
+        settings.addEventListener('click', function() {
+          setStatus('Ketuk ikon kunci/pengaturan di kiri alamat situs pada browser → Izin situs → Kamera → Izinkan. Di HP juga periksa Pengaturan → Aplikasi → browser → Izin → Kamera → Izinkan. Lalu kembali dan tekan Coba Lagi Kamera.', 'warn');
+        });
+        cancel.addEventListener('click', function() {
+          if (typeof fotoCloseCamera === 'function') fotoCloseCamera();
+          finish({ ok: false, enabled: true, message: 'Simulasi dibatalkan. Tanpa izin kamera Simulasi ini tidak dapat dimulai.' });
+        });
+        primary.addEventListener('click', async function() {
+          if (busy) return;
+          busy = true; primary.disabled = true; cancel.disabled = true;
+          setStatus('Meminta izin kamera… Jika muncul permintaan sistem HP/browser, tekan Izinkan.', 'warn');
+          try {
+            await fotoOpenCamera();
+            preview.innerHTML = '';
+            preview.appendChild(fotoEnsureVideoEl());
+            primary.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim Foto Awal…';
+            setStatus('Kamera aktif. Mengambil dan mengirim foto awal ke server…', 'warn');
+            await fotoDelay(700);
+            const img = await fotoCaptureFrameBase64();
+            await callV21Backend('verifySimCameraGate', { PackageID: String(packageId), ImageBase64: img });
+            finish({ ok: true, enabled: true });
+          } catch (err) {
+            const reason = (typeof fotoCameraReason === 'function') ? fotoCameraReason(err) : '';
+            const isCam = ['KAMERA_DITOLAK','TIDAK_ADA_KAMERA','KAMERA_DIPAKAI_APLIKASI_LAIN','TIDAK_DIDUKUNG'].includes(reason);
+            if (isCam) {
+              callV21Backend('reportSimCameraDenied', { PackageID: String(packageId), Reason: reason }).catch(function(){});
+            }
+            busy = false; primary.disabled = false; cancel.disabled = false;
+            primary.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Coba Lagi Kamera';
+            settings.classList.remove('hidden');
+            setStatus((isCam && typeof fotoCameraReasonText === 'function' ? fotoCameraReasonText(reason) + ' ' : '') +
+              'Simulasi BELUM dimulai dan soal belum dibuka. ' +
+              (!isCam && err && err.message ? err.message + ' ' : '') +
+              'Izinkan kamera lalu tekan Coba Lagi Kamera.', 'warn');
+          }
+        });
+        setTimeout(function(){ try { primary.focus(); } catch (e) {} }, 50);
+      });
+    }
+    function v21RenderSimCameraBar() {
+      const bar = document.getElementById('v21SimCameraBar');
+      if (!bar) return;
+      bar.classList.toggle('hidden', !v21SimCam.active);
+      if (!v21SimCam.active) return;
+      const sess = STATE.session || {};
+      const nameEl = document.getElementById('v21SimCamName');
+      nameEl.innerHTML = '';
+      const b = document.createElement('b');
+      b.textContent = sess.FullName || sess.Username || 'Peserta';
+      nameEl.appendChild(b);
+      if (sess.ClassName) {
+        const sp = document.createElement('span');
+        sp.textContent = ' • ' + sess.ClassName;
+        nameEl.appendChild(sp);
+      }
+      const thumb = document.getElementById('v21SimCamThumb');
+      if (thumb && typeof fotoEnsureVideoEl === 'function') {
+        const video = fotoEnsureVideoEl();
+        if (video.parentNode !== thumb) thumb.appendChild(video);
+        try { video.play(); } catch (e) {}
+      }
+      v21UpdateCheatBadge();
+    }
+    function v21ScheduleSimPhoto() {
+      if (v21SimCam.timerId) clearTimeout(v21SimCam.timerId);
+      if (!v21SimCam.active || v21SimCam.count >= 10) return;
+      const jitter = Math.round((Math.random() * 2 - 1) * 60 * 1000);
+      v21SimCam.timerId = setTimeout(v21CaptureSimPhoto, 5 * 60 * 1000 + jitter);
+    }
+    async function v21CaptureSimPhoto() {
+      if (!v21SimCam.active || v21SimCam.count >= 10) return;
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      if (!state || !gtkaIsSimulation(state) || state.session.Status !== 'IN_PROGRESS') {
+        v21StopSimCamera('sesi-selesai'); return;
+      }
+      try {
+        const img = await fotoCaptureFrameBase64();
+        const r = await callV21Backend('registerSimPhoto', {
+          PackageID: v21SimCam.packageId, SessionID: v21SimCam.sessionId,
+          ImageBase64: img, QuestionNo: state.index + 1
+        });
+        v21SimCam.count = Number(r.photoCount || (v21SimCam.count + 1));
+      } catch (e) {
+        console.warn('[v21] Foto Simulasi gagal terkirim:', e && e.message);
+      }
+      v21ScheduleSimPhoto();
+    }
+    async function v21AfterSimSessionStart(packageId) {
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      if (typeof v21OverlaySimPending === 'function') v21OverlaySimPending();
+      if (!v21SimCam.enabled || !state || state.session.Status !== 'IN_PROGRESS') {
+        v21SimCam.active = false; v21RenderSimCameraBar();
+        return true;
+      }
+      try {
+        const r = await callV21Backend('claimSimCameraGate', {
+          PackageID: String(packageId), SessionID: state.session.SessionID
+        });
+        v21SimCam.sessionId = state.session.SessionID;
+        v21SimCam.count = Number(r.photoCount || 1);
+        v21SimCam.active = true;
+        // Kamera terputus di tengah: catat + beri tahu, sesi tidak dibatalkan sepihak.
+        if (typeof fotoState !== 'undefined' && fotoState.stream) {
+          fotoState.stream.getVideoTracks().forEach(function(track) {
+            track.onended = function() {
+              if (!v21SimCam.active) return;
+              v21SimCam.active = false;
+              v21RenderSimCameraBar();
+              callV21Backend('reportSimCameraDenied', {
+                PackageID: v21SimCam.packageId, SessionID: v21SimCam.sessionId,
+                Reason: 'KAMERA_TERPUTUS'
+              }).catch(function(){});
+              showToast('Kamera pengawasan Simulasi terputus dan tercatat untuk guru.', 'warning');
+            };
+          });
+        }
+        v21RenderSimCameraBar();
+        v21ScheduleSimPhoto();
+        return true;
+      } catch (err) {
+        showToast(err.message, 'error');
+        return false;
+      }
+    }
+    function v21StopSimCamera(reason) {
+      if (v21SimCam.timerId) { clearTimeout(v21SimCam.timerId); v21SimCam.timerId = null; }
+      const wasActive = v21SimCam.active;
+      v21SimCam.active = false;
+      v21RenderSimCameraBar();
+      if (wasActive && typeof fotoCloseCamera === 'function' &&
+          !(typeof fotoState !== 'undefined' && fotoState.active)) {
+        fotoCloseCamera();
+      }
+    }
+
+    /* ---------- offline Simulasi: popup sekali + strip + antrean ---------- */
+    const V21_SIM_PENDING_KEY = 'CBT_SIM_PENDING_ANSWERS_V1';
+    let _v21SimOfflineEpisode = false;
+    let _v21SimOnlineTimer = null;
+    let _v21SimFlushing = false;
+    function v21SimPendingLoad() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(V21_SIM_PENDING_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function v21SimPendingSave(list) {
+      try { localStorage.setItem(V21_SIM_PENDING_KEY, JSON.stringify(list.slice(-200))); } catch (e) {}
+    }
+    function v21SimPendingForCurrent() {
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      if (!state || !state.session.SessionID) return [];
+      return v21SimPendingLoad().filter(function(e) {
+        return String(e.sessionId) === String(state.session.SessionID);
+      });
+    }
+    function v21SimEnqueueAnswer(q) {
+      const state = gtkaRemotePractice;
+      if (!state || !q) return;
+      const list = v21SimPendingLoad().filter(function(e) {
+        return !(String(e.sessionId) === String(state.session.SessionID) &&
+          String(e.sessionQuestionId) === String(q.SessionQuestionID));
+      });
+      list.push({ sessionId: state.session.SessionID,
+        sessionQuestionId: q.SessionQuestionID,
+        answer: gtkaSimCurrentAnswer(q), isDoubt: Boolean(q.IsDoubt),
+        savedAt: Date.now() });
+      v21SimPendingSave(list);
+      v21SimOfflineLost();
+    }
+    function v21SimRemovePending(q) {
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      if (!state || !q) return;
+      v21SimPendingSave(v21SimPendingLoad().filter(function(e) {
+        return !(String(e.sessionId) === String(state.session.SessionID) &&
+          String(e.sessionQuestionId) === String(q.SessionQuestionID));
+      }));
+      v21RenderSimOffline();
+    }
+    function v21RenderSimOffline() {
+      const strip = document.getElementById('v21SimOfflineStrip');
+      if (!strip) return;
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      const pending = v21SimPendingForCurrent().length;
+      const show = Boolean(state && gtkaIsSimulation(state) &&
+        state.session.Status === 'IN_PROGRESS' &&
+        (navigator.onLine === false || pending > 0));
+      strip.classList.toggle('show', show);
+      const count = document.getElementById('v21SimOfflineCount');
+      if (count) count.textContent = pending > 0 ? pending + ' menunggu kirim' : '';
+    }
+    function v21SimOfflineLost() {
+      if (_v21SimOnlineTimer) { clearTimeout(_v21SimOnlineTimer); _v21SimOnlineTimer = null; }
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      if (state && gtkaIsSimulation(state) && !_v21SimOfflineEpisode &&
+          !document.getElementById('v21SimOfflineOverlay')) {
+        _v21SimOfflineEpisode = true;
+        const overlay = document.createElement('div');
+        overlay.id = 'v21SimOfflineOverlay';
+        overlay.className = 'v203-offline-overlay';
+        overlay.innerHTML = '<div class="v203-offline-box" role="alertdialog" aria-modal="true">' +
+          '<div class="v203-offline-icon" aria-hidden="true">📶</div>' +
+          '<h3>Koneksi Terputus</h3>' +
+          '<p>Tenang, jawabanmu aman tersimpan di HP.<br>Tetap kerjakan soal, jawaban dikirim otomatis saat internet kembali.</p>' +
+          '<button type="button" id="v21SimOfflineOk">Mengerti, Lanjut Simulasi</button></div>';
+        document.body.appendChild(overlay);
+        const btn = document.getElementById('v21SimOfflineOk');
+        btn.addEventListener('click', function(){ overlay.remove(); });
+        btn.focus();
+      }
+      v21RenderSimOffline();
+    }
+    async function v21FlushSimPending() {
+      if (_v21SimFlushing || navigator.onLine === false) return false;
+      const pending = v21SimPendingForCurrent();
+      if (!pending.length) { v21RenderSimOffline(); return true; }
+      _v21SimFlushing = true;
+      let allOk = true;
+      try {
+        for (const entry of pending) {
+          try {
+            await callGameBackend('saveGameAnswer', {
+              SessionID: entry.sessionId, SessionQuestionID: entry.sessionQuestionId,
+              answer: entry.answer, isDoubt: entry.isDoubt,
+              clientRequestId: gtkaRequestId('sim-offline')
+            });
+            v21SimPendingSave(v21SimPendingLoad().filter(function(e) {
+              return !(String(e.sessionId) === String(entry.sessionId) &&
+                String(e.sessionQuestionId) === String(entry.sessionQuestionId));
+            }));
+          } catch (e) { allOk = false; break; }
+        }
+      } finally {
+        _v21SimFlushing = false;
+        v21RenderSimOffline();
+      }
+      return allOk && v21SimPendingForCurrent().length === 0;
+    }
+    function v21OverlaySimPending() {
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      if (!state) return;
+      v21SimPendingForCurrent().forEach(function(entry) {
+        const q = state.questions.find(function(x) {
+          return String(x.SessionQuestionID) === String(entry.sessionQuestionId);
+        });
+        if (q) {
+          q.StudentAnswer = entry.answer;
+          q.Answered = entry.answer !== null && entry.answer !== undefined;
+          q.IsDoubt = Boolean(entry.isDoubt);
+        }
+      });
+      state.initializedFor = '';
+      if (state.session.Status === 'IN_PROGRESS') gtkaRenderRemotePractice();
+      v21RenderSimOffline();
+    }
+    window.addEventListener('offline', function() {
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      if (state && gtkaIsSimulation(state)) v21SimOfflineLost();
+    });
+    window.addEventListener('online', function() {
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      if (!state || !gtkaIsSimulation(state)) return;
+      const had = v21SimPendingForCurrent().length > 0 || _v21SimOfflineEpisode;
+      v21FlushSimPending().then(function(ok) {
+        if (ok && had) showToast('Koneksi kembali. Jawaban berhasil dikirim.', 'success');
+        v21RenderSimOffline();
+      });
+      if (_v21SimOnlineTimer) clearTimeout(_v21SimOnlineTimer);
+      _v21SimOnlineTimer = setTimeout(function() {
+        if (navigator.onLine !== false) _v21SimOfflineEpisode = false;
+        _v21SimOnlineTimer = null;
+      }, 5000);
+    });
+
+    /* ---------- pengaturan kamera paket + Monitoring foto Simulasi ---------- */
+    function v21InjectPackageCameraControls() {
+      document.querySelectorAll('#gtkaTeacherPackages .gtka-row').forEach(function(row, idx) {
+        if (row.querySelector('.v21-package-camera')) return;
+        const pkg = (gtkaBackendState.teacherPackages || [])[idx];
+        if (!pkg || (pkg.Mode !== 'SIMULASI' && pkg.Mode !== 'CAMPURAN')) return;
+        const box = document.createElement('div');
+        box.className = 'gtka-package-anticheat v21-package-camera';
+        const label = document.createElement('label');
+        label.className = 'gtka-check';
+        const check = document.createElement('input');
+        check.type = 'checkbox';
+        check.disabled = !canEditOwned(pkg.TeacherID, pkg) || pkg.Status === 'ARCHIVED';
+        check.setAttribute('aria-label', 'Aktifkan kamera Simulasi paket ' + gtkaText(pkg.Title));
+        const text = document.createElement('span');
+        text.innerHTML = '<strong>Kamera Simulasi</strong><br><span class="gtka-muted">Default mati. Bila aktif, tanpa izin kamera siswa tidak dapat memulai/melanjutkan. Foto awal + tiap 5 menit, maks 10, hapus otomatis 7 hari.</span>';
+        label.appendChild(check); label.appendChild(text);
+        const saveBtn = gtkaButton('Simpan Kamera', 'btn btn-outline', async function() {
+          saveBtn.disabled = true;
+          try {
+            const r = await callV21Backend('setPackagePhotoEnabled', {
+              PackageID: pkg.PackageID, Enabled: check.checked
+            });
+            pkg.PhotoEnabled = r.PhotoEnabled;
+            v21SimCam.configCache[String(pkg.PackageID)] = Boolean(r.PhotoEnabled);
+            showToast(r.message || 'Pengaturan kamera Simulasi tersimpan.', 'success');
+          } catch (err) {
+            showToast('Kamera Simulasi belum tersimpan: ' + err.message, 'error');
+          } finally { saveBtn.disabled = check.disabled; }
+        });
+        saveBtn.disabled = check.disabled;
+        const viewBtn = gtkaButton('Lihat Foto Simulasi', 'btn btn-outline', function() {
+          v21ShowSimPhotos(pkg);
+        });
+        box.appendChild(label); box.appendChild(saveBtn); box.appendChild(viewBtn);
+        const actions = row.querySelector('.gtka-inline-actions');
+        if (actions) row.insertBefore(box, actions); else row.appendChild(box);
+        v21PackagePhotoEnabled(pkg.PackageID).then(function(enabled) {
+          check.checked = enabled; pkg.PhotoEnabled = enabled;
+        });
+      });
+    }
+    async function v21ShowSimPhotos(pkg) {
+      showLoading('Memuat foto Simulasi…');
+      try {
+        const r = await callV21Backend('listSimPhotos', { PackageID: pkg.PackageID });
+        hideLoading();
+        const photos = r.photos || [];
+        const groups = {};
+        photos.forEach(function(ph) {
+          const key = ph.StudentID;
+          if (!groups[key]) groups[key] = { name: ph.StudentName, cls: ph.ClassName, items: [] };
+          groups[key].items.push(ph);
+        });
+        let html = '<p>Paket: <strong>' + escapeHtml(gtkaText(pkg.Title)) + '</strong> • Kamera ' +
+          (r.PhotoEnabled ? 'aktif' : 'mati') + ' • ' + photos.length + ' catatan. Foto terhapus otomatis setelah 7 hari, tidak masuk backup/AI, tidak ada unduh massal.</p>';
+        if (!photos.length) html += '<p>Belum ada foto Simulasi untuk paket ini.</p>';
+        Object.values(groups).forEach(function(g) {
+          html += '<div style="border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0;">' +
+            '<strong>' + escapeHtml(g.name) + '</strong>' +
+            (g.cls ? ' • ' + escapeHtml(g.cls) : '') +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">';
+          g.items.forEach(function(ph) {
+            if (ph.CameraStatus === 'OK' && ph.ImageBase64) {
+              const src = 'data:image/jpeg;base64,' + ph.ImageBase64;
+              html += '<figure style="margin:0;text-align:center;font-size:11px;">' +
+                '<img src="' + src + '" alt="Foto Simulasi ' + escapeHtml(g.name) + '" ' +
+                'style="width:96px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer;" ' +
+                'onclick="v21ZoomSimPhoto(this.src)">' +
+                '<figcaption>Foto ' + (ph.Seq || '-') + (ph.QuestionNo ? ' • Soal ' + ph.QuestionNo : '') +
+                '<br>' + escapeHtml(String(ph.TakenAt || '').replace('T', ' ').slice(0, 19)) + '</figcaption></figure>';
+            } else {
+              html += '<span class="badge badge-yellow">Kamera ditolak/terputus • ' +
+                escapeHtml(String(ph.TakenAt || '').replace('T', ' ').slice(0, 19)) + '</span>';
+            }
+          });
+          html += '</div></div>';
+        });
+        const footer = '<button class="btn btn-outline" onclick="closeUniversalModal()">Tutup</button>' +
+          (isCurrentAdmin() && photos.length
+            ? '<button class="btn btn-danger" onclick="v21DeleteSimPhotos(\'' + pkg.PackageID + '\')">Hapus Semua Foto Paket Ini</button>'
+            : '');
+        openUniversalModal('Foto Pengawasan Simulasi', html, footer, true);
+      } catch (err) {
+        hideLoading();
+        showToast(err.message, 'error');
+      }
+    }
+    function v21ZoomSimPhoto(src) {
+      openUniversalModal('Foto Simulasi',
+        '<img src="' + src + '" alt="Foto Simulasi diperbesar" style="max-width:100%;border-radius:12px;">',
+        '<button class="btn btn-outline" onclick="closeUniversalModal()">Tutup</button>', true);
+    }
+    async function v21DeleteSimPhotos(packageId) {
+      if (!await confirmAppAction('Hapus Foto Simulasi?', 'Semua foto Simulasi paket ini akan dihapus sekarang.', 'Ya, Hapus', 'danger', 'fa-trash')) return;
+      try {
+        const r = await callV21Backend('deleteSimPhotos', { PackageID: packageId });
+        showToast(r.message || 'Foto Simulasi dihapus.', 'success');
+        closeUniversalModal();
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+
+    /* ---------- AI Revisi Soal dari analisis butir ---------- */
+    let _v21Revision = null;
+    async function v21AiReviseFromAnalysis(questionNumber) {
+      const data = window._v21AnalysisData;
+      const examId = document.getElementById('analysisExamSelect').value;
+      const item = data && (data.items || []).find(function(i) {
+        return Number(i.QuestionNumber) === Number(questionNumber);
+      });
+      if (!item || !examId) { showToast('Data analisis soal tidak ditemukan. Muat ulang analisis.', 'error'); return; }
+      showLoading('Memuat soal lama untuk revisi AI…');
+      let full;
+      try {
+        full = await callV21Backend('getAnalysisQuestion', { ExamID: examId, QuestionNumber: questionNumber });
+      } catch (err) { hideLoading(); showToast(err.message, 'error'); return; }
+      hideLoading();
+      if (full.RevisionStatus === 'ARSIP_REVISI') {
+        showToast('Soal ini sudah direvisi dan menjadi Arsip Revisi. Gunakan soal penggantinya di bank soal.', 'warning');
+        return;
+      }
+      const snap = full.snapshot || {};
+      _v21Revision = { examId: examId, item: item, oldId: full.QuestionID,
+        bankId: full.BankID, snap: snap, proposal: null };
+      const distText = item.OptionDistribution
+        ? Object.keys(item.OptionDistribution).map(function(k) {
+            const d = item.OptionDistribution[k];
+            return k + ': ' + d.count + ' (' + d.percentage + '%)' + (d.isKey ? ' [kunci]' : '');
+          }).join(', ')
+        : '-';
+      const oldOptions = (snap.Options || []).map(function(o) {
+        return '<div>' + escapeHtml(o.OptionLabel || '') + '. ' + escapeHtml(o.OptionText || '') +
+          (o.PairText ? ' → ' + escapeHtml(o.PairText) : '') + '</div>';
+      }).join('');
+      const body =
+        '<p>Rekomendasi: <strong>' + escapeHtml(item.Recommendation) + '</strong> • P = ' +
+        escapeHtml(String(item.DifficultyIndexP)) + ' (' + escapeHtml(item.DifficultyCategory || '') +
+        ') • D = ' + escapeHtml(String(item.DiscIndexD)) + ' (' + escapeHtml(item.DiscCategory || '') + ')</p>' +
+        '<p>Distribusi opsi: ' + escapeHtml(distText) +
+        (item.InactiveDistractors && item.InactiveDistractors !== '-'
+          ? '<br><strong>Pengecoh mati:</strong> ' + escapeHtml(item.InactiveDistractors) : '') + '</p>' +
+        '<div class="v21-compare">' +
+        '<div class="v21-compare-card"><h4>Soal Lama</h4>' +
+        (snap.StimulusText ? '<p>' + escapeHtml(snap.StimulusText) + '</p>' : '') +
+        '<p><strong>' + escapeHtml(snap.QuestionText || item.QuestionText || '') + '</strong></p>' +
+        oldOptions +
+        '<p>Kunci: <strong>' + escapeHtml(typeof snap.AnswerKey === 'object'
+          ? JSON.stringify(snap.AnswerKey) : String(snap.AnswerKey || item.AnswerKey || '')) + '</strong></p>' +
+        '<p>' + escapeHtml(snap.Discussion || '') + '</p></div>' +
+        '<div class="v21-compare-card new" id="v21RevisionNewCard"><h4>Usulan Soal Baru (AI)</h4>' +
+        '<p>Tekan <strong>Buat Usulan Revisi AI</strong>. Usulan belum tersimpan; guru memeriksa dan mengedit dulu. ' +
+        'API key Gemini hanya dipakai di sesi browser ini, tidak disimpan.</p>' +
+        '<label>API Key Gemini Guru *<input type="password" id="v21GeminiKey" autocomplete="off" placeholder="Tempel API key guru di sini"></label>' +
+        '<div id="v21RevisionStatus" style="margin-top:8px;"></div></div></div>';
+      const footer = '<button class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>' +
+        '<button class="btn" style="background:#7c3aed;color:#fff;" id="v21RevisionGenerateBtn" onclick="v21GenerateRevision()">✨ Buat Usulan Revisi AI</button>' +
+        '<button class="btn btn-success hidden" id="v21RevisionSaveBtn" onclick="v21SaveRevision()">Simpan Soal Revisi</button>';
+      openUniversalModal('AI Revisi Soal #' + questionNumber, body, footer, true);
+    }
+    async function v21GenerateRevision() {
+      if (!_v21Revision) return;
+      const keyEl = document.getElementById('v21GeminiKey');
+      const status = document.getElementById('v21RevisionStatus');
+      const btn = document.getElementById('v21RevisionGenerateBtn');
+      const item = _v21Revision.item, snap = _v21Revision.snap;
+      // Pakai kolom key AI Pembuat Soal bila guru sudah mengisinya di sana.
+      const sharedKey = document.getElementById('aiGeminiKey');
+      if (keyEl && !keyEl.value.trim() && sharedKey && sharedKey.value.trim()) {
+        keyEl.value = sharedKey.value.trim();
+      }
+      if (!keyEl || !keyEl.value.trim()) {
+        status.textContent = 'Masukkan API key Gemini guru terlebih dahulu.';
+        return;
+      }
+      btn.disabled = true;
+      status.textContent = 'Gemini sedang membuat usulan revisi…';
+      try {
+        const distText = item.OptionDistribution
+          ? Object.keys(item.OptionDistribution).map(function(k) {
+              const d = item.OptionDistribution[k];
+              return k + ': dipilih ' + d.count + ' siswa (' + d.percentage + '%)' + (d.isKey ? ' [kunci]' : '');
+            }).join('; ')
+          : 'tidak tersedia';
+        const prompt = 'Anda guru Indonesia ahli asesmen. Revisi SATU soal berikut berdasarkan analisis butir soal. ' +
+          'Pertahankan jenis soal, topik, level kognitif, dan materi yang sama. Perbaiki kalimat ambigu, ' +
+          'pastikan hanya satu kunci yang dapat dipertahankan (sesuai jenis soal), ganti pengecoh mati/tidak dipilih ' +
+          'dengan pengecoh masuk akal, dan sesuaikan kesulitan agar P mendekati 0,30-0,70 serta daya pembeda D membaik. ' +
+          'Jangan menyebut soal sebelumnya. Kembalikan HANYA JSON array berisi satu objek dengan field: ' +
+          'QuestionType, Topic, CognitiveLevel, Difficulty, Weight, StimulusGroupID, StimulusText, QuestionText, ' +
+          'Options (array {OptionLabel, OptionText, PairText, IsCorrect}), AnswerKeyRaw, Discussion. ' +
+          'AnswerKeyRaw harus sama persis dengan label IsCorrect=true.\n' +
+          'Analisis: rekomendasi ' + item.Recommendation + ', P=' + item.DifficultyIndexP +
+          ' (' + item.DifficultyCategory + '), D=' + item.DiscIndexD + ' (' + item.DiscCategory + '), ' +
+          'benar penuh ' + item.FullCorrectCount + '/' + item.TotalParticipants +
+          ', distribusi opsi: ' + distText +
+          ', pengecoh mati: ' + (item.InactiveDistractors || '-') + '.\n' +
+          'Soal lama:\n' + JSON.stringify({
+            QuestionType: snap.QuestionType || item.QuestionType,
+            Topic: snap.TopicName || snap.TopicNameSnapshot || item.Topic || '',
+            CognitiveLevel: snap.CognitiveLevel || item.CognitiveLevel || 'C4',
+            Difficulty: snap.Difficulty || item.Difficulty || 'Sedang',
+            Weight: snap.Weight || 1,
+            StimulusGroupID: snap.StimulusGroupID || '',
+            StimulusText: snap.StimulusText || '',
+            QuestionText: snap.QuestionText || item.QuestionText || '',
+            Options: snap.Options || [],
+            AnswerKeyRaw: typeof snap.AnswerKey === 'object'
+              ? JSON.stringify(snap.AnswerKey) : String(snap.AnswerKey || ''),
+            Discussion: snap.Discussion || ''
+          });
+        // aiCallGemini membaca key dari kolom AI Pembuat Soal; salin sesi saja.
+        if (sharedKey) sharedKey.value = keyEl.value.trim();
+        const list = await aiCallGemini(prompt);
+        const proposal = aiNormalizeItem(list[0], 0, 'id');
+        proposal.Topic = proposal.Topic || snap.TopicName || snap.TopicNameSnapshot || item.Topic || '';
+        _v21Revision.proposal = proposal;
+        const card = document.getElementById('v21RevisionNewCard');
+        card.innerHTML = '<h4>Usulan Soal Baru (AI) — periksa &amp; edit</h4>' +
+          '<label>Stimulus<textarea id="v21RevStimulus" rows="3">' + escapeHtml(proposal.StimulusText || '') + '</textarea></label>' +
+          '<label>Pertanyaan<textarea id="v21RevQuestion" rows="4">' + escapeHtml(proposal.QuestionText || '') + '</textarea></label>' +
+          proposal.Options.map(function(o, i) {
+            return '<label>Opsi ' + escapeHtml(o.OptionLabel) +
+              (o.IsCorrect ? ' (kunci)' : '') +
+              '<input id="v21RevOpt' + i + '" value="' + escapeHtml(o.OptionText || '') + '"></label>' +
+              (proposal.QuestionType === 'MENJODOHKAN'
+                ? '<label>Pasangan ' + escapeHtml(o.OptionLabel) +
+                  '<input id="v21RevPair' + i + '" value="' + escapeHtml(o.PairText || '') + '"></label>' : '');
+          }).join('') +
+          '<label>Kunci (AnswerKeyRaw)<input id="v21RevKey" value="' + escapeHtml(proposal.AnswerKeyRaw || '') + '"></label>' +
+          '<label>Pembahasan<textarea id="v21RevDiscussion" rows="3">' + escapeHtml(proposal.Discussion || '') + '</textarea></label>' +
+          '<p>Belum tersimpan. Tekan <strong>Simpan Soal Revisi</strong> bila sudah benar. ' +
+          'Soal baru masuk bank soal; soal lama menjadi Arsip Revisi (tidak terhapus, tidak ikut pilihan acak).</p>';
+        document.getElementById('v21RevisionSaveBtn').classList.remove('hidden');
+        status.textContent = '';
+      } catch (err) {
+        status.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+    async function v21SaveRevision() {
+      if (!_v21Revision || !_v21Revision.proposal) return;
+      const proposal = _v21Revision.proposal;
+      proposal.StimulusText = document.getElementById('v21RevStimulus').value.trim();
+      proposal.QuestionText = document.getElementById('v21RevQuestion').value.trim();
+      proposal.Options.forEach(function(o, i) {
+        o.OptionText = document.getElementById('v21RevOpt' + i).value.trim();
+        const pair = document.getElementById('v21RevPair' + i);
+        if (pair) o.PairText = pair.value.trim();
+      });
+      proposal.AnswerKeyRaw = document.getElementById('v21RevKey').value.trim();
+      proposal.Discussion = document.getElementById('v21RevDiscussion').value.trim();
+      // Validasi yang sama dengan AI Pembuat Soal.
+      const savedItems = AIQ.items;
+      AIQ.items = [proposal];
+      aiValidateAll();
+      const errors = proposal.errors.slice();
+      AIQ.items = savedItems;
+      if (errors.length) {
+        showToast('Usulan belum valid: ' + errors.join(' '), 'error');
+        return;
+      }
+      const item = _v21Revision.item;
+      const payload = JSON.parse(JSON.stringify(proposal));
+      ['imageSpec','diagramDraft','diagramJsonText','diagramJsonDirty','diagramAdvancedOpen',
+       'diagramError','diagramRequested','diagramRawSpec','aiWarnings','OutputLanguage',
+       'errors','isValid','Number'].forEach(function(k){ delete payload[k]; });
+      payload.AnswerKeyJSON = proposal.AnswerKeyRaw;
+      showLoading('Menyimpan soal revisi sebagai soal baru…');
+      try {
+        const r = await callV21Backend('saveQuestionRevision', {
+          OldQuestionID: _v21Revision.oldId,
+          question: payload,
+          RevisionNote: 'Revisi AI dari analisis butir: ' + item.Recommendation +
+            ', P=' + item.DifficultyIndexP + ', D=' + item.DiscIndexD + '.'
+        });
+        hideLoading();
+        closeUniversalModal();
+        showToast(r.message || 'Soal revisi tersimpan sebagai soal baru.', 'success');
+        _v21Revision = null;
+        if (typeof refreshTeacherData === 'function') refreshTeacherData();
+      } catch (err) {
+        hideLoading();
+        showToast(err.message, 'error');
+      }
+    }
+
+    /* ---------- Arsip Revisi: acak melewati, manual diperingatkan ---------- */
+    const _v21ArchivedCache = {};
+    async function v21ArchivedIds(bankId) {
+      const id = String(bankId || '');
+      if (!id) return new Set();
+      if (_v21ArchivedCache[id]) return _v21ArchivedCache[id];
+      try {
+        const r = await callV21Backend('getArchivedQuestionIds', { BankID: id });
+        _v21ArchivedCache[id] = new Set((r.archivedIds || []).map(String));
+      } catch (e) {
+        _v21ArchivedCache[id] = new Set();
+      }
+      return _v21ArchivedCache[id];
+    }
+    async function v21GuardExamSelection(payload) {
+      const archived = await v21ArchivedIds(payload.BankID);
+      if (!archived.size) return true;
+      if (payload.SelectionMethod === 'MANUAL') {
+        const chosen = (payload.SelectedQuestionIDs || [])
+          .filter(function(id){ return archived.has(String(id)); });
+        if (chosen.length) {
+          return showAppConfirm({
+            tone: 'warning', icon: 'fa-triangle-exclamation',
+            title: 'Ada Soal Arsip Revisi Terpilih',
+            message: chosen.length + ' soal yang dipilih manual sudah direvisi (Arsip Revisi). ' +
+              'Sebaiknya pakai soal penggantinya di bank soal.',
+            cancelText: 'Kembali Perbaiki', confirmText: 'Tetap Pakai Soal Lama'
+          });
+        }
+        return true;
+      }
+      // Acak: pilih sendiri dari soal aktif agar arsip tidak ikut terpilih.
+      const res = await callBackend('getQuestionsByFilter',
+        [STATE.token, { BankID: payload.BankID }], null);
+      const active = ((res && res.questions) || [])
+        .filter(function(q){ return !archived.has(String(q.QuestionID)); });
+      if (!active.length) {
+        showToast('Bank soal hanya berisi Arsip Revisi. Pakai soal penggantinya atau pilih bank lain.', 'error');
+        return false;
+      }
+      for (let i = active.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = active[i]; active[i] = active[j]; active[j] = t;
+      }
+      payload.SelectedQuestionIDs = active
+        .slice(0, Math.max(1, payload.QuestionCount || 20))
+        .map(function(q){ return q.QuestionID; });
+      payload.SelectionMethod = 'MANUAL';
+      return true;
     }
 
   </script>
