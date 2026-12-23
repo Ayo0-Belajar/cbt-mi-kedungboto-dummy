@@ -2294,6 +2294,33 @@
     .v211-cheat-log li{margin:4px 0}
     @media(max-width:768px){.exam-question-meta{gap:7px}.exam-doubt-label{padding:6px 10px}}
     @media print{.v21-offline-strip,.v21-sim-camera-bar,.v211-cheat-standalone{display:none!important}}
+
+    /* ================= v21.2 preview ujian: toolbar satu baris ================= */
+    .v21-meta-badges{flex-wrap:nowrap!important;gap:6px}
+    .v21-badge{white-space:nowrap;padding:6px 9px;font-size:12px;min-width:0}
+    .v21-badge.soal{flex:none}
+    .v21-badge.tipe{flex:none}
+    .v21-badge.ragu,.v21-badge.daftar{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+    #gtkaProgressBar{background:linear-gradient(90deg,#16a34a,#22c55e)!important}
+    .gtka-save-state{color:#15803d;font-size:15px}
+    html[data-theme="dark"] .gtka-save-state{color:#4ade80}
+    .gtka-save-state.saving{color:#d97706;font-size:12px}
+    .gtka-save-state.error{display:none!important}
+    .v21-cam-thumb{width:58px;height:42px}
+    .v21-cam-thumb video{object-fit:cover;object-position:50% 30%}
+    .exam-question-meta{flex-wrap:nowrap!important;gap:6px;justify-content:flex-start}
+    .exam-question-badges{display:flex;gap:6px;align-items:center;min-width:0}
+    .exam-question-meta .badge{white-space:nowrap}
+    #runnerQNumberBadge{font-size:12px;padding:6px 9px}
+    #runnerQTypeBadge{font-size:11px;padding:6px 8px;white-space:nowrap!important}
+    .exam-doubt-label{white-space:nowrap;padding:6px 9px;font-size:12px}
+    .exam-question-meta .v21-badge.daftar{margin-left:auto}
+    @media(max-width:420px){
+      .v21-badge{font-size:11px;padding:6px 7px}
+      .exam-doubt-label{font-size:11px;padding:6px 7px}
+      #runnerQNumberBadge{font-size:11px;padding:6px 7px}
+      #runnerQTypeBadge{font-size:10px;padding:6px 6px}
+    }
   </style>
 </head>
 <body>
@@ -2363,7 +2390,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.1</div>
+      <div class="v201-login-version">Versi aplikasi v21.2</div>
     </div>
   </div>
 
@@ -9710,11 +9737,11 @@
 
       document.getElementById('runnerQNumberBadge').textContent = `SOAL ${idx + 1}/${qs.length}`;
       const typeLabels = {
-        PG: 'PILIHAN GANDA',
-        PGK: 'PILIHAN GANDA KOMPLEKS (Bisa Pilih Lebih dari 1)',
-        MENJODOHKAN: 'MENJODOHKAN PASANGAN',
-        BENAR_SALAH: 'PERNYATAAN BENAR / SALAH',
-        ESSAY: 'SOAL ESSAY / URAIAN (Jawaban Ketik Bebas)'
+        PG: 'PG',
+        PGK: 'PGK',
+        MENJODOHKAN: 'MENJODOHKAN',
+        BENAR_SALAH: 'BENAR/SALAH',
+        ESSAY: 'ESSAY'
       };
       document.getElementById('runnerQTypeBadge').textContent = typeLabels[q.QuestionType] || q.QuestionType;
       document.getElementById('runnerDoubtCheckbox').checked = Boolean(saved.isDoubt);
@@ -10300,7 +10327,7 @@
       const badge = document.getElementById('cheatWarningBadge');
       const countEl = document.getElementById('cheatBadgeCount');
       if (!badge || !countEl) return;
-      countEl.textContent = maxCheat > 0 ? _cheatCount + '/' + maxCheat : String(_cheatCount);
+      countEl.textContent = String(_cheatCount);
       badge.title = 'Anti-curang aktif • Pelanggaran keras ' + _cheatCount +
         (maxCheat > 0 ? '/' + maxCheat : '') + ' • lunak ' + _softCheatCount + '/3';
       badge.classList.toggle('hidden', !_cheatListenerActive);
@@ -13780,8 +13807,10 @@
       el.className = 'gtka-save-state' + (state.saveState === 'saving' ? ' saving'
         : state.saveState === 'error' ? ' error' : '');
       el.textContent = state.saveState === 'saving' ? 'Menyimpan…'
-        : state.saveState === 'error' ? 'Belum tersimpan — periksa jaringan, lalu ubah jawaban/tanda ragu untuk mencoba lagi.'
-        : state.saveState === 'saved' ? 'Tersimpan di server ✓' : '';
+        : state.saveState === 'error' ? ''
+        : state.saveState === 'saved' ? '✓' : '';
+      el.title = state.saveState === 'saved' ? 'Tersimpan di server'
+        : state.saveState === 'error' ? 'Offline — jawaban aman di HP, menunggu kirim' : '';
     }
     function gtkaUpdateSimProgressText() {
       const state = gtkaRemotePractice;
@@ -17342,12 +17371,13 @@
           ' dipilih ' + ctx.topWrongPercent + '% dari jawaban salah' : '') + '. ' + goalText +
         ' Jangan menyalin soal sumber; buat soal baru yang menargetkan miskonsepsi tersebut.\n';
     }
-    function aiPromptSpec(counts, singleType, languageCode) {
+    function aiPromptSpec(counts, singleType, languageCode, opts) {
+      opts = opts || {};
       const form = {
         subject: aiEl('aiSubject').value.trim(), classLevel: aiEl('aiClassLevel').value,
         topic: aiEl('aiTopic').value.trim(), objective: aiEl('aiObjective').value.trim(),
         purpose: aiEl('aiPurpose').value, level: aiEl('aiLevel').value, difficulty: aiEl('aiDifficulty').value,
-        imageCount: Math.max(0, parseInt(aiEl('aiImageCount').value, 10) || 0),
+        imageCount: opts.imageCount !== undefined ? Math.max(0, opts.imageCount) : Math.max(0, parseInt(aiEl('aiImageCount').value, 10) || 0),
         reference: aiEl('aiReferenceText').value.trim().slice(0, 30000),
         language: AI_LANGUAGES[languageCode] ? languageCode : aiSelectedLanguage()
       };
@@ -17373,44 +17403,71 @@
         'Bentuk lain: table rows array, numberline min/max/step number, rectangle length/width/unit, square side/unit, triangle base/height/unit, circle radius/unit, ' +
         'coordinate points [{\"x\":2,\"y\":3,\"label\":\"A\"}] dengan x/y number JSON. Semua angka diagram harus konsisten dengan stimulus, soal, opsi, dan kunci; ' +
         'soal yang diminta bergambar tidak boleh imageSpec null dan stimulus tidak boleh menyebut diagram yang tidak disertakan. ' +
+        (opts.extra ? opts.extra + '\n' : '') +
         'Balas HANYA JSON valid berbentuk {"questions":[...]}. Setiap soal: QuestionType, Topic, CognitiveLevel, Difficulty, Weight, ' +
         'StimulusGroupID, StimulusText, QuestionText, Options[{OptionLabel,OptionText,PairText,IsCorrect}], AnswerKeyRaw, Discussion, imageSpec (objek atau null).';
     }
 
-    async function aiCallGemini(prompt) {
+    function aiGeminiModelChain() {
+      // Model pilihan guru dulu, lalu cadangan Flash-Lite (Tes Lite aman
+      // saat model lain/generate besar kena 503 server penuh).
+      const chain = [];
+      [aiSelectedModel(), 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
+        .forEach(function(m) { if (m && !chain.includes(m)) chain.push(m); });
+      return chain;
+    }
+    function aiGeminiWait(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+    async function aiCallGemini(prompt, onStatus) {
       const key = (typeof v211AiKeyValue === 'function') ? v211AiKeyValue() : '';
       if (!key) {
         if (typeof v211RequireAiKey === 'function') v211RequireAiKey();
         throw new Error('API key Gemini belum terpasang. Buka Profil Saya → Pengaturan AI, tempel key sekali, lalu coba lagi.');
       }
-      const model = aiSelectedModel();
       const parts = [{ text: prompt }];
       if (AIQ.referenceAttachment) parts.push({ inlineData: { mimeType: AIQ.referenceAttachment.mimeType, data: AIQ.referenceAttachment.data } });
-      let resp;
-      try {
-        resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts }],
-            generationConfig: { temperature: 0.4, responseMimeType: 'application/json' }
-          })
-        });
-      } catch (e) {
-        throw new Error('Tidak dapat menghubungi Gemini. Periksa koneksi internet lalu coba lagi.');
+      const models = aiGeminiModelChain();
+      let lastBusy = false;
+      for (let mi = 0; mi < models.length; mi++) {
+        const model = models[mi];
+        for (let attempt = 0; attempt < 2; attempt++) {
+          if (mi > 0 || attempt > 0) {
+            if (onStatus) onStatus(mi > 0
+              ? 'Server Gemini penuh, mencoba model cadangan…'
+              : 'Server Gemini penuh, mencoba lagi…');
+            await aiGeminiWait(attempt > 0 ? 2500 : 1200);
+          }
+          let resp = null;
+          try {
+            resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts }],
+                generationConfig: { temperature: 0.4, responseMimeType: 'application/json', maxOutputTokens: 16384 }
+              })
+            });
+          } catch (e) {
+            lastBusy = true; // jaringan putus: coba lagi / model cadangan
+            continue;
+          }
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok) {
+            const text = (((data.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || '').join('') || '';
+            if (!text.trim()) throw new Error('Gemini tidak mengembalikan soal. Coba lagi atau persingkat materi referensi.');
+            return aiParseGeminiJson(text);
+          }
+          const msg = String((data.error && data.error.message) || '');
+          if (resp.status === 400 && /api key/i.test(msg)) throw new Error('API key Gemini tidak valid. Periksa key di Profil → Pengaturan AI, pastikan tersalin utuh dari Google AI Studio.');
+          if (resp.status === 401 || resp.status === 403) throw new Error('API key ditolak Gemini. Pastikan key aktif dan Gemini API diizinkan untuk proyek tersebut.');
+          // 404 model tidak tersedia, 429 kuota/ramai, 5xx server penuh:
+          // lanjut model cadangan Flash-Lite.
+          if ([404, 429, 500, 502, 503, 504].includes(resp.status)) { lastBusy = true; break; }
+          throw new Error('Gemini menolak permintaan (error ' + resp.status + '). Periksa Pengaturan AI di Profil, lalu coba lagi.');
+        }
       }
-      const data = await resp.json().catch(() => ({}));
-      if (!resp.ok) {
-        const msg = String((data.error && data.error.message) || '');
-        if (resp.status === 400 && /api key/i.test(msg)) throw new Error('API key Gemini tidak valid. Periksa key di Profil → Pengaturan AI, pastikan tersalin utuh dari Google AI Studio.');
-        if (resp.status === 401 || resp.status === 403) throw new Error('API key ditolak Gemini. Pastikan key aktif dan Gemini API diizinkan untuk proyek tersebut.');
-        if (resp.status === 404) throw new Error('Model "' + model + '" tidak ditemukan atau tidak tersedia untuk key ini. Pilih model lain.');
-        if (resp.status === 429) throw new Error('Kuota Gemini habis atau terlalu banyak permintaan. Tunggu sebentar, pilih model Flash-Lite di Pengaturan AI, atau periksa kuota akun guru.');
-        throw new Error('Gemini mengembalikan error ' + resp.status + (msg ? ': ' + msg.slice(0, 180) : '.'));
-      }
-      const text = (((data.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || '').join('') || '';
-      if (!text.trim()) throw new Error('Gemini tidak mengembalikan soal. Coba lagi atau persingkat materi referensi.');
-      return aiParseGeminiJson(text);
+      throw new Error(lastBusy
+        ? 'Server Gemini sedang penuh. Sudah dicoba ulang dan memakai model cadangan Flash-Lite, tetapi belum berhasil. Tunggu beberapa menit lalu coba lagi; API key Anda tidak bermasalah.'
+        : 'Gemini belum dapat dihubungi. Periksa koneksi internet lalu coba lagi.');
     }
     function aiParseGeminiJson(text) {
       const raw = String(text || '').trim();
@@ -17599,6 +17656,21 @@
       });
     }
 
+    function aiSplitCountsIntoBatches(counts, maxPerBatch) {
+      // Pecah permintaan besar menjadi batch 2-3 soal agar generate tidak
+      // ditolak 503; urutan jenis dipertahankan.
+      const queue = [];
+      Object.entries(counts).forEach(function(entry) {
+        for (let i = 0; i < entry[1]; i++) queue.push(entry[0]);
+      });
+      const batches = [];
+      for (let i = 0; i < queue.length; i += maxPerBatch) {
+        const batch = {};
+        queue.slice(i, i + maxPerBatch).forEach(function(t) { batch[t] = (batch[t] || 0) + 1; });
+        batches.push(batch);
+      }
+      return batches;
+    }
     async function aiGenerateQuestions() {
       if (AIQ.busy) return;
       const counts = aiCounts(), total = aiUpdateCountSummary();
@@ -17606,13 +17678,41 @@
       if (!aiEl('aiSubject').value.trim() || !aiEl('aiTopic').value.trim()) { showToast('Mata pelajaran dan topik wajib diisi.', 'warning'); return; }
       if (!total || total > 30) { showToast('Total soal harus 1 sampai 30.', 'warning'); return; }
       AIQ.busy = true; aiEl('aiGenerateBtn').disabled = true;
-      showLoading('Gemini sedang membuat ' + total + ' soal...');
+      const batches = aiSplitCountsIntoBatches(counts, 3);
+      const requestedImages = Math.max(0, parseInt(aiEl('aiImageCount').value, 10) || 0);
+      const rawAll = [];
+      let imagesLeft = requestedImages;
+      let batchError = null;
       try {
         const languageCode = aiSelectedLanguage();
-        const rawList = await aiCallGemini(aiPromptSpec(counts, null, languageCode));
-        AIQ.items = rawList.map((raw, i) => aiNormalizeItem(raw, i, languageCode));
+        for (let b = 0; b < batches.length; b++) {
+          const batchTotal = Object.values(batches[b]).reduce((a, v) => a + v, 0);
+          const batchImages = Math.min(imagesLeft, batchTotal);
+          showLoading('Gemini membuat soal ' + (rawAll.length + 1) + '–' +
+            Math.min(total, rawAll.length + batchTotal) + ' dari ' + total +
+            (batches.length > 1 ? ' (bagian ' + (b + 1) + '/' + batches.length + ')' : '') + '…');
+          const previous = rawAll.map(function(q) {
+            return String(q.QuestionText || '').slice(0, 90);
+          }).filter(Boolean);
+          const extra = batches.length > 1
+            ? 'Ini bagian ' + (b + 1) + ' dari ' + batches.length + ' untuk total ' + total +
+              ' soal. Buat HANYA soal bagian ini.' +
+              (previous.length ? ' Jangan mengulang soal yang sudah dibuat: ' + previous.join(' | ') : '')
+            : '';
+          try {
+            const rawList = await aiCallGemini(
+              aiPromptSpec(batches[b], null, languageCode, { imageCount: batchImages, extra: extra }),
+              function(msg) { showLoading(msg); });
+            rawAll.push.apply(rawAll, rawList);
+            imagesLeft = Math.max(0, imagesLeft - batchImages);
+          } catch (e) {
+            batchError = e;
+            break; // soal batch sebelumnya tetap dipakai, tidak hilang
+          }
+        }
+        if (!rawAll.length) throw batchError || new Error('Gemini tidak mengembalikan soal. Coba lagi sebentar.');
+        AIQ.items = rawAll.map((raw, i) => aiNormalizeItem(raw, i, languageCode));
         inheritStimulusGroupText(AIQ.items);
-        const requestedImages = Math.max(0, parseInt(aiEl('aiImageCount').value, 10) || 0);
         let markedImages = AIQ.items.filter(q => q.diagramRequested).length;
         for (const q of AIQ.items) {
           if (markedImages >= requestedImages) break;
@@ -17628,7 +17728,12 @@
         AIQ.items.forEach(q => { got[q.QuestionType] = (got[q.QuestionType] || 0) + 1; });
         const mismatch = Object.entries(counts).some(([k, v]) => (got[k] || 0) !== v);
         aiRenderResults();
-        showToast(mismatch ? 'Soal dibuat, tetapi jumlah/jenis dari AI tidak persis permintaan. Periksa ringkasannya.' : 'Soal AI selesai dibuat. Periksa sebelum menyimpan.', mismatch ? 'warning' : 'success');
+        if (batchError) {
+          showToast('Sebagian soal berhasil dibuat (' + AIQ.items.length + ' dari ' + total +
+            '). Sisanya gagal: ' + batchError.message, 'warning');
+        } else {
+          showToast(mismatch ? 'Soal dibuat, tetapi jumlah/jenis dari AI tidak persis permintaan. Periksa ringkasannya.' : 'Soal AI selesai dibuat. Periksa sebelum menyimpan.', mismatch ? 'warning' : 'success');
+        }
       } catch (e) {
         showToast(e.message, 'error');
       } finally {
@@ -18415,7 +18520,7 @@
             : 'sertakan imageSpec hanya bila stimulus menyebut diagram. ') +
           '\nSoal lama:\n' +
           JSON.stringify({ StimulusGroupID: old.StimulusGroupID, StimulusText: old.StimulusText, QuestionText: old.QuestionText, Options: old.Options, AnswerKeyRaw: old.AnswerKeyRaw, Discussion: old.Discussion, imageSpec: old.imageSpec || old.diagramRawSpec || old.diagramDraft || null });
-        const list = await aiCallGemini(prompt);
+        const list = await aiCallGemini(prompt, function(msg) { showLoading(msg); });
         const repaired = aiNormalizeItem(list[0], idx, languageCode);
         if (old.diagramRequested && !repaired.diagramRequested) {
           repaired.diagramRequested = true;
@@ -23242,7 +23347,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.1';
+    const V20_APP_VERSION = 'v21.2';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -24779,7 +24884,7 @@ function fotoInjectStyles() {
     '@keyframes fotoBlink{0%,100%{opacity:1}50%{opacity:.25}}',
     '#fotoIndicatorText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}',
     '.foto-indicator.foto-warn .foto-dot{background:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.25)}',
-    '.foto-indicator video{width:42px;height:30px;object-fit:cover;border-radius:6px;',
+    '.foto-indicator video{width:52px;height:38px;object-fit:cover;object-position:50% 30%;border-radius:6px;',
     'transform:scaleX(-1);background:#0f172a;flex:0 0 auto}',
     '.foto-overlay{position:fixed;inset:0;z-index:12000;background:rgba(2,6,23,.62);',
     'display:flex;align-items:center;justify-content:center;padding:16px}',
@@ -24792,7 +24897,7 @@ function fotoInjectStyles() {
     'border-radius:12px;min-height:150px;display:flex;align-items:center;',
     'justify-content:center;overflow:hidden;background:#0f172a;color:#cbd5e1;',
     'font-size:12.5px;text-align:center;padding:10px}',
-    '.foto-preview-wrap video{width:100%;max-height:240px;object-fit:cover;',
+    '.foto-preview-wrap video{width:100%;max-height:240px;object-fit:cover;object-position:50% 30%;',
     'transform:scaleX(-1);border-radius:8px}',
     '.foto-status{font-size:13px;font-weight:700;border-radius:10px;padding:10px 12px;margin:10px 0}',
     '.foto-status.ok{background:#dcfce7;color:#166534}',
@@ -24807,7 +24912,7 @@ function fotoInjectStyles() {
     '.foto-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}',
     '.foto-thumb{border:0;background:none;padding:0;cursor:pointer;text-align:center;',
     'color:var(--text-muted,#64748b);font-size:10.5px;line-height:1.35}',
-    '.foto-thumb img{width:84px;height:63px;object-fit:cover;border-radius:8px;',
+    '.foto-thumb img{width:84px;height:63px;object-fit:cover;object-position:50% 30%;border-radius:8px;',
     'border:1px solid var(--border,#e2e8f0);display:block;background:#0f172a}',
     '.foto-lightbox-img{max-width:92vw;max-height:76dvh;border-radius:12px;display:block;margin:0 auto}',
     '@media print{.foto-indicator,#fotoMonitoringPanel{display:none!important}}'
@@ -25984,7 +26089,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
       const show = Boolean(state && gtkaIsSimulation(state) && state.session.AntiCheatEnabled);
       const max = show ? gtkaNum(state.session.MaxCheatViolations, 0) : 0;
-      const label = show ? '🛡 ' + gtkaNum(state.cheatHardCount, 0) + (max > 0 ? '/' + max : '') : '';
+      const label = show ? '🛡 ' + gtkaNum(state.cheatHardCount, 0) : '';
       const title = show ? 'Anti-curang aktif • Pelanggaran keras ' + gtkaNum(state.cheatHardCount, 0) +
         (max > 0 ? '/' + max : '') + ' • lunak ' + gtkaNum(state.cheatSoftCount, 0) + '/3' : '';
       if (badge) {
@@ -26544,7 +26649,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
               ? JSON.stringify(snap.AnswerKey) : String(snap.AnswerKey || ''),
             Discussion: snap.Discussion || ''
           });
-        const list = await aiCallGemini(prompt);
+        const list = await aiCallGemini(prompt, function(msg) { status.textContent = msg; });
         const proposal = aiNormalizeItem(list[0], 0, 'id');
         proposal.Topic = proposal.Topic || snap.TopicName || snap.TopicNameSnapshot || item.Topic || '';
         _v21Revision.proposal = proposal;
@@ -26868,6 +26973,35 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       };
     })();
 
+    /* ---------- backend v21.2 ---------- */
+    async function callV212Backend(action, payload) {
+      const cfg = getSupabaseConfig();
+      let resp;
+      try {
+        resp = await fetch(cfg.url + '/rest/v1/rpc/v21_2_api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': cfg.key,
+            'Authorization': 'Bearer ' + cfg.key },
+          body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
+        });
+      } catch (e) {
+        throw new Error('Koneksi terputus saat menghubungi server. Periksa internet lalu coba lagi.');
+      }
+      const raw = await resp.text();
+      let data = null;
+      try { data = raw ? JSON.parse(raw) : null; } catch (e) {}
+      if (!resp.ok) {
+        const detail = data && (data.message || data.hint || data.details)
+          ? String(data.message || data.hint || data.details) : raw.slice(0, 200);
+        throw new Error(resp.status === 404 || /v21_2_api|function|schema cache/i.test(detail)
+          ? 'Backend v21.2 belum dipasang. Jalankan upgrade_v21_2.sql di Supabase (dummy dulu), lalu coba lagi.'
+          : 'Server gagal (HTTP ' + resp.status + ')' + (detail ? ': ' + detail : ''));
+      }
+      if (!data || typeof data !== 'object') throw new Error('Respons server tidak dikenal.');
+      if (data.success === false) throw new Error(data.message || 'Permintaan ditolak server.');
+      return data;
+    }
+
     /* ---------- backend v21.1 ---------- */
     async function callV211Backend(action, payload) {
       const cfg = getSupabaseConfig();
@@ -26899,9 +27033,15 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
 
     /* ---------- paket rilis terbaru paling atas ---------- */
     function v211PackageReleaseTime(pkg) {
-      const raw = pkg && (pkg.PublishedAt || pkg.UpdatedAt || pkg.CreatedAt);
-      const t = raw ? Date.parse(raw) : NaN;
-      return Number.isFinite(t) ? t : 0;
+      // Paket yang dirilis/diubah terakhir paling atas. PublishedAt lama
+      // tidak boleh menenggelamkan paket yang baru dirilis ulang/diubah.
+      if (!pkg) return 0;
+      let best = 0;
+      [pkg.ReleaseAt, pkg.PublishedAt, pkg.UpdatedAt, pkg.CreatedAt].forEach(function(raw) {
+        const t = raw ? Date.parse(raw) : NaN;
+        if (Number.isFinite(t) && t > best) best = t;
+      });
+      return best;
     }
     function v211SortPackages(list) {
       if (!Array.isArray(list)) return list;
@@ -26915,9 +27055,14 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     let _v211DatesAt = 0;
     async function v211RefreshPackageDates(force) {
       if (!STATE.token || !STATE.session) return;
-      if (!force && Date.now() - _v211DatesAt < 60000) return;
+      if (!force && Date.now() - _v211DatesAt < 15000) return;
       try {
-        const r = await callV211Backend('listPackageReleaseDates', {});
+        let r;
+        try {
+          r = await callV212Backend('listPackageReleaseDates', {});
+        } catch (e212) {
+          r = await callV211Backend('listPackageReleaseDates', {});
+        }
         _v211DatesAt = Date.now();
         const byId = {};
         (r.packages || []).forEach(function(p) { byId[String(p.PackageID)] = p; });
@@ -26926,8 +27071,8 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
           (list || []).forEach(function(pkg) {
             const d = byId[String(pkg.PackageID)];
             if (d) {
-              pkg.PublishedAt = d.PublishedAt; pkg.UpdatedAt = d.UpdatedAt;
-              pkg.CreatedAt = d.CreatedAt;
+              pkg.ReleaseAt = d.ReleaseAt; pkg.PublishedAt = d.PublishedAt;
+              pkg.UpdatedAt = d.UpdatedAt; pkg.CreatedAt = d.CreatedAt;
             }
           });
           v211SortPackages(list);
@@ -26959,7 +27104,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         const origLoadStudent = gtkaLoadStudentGame;
         gtkaLoadStudentGame = async function() {
           const result = await origLoadStudent.apply(this, arguments);
-          await v211RefreshPackageDates(false);
+          await v211RefreshPackageDates(true);
           const sim = document.getElementById('gtkaStudentSimulasi');
           const lat = document.getElementById('gtkaStudentPackages');
           if (sim && sim.children.length) gtkaRenderStudentPackages(sim, false, 'SIMULASI');
@@ -26971,7 +27116,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         const origLoadTeacher = gtkaLoadTeacherGame;
         gtkaLoadTeacherGame = async function() {
           const result = await origLoadTeacher.apply(this, arguments);
-          await v211RefreshPackageDates(false);
+          await v211RefreshPackageDates(true);
           if (document.getElementById('gtkaTeacherPackages')) gtkaRenderTeacherPackages();
           return result;
         };
