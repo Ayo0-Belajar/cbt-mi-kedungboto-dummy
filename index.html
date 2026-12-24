@@ -2310,7 +2310,7 @@
     .gtka-save-state.error{display:none!important}
     .v21-cam-thumb{width:58px;height:42px}
     .v21-cam-thumb video{object-fit:cover;object-position:50% 30%}
-    /* ================= v21.4 tema login + anti seleksi ================= */
+    /* ================= v21.6 tema login + anti seleksi ================= */
     html{color-scheme:light} html[data-theme="dark"]{color-scheme:dark}
     html[data-theme="light"] .login-shell{background:#fff}
     html[data-theme="light"] .login-card{background:#fff;color:#0f172a}
@@ -2342,7 +2342,7 @@
       #runnerQTypeBadge{font-size:10px;padding:6px 6px}
     }
 
-    /* ================= v21.4 login MI + toolbar + antre submit ================= */
+    /* ================= v21.6 login MI + toolbar + antre submit ================= */
     .login-wrapper{min-height:100dvh;overflow-y:auto;padding:16px;align-items:center}
     .login-shell{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 24px 70px rgba(2,44,34,.28);min-height:min(760px,calc(100dvh - 32px))}
     .login-illustration{position:relative;min-height:560px;background:#0ea5e9}
@@ -2474,7 +2474,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.4</div>
+      <div class="v201-login-version">Versi aplikasi v21.6</div>
     </div>
     </div>
   </div>
@@ -2491,7 +2491,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.4</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21.6</span>
         </div>
       </div>
 
@@ -2575,7 +2575,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.4</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.6</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2810,7 +2810,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.4</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.6</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4387,7 +4387,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.4</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.6</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -5722,7 +5722,7 @@
 
     /* ================= LOGIN & LOGOUT ================= */
 
-    /* ================= v21.4 login: device, ingat username, QR ================= */
+    /* ================= v21.6 login: device, ingat username, QR ================= */
     let _v213LoginBusy = false;
     let _v213QrStream = null;
     let _v213QrTimer = null;
@@ -9729,6 +9729,8 @@
       document.getElementById('studentWelcomeMeta').textContent = `NIS: ${st.NIS} • Kelas: ${st.ClassName} • Silakan pilih ujian yang sedang aktif di bawah ini.`;
 
       const container = document.getElementById('studentAvailableExamsContainer');
+      const _doneTitles=new Set((res.history||[]).map(h=>String(h.ExamTitle||'')));
+      (res.availableExams||[]).forEach(ex=>{if(!ex.HasActiveAttempt&&_doneTitles.has(String(ex.ExamTitle||''))){ex.AttemptsUsed=Math.max(ex.AttemptsUsed||0,ex.MaxAttempts||1);ex.ScheduleMessage='Sudah selesai dikerjakan.'}});
       const exams = (res.availableExams || []).slice().sort((a,b)=>{
         const rank=e=> e.HasActiveAttempt?0:((e.IsScheduleOpen && e.AttemptsUsed<e.MaxAttempts)?1:((e.AttemptsUsed>=e.MaxAttempts)?3:2));
         const d=rank(a)-rank(b); if(d) return d;
@@ -10301,7 +10303,7 @@
 
 
 
-    /* ================= v21.4 bekukan anti-curang + antre selesai ================= */
+    /* ================= v21.6 bekukan anti-curang + antre selesai ================= */
     const _v213CheatFreezeReasons = new Set();
     let _v213LocalFinished = false;
     let _v213SubmitQueueProcessing = false;
@@ -24015,7 +24017,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.4';
+    const V20_APP_VERSION = 'v21.6';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -27682,7 +27684,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       };
     })();
 
-    /* ---------- backend v21.4 ---------- */
+    /* ---------- backend v21.6 ---------- */
     async function callV213Backend(action, payload) {
       const cfg = getSupabaseConfig();
       let resp;
@@ -27928,7 +27930,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     v211SyncAiStatus();
   </script>
   <script>
-    /* ================= v21.4 antre pelanggaran + selesai offline
+    /* ================= v21.6 antre pelanggaran + selesai offline
        Simulasi/Latihan + edit/terbitkan ulang paket + anti seleksi ================= */
     async function callV214Backend(action, payload) {
       const cfg = getSupabaseConfig();
@@ -27950,7 +27952,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         const detail = data && (data.message || data.hint || data.details)
           ? String(data.message || data.hint || data.details) : raw.slice(0, 200);
         throw new Error(resp.status === 404 || /v21_4_api|function|schema cache/i.test(detail)
-          ? 'Backend v21.4 belum dipasang. Jalankan upgrade_v21_4.sql di Supabase (dummy dulu), lalu coba lagi.'
+          ? 'Backend v21.6 belum dipasang. Jalankan upgrade_v21_4.sql di Supabase (dummy dulu), lalu coba lagi.'
           : (detail || 'Server gagal memproses permintaan.'));
       }
       if (!data || typeof data !== 'object') throw new Error('Respons server tidak dikenal.');
@@ -28334,6 +28336,326 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       } catch (err) { showToast(err.message, 'error'); }
     }
   </script>
+<script>
+/* ================= v21.6 Rocket MTK+BIndo, Kuis Harian streak, Simulasi terjadwal =================
+   Perbaikan v21.6 (client-side; SQL v21.6 tetap, v21.6 hanya tambah hapus jadwal):
+   bank Rocket didedupe keras per teks soal ternormalisasi + variasi diperluas,
+   AI hanya usulan (guru menyimpan), jadwal di-cache (RPC maks ~45 detik),
+   tombol Simulasi aktif lagi tepat waktu, impor Excel divalidasi. */
+(function(){
+'use strict';
+var LS=function(k,d){try{var v=localStorage.getItem('v215_'+k);return v?JSON.parse(v):d}catch(e){return d}};
+var SS=function(k,v){try{localStorage.setItem('v215_'+k,JSON.stringify(v))}catch(e){}};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var user=function(){return (window.STATE&&STATE.session&&STATE.session.Username)||'tamu'};
+var cls=function(){return (window.STATE&&STATE.session&&(STATE.session.ClassName||STATE.session.ClassID))||''};
+async function rpc(action,payload){var cfg=getSupabaseConfig();var r=await fetch(cfg.url+'/rest/v1/rpc/v21_5_api',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.key,'Authorization':'Bearer '+cfg.key},body:JSON.stringify({p_action:action,p_args:[STATE.token,payload||{}]})});var d=await r.json().catch(function(){return null});if(!r.ok||!d||d.success===false)throw new Error((d&&d.message)||'Server belum siap, jalankan upgrade_v21_5.sql lalu upgrade_v21_6.sql');return d}
+
+/* --- dedupe multitasking: blur+visibility+fullscreen = 1 pelanggaran keras --- */
+[['handleExamCheatEvent'],['gtkaHandleSimCheatEvent']].forEach(function(a){var n=a[0],orig=window[n];if(typeof orig!=='function'||orig.__v215)return;var last=0;var wrap=function(reason,soft){var hard=!soft&&/PINDAH|MINIMIZE|FULLSCREEN|KELUAR_JENDELA/.test(String(reason));var now=Date.now();if(hard&&now-last<3000)return;if(hard)last=now;return orig.apply(this,arguments)};wrap.__v215=true;window[n]=wrap});
+
+/* --- pesan kamera ujian selesai sederhana --- */
+function fixCam(){document.querySelectorAll('div,p').forEach(function(el){if(/sudah Anda kumpulkan/.test(el.textContent)&&/Coba Lagi Kamera/.test(document.body.textContent)){el.textContent='Ujian ini sudah Anda kumpulkan. Tidak perlu membuka kamera lagi.';document.querySelectorAll('button').forEach(function(b){if(/Coba Lagi Kamera|Pengaturan Kamera/.test(b.textContent))b.style.display='none'})}})}
+new MutationObserver(fixCam).observe(document.documentElement,{childList:true,subtree:true});
+/* --- Bank Rocket: variasi diperluas + dedupe keras per teks ternormalisasi --- */
+function normText(s){return String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()}
+var WORDS=[['gembira','senang','sedih'],['cepat','lekas','lambat'],['besar','raya','kecil'],['pandai','cerdas','bodoh'],['berani','gagah','takut'],['bersih','higienis','kotor'],['rajin','tekun','malas'],['kuat','tangguh','lemah'],['indah','cantik','jelek'],['mudah','gampang','sulit'],['tinggi','julang','rendah'],['luas','lapang','sempit'],['terang','cerah','gelap'],['ramai','hiruk','sepi'],['kaya','makmur','miskin'],['sehat','bugar','sakit'],['jujur','terus terang','bohong'],['sabar','tabah','tergesa'],['hemat','irit','boros'],['aman','selamat','bahaya'],['marah','geram','tenang'],['takut','gentar','berani'],['baru','anyar','lama'],['muda','belia','tua'],['baik','bagus','buruk'],['benar','tepat','salah'],['sedih','duka','gembira'],['lelah','penat','segar'],['penuh','padat','kosong'],['lunak','lembek','keras'],['kasar','kesat','halus'],['tajam','runcing','tumpul'],['dangkal','cetek','dalam'],['pendek','singkat','panjang'],['lebar','luas','sempit'],['dingin','sejuk','panas'],['basah','lembap','kering'],['ringan','enteng','berat'],['dekat','berdekatan','jauh'],['sibuk','banyak kegiatan','santai'],['sunyi','hening','ramai'],['gelap','kelam','terang'],['kotor','kumuh','bersih'],['lemah','lunglai','kuat'],['malas','enggan','rajin'],['sulit','sukar','mudah'],['sempit','sesak','luas'],['rendah','hina','tinggi'],['sepi','lengang','ramai'],['miskin','melarat','kaya'],['sakit','gering','sehat'],['bohong','dusta','jujur'],['boros','royal','hemat'],['bahaya','ancaman','aman'],['tenang','tenteram','gelisah'],['gelisah','resah','tenang'],['bangga','megah','malu'],['malu','segan','bangga'],['yakin','pasti','ragu'],['ragu','bimbang','yakin'],['lancar','mulus','tersendat'],['pintar','pandai','bodoh'],['bodoh','dungu','pandai'],['lincah','gesit','lambat'],['lambat','pelan','cepat'],['perkasa','tangguh','lemah'],['elok','indah','jelek'],['riang','gembira','sedih'],['senang','suka','sedih'],['suka','gemar','benci'],['benci','jengkel','suka'],['cinta','sayang','benci'],['sayang','kasih','benci']];
+var BAKU=[['apotek','apotik'],['nasihat','nasehat'],['jadwal','jadual'],['praktik','praktek'],['risiko','resiko'],['sistem','sistim'],['izin','ijin'],['kualitas','kwalitas'],['analisis','analisa'],['metode','metoda'],['objek','obyek'],['subjek','subyek'],['telepon','telpon'],['foto','photo'],['karier','karir'],['atlet','atlit'],['kompleks','komplek'],['aktivitas','aktifitas'],['efektif','efektip'],['teknik','tehnik'],['baterai','batre'],['cokelat','coklat'],['daftar','daptar'],['desain','disain'],['detail','detil'],['ekstrem','ekstrim'],['frekuensi','frekwensi'],['gizi','gisi'],['hierarki','hirarki'],['ijazah','ijasah'],['imbau','himbau'],['insaf','insyaf'],['istri','isteri'],['kacamata','kaca mata'],['kanker','kangker'],['karena','karna'],['kategori','katagori'],['konkret','kongkrit'],['kreatif','kreatip'],['kuantitas','kwantitas'],['lembap','lembab'],['lubang','lobang'],['manajemen','menejemen'],['merek','merk'],['modern','moderen'],['museum','musium'],['nomor','nomer'],['olahraga','olah raga'],['omzet','omset'],['orang tua','orangtua'],['paspor','pasport'],['peduli','perduli'],['perizinan','perijinan'],['pihak','fihak'],['provinsi','propinsi'],['ramai','rame'],['rapi','rapih'],['rezeki','rezki'],['saksama','seksama'],['sekadar','sekedar'],['selalu','slalu'],['semester','semister'],['silakan','silahkan'],['standar','standard'],['stasiun','setasiun'],['survei','survey'],['sutra','sutera'],['syukur','sukur'],['takhta','tahta'],['teladan','tauladan'],['terampil','trampil'],['tim','team'],['variasi','fariasi'],['video','vidio'],['yaitu','iaitu'],['zaman','jaman'],['ziarah','jiarah']];
+var IPASDATA=[['Hewan yang mengalami metamorfosis sempurna adalah …','Kupu-kupu',['Ayam','Kucing','Ikan']],['Sumber energi utama bagi bumi adalah …','Matahari',['Bulan','Api','Listrik']],['Bagian tumbuhan yang membuat makanan adalah …','Daun',['Akar','Batang','Bunga']],['Gaya yang menarik benda ke bumi disebut gaya …','Gravitasi',['Magnet','Gesek','Pegas']],['Hewan yang bernapas dengan insang adalah …','Ikan',['Katak','Ular','Burung']],['Bagian tumbuhan yang menyerap air dari tanah adalah …','Akar',['Daun','Bunga','Buah']],['Planet terdekat dari matahari adalah …','Merkurius',['Venus','Mars','Bumi']],['Air berubah menjadi uap karena proses …','Penguapan',['Pengembunan','Pembekuan','Pencairan']],['Alat untuk mengukur suhu adalah …','Termometer',['Barometer','Altimeter','Speedometer']],['Hewan pemakan tumbuhan disebut …','Herbivora',['Karnivora','Omnivora','Insektivora']],['Hewan pemakan daging disebut …','Karnivora',['Herbivora','Omnivora','Frugivora']],['Bagian mata yang menangkap cahaya pertama kali adalah …','Kornea',['Retina','Iris','Pupil']],['Tulang yang melindungi otak adalah …','Tengkorak',['Rusuk','Belikat','Paha']],['Gas yang dibutuhkan tumbuhan untuk fotosintesis adalah …','Karbon dioksida',['Oksigen','Nitrogen','Hidrogen']],['Gas hasil fotosintesis yang kita hirup adalah …','Oksigen',['Karbon dioksida','Uap air','Nitrogen']],['Sumber energi yang dapat diperbarui adalah …','Energi matahari',['Batu bara','Minyak bumi','Gas alam']],['Perubahan wujud dari cair menjadi padat disebut …','Membeku',['Mencair','Menguap','Menyublim']],['Perubahan wujud dari padat menjadi cair disebut …','Mencair',['Membeku','Mengembun','Menguap']],['Benda yang dapat ditarik magnet adalah …','Besi',['Kayu','Plastik','Karet']],['Bagian bunga yang menjadi buah adalah …','Bakal buah',['Kelopak','Benang sari','Mahkota']],['Hewan yang aktif pada malam hari disebut …','Nokturnal',['Diurnal','Herbivora','Karnivora']],['Satelit alami bumi adalah …','Bulan',['Matahari','Bintang','Komet']],['Lapisan udara yang menyelimuti bumi disebut …','Atmosfer',['Litosfer','Hidrosfer','Biosfer']],['Alat pernapasan pada belalang adalah …','Trakea',['Insang','Paru-paru','Kulit']],['Tumbuhan yang menyimpan cadangan makanan di umbi adalah …','Kentang',['Padi','Jagung','Kacang']],['Wujud air pada suhu di bawah 0°C adalah …','Es',['Uap','Embun','Awan']],['Gaya yang terjadi saat dua permukaan bersentuhan adalah gaya …','Gesek',['Gravitasi','Magnet','Listrik']],['Bagian telinga yang menangkap getaran suara adalah …','Gendang telinga',['Daun telinga','Rumah siput','Saluran telinga']],['Makanan sehat yang banyak mengandung vitamin adalah …','Buah dan sayur',['Permen','Keripik','Minuman bersoda']],['Proses tumbuhan membuat makanan disebut …','Fotosintesis',['Respirasi','Transpirasi','Fermentasi']],['Hewan yang berkembang biak dengan bertelur adalah …','Ayam',['Kucing','Sapi','Kambing']],['Hewan yang menyusui anaknya disebut …','Mamalia',['Reptil','Amfibi','Unggas']],['Bagian tubuh yang memompa darah adalah …','Jantung',['Paru-paru','Hati','Ginjal']],['Organ yang menyaring darah dan membuat urine adalah …','Ginjal',['Jantung','Paru-paru','Lambung']],['Bumi berputar pada porosnya disebut …','Rotasi',['Revolusi','Orbit','Gerhana']],['Bumi mengelilingi matahari disebut …','Revolusi',['Rotasi','Gerhana','Pasang surut']],['Satu kali rotasi bumi berlangsung selama …','24 jam',['7 hari','30 hari','365 hari']],['Satu kali revolusi bumi berlangsung selama …','365 hari',['24 jam','30 hari','7 hari']],['Bahan yang mudah menghantarkan panas disebut …','Konduktor',['Isolator','Semikonduktor','Reflektor']],['Bahan yang sukar menghantarkan panas disebut …','Isolator',['Konduktor','Magnet','Logam']],['Contoh sumber energi bunyi adalah …','Gitar yang dipetik',['Lampu menyala','Api unggun','Kipas angin']],['Cahaya merambat secara …','Lurus',['Berbelok','Melengkung','Memutar']],['Bayangan terbentuk karena cahaya …','Terhalang benda',['Dipantulkan air','Dibiaskan kaca','Diserap udara']],['Tanah yang subur banyak mengandung …','Humus',['Pasir','Batu','Kerikil']],['Pohon yang akarnya kuat menahan abrasi di pantai adalah …','Bakau',['Pinus','Jati','Kelapa']],['Sampah yang mudah terurai disebut sampah …','Organik',['Anorganik','Plastik','Logam']],['Kegiatan menanam kembali hutan yang gundul disebut …','Reboisasi',['Deforestasi','Abrasi','Erosi']],['Peristiwa terkikisnya tanah oleh air disebut …','Erosi',['Abrasi','Reboisasi','Sedimentasi']],['Bagian tumbuhan yang menjadi alat perkembangbiakan adalah …','Bunga',['Akar','Daun','Batang']],['Hewan yang mengalami metamorfosis tidak sempurna adalah …','Belalang',['Kupu-kupu','Katak','Nyamuk']],['Tahap awal metamorfosis kupu-kupu adalah …','Telur',['Ulat','Kepompong','Kupu-kupu dewasa']],['Alat pernapasan ikan adalah …','Insang',['Paru-paru','Trakea','Kulit']],['Alat pernapasan cacing tanah adalah …','Kulit',['Insang','Paru-paru','Trakea']],['Bagian daun tempat fotosintesis paling banyak adalah …','Klorofil',['Stomata','Tulang daun','Ujung daun']],['Zat hijau daun disebut …','Klorofil',['Kloroplas','Stomata','Xilem']],['Pembuluh yang mengangkut air dari akar ke daun adalah …','Xilem',['Floem','Stomata','Kambium']],['Pembuluh yang mengangkut hasil fotosintesis adalah …','Floem',['Xilem','Akar rambut','Bulu akar']],['Hewan yang hidup di air dan di darat disebut …','Amfibi',['Mamalia','Reptil','Unggas']],['Contoh hewan amfibi adalah …','Katak',['Ular','Ayam','Ikan']],['Contoh hewan reptil adalah …','Ular',['Katak','Ayam','Kelinci']],['Burung bernapas dengan …','Paru-paru',['Insang','Trakea','Kulit']],['Bagian tubuh burung yang membantu terbang adalah …','Sayap',['Paruh','Cakar','Ekor saja']],['Makanan pokok sebagian besar penduduk Indonesia adalah …','Nasi',['Roti','Jagung saja','Sagu saja']],['Vitamin yang banyak terdapat pada jeruk adalah vitamin …','C',['A','B','D']],['Vitamin yang membantu kesehatan mata adalah vitamin …','A',['C','D','E']],['Zat makanan untuk pertumbuhan tubuh adalah …','Protein',['Lemak','Vitamin','Air']],['Zat makanan sebagai sumber energi utama adalah …','Karbohidrat',['Protein','Mineral','Vitamin']],['Tulang pada lengan atas disebut tulang …','Humerus',['Femur','Tibia','Radius']],['Tulang terpanjang pada tubuh manusia adalah tulang …','Paha',['Lengan','Rusuk','Belikat']],['Sendi yang memungkinkan gerakan ke segala arah adalah sendi …','Peluru',['Engsel','Putar','Pelana']],['Sendi pada siku adalah sendi …','Engsel',['Peluru','Putar','Geser']],['Otot yang bekerja tanpa kita sadari contohnya otot …','Jantung',['Lengan','Kaki','Perut']],['Bagian otak yang mengatur keseimbangan adalah …','Otak kecil',['Otak besar','Sumsum tulang belakang','Batang otak']],['Indra yang berfungsi untuk mengecap adalah …','Lidah',['Hidung','Kulit','Telinga']],['Indra pembau adalah …','Hidung',['Lidah','Mata','Kulit']],['Planet yang dijuluki planet merah adalah …','Mars',['Venus','Jupiter','Saturnus']],['Planet terbesar dalam tata surya adalah …','Jupiter',['Saturnus','Bumi','Neptunus']],['Planet yang memiliki cincin paling jelas adalah …','Saturnus',['Mars','Venus','Merkurius']],['Bintang yang paling dekat dengan bumi adalah …','Matahari',['Sirius','Polaris','Vega']],['Gerhana matahari terjadi saat …','Bulan berada di antara matahari dan bumi',['Bumi berada di antara matahari dan bulan','Matahari berada di antara bumi dan bulan','Bulan berada di belakang bumi']],['Gerhana bulan terjadi saat …','Bumi berada di antara matahari dan bulan',['Bulan berada di antara matahari dan bumi','Matahari tertutup awan','Bulan tidak bercahaya sendiri']],['Air laut pasang dan surut terutama dipengaruhi gaya tarik …','Bulan',['Matahari saja','Angin','Bumi']],['Sumber energi listrik dari air terjun disebut …','PLTA',['PLTU','PLTD','PLTN']],['Alat untuk mengubah energi matahari menjadi listrik adalah …','Panel surya',['Generator diesel','Turbin uap','Baterai kering']],['Benda yang dapat menghasilkan cahaya sendiri disebut sumber …','Cahaya',['Bunyi','Panas','Gerak']],['Contoh benda tembus cahaya adalah …','Kaca bening',['Kayu','Karton','Batu']],['Contoh benda tidak tembus cahaya adalah …','Kayu',['Kaca bening','Air jernih','Plastik bening']],['Bayangan pada cermin datar bersifat …','Sama besar dengan benda',['Lebih besar','Lebih kecil','Terbalik atas bawah']],['Alat optik untuk melihat benda yang sangat kecil adalah …','Mikroskop',['Teleskop','Kamera','Periskop']],['Alat optik untuk melihat benda langit yang jauh adalah …','Teleskop',['Mikroskop','Lup','Kamera']],['Lup menggunakan lensa …','Cembung',['Cekung','Datar','Silinder']],['Satuan gaya adalah …','Newton',['Joule','Watt','Pascal']],['Satuan energi adalah …','Joule',['Newton','Meter','Kilogram']],['Alat untuk mengukur massa adalah …','Neraca',['Meteran','Termometer','Jam']],['Alat untuk mengukur panjang adalah …','Penggaris',['Neraca','Termometer','Barometer']],['Suhu air mendidih pada tekanan normal adalah …','100°C',['0°C','50°C','80°C']],['Suhu es mencair adalah …','0°C',['10°C','-10°C','5°C']]];
+function shuf(a,seed){a=a.slice();var s=seed||7;for(var i=a.length-1;i>0;i--){s=(s*1103515245+12345)%2147483648;var j=s%(i+1);var t=a[i];a[i]=a[j];a[j]=t}return a}
+function mkQ(id,mapel,level,topic,q,correct,wrong,why,seed){
+ var c=String(correct),seen={},wr=[];
+ (wrong||[]).forEach(function(w){var s=String(w);var k=normText(s);if(s&&k!==normText(c)&&!seen[k]){seen[k]=1;wr.push(s)}});
+ var pool=isFinite(Number(c))&&String(Number(c))===c.trim()?[Number(c)+2,Number(c)+3,Number(c)+5,Number(c)-2]:['biasa','baru','lama','umum','khusus'];
+ for(var pi=0;wr.length<3&&pi<pool.length;pi++){var s2=String(pool[pi]);if(normText(s2)!==normText(c)&&!seen[normText(s2)]){seen[normText(s2)]=1;wr.push(s2)}}
+ var opts=shuf([c].concat(wr.slice(0,3)),seed);
+ return{id:id,mapel:mapel,level:level,topic:topic,q:q,options:opts,answer:opts.indexOf(c),why:why}}
+function mtkQ(level,i){var a,b,c,ans,q,topic;
+ if(level===1){a=2+(i%12);b=2+Math.floor(i/12);ans=a*b;q=a+' × '+b+' = …';topic='Perkalian'}
+ else if(level===2){a=6+(i%12);b=6+Math.floor(i/12);ans=a*b;q=a+' × '+b+' = …';topic='Perkalian'}
+ else if(level===3){a=3+(i%12);b=3+Math.floor(i/12);c=a*b;q=c+' ÷ '+a+' = …';ans=b;topic='Pembagian'}
+ else if(level===4){a=12+i;b=6+((i*7)%40);ans=a+b;q=a+' + '+b+' = …';topic='Penjumlahan'}
+ else if(level===5){a=4+(i%14);b=2+Math.floor(i/14)*2;ans=a*b/2;q='Luas segitiga alas '+a+' cm tinggi '+b+' cm adalah … cm²';topic='Bangun Datar'}
+ else if(level===6){a=3+(i%12);b=3+Math.floor(i/12);ans=a*b;q='Sebuah persegi panjang '+a+' cm × '+b+' cm. Luasnya … cm²';topic='Bangun Datar'}
+ else if(level===7){a=[5,10,20,25,50,75][i%6];b=40+Math.floor(i/6)*20;ans=a*b/100;q=a+'% dari '+b+' adalah …';topic='Persen'}
+ else if(level===8){a=2+(i%10);b=a+1+Math.floor(i/10);q='Pecahan '+a+'/'+b+' senilai dengan …';topic='Pecahan';return mkQ('MTK-'+level+'-'+i,'MTK',level,topic,q,(a*2)+'/'+(b*2),[(a+1)+'/'+(b+1),(a*2)+'/'+(b+1),a+'/'+(b*2)],'Pembilang dan penyebut dikali bilangan yang sama.',i+level)}
+ else if(level===9){var j=Math.floor(i/4),v=i%4;
+   if(v===0){a=3+j;ans=a*a*a;q='Volume kubus rusuk '+a+' cm adalah … cm³';topic='Volume'}
+   else if(v===1){a=3+(j%8);b=2+Math.floor(j/8);c=2+(j%5);ans=a*b*c;q='Volume balok '+a+' cm × '+b+' cm × '+c+' cm adalah … cm³';topic='Volume'}
+   else if(v===2){a=6+j;ans=a*a;q='Luas persegi sisi '+a+' cm adalah … cm²';topic='Bangun Datar'}
+   else{a=5+(j%10);b=3+Math.floor(j/10);ans=2*(a+b);q='Keliling persegi panjang '+a+' cm × '+b+' cm adalah … cm';topic='Bangun Datar'}}
+ else{a=5+(i%16);b=3+Math.floor(i/16);c=2+(i%7);ans=a*b-c;q='Ibu membeli '+a+' pak pensil isi '+b+', lalu memberikan '+c+' pensil. Sisa pensil Ibu …';topic='Soal Cerita'}
+ var wrong=[ans+1,ans-1,ans+10].map(function(x){return x<0?ans+2:x});
+ return mkQ('MTK-'+level+'-'+i,'MTK',level,topic,q,ans,wrong,'Hasil hitung yang benar adalah '+ans+'.',i*3+level)}
+var SUBJ=['Adik','Ibu','Guru','Kami','Siswa','Kakak','Ayah','Teman saya'];
+var ACT=[['membaca','buku','perpustakaan'],['menulis','surat','kelas'],['menggambar','gunung','kertas gambar'],['menyapu','lantai','teras'],['memasak','nasi','dapur'],['menanam','bunga','kebun'],['bermain','bola','lapangan'],['belajar','matematika','kelas']];
+function sentAt(n){var s=SUBJ[Math.floor(n/8)%8],a=ACT[n%8];return{subj:s,verb:a[0],obj:a[1],place:a[2],text:s+' '+a[0]+' '+a[1]+' di '+a[2]+'.'}}
+function binQ(level,i){
+ if(level<=2){var idx=(i+(level-1)*37)%WORDS.length,w=WORDS[idx],o1=WORDS[(idx+11)%WORDS.length],o2=WORDS[(idx+23)%WORDS.length];
+  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Sinonim','Sinonim kata “'+w[0]+'” adalah …',w[1],[w[2],o1[1],o2[2]],'Sinonim berarti persamaan kata: '+w[0]+' = '+w[1]+'.',i+level)}
+ if(level<=4){var idx2=(i+(level-3)*37)%WORDS.length,w2=WORDS[idx2],p1=WORDS[(idx2+13)%WORDS.length],p2=WORDS[(idx2+29)%WORDS.length];
+  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Antonim','Antonim kata “'+w2[0]+'” adalah …',w2[2],[w2[1],p1[2],p2[1]],'Antonim berarti lawan kata: '+w2[0]+' lawan '+w2[2]+'.',i+level)}
+ if(level<=6){var idx3=(i+(level-5)*41)%BAKU.length,k=BAKU[idx3];
+  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Kata Baku','Penulisan kata baku dari kata “'+k[1]+'” yang benar adalah …',k[0],[k[1],BAKU[(idx3+7)%BAKU.length][1],BAKU[(idx3+19)%BAKU.length][1]],'Kata baku sesuai KBBI adalah '+k[0]+'.',i+level)}
+ if(level<=8){var s=sentAt(i+(level-7)*32);
+  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Kata Kerja','Kata kerja pada kalimat “'+s.text+'” adalah …',s.verb,[s.subj,s.obj,s.place],'Kata kerja menunjukkan tindakan, yaitu '+s.verb+'.',i+level)}
+ var n=i+(level-9)*50,type=n%6,j=Math.floor(n/6);
+ if(type===0){var pl=['Kedungboto','Malang','Surabaya','Jakarta','Bandung','Semarang','Yogyakarta','Banyuwangi','Kediri','Blitar','Jember','Madiun','Pasuruan','Probolinggo','Mojokerto','Batu'][j%16];
+  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Huruf Kapital','Kalimat yang menggunakan huruf kapital dengan benar adalah …','Saya tinggal di '+pl+'.',['saya tinggal di '+pl.toLowerCase()+'.','Saya Tinggal Di '+pl+'.','saya tinggal di '+pl],'Nama tempat diawali huruf kapital dan kalimat diawali huruf kapital serta diakhiri titik.',i+level)}
+ if(type===1){var t=[['tempat','di mana'],['waktu','kapan'],['orang','siapa'],['alasan','mengapa'],['cara','bagaimana'],['jumlah','berapa'],['benda','apa'],['pilihan','yang mana']][j%8];
+  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Kata Tanya','Kata tanya untuk menanyakan '+t[0]+' adalah …',t[1],['kapan','siapa','mengapa'].filter(function(x){return x!==t[1]}).concat(['di mana']).filter(function(x,ix,arr){return x!==t[1]&&arr.indexOf(x)===ix}).slice(0,3),'Kata tanya '+t[1]+' dipakai untuk menanyakan '+t[0]+'.',i+level)}
+ if(type===2){var im=[['bermain','ber-','melakukan kegiatan'],['penulis','pe-','orang yang melakukan'],['terbesar','ter-','paling'],['makanan','-an','hasil atau benda'],['dibaca','di-','dikenai tindakan'],['keindahan','ke-…-an','hal atau keadaan'],['berlari','ber-','melakukan kegiatan'],['pembaca','pe-','orang yang melakukan'],['tercepat','ter-','paling'],['minuman','-an','hasil atau benda'],['ditulis','di-','dikenai tindakan'],['kebersihan','ke-…-an','hal atau keadaan']][j%12];
+  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Imbuhan','Imbuhan '+im[1]+' pada kata “'+im[0]+'” menunjukkan …',im[2],['melakukan kegiatan','orang yang melakukan','paling','hasil atau benda','dikenai tindakan','hal atau keadaan'].filter(function(x){return x!==im[2]}).slice(0,3),'Perhatikan makna imbuhan pada kata '+im[0]+'.',i+level)}
+ if(type===3){var tb=[['Apakah kamu sudah makan','?'],['Hore, kita menang','!'],['Saya pergi ke sekolah','.'],['Kapan kita berangkat','?'],['Awas, ada lubang di jalan','!'],['Adik tidur lebih awal','.'],['Siapa nama gurumu','?'],['Wah, pemandangannya indah','!']][j%8];
+  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Tanda Baca','Tanda baca yang tepat untuk mengakhiri kalimat “'+tb[0]+'” adalah …',tb[1],['.','!',',','?'].filter(function(x){return x!==tb[1]}).slice(0,3),'Perhatikan jenis kalimatnya.',i+level)}
+ var s2=sentAt(j+(type===4?0:17));
+ if(type===4)return mkQ('BIN-'+level+'-'+i,'BIN',level,'Subjek','Subjek pada kalimat “'+s2.text+'” adalah …',s2.subj,[s2.verb,s2.obj,s2.place],'Subjek adalah pelaku dalam kalimat, yaitu '+s2.subj+'.',i+level);
+ return mkQ('BIN-'+level+'-'+i,'BIN',level,'Predikat','Predikat pada kalimat “'+s2.text+'” adalah …',s2.verb,[s2.subj,s2.obj,s2.place],'Predikat menunjukkan tindakan subjek, yaitu '+s2.verb+'.',i+level)}
+function ipasQ(level,i){
+ if(i%4===3){var v=2+((i*7+level*13)%40),cv=[['km','meter',1000],['meter','sentimeter',100],['kg','gram',1000],['liter','mililiter',1000],['jam','menit',60]][Math.floor(i/4)%5];
+  var ans=v*cv[2];return mkQ('IPAS-'+level+'-'+i,'IPAS',level,'Satuan',v+' '+cv[0]+' sama dengan … '+cv[1],ans,[ans/10,ans*10,ans+cv[2]],'1 '+cv[0]+' = '+cv[2]+' '+cv[1]+', jadi '+v+' '+cv[0]+' = '+ans+' '+cv[1]+'.',i+level)}
+ var d=IPASDATA[(i+(level-1)*7)%IPASDATA.length];return mkQ('IPAS-'+level+'-'+i,'IPAS',level,'IPAS',d[0],d[1],d[2],'Konsep dasar IPAS: jawabannya '+d[1]+'.',i+level)}
+function rocketSettings(){return LS('settings',{MTK:true,BIN:true,IPAS:false})}
+function customBank(){return LS('customBank',[])}
+function bankFor(mapel,level){var out=[],seen={};
+ function push(q){var k=normText(q.q);if(!k||seen[k])return;seen[k]=1;out.push(q)}
+ var lim=mapel==='IPAS'?160:100;for(var i=0;i<lim;i++)push(mapel==='MTK'?mtkQ(level,i):mapel==='BIN'?binQ(level,i):ipasQ(level,i));
+ customBank().filter(function(q){return q.mapel===mapel&&+q.level===level}).forEach(push);
+ return out}
+function similarity(a,b){var ta=normText(a).split(' ').filter(Boolean),sb=new Set(normText(b).split(' ').filter(Boolean));var hit=ta.filter(function(x){return sb.has(x)}).length;return ta.length?hit/ta.length:0}
+var _bankTextCache=null,_bankTextKey='';
+function allBankTexts(){var cb=customBank(),key=cb.length+':'+(cb.length?cb[cb.length-1].id:'');
+ if(_bankTextCache&&_bankTextKey===key)return _bankTextCache;
+ var out=[];['MTK','BIN','IPAS'].forEach(function(m){for(var l=1;l<=10;l++)bankFor(m,l).forEach(function(x){out.push(x)})});
+ _bankTextCache=out;_bankTextKey=key;return out}
+function findSimilar(q){var best=null,score=0;allBankTexts().forEach(function(x){var s=similarity(q,x.q);if(s>score){score=s;best=x}});return{score:score,q:best}}
+function validOptions(correct,wrong){var all=[correct].concat(wrong||[]).map(function(x){return normText(x)});
+ return all.length===4&&all.every(function(x){return x})&&new Set(all).size===4}
+
+/* --- Rocket game --- */
+var RK=null;
+function rocketChooser(){var set=rocketSettings();var body=document.getElementById('gtkaRocketBody');if(!body)return;gtkaShowPanel('Rocket');
+ body.innerHTML='<div class="gtka-card" style="padding:18px"><h3>🚀 Rocket Rush</h3><p>50 soal • Level 1–10 • naik level tiap 5 soal. Pilih mapel:</p>'+
+ ['MTK','BIN','IPAS'].filter(function(m){return set[m]}).map(function(m){return '<label style="display:block;margin:10px 0"><input type="checkbox" class="v215-mapel" value="'+m+'" checked> '+(m==='MTK'?'Matematika':m==='BIN'?'Bahasa Indonesia':'IPAS')+'</label>'}).join('')+
+ '<button class="btn btn-primary" onclick="v215StartRocket()">Mulai Rocket</button> <button class="btn btn-outline" onclick="v215RocketRanking()">Ranking Mingguan & Kelas</button><div id="v215RocketExtra"></div></div>'}
+window.v215StartRocket=function(){var mapels=[].slice.call(document.querySelectorAll('.v215-mapel:checked')).map(function(x){return x.value});if(!mapels.length){showToast('Pilih minimal satu mapel.','warning');return}
+ var seenList=LS('seen_'+user(),[]),seenSet=new Set(seenList.map(normText)),qs=[],picked=new Set();
+ for(var level=1;level<=10;level++){var need=5,pool=[];
+  mapels.forEach(function(m){pool=pool.concat(bankFor(m,level))});
+  /* dedupe keras lintas mapel/level dalam satu permainan */
+  var uniq=[],inPool=new Set();
+  pool.forEach(function(q){var k=normText(q.q);if(!inPool.has(k)&&!picked.has(k)){inPool.add(k);uniq.push(q)}});
+  uniq=shuf(uniq,Date.now()%100000+level*131);
+  var fresh=uniq.filter(function(q){return !seenSet.has(normText(q.q))});
+  var old=uniq.filter(function(q){return seenSet.has(normText(q.q))});
+  var pick=fresh.concat(old).slice(0,need);
+  /* bila pool level ini kurang (tidak seharusnya), pinjam level terdekat yang belum keluar */
+  for(var lv2=1;pick.length<need&&lv2<=10;lv2++){if(lv2===level)continue;
+   mapels.forEach(function(m){bankFor(m,lv2).forEach(function(q){var k=normText(q.q);
+    if(pick.length<need&&!picked.has(k)&&!pick.some(function(p){return normText(p.q)===k}))pick.push(q)})})}
+  pick.forEach(function(q){picked.add(normText(q.q))});
+  qs=qs.concat(pick)}
+ var onlyMtk=mapels.length===1&&mapels[0]==='MTK';
+ RK={mapels:mapels,qs:qs,idx:0,correct:0,combo:0,bestCombo:0,score:0,time:onlyMtk?30:45,max:onlyMtk?60:90,wrong:[],timer:null};
+ SS('seen_'+user(),seenList.concat(qs.map(function(q){return normText(q.q)})).slice(-3000));renderRocket();
+ RK.timer=setInterval(function(){if(!RK)return;RK.time--;if(RK.time<=0){finishRocket()}else{var el=document.getElementById('v215Time');if(el)el.textContent=Math.ceil(RK.time)}},1000)};
+function renderRocket(){var body=document.getElementById('gtkaRocketBody');if(!RK||RK.idx>=RK.qs.length){finishRocket();return}var q=RK.qs[RK.idx];
+ body.innerHTML='<div class="gtka-rocket-card"><div class="gtka-rocket-top"><div class="gtka-rocket-level">🚀 Level '+q.level+'<small>'+(q.mapel==='MTK'?'Matematika':q.mapel==='BIN'?'Bahasa Indonesia':'IPAS')+' • '+esc(q.topic)+'</small></div><div class="gtka-rocket-timer"><strong id="v215Time">'+Math.ceil(RK.time)+'</strong><span>detik</span></div></div><div class="gtka-rocket-meta"><span>Soal '+(RK.idx+1)+'/50</span><span>Benar '+RK.correct+'</span><span>Skor '+RK.score+'</span><span>Combo ×'+RK.combo+'</span></div><div style="font-size:26px;font-weight:900;text-align:center;margin:24px 0">'+esc(q.q)+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+q.options.map(function(o,i){return '<button class="btn btn-outline" style="min-height:64px;font-size:20px" onclick="v215Answer('+i+')">'+esc(o)+'</button>'}).join('')+'</div></div>'}
+window.v215Answer=function(i){if(!RK)return;var q=RK.qs[RK.idx];if(!q)return;
+ if(i===q.answer){RK.correct++;RK.combo++;RK.bestCombo=Math.max(RK.bestCombo,RK.combo);RK.score+=10+Math.min(20,RK.combo*2);RK.time=Math.min(RK.max,RK.time+(q.level<=2?10:q.level<=4?7:5))}
+ else{RK.combo=0;RK.time-=3;RK.wrong.push({q:q.q,yours:q.options[i],correct:q.options[q.answer],why:q.why,topic:q.topic,mapel:q.mapel})}
+ RK.idx++;
+ if(RK.time<=0){finishRocket();return}
+ renderRocket()};
+async function finishRocket(){if(!RK)return;clearInterval(RK.timer);var r=RK;RK=null;var body=document.getElementById('gtkaRocketBody');
+ var rec={user:user(),className:cls(),mapels:r.mapels.join('+'),score:r.score,correct:r.correct,combo:r.bestCombo,at:new Date().toISOString(),wrong:r.wrong};
+ var local=LS('rocketResults',[]);local.push(rec);SS('rocketResults',local.slice(-200));
+ try{await rpc('submitRocket',rec)}catch(e){}
+ body.innerHTML='<div class="gtka-card" style="padding:18px"><h3>🏁 Rocket Selesai</h3><p>Benar '+r.correct+'/50 • Skor '+r.score+' • Combo terbaik ×'+r.bestCombo+'</p>'+(r.wrong.length?'<h4>Pembahasan soal salah</h4>'+r.wrong.map(function(w){return '<div class="gtka-row"><strong>'+esc(w.q)+'</strong><br>Jawabanmu: '+esc(w.yours)+' • Benar: <b>'+esc(w.correct)+'</b><br>'+esc(w.why)+'</div>'}).join(''):'<p>Semua benar, hebat!</p>')+'<button class="btn btn-primary" onclick="v215RocketChooser()">Main Lagi</button></div>'}
+window.v215RocketChooser=rocketChooser;
+window.v215RocketRanking=async function(){var el=document.getElementById('v215RocketExtra');var rows=LS('rocketResults',[]);try{var d=await rpc('listRocket',{});if(d.rows&&d.rows.length)rows=d.rows}catch(e){}
+ var week=Date.now()-7*864e5;rows=rows.filter(function(r){return new Date(r.at).getTime()>week}).sort(function(a,b){return b.score-a.score}).slice(0,20);
+ if(el)el.innerHTML='<h4>Ranking Mingguan</h4>'+(rows.length?rows.map(function(r,i){return '<div class="gtka-row">'+(i+1)+'. '+esc(r.user)+' • '+esc(r.className||'')+' • '+esc(r.mapels)+' • <b>'+r.score+'</b></div>'}).join(''):'<p>Belum ada hasil minggu ini.</p>')};
+/* --- Kuis Harian otomatis --- */
+function wibDate(){return new Date(Date.now()+7*3600e3).toISOString().slice(0,10)}
+var DQ=null;
+async function dailyChooser(){gtkaShowPanel('Latihan');document.getElementById('gtkaLatihanHeading').textContent='Kuis Harian Otomatis';var body=document.getElementById('gtkaPracticeBody');
+ var st=LS('daily_'+user(),{points:0,streak:0,last:'',badges:[]});
+ try{var d=await rpc('dailyStatus',{});if(d.status)st=d.status}catch(e){}
+ var done=st.last===wibDate();
+ body.innerHTML='<div class="gtka-card" style="padding:18px"><h3>📅 Kuis Harian</h3><p>5 soal MTK + Bahasa Indonesia • 1 benar = 1 poin</p><p><b>'+st.points+' poin</b> • 🔥 Streak '+st.streak+' hari • Badge: '+esc((st.badges||[]).join(', ')||'belum ada')+'</p><p>Target berikutnya: '+(st.streak<3?'streak 3 hari (+5)':st.streak<7?'streak 7 hari (+15)':st.streak<14?'streak 14 hari (+30)':st.streak<30?'streak 30 hari (+75)':'pertahankan streak!')+'</p>'+(done?'<p>✅ Kuis hari ini sudah selesai. Kembali besok agar streak berlanjut.</p>':'<button class="btn btn-primary" onclick="v215StartDaily()">Mulai Kuis Hari Ini</button>')+' <button class="btn btn-outline" onclick="v215DailyRanking()">Ranking Poin</button><div id="v215DailyExtra"></div></div>'}
+window.v215StartDaily=function(){var seed=parseInt(wibDate().replace(/-/g,''),10);var qs=[],used=new Set();
+ for(var i=0;i<5;i++){var m=i%2?'BIN':'MTK';var pool=bankFor(m,3+(i%3));var start=(seed+i*17)%pool.length,q=null;
+  for(var k=0;k<pool.length;k++){var cand=pool[(start+k)%pool.length];if(!used.has(normText(cand.q))){q=cand;break}}
+  if(!q)q=pool[start];used.add(normText(q.q));qs.push(q)}
+ DQ={qs:qs,idx:0,correct:0};renderDaily()};
+function renderDaily(){var body=document.getElementById('gtkaPracticeBody');if(DQ.idx>=5){finishDaily();return}var q=DQ.qs[DQ.idx];
+ body.innerHTML='<div class="gtka-card" style="padding:18px"><p>Soal '+(DQ.idx+1)+'/5 • '+(q.mapel==='MTK'?'Matematika':'Bahasa Indonesia')+'</p><h3>'+esc(q.q)+'</h3>'+q.options.map(function(o,i){return '<button class="btn btn-outline btn-block" style="margin:8px 0" onclick="v215DailyAnswer('+i+')">'+esc(o)+'</button>'}).join('')+'</div>'}
+window.v215DailyAnswer=function(i){if(i===DQ.qs[DQ.idx].answer)DQ.correct++;DQ.idx++;renderDaily()};
+async function finishDaily(){var correct=DQ.correct;DQ=null;var st=null;
+ try{var d=await rpc('dailySubmit',{correct:correct});st=d.status}catch(e){var old=LS('daily_'+user(),{points:0,streak:0,last:'',badges:[]});var y=new Date(Date.now()+7*3600e3-864e5).toISOString().slice(0,10);var streak=old.last===y?old.streak+1:1;var bonus={3:5,7:15,14:30,30:75}[streak]||0;var badges=old.badges||[];if(bonus)badges.push('Streak '+streak+' hari');st={points:old.points+correct+bonus,streak:streak,last:wibDate(),badges:badges};SS('daily_'+user(),st)}
+ document.getElementById('gtkaPracticeBody').innerHTML='<div class="gtka-card" style="padding:18px"><h3>✅ Kuis Harian Selesai</h3><p>Benar '+correct+'/5 • Total '+st.points+' poin • 🔥 Streak '+st.streak+' hari</p><button class="btn btn-primary" onclick="v215DailyChooser()">Kembali</button></div>'}
+window.v215DailyChooser=dailyChooser;
+window.v215DailyRanking=async function(){var el=document.getElementById('v215DailyExtra');try{var d=await rpc('dailyRanking',{});el.innerHTML='<h4>Ranking Poin Kuis Harian</h4>'+(d.rows||[]).map(function(r,i){return '<div class="gtka-row">'+(i+1)+'. '+esc(r.user)+' • '+esc(r.className||'')+' • <b>'+r.points+' poin</b> • 🔥'+r.streak+'</div>'}).join('')}catch(e){el.innerHTML='<p>Ranking server belum tersedia.</p>'}};
+
+/* --- Simulasi terjadwal WIB: cache, RPC maks tiap 45 detik, hitung mundur lokal --- */
+function fmtCountdown(ms){if(ms<=0)return'Sudah mulai';var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;return 'Mulai dalam '+(d?d+' hari ':'')+(h||d?h+' jam ':'')+m+' menit'+(d?'':' '+ss+' detik')}
+var SCHED_TTL=45000,schedCache={rows:null,at:0,fetching:false};
+function refreshSchedules(force){
+ if(schedCache.fetching)return Promise.resolve(schedCache.rows||LS('schedules',[]));
+ if(!force&&schedCache.rows&&Date.now()-schedCache.at<SCHED_TTL)return Promise.resolve(schedCache.rows);
+ schedCache.fetching=true;
+ return rpc('listSchedules',{}).then(function(d){schedCache.rows=d.rows||[];schedCache.at=Date.now();SS('schedules',schedCache.rows);return schedCache.rows})
+  .catch(function(){if(!schedCache.rows)schedCache.rows=LS('schedules',[]);schedCache.at=Date.now();return schedCache.rows})
+  .then(function(rows){schedCache.fetching=false;applySchedulesLocal();return rows})}
+function schedState(sc,now){if(!sc)return'none';var start=new Date(sc.startAt).getTime(),end=sc.endAt?new Date(sc.endAt).getTime():0;
+ if(now<start)return'before';if(end&&now>end)return'closed';return'open'}
+function applySchedulesLocal(){var rows=schedCache.rows||LS('schedules',[]);var now=Date.now();
+ document.querySelectorAll('button[onclick*="gtkaStartRemoteSimulation"]').forEach(function(b){
+  var m=/gtkaStartRemoteSimulation\(['"]([^'"]+)/.exec(b.getAttribute('onclick')||'');if(!m)return;
+  if(!b.dataset.v216Orig&&!/Mulai dalam|Sudah Tutup/.test(b.textContent))b.dataset.v216Orig=b.textContent.trim();
+  var sc=rows.filter(function(r){return String(r.packageId)===String(m[1])})[0];
+  var st=schedState(sc,now);
+  if(st==='before'){var start=new Date(sc.startAt).getTime();
+   b.dataset.v216Managed='1';b.disabled=true;
+   b.textContent='⏳ '+fmtCountdown(start-now)+' (WIB)';
+   b.title='Simulasi terjadwal '+new Date(start).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB'}
+  else if(st==='closed'){b.dataset.v216Managed='1';b.disabled=true;b.textContent='🔒 Jadwal Simulasi Sudah Tutup'}
+  else if(b.dataset.v216Managed==='1'){
+   /* tepat waktu mulai / jadwal dihapus: tombol aktif lagi dengan label asal (Mulai) */
+   b.dataset.v216Managed='';b.disabled=false;
+   b.textContent=b.dataset.v216Orig||'▶ Mulai Simulasi';b.title=''}});
+ return rows}
+function applySchedules(){refreshSchedules(false);return applySchedulesLocal()}
+setInterval(function(){if(document.querySelector('button[onclick*="gtkaStartRemoteSimulation"]'))applySchedules()},1000);
+window.v215SetSchedule=async function(packageId){var s=document.getElementById('v215SchedStart_'+packageId),e=document.getElementById('v215SchedEnd_'+packageId);if(!s||!s.value){showToast('Pilih tanggal dan jam mulai dulu.','warning');return}
+ var rec={packageId:packageId,startAt:new Date(s.value+'+07:00').toISOString(),endAt:e&&e.value?new Date(e.value+'+07:00').toISOString():null};
+ var local=LS('schedules',[]).filter(function(r){return String(r.packageId)!==String(packageId)});local.push(rec);SS('schedules',local);
+ schedCache.rows=local;schedCache.at=Date.now();applySchedulesLocal();
+ try{await rpc('setSchedule',rec);showToast('Jadwal Simulasi tersimpan (WIB). Siswa melihat hitung mundur.','success');refreshSchedules(true)}catch(err){showToast('Jadwal tersimpan di HP ini; server: '+err.message,'warning')}};
+window.v215DeleteSchedule=async function(packageId){
+ if(typeof showAppConfirm==='function'&&!(await showAppConfirm({tone:'warning',title:'Hapus Jadwal',message:'Hapus jadwal Simulasi ini? Siswa langsung bisa mulai tanpa menunggu jadwal.',cancelText:'Batal',confirmText:'Hapus Jadwal'})))return;
+ try{await rpc('deleteSchedule',{packageId:packageId});
+  var local=LS('schedules',[]).filter(function(r){return String(r.packageId)!==String(packageId)});SS('schedules',local);
+  schedCache.rows=local;schedCache.at=Date.now();applySchedulesLocal();
+  showToast('Jadwal Simulasi dihapus.','success');refreshSchedules(true)}
+ catch(err){showToast('Gagal menghapus jadwal di server: '+err.message+' (pastikan upgrade_v21_6.sql sudah dijalankan)','error')}};
+function injectScheduleControls(){document.querySelectorAll('button[onclick*="Terbitkan Ulang"],button[onclick*="v214RepublishPackage"]').forEach(function(b){var m=/v214RepublishPackage\(['"]([^'"]+)/.exec(b.getAttribute('onclick')||'');if(!m||document.getElementById('v215SchedStart_'+m[1]))return;
+ var div=document.createElement('div');div.className='gtka-row';div.innerHTML='<strong>🗓️ Jadwal Simulasi (WIB)</strong><br><label>Mulai <input type="datetime-local" id="v215SchedStart_'+m[1]+'"></label> <label>Tutup <input type="datetime-local" id="v215SchedEnd_'+m[1]+'"></label> <button class="btn btn-outline" onclick="v215SetSchedule(\''+m[1]+'\')">Simpan Jadwal</button> <button class="btn btn-outline" onclick="v215DeleteSchedule(\''+m[1]+'\')">Hapus Jadwal</button><br><small>Siswa melihat jadwal & hitung mundur sebelum mulai; tombol aktif lagi tepat pada jam mulai; pengingat tampil di dashboard.</small>';b.parentElement.appendChild(div)})}
+setInterval(injectScheduleControls,1500);
+
+/* --- Panel guru Rocket: mapel, tambah/AI usulan/impor soal, statistik --- */
+function injectTeacherRocket(){var sec=document.querySelector('[data-gtka-teacher-section="ranking-rocket"]');if(!sec||document.getElementById('v215TeacherRocket'))return;var set=rocketSettings();
+ var div=document.createElement('div');div.id='v215TeacherRocket';div.className='gtka-card';div.style.padding='16px';
+ div.innerHTML='<h3>🚀 Pengaturan Rocket Rush</h3>'+['MTK','BIN','IPAS'].map(function(m){return '<label style="margin-right:14px"><input type="checkbox" id="v215Set_'+m+'" '+(set[m]?'checked':'')+'> '+(m==='MTK'?'Matematika':m==='BIN'?'Bahasa Indonesia':'IPAS (aktifkan bila ikut TKA)')+'</label>'}).join('')+
+ '<button class="btn btn-primary" onclick="v215SaveRocketSettings()">Simpan Mapel Rocket</button><hr><h4>Tambah Soal Rocket</h4>'+
+ '<select id="v215QMapel"><option value="MTK">Matematika</option><option value="BIN">Bahasa Indonesia</option><option value="IPAS">IPAS</option></select> <select id="v215QLevel">'+[1,2,3,4,5,6,7,8,9,10].map(function(l){return '<option>'+l+'</option>'}).join('')+'</select>'+
+ '<input id="v215QTopic" placeholder="Topik" style="display:block;width:100%;margin:8px 0"><input id="v215QText" placeholder="Soal" style="display:block;width:100%;margin:8px 0">'+
+ '<input id="v215QCorrect" placeholder="Jawaban benar" style="display:block;width:100%;margin:8px 0"><input id="v215QWrong" placeholder="3 jawaban salah, pisahkan koma" style="display:block;width:100%;margin:8px 0">'+
+ '<input id="v215QWhy" placeholder="Pembahasan singkat" style="display:block;width:100%;margin:8px 0">'+
+ '<button class="btn btn-primary" onclick="v215AddRocketQuestion()">Simpan Soal (cek mirip)</button> <button class="btn btn-outline" onclick="v215AiRocket()">🤖 AI Buat Usulan Soal Level Naik</button>'+
+ '<p><small>Soal buatan AI hanya <b>usulan</b>: periksa dulu, lalu tekan Simpan per soal. Belum tersimpan = belum dipakai siswa.</small></p><div id="v215AiProposals"></div>'+
+ '<p>Impor Excel: kolom mapel,level,topik,soal,benar,salah1,salah2,salah3,pembahasan (mapel boleh MTK/Matematika, BIN/Bahasa Indonesia/B. Indonesia, IPAS)</p><input type="file" id="v215Import" accept=".xlsx,.xls,.csv" onchange="v215ImportRocket(event)">'+
+ '<div id="v215TeacherMsg"></div><button class="btn btn-outline" onclick="v215RocketStats()">Statistik Topik Terlemah</button><div id="v215Stats"></div>';
+ sec.appendChild(div)}
+setInterval(injectTeacherRocket,1500);
+window.v215SaveRocketSettings=async function(){var set={MTK:document.getElementById('v215Set_MTK').checked,BIN:document.getElementById('v215Set_BIN').checked,IPAS:document.getElementById('v215Set_IPAS').checked};SS('settings',set);try{await rpc('setStore',{key:'rocketSettings',data:set})}catch(e){}showToast('Mapel Rocket tersimpan.','success')};
+function saveCustom(q){var bank=customBank();bank.push(q);SS('customBank',bank);_bankTextCache=null;rpc('setStore',{key:'rocketCustomBank',data:bank}).catch(function(){})}
+window.v215AddRocketQuestion=async function(){var text=document.getElementById('v215QText').value.trim();var correct=document.getElementById('v215QCorrect').value.trim();
+ var wrong=document.getElementById('v215QWrong').value.split(',').map(function(x){return x.trim()}).filter(Boolean).slice(0,3);
+ var msg=document.getElementById('v215TeacherMsg');
+ if(!text||!validOptions(correct,wrong)){showToast('Isi soal, jawaban benar, dan 3 jawaban salah yang semuanya berbeda.','warning');return}
+ var sim=findSimilar(text);
+ if(sim.score>0.92){msg.innerHTML='⚠️ Soal sama/mirip sekali dengan: '+esc(sim.q.q)+' — tidak disimpan.';return}
+ if(sim.score>0.65&&!(await showAppConfirm({tone:'warning',title:'Soal Mirip',message:'Soal mirip dengan: '+sim.q.q+'. Tetap simpan sebagai variasi?',cancelText:'Batal',confirmText:'Tetap Simpan'})))return;
+ saveCustom(mkQ('GURU-'+Date.now(),document.getElementById('v215QMapel').value,+document.getElementById('v215QLevel').value,document.getElementById('v215QTopic').value||'Umum',text,correct,wrong,document.getElementById('v215QWhy').value||'Periksa kembali konsepnya.',Date.now()%9999));
+ msg.innerHTML='✅ Soal Rocket tersimpan.'};
+/* --- AI Rocket: HANYA usulan, guru yang menyimpan --- */
+var aiProposals=[];
+function proposalProblem(p,others){
+ if(!p.q||!String(p.q).trim())return'soal kosong';
+ if(!validOptions(p.correct,(p.wrong||[]).slice(0,3)))return'jawaban benar + 3 salah harus terisi dan semuanya berbeda';
+ var sim=findSimilar(p.q);if(sim.score>0.8)return'sama/mirip bank: '+(sim.q?sim.q.q:'');
+ var dup=(others||[]).some(function(o){return o!==p&&similarity(p.q,o.q)>0.8});
+ if(dup)return'mirip usulan lain dalam daftar ini';
+ return''}
+function renderAiProposals(){var el=document.getElementById('v215AiProposals');if(!el)return;
+ if(!aiProposals.length){el.innerHTML='';return}
+ var validCount=aiProposals.filter(function(p){return !proposalProblem(p,aiProposals)}).length;
+ el.innerHTML='<h4>🤖 Usulan Soal AI — belum tersimpan, belum dipakai siswa</h4><p>Periksa tiap soal. Simpan hanya yang benar.</p>'+
+  aiProposals.map(function(p,i){var prob=proposalProblem(p,aiProposals);
+   return '<div class="gtka-row"><strong>'+(i+1)+'. ['+esc(p.mapel)+' Level '+p.level+' • '+esc(p.topic)+'] '+esc(p.q)+'</strong><br>✅ Benar: <b>'+esc(p.correct)+'</b><br>Salah: '+esc((p.wrong||[]).join(' • '))+'<br><small>'+esc(p.why||'')+'</small>'+
+   (prob?'<br><span style="color:#b91c1c">⚠️ Tidak bisa disimpan: '+esc(prob)+'</span>':'')+
+   '<br><button class="btn btn-primary" '+(prob?'disabled':'')+' onclick="v215SaveAiProposal('+i+')">Simpan Soal Ini</button> <button class="btn btn-outline" onclick="v215DropAiProposal('+i+')">Buang</button></div>'}).join('')+
+  '<button class="btn btn-primary" '+(validCount?'':'disabled')+' onclick="v215SaveAllAiProposals()">Simpan Semua yang Lolos ('+validCount+')</button>'}
+window.v215DropAiProposal=function(i){aiProposals.splice(i,1);renderAiProposals()};
+function saveProposalAt(i){var p=aiProposals[i];if(!p)return false;
+ var prob=proposalProblem(p,aiProposals);if(prob)return false;
+ saveCustom(mkQ('AI-'+Date.now()+'-'+i,p.mapel,p.level,p.topic,p.q,p.correct,(p.wrong||[]).slice(0,3),p.why||'',i+3));
+ aiProposals.splice(i,1);return true}
+window.v215SaveAiProposal=function(i){var msg=document.getElementById('v215TeacherMsg');
+ if(saveProposalAt(i)){msg.innerHTML='✅ Usulan soal tersimpan ke bank Rocket.'}else{msg.innerHTML='⚠️ Usulan tidak lolos validasi, tidak disimpan.'}
+ renderAiProposals()};
+window.v215SaveAllAiProposals=function(){var saved=0,i=0;
+ while(i<aiProposals.length){if(saveProposalAt(i))saved++;else i++}
+ document.getElementById('v215TeacherMsg').innerHTML='✅ '+saved+' usulan soal AI tersimpan. Sisanya belum lolos validasi.';
+ renderAiProposals()};
+window.v215AiRocket=async function(){var mapel=document.getElementById('v215QMapel').value,level=+document.getElementById('v215QLevel').value;var msg=document.getElementById('v215TeacherMsg');msg.textContent='AI membuat usulan soal baru…';
+ try{var existing=bankFor(mapel,level).slice(0,30).map(function(q){return q.q}).join(' | ');
+ var out=await aiCallGemini('Buat 5 soal Rocket '+(mapel==='MTK'?'Matematika':mapel==='BIN'?'Bahasa Indonesia':'IPAS')+' level '+level+' dari 10, singkat, 4 opsi berbeda, level kesulitan naik bertahap, TIDAK boleh sama/mirip soal berikut: '+existing+'. Balas JSON array [{topic,q,correct,wrong:[3],why}]');
+ var arr=Array.isArray(out)?out:(out.questions||out.soal||[]);
+ aiProposals=arr.map(function(x,i){return{mapel:mapel,level:Math.min(10,level+Math.floor(i/2)),topic:x.topic||'AI',q:String(x.q||'').trim(),correct:String(x.correct==null?'':x.correct).trim(),wrong:(x.wrong||[]).slice(0,3).map(function(w){return String(w).trim()}),why:x.why||''}});
+ msg.innerHTML='🤖 AI memberi '+aiProposals.length+' usulan. Periksa di bawah, lalu tekan Simpan per soal. Belum ada yang tersimpan.';
+ renderAiProposals()}catch(e){msg.textContent=e.message}};
+/* --- Impor Excel Rocket: alias mapel + validasi opsi --- */
+function mapelAlias(v){var s=normText(v);
+ if(['mtk','matematika','math'].indexOf(s)>=0)return'MTK';
+ if(['bin','bahasa indonesia','b indonesia','bindo','b indo','indonesia'].indexOf(s)>=0)return'BIN';
+ if(s==='ipas')return'IPAS';
+ return''}
+window.v215ImportRocket=function(ev){var f=ev.target.files[0];if(!f||!window.XLSX)return;f.arrayBuffer().then(function(buf){
+ var wb=XLSX.read(buf,{type:'array'});var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
+ var added=0,skipped=[];
+ rows.forEach(function(r0,i){var r={};Object.keys(r0).forEach(function(k){r[String(k).trim().toLowerCase()]=r0[k]});
+  var baris=i+2,q=String(r.soal||r.q||'').trim();
+  var mapel=mapelAlias(r.mapel||'');
+  var level=parseInt(r.level,10);
+  var correct=String(r.benar==null?'':r.benar).trim();
+  var wrong=[r.salah1,r.salah2,r.salah3].map(function(x){return String(x==null?'':x).trim()});
+  if(!q){skipped.push('Baris '+baris+': soal kosong');return}
+  if(!mapel){skipped.push('Baris '+baris+': mapel "'+esc(r.mapel)+'" tidak dikenal (pakai MTK/Matematika, BIN/Bahasa Indonesia/B. Indonesia, IPAS)');return}
+  if(!(level>=1&&level<=10)){skipped.push('Baris '+baris+': level harus 1–10');return}
+  if(!validOptions(correct,wrong)){skipped.push('Baris '+baris+': jawaban benar + 3 salah harus terisi dan semuanya berbeda');return}
+  var sim=findSimilar(q);
+  if(sim.score>0.85){skipped.push('Baris '+baris+': sama/mirip soal yang sudah ada');return}
+  saveCustom(mkQ('IMP-'+Date.now()+'-'+i,mapel,level,String(r.topik||'Impor'),q,correct,wrong,String(r.pembahasan||''),i));added++});
+ document.getElementById('v215TeacherMsg').innerHTML='✅ Impor selesai: '+added+' soal masuk, '+skipped.length+' baris dilewati.'+
+  (skipped.length?'<br>'+skipped.slice(0,20).join('<br>')+(skipped.length>20?'<br>…dan '+(skipped.length-20)+' baris lain':''):'');
+ ev.target.value=''})};
+window.v215RocketStats=async function(){var rows=LS('rocketResults',[]);try{var d=await rpc('listRocket',{});if(d.rows)rows=d.rows}catch(e){}var count={};rows.forEach(function(r){(r.wrong||[]).forEach(function(w){count[w.topic]=(count[w.topic]||0)+1})});
+ document.getElementById('v215Stats').innerHTML='<h4>Topik Paling Sering Salah</h4>'+(Object.keys(count).length?Object.keys(count).sort(function(a,b){return count[b]-count[a]}).map(function(k){return '<div class="gtka-row">'+esc(k)+': '+count[k]+' kali salah</div>'}).join(''):'<p>Belum ada data.</p>')};
+
+/* --- pengingat jadwal di dashboard siswa: dari cache, tanpa RPC tiap 5 detik --- */
+setInterval(function(){var c=document.getElementById('studentAvailableExamsContainer');if(!c)return;
+ refreshSchedules(false);
+ var rows=schedCache.rows||LS('schedules',[]);
+ var soon=rows.filter(function(r){var ms=new Date(r.startAt)-Date.now();return ms>0&&ms<864e5});
+ var div=document.getElementById('v215Reminder');
+ if(!soon.length){if(div)div.remove();return}
+ if(!div){div=document.createElement('div');div.id='v215Reminder';div.className='gtka-note';c.parentElement.insertBefore(div,c)}
+ div.textContent='⏰ Pengingat Simulasi: '+soon.map(function(r){return fmtCountdown(new Date(r.startAt)-Date.now())+' (WIB)'}).join(' • ')},5000);
+
+/* --- intercept Rocket & Kuis Harian --- */
+var origOpen=window.gtkaOpen;
+if(typeof origOpen==='function'){window.gtkaOpen=function(mode,fromTeacher,options){var r=origOpen.apply(this,arguments);
+ if(mode==='rocket'&&!fromTeacher){setTimeout(rocketChooser,50)}
+ if(mode==='kuis'&&!fromTeacher){setTimeout(dailyChooser,50)}
+ return r}}
+/* muat pengaturan server */
+setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'});if(d.data)SS('settings',d.data);var b=await rpc('getStore',{key:'rocketCustomBank'});if(Array.isArray(b.data)){SS('customBank',b.data);_bankTextCache=null}}catch(e){}},2000);
+})();
+</script>
+
 </body>
 </html>
 
