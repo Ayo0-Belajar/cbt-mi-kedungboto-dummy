@@ -2310,6 +2310,24 @@
     .gtka-save-state.error{display:none!important}
     .v21-cam-thumb{width:58px;height:42px}
     .v21-cam-thumb video{object-fit:cover;object-position:50% 30%}
+    /* ================= v21.4 tema login + anti seleksi ================= */
+    html{color-scheme:light} html[data-theme="dark"]{color-scheme:dark}
+    html[data-theme="light"] .login-shell{background:#fff}
+    html[data-theme="light"] .login-card{background:#fff;color:#0f172a}
+    html[data-theme="light"] .login-card label,html[data-theme="light"] .login-title{color:#0f172a!important}
+    html[data-theme="light"] .login-subtitle{color:#334155!important}
+    html[data-theme="light"] .login-card .form-control{background:#fff!important;color:#0f172a!important;border-color:#94a3b8}
+    html[data-theme="light"] .login-qr-btn{background:#f0fdf4;color:#14532d;border-color:#15803d}
+    @media(max-width:899px){
+      html[data-theme="light"] .login-card{background:rgba(255,255,255,.86)!important;color:#0f172a;border-color:rgba(255,255,255,.72)}
+      html[data-theme="light"] .login-card .form-control{background:rgba(255,255,255,.97)!important}
+    }
+    body.sim-focus-mode{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+    body.sim-focus-mode textarea,body.sim-focus-mode input,body.sim-focus-mode select{-webkit-user-select:text;user-select:text}
+    body.exam-focus-mode #examRunnerView,body.sim-focus-mode #gtkaPracticeBody{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+    .v214-finish-strip{display:none;align-items:center;justify-content:space-between;gap:10px;background:#dcfce7;color:#14532d;border:1px solid #22c55e;padding:10px 12px;font-size:13.5px;font-weight:900;border-radius:10px;margin:0 0 10px}
+    .v214-finish-strip.show{display:flex}
+    html[data-theme="dark"] .v214-finish-strip{background:#052e16;color:#86efac}
     .exam-question-meta{flex-wrap:nowrap!important;gap:6px;justify-content:flex-start}
     .exam-question-badges{display:flex;gap:6px;align-items:center;min-width:0}
     .exam-question-meta .badge{white-space:nowrap}
@@ -2324,7 +2342,7 @@
       #runnerQTypeBadge{font-size:10px;padding:6px 6px}
     }
 
-    /* ================= v21.3 login MI + toolbar + antre submit ================= */
+    /* ================= v21.4 login MI + toolbar + antre submit ================= */
     .login-wrapper{min-height:100dvh;overflow-y:auto;padding:16px;align-items:center}
     .login-shell{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 24px 70px rgba(2,44,34,.28);min-height:min(760px,calc(100dvh - 32px))}
     .login-illustration{position:relative;min-height:560px;background:#0ea5e9}
@@ -2456,7 +2474,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.3</div>
+      <div class="v201-login-version">Versi aplikasi v21.4</div>
     </div>
     </div>
   </div>
@@ -2473,7 +2491,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.3</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21.4</span>
         </div>
       </div>
 
@@ -2557,7 +2575,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.3</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.4</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2792,7 +2810,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.3</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.4</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4206,7 +4224,7 @@
 
           <div data-gtka-teacher-section="paket" class="hidden">
             <h2>Paket TKA</h2>
-            <p class="gtka-muted">Paket DRAFT dapat diterbitkan. Paket terbit dapat diarsipkan; paket arsip tidak dapat diterbitkan ulang.</p>
+            <p class="gtka-muted">Paket DRAFT dapat diterbitkan. Paket terbit dapat diedit atau diterbitkan ulang agar naik paling atas; paket arsip tidak dapat diterbitkan ulang.</p>
             <div id="gtkaTeacherPackages" class="gtka-list"></div>
           </div>
 
@@ -4369,7 +4387,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.3</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.4</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -5557,7 +5575,12 @@
       } catch (err) {
         if (loadingMsg) hideLoading();
         const msg = (err && err.message) ? err.message : String(err);
-        showToast('Error Server Supabase: ' + msg, 'error');
+        if (/failed to fetch|networkerror|load failed|network request failed/i.test(msg) || navigator.onLine === false) {
+          // Offline: cukup strip/popup offline yang sudah tampil; jangan
+          // toast teknis dobel. Pesan dilempar dalam bahasa sederhana.
+          throw new Error('Koneksi terputus. Data aman di HP dan dikirim otomatis saat internet kembali.');
+        }
+        showToast(msg, 'error');
         throw err;
       }
     }
@@ -5608,6 +5631,7 @@
     (function(){function patch(){if(!window.XLSX||window.__cbtXlsxPatched)return;window.__cbtXlsxPatched=true;const origWrite=XLSX.writeFile;XLSX.writeFile=function(wb,filename,opts){try{wb.Props=wb.Props||{};const now=new Date();wb.Props.CreatedDate=now;wb.Props.ModifiedDate=now;}catch(e){}return origWrite.call(XLSX,wb,filename,opts);};}patch();document.addEventListener('DOMContentLoaded',patch);window.addEventListener('load',patch);})();
 
     window.addEventListener('DOMContentLoaded', async () => {
+      applyCbtTheme();
       if (typeof v213InitLogin === 'function') v213InitLogin();
       if (STATE.token) {
         try {
@@ -5698,7 +5722,7 @@
 
     /* ================= LOGIN & LOGOUT ================= */
 
-    /* ================= v21.3 login: device, ingat username, QR ================= */
+    /* ================= v21.4 login: device, ingat username, QR ================= */
     let _v213LoginBusy = false;
     let _v213QrStream = null;
     let _v213QrTimer = null;
@@ -5949,6 +5973,7 @@
           .forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
         syncModalBodyLock();
         document.getElementById('loginView').classList.remove('hidden');
+        applyCbtTheme();
         document.getElementById('loginPassword').value = '';
         if (typeof v211ClearAiKey === 'function') v211ClearAiKey();
       } finally {
@@ -10276,7 +10301,7 @@
 
 
 
-    /* ================= v21.3 bekukan anti-curang + antre selesai ================= */
+    /* ================= v21.4 bekukan anti-curang + antre selesai ================= */
     const _v213CheatFreezeReasons = new Set();
     let _v213LocalFinished = false;
     let _v213SubmitQueueProcessing = false;
@@ -10566,21 +10591,31 @@
         };
       });
     }
+    let _v203OnlineHandling = false;
+    let _v203LastOnlineToastAt = 0;
     function v203HandleOnline() {
       v203RenderOfflineStrip();
+      if (_v203OnlineHandling) return;
       const hadPending = v203PendingForCurrent().length > 0;
       const wasEpisode = _v203OfflineEpisode;
+      if (!hadPending && !wasEpisode && !v213SubmitQueueLoad().length) return;
+      // Episode dikonsumsi SEKARANG agar focus/visibility/interval tidak
+      // memunculkan notif yang sama berulang-ulang.
+      _v203OfflineEpisode = false;
+      _v203OnlineHandling = true;
       v203FlushPendingAnswers().then(async ok => {
         if (ok) await v213ProcessSubmitQueue();
         if (ok && (hadPending || wasEpisode) &&
-            STATE.examRunner && STATE.examRunner.participantId) {
+            STATE.examRunner && STATE.examRunner.participantId &&
+            Date.now() - _v203LastOnlineToastAt > 30000) {
+          _v203LastOnlineToastAt = Date.now();
           showToast('Koneksi kembali. Jawaban berhasil dikirim.', 'success');
           const indicator = document.getElementById('autoSaveIndicator');
           if (indicator) indicator.innerHTML =
             '<i class="fa-solid fa-circle-check"></i> Jawaban Tersimpan Otomatis';
         }
         v203RenderOfflineStrip();
-      });
+      }).finally(() => { _v203OnlineHandling = false; });
       // Popup boleh tampil lagi hanya setelah online stabil 5 detik,
       // agar putus-nyambung cepat tidak memunculkan popup berulang.
       if (_v203OnlineStableTimer) clearTimeout(_v203OnlineStableTimer);
@@ -10603,8 +10638,6 @@
           !document.getElementById('examRunnerView').classList.contains('hidden');
         if (navigator.onLine === false) { v203RenderOfflineStrip(); return; }
         if ((inExam && v203PendingForCurrent().length) || v213SubmitQueueLoad().length) {
-          v203HandleOnline();
-        } else if (inExam && _v203OfflineEpisode) {
           v203HandleOnline();
         }
       }, 5000);
@@ -10836,44 +10869,43 @@
       }
       const now = Date.now();
       const isSoft = SOFT_CHEAT_REASONS.has(reason);
+      let severity = isSoft ? 'SOFT' : 'HARD';
       if (isSoft) {
-        // Satu kejadian tidak boleh langsung 3x: event sama <3 detik dan
-        // event lunak apa pun <1,2 detik dianggap spam/duplikat.
         if ((reason === _lastSoftCheatReason && now - _lastSoftCheatTimestamp < 3000)
             || now - _lastSoftCheatTimestamp < 1200) return;
         _lastSoftCheatReason = reason;
         _lastSoftCheatTimestamp = now;
         _softCheatCount = Math.min(3, _softCheatCount + 1);
+        if (_softCheatCount >= 3) {
+          _softCheatCount = 0;
+          _cheatCount++;
+          severity = 'HARD';
+          showCheatAlertToast('3 pelanggaran lunak menjadi 1 pelanggaran keras. Total keras: ' + _cheatCount + '. Hitungan lunak direset.');
+        } else {
+          showCheatAlertToast('Peringatan lunak ' + _softCheatCount + '/3: ' + reason.replace(/_/g, ' ') + '. Tiga pelanggaran lunak menjadi 1 pelanggaran keras.', true);
+        }
         updateCheatBadge();
-        showCheatAlertToast('Peringatan lunak ' + _softCheatCount + '/3: ' + reason.replace(/_/g, ' ') + '. Tiga pelanggaran lunak menjadi 1 pelanggaran keras.', true);
       } else {
-        // Debounce 1,5 detik agar blur + visibilitychange tidak dihitung 2x.
         if (now - _lastCheatTimestamp < 1500) return;
         _lastCheatTimestamp = now;
         _cheatCount++;
         updateCheatBadge();
       }
       const maxCheat = parseInt((STATE.examRunner.exam && STATE.examRunner.exam.MaxCheatViolations) || 0, 10);
-      callBackend('recordCheatViolation', [STATE.token, {
-        examId: STATE.examRunner.exam.ExamID,
-        participantId: STATE.examRunner.participantId,
-        violationType: reason,
-        count: _cheatCount
-      }], null).then(res => {
-        if (res && typeof res.count === 'number') _cheatCount = res.count;
-        if (res && typeof res.softCount === 'number') _softCheatCount = res.softCount;
-        updateCheatBadge();
-        if (res && res.autoSubmitted) {
-          _cheatListenerActive = false;
-          showToast('Batas pelanggaran tercapai. Ujian dikumpulkan otomatis oleh server.', 'error');
-          setTimeout(() => { executeSubmitStudentExam(true); }, 500);
-        } else if (isSoft && res && res.severity === 'HARD') {
-          showCheatAlertToast('3 pelanggaran lunak menjadi 1 pelanggaran keras. Total keras: ' + _cheatCount + (maxCheat > 0 ? '/' + maxCheat : '') + '. Hitungan lunak direset.');
-        }
-      }).catch(() => {
-        showToast('Pelanggaran terdeteksi, tetapi laporan ke server gagal. Periksa koneksi.', 'warning');
-      });
-      if (!isSoft) {
+      // Laporan selalu diantre dulu (badge lokal sudah naik), terkirim
+      // saat online walau kejadian saat offline. Server mendupe per id.
+      if (typeof v214EnqueueCheat === 'function') {
+        v214EnqueueCheat({ kind: 'exam', examId: STATE.examRunner.exam.ExamID,
+          participantId: STATE.examRunner.participantId,
+          violationType: reason, severity: severity, at: now });
+      }
+      if (severity === 'HARD' && maxCheat > 0 && _cheatCount >= maxCheat &&
+          navigator.onLine === false) {
+        _cheatListenerActive = false;
+        showToast('Batas pelanggaran tercapai. Ujian selesai di HP dan dikirim otomatis saat internet kembali.', 'error');
+        setTimeout(() => { executeSubmitStudentExam(true); }, 500);
+      }
+      if (severity === 'HARD' && !isSoft) {
         const _cheatMsg = `PERINGATAN PELANGGARAN KERAS (#${_cheatCount}${maxCheat > 0 ? '/' + maxCheat : ''}): Terdeteksi ${reason.replace(/_/g, ' ')}! Aktivitas ini dicatat ke Admin.`;
         showCheatAlertToast(_cheatMsg);
         if (document.hidden || !document.hasFocus()) _pendingCheatToastMsg = _cheatMsg;
@@ -13615,7 +13647,7 @@
         if (err && err.name === 'AbortError') {
           throw new Error('Backend Game TKA tidak menjawab dalam ' + Math.round(timeoutMs / 1000) + ' detik. Periksa koneksi lalu coba lagi.');
         }
-        throw new Error('Tidak dapat menghubungi backend Game TKA: ' + ((err && err.message) || String(err)));
+        throw new Error('Koneksi terputus. Jawaban aman di HP dan dikirim otomatis saat internet kembali.');
       } finally {
         if (timer) clearTimeout(timer);
       }
@@ -14035,6 +14067,15 @@
       gtkaSimCheatBaseHeight = window.innerHeight;
       gtkaSimWasFullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
       if (gtkaRemotePractice.session.Status === 'SUBMITTED') gtkaStopPracticeTimer();
+      if (typeof v214GtkaFinishQueued === 'function' &&
+          v214GtkaFinishQueued(gtkaRemotePractice.session.SessionID) &&
+          gtkaRemotePractice.session.Status !== 'SUBMITTED') {
+        // Sudah selesai di HP: jangan buka lagi untuk diubah.
+        gtkaRenderRemotePractice();
+        v214LockGtkaAfterLocalFinish(gtkaRemotePractice);
+        if (navigator.onLine !== false) v214FlushGtkaQueues();
+        return;
+      }
       if (gtkaRemotePractice.session.Status === 'SUBMITTED' && state.summary) {
         if (state.ranking) state.summary.ranking = state.ranking;
         gtkaRenderRemotePracticeSummary(state.summary, state.profile);
@@ -14104,45 +14145,47 @@
         gtkaSimCheatLastHardAt = now;
       }
       const state = gtkaRemotePractice;
-      const sessionId = state.session.SessionID;
-      const run = async function() {
-        if (gtkaRemotePractice !== state || state.session.SessionID !== sessionId) return;
-        try {
-          const res = await callGameBackend('recordSimulationCheatViolation', {
-            SessionID:sessionId, violationType:reason
-          });
-          if (gtkaRemotePractice !== state) return;
-          if (typeof res.hardCount === 'number') state.cheatHardCount = res.hardCount;
-          if (typeof res.softCount === 'number') state.cheatSoftCount = res.softCount;
-          state.session.CheatHardCount = state.cheatHardCount;
-          state.session.CheatSoftCount = state.cheatSoftCount;
-          gtkaUpdateSimCheatStatus();
-          if (res.ignored) return;
-          const max = gtkaNum(state.session.MaxCheatViolations, 0);
-          if (res.autoSubmitted) {
-            gtkaSimAntiCheatArmed = false;
-            state.locked = true;
-            gtkaRenderRemotePractice();
-            showCheatAlertToast('Batas pelanggaran keras tercapai. Simulasi diselesaikan otomatis oleh server.');
-            if (state.saveChain) { try { await state.saveChain; } catch (e) {} }
-            await gtkaFinishRemotePracticeInternal();
-          } else if (res.severity === 'SOFT') {
-            showCheatAlertToast('Peringatan lunak ' + state.cheatSoftCount + '/3: ' +
-              gtkaSimCheatReasonLabel(reason) +
-              '. Tiga pelanggaran lunak menjadi 1 pelanggaran keras.', true);
-          } else if (isSoft) {
-            showCheatAlertToast('3 pelanggaran lunak menjadi 1 pelanggaran keras. Total keras: ' +
-              state.cheatHardCount + (max > 0 ? '/' + max : '') + '. Hitungan lunak direset.');
-          } else {
-            showCheatAlertToast('Peringatan pelanggaran keras #' + state.cheatHardCount +
-              (max > 0 ? '/' + max : '') + ': ' + gtkaSimCheatReasonLabel(reason) +
-              '. Aktivitas ini dicatat untuk guru.');
-          }
-        } catch (err) {
-          showToast('Pelanggaran simulasi terdeteksi, tetapi laporan ke server gagal: ' + err.message, 'warning');
+      // Hitung lokal dulu agar pindah tab saat offline tetap tercatat dan
+      // badge langsung naik; laporan diantre dan terkirim saat online.
+      let severity = isSoft ? 'SOFT' : 'HARD';
+      if (isSoft) {
+        state.cheatSoftCount = Math.min(3, gtkaNum(state.cheatSoftCount, 0) + 1);
+        if (state.cheatSoftCount >= 3) {
+          state.cheatSoftCount = 0;
+          state.cheatHardCount = gtkaNum(state.cheatHardCount, 0) + 1;
+          severity = 'HARD';
         }
-      };
-      state.cheatChain = (state.cheatChain || Promise.resolve()).then(run, run);
+      } else {
+        state.cheatHardCount = gtkaNum(state.cheatHardCount, 0) + 1;
+      }
+      state.session.CheatHardCount = state.cheatHardCount;
+      state.session.CheatSoftCount = state.cheatSoftCount;
+      gtkaUpdateSimCheatStatus();
+      const max = gtkaNum(state.session.MaxCheatViolations, 0);
+      if (severity === 'SOFT') {
+        showCheatAlertToast('Peringatan lunak ' + state.cheatSoftCount + '/3: ' +
+          gtkaSimCheatReasonLabel(reason) +
+          '. Tiga pelanggaran lunak menjadi 1 pelanggaran keras.', true);
+      } else if (isSoft) {
+        showCheatAlertToast('3 pelanggaran lunak menjadi 1 pelanggaran keras. Total keras: ' +
+          state.cheatHardCount + (max > 0 ? '/' + max : '') + '. Hitungan lunak direset.');
+      } else {
+        showCheatAlertToast('Peringatan pelanggaran keras #' + state.cheatHardCount +
+          (max > 0 ? '/' + max : '') + ': ' + gtkaSimCheatReasonLabel(reason) +
+          '. Aktivitas ini dicatat untuk guru.');
+      }
+      if (typeof v214EnqueueCheat === 'function') {
+        v214EnqueueCheat({ kind: 'sim', sessionId: state.session.SessionID,
+          violationType: reason, severity: severity, at: now });
+      }
+      if (severity === 'HARD' && max > 0 && state.cheatHardCount >= max &&
+          navigator.onLine === false && !state.finishing) {
+        gtkaSimAntiCheatArmed = false;
+        state.locked = true;
+        gtkaRenderRemotePractice();
+        showCheatAlertToast('Batas pelanggaran keras tercapai. Simulasi selesai di HP dan dikirim otomatis saat internet kembali.');
+        gtkaFinishRemotePracticeInternal();
+      }
     }
     document.addEventListener('visibilitychange', function() {
       if (gtkaSimAntiCheatActive() && document.hidden) {
@@ -14770,6 +14813,25 @@
         return true;
       } catch (err) {
         state.busy = false;
+        if (typeof v214IsNetworkError === 'function' && v214IsNetworkError(err)) {
+          // Offline: jawaban diantre, terkirim saat internet kembali;
+          // pembahasan tampil setelah server memeriksa.
+          q.Answered = true;
+          q.IsDoubt = false;
+          q.StudentAnswer = answer;
+          if (typeof v214EnqueueGtkaAnswer === 'function') {
+            v214EnqueueGtkaAnswer({ sessionId: state.session.SessionID,
+              sessionQuestionId: q.SessionQuestionID, answer: answer,
+              responseMs: Math.max(0, Date.now() - state.questionStartedAt) });
+          }
+          gtkaRenderRemotePractice();
+          const box = document.getElementById('gtkaRemotePracticeFeedback');
+          if (box) {
+            box.className = 'gtka-feedback partial';
+            box.textContent = 'Offline • jawaban aman di HP dan dikirim otomatis saat internet kembali. Pembahasan tampil setelah terkirim.';
+          }
+          return true;
+        }
         gtkaRenderRemotePractice();
         const box = document.getElementById('gtkaRemotePracticeFeedback');
         if (box) {
@@ -14782,6 +14844,13 @@
     async function gtkaFinishRemotePracticeInternal() {
       const state = gtkaRemotePractice;
       if (!state || state.finishing) return false;
+      if (navigator.onLine === false && typeof v214EnqueueGtkaFinish === 'function') {
+        v214EnqueueGtkaFinish(state);
+        v214LockGtkaAfterLocalFinish(state);
+        showToast((gtkaIsSimulation(state) ? 'Simulasi' : 'Latihan') +
+          ' selesai di HP. Dikirim otomatis saat internet kembali.', 'success');
+        return true;
+      }
       state.finishing = true;
       state.busy = true;
       if (!state.locked) gtkaRenderRemotePractice();
@@ -14819,6 +14888,15 @@
       } catch (err) {
         state.busy = false;
         state.finishing = false;
+        if (typeof v214IsNetworkError === 'function' && v214IsNetworkError(err)) {
+          // Selesai offline: antre penyelesaian, kunci jawaban, jangan
+          // jebak siswa dengan error Failed to fetch.
+          v214EnqueueGtkaFinish(state);
+          v214LockGtkaAfterLocalFinish(state);
+          showToast((gtkaIsSimulation(state) ? 'Simulasi' : 'Latihan') +
+            ' selesai di HP. Dikirim otomatis saat internet kembali.', 'success');
+          return true;
+        }
         if (state.locked) {
           state.timeoutFinishFailed = true;
           gtkaShowTimeoutModal('Sesi belum berhasil diselesaikan ke server: ' + err.message +
@@ -14909,9 +14987,14 @@
       // yang mengambil alih, jangan finish dua kali.
       if (state.locked || state.finishing) return;
       gtkaSimAntiCheatArmed = false;
+      if (navigator.onLine !== false && typeof v214FlushCheatQueue === 'function') {
+        await v214FlushCheatQueue();
+      }
       const finished = await gtkaFinishRemotePracticeInternal();
       if (!finished && gtkaIsSimulation(state) && state.session.AntiCheatEnabled &&
-          state.session.Status === 'IN_PROGRESS') gtkaSimAntiCheatArmed = true;
+          state.session.Status === 'IN_PROGRESS' &&
+          !(typeof v214GtkaFinishQueued === 'function' &&
+            v214GtkaFinishQueued(state.session.SessionID))) gtkaSimAntiCheatArmed = true;
     }
     function gtkaRenderSummaryRows(body, title, rows, labelField) {
       body.appendChild(gtkaEl('h3', '', title));
@@ -16458,6 +16541,24 @@
           row.appendChild(antiBox);
         }
         const actions = gtkaEl('div', 'gtka-inline-actions');
+        if (pkg.Status !== 'ARCHIVED') {
+          const editBtn = gtkaButton('✏️ Edit Paket', 'btn btn-outline', function(){
+            if (typeof v214EditPackage === 'function') v214EditPackage(pkg.PackageID);
+          });
+          editBtn.disabled = !canEditOwned(pkg.TeacherID, pkg);
+          editBtn.title = editBtn.disabled ? readonlyTitle(pkg.TeacherName) : 'Edit Paket';
+          actions.appendChild(editBtn);
+        }
+        if (pkg.Status === 'PUBLISHED') {
+          const republishBtn = gtkaButton('🔄 Terbitkan Ulang', 'btn btn-primary', function(){
+            if (typeof v214RepublishPackage === 'function') {
+              v214RepublishPackage(pkg.PackageID, gtkaText(pkg.Title, 'Paket TKA'));
+            }
+          });
+          republishBtn.disabled = !canEditOwned(pkg.TeacherID, pkg);
+          republishBtn.title = republishBtn.disabled ? readonlyTitle(pkg.TeacherName) : 'Terbitkan Ulang';
+          actions.appendChild(republishBtn);
+        }
         if (pkg.Status === 'DRAFT') {
           const publishBtn = gtkaButton('Terbitkan Paket', 'btn btn-primary', async function(){
             const simulationState = gtkaSimulationStandardState(
@@ -16949,10 +17050,19 @@
             };
           })
         };
-        const res = await callGameBackend('saveTkaPackage', payload, {timeoutMs:30000});
+        let res;
+        if (typeof _v214EditingPackage !== 'undefined' && _v214EditingPackage) {
+          payload.PackageID = _v214EditingPackage.PackageID;
+          res = await callV214Backend('updatePackage', payload);
+          if (typeof v214CancelEditPackage === 'function') v214CancelEditPackage();
+          showToast('Edit paket tersimpan' +
+            (res.status === 'PUBLISHED' ? ' dan diterbitkan ulang, naik paling atas.' : '.'), 'success');
+        } else {
+          res = await callGameBackend('saveTkaPackage', payload, {timeoutMs:30000});
+          showToast('Paket ' + gtkaPackageModeLabel(gtkaCreateModeValue()) +
+            ' tersimpan dengan status ' + gtkaText(res.status, 'DRAFT') + '.', 'success');
+        }
         gtkaCreateRequestId = '';
-        showToast('Paket ' + gtkaPackageModeLabel(gtkaCreateModeValue()) +
-          ' tersimpan dengan status ' + gtkaText(res.status, 'DRAFT') + '.', 'success');
         await gtkaLoadTeacherGame(true);
         gtkaTeacherShowSection('paket');
       } catch (err) {
@@ -18072,10 +18182,21 @@
         OptionText: String(o.OptionText ?? o.text ?? '').trim(),
         OptionImageURL: '',
         PairText: String(o.PairText ?? o.pair ?? '').trim(),
-        IsCorrect: Boolean(o.IsCorrect ?? o.isCorrect)
+        // Boolean("false") === true membuat semua opsi jadi kunci.
+        IsCorrect: (o.IsCorrect ?? o.isCorrect) === true ||
+          String(o.IsCorrect ?? o.isCorrect ?? '').trim().toLowerCase() === 'true'
       }));
       let answer = String(raw.AnswerKeyRaw ?? raw.answerKey ?? '').trim();
-      if (!answer && ['PG','PGK'].includes(type)) answer = options.filter(o => o.IsCorrect).map(o => o.OptionLabel).join(', ');
+      if (['PG','PGK'].includes(type)) {
+        const keyLabels = Array.from(new Set(answer.toUpperCase().match(/[A-H]/g) || []));
+        if (keyLabels.length) {
+          // AnswerKeyRaw sumber kebenaran tanda kunci.
+          options.forEach(o => { o.IsCorrect = keyLabels.includes(o.OptionLabel); });
+          answer = keyLabels.join(', ');
+        } else {
+          answer = options.filter(o => o.IsCorrect).map(o => o.OptionLabel).join(', ');
+        }
+      }
       const item = {
         Number: index + 1, QuestionType: type,
         Topic: String(raw.Topic || aiEl('aiTopic').value || '').trim(),
@@ -18151,7 +18272,12 @@
             }
           } catch (e) { add('Data diagram belum valid: ' + e.message); }
         }
+        if (item.QuestionType === 'PG' && item.Options.filter(o => o.IsCorrect).length !== 1) add('PG harus tepat 1 kunci benar.');
         if (item.QuestionType === 'PGK' && item.Options.filter(o => o.IsCorrect).length < 2) add('PGK minimal 2 kunci benar.');
+        if (item.QuestionType === 'PGK' && item.Options.length > 0 &&
+            item.Options.filter(o => o.IsCorrect).length >= item.Options.length) add('PGK tidak boleh semua opsi menjadi kunci; sisakan minimal 1 pengecoh.');
+        if (item.QuestionType === 'BENAR_SALAH' && item.Options.some(o => !['BENAR','SALAH'].includes(String(o.PairText || '').trim().toUpperCase()))) add('Setiap pernyataan Benar/Salah wajib berkunci BENAR atau SALAH.');
+        if (item.QuestionType === 'MENJODOHKAN' && item.Options.some(o => !String(o.PairText || '').trim())) add('Setiap pernyataan Menjodohkan wajib mempunyai pasangan.');
         const optTexts = item.Options.map(o => aiOptionCanonical(o.OptionText)).filter(Boolean);
         if (new Set(optTexts).size !== optTexts.length) add('Ada opsi/pernyataan yang isinya duplikat (termasuk nilai yang sama setelah normalisasi, misalnya 1,00 kg = 1 kg). Ubah salah satu opsi atau tekan Perbaiki dengan AI.');
         if (item.QuestionType === 'MENJODOHKAN') {
@@ -23889,7 +24015,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.3';
+    const V20_APP_VERSION = 'v21.4';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -26974,8 +27100,13 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
       if (!state || !gtkaIsSimulation(state)) return;
       const had = v21SimPendingForCurrent().length > 0 || _v21SimOfflineEpisode;
+      if (!had) return;
+      _v21SimOfflineEpisode = false;
       v21FlushSimPending().then(function(ok) {
-        if (ok && had) showToast('Koneksi kembali. Jawaban berhasil dikirim.', 'success');
+        if (ok && had && Date.now() - (window._v21LastOnlineToastAt || 0) > 30000) {
+          window._v21LastOnlineToastAt = Date.now();
+          showToast('Koneksi kembali. Jawaban berhasil dikirim.', 'success');
+        }
         v21RenderSimOffline();
       });
       if (_v21SimOnlineTimer) clearTimeout(_v21SimOnlineTimer);
@@ -27203,6 +27334,15 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         const list = await aiCallGemini(prompt, function(msg) { status.textContent = msg; });
         const proposal = aiNormalizeItem(list[0], 0, 'id');
         proposal.Topic = proposal.Topic || snap.TopicName || snap.TopicNameSnapshot || item.Topic || '';
+        const savedAiItems = AIQ.items;
+        AIQ.items = [proposal];
+        aiValidateAll();
+        const proposalErrors = proposal.errors.slice();
+        AIQ.items = savedAiItems;
+        if (proposalErrors.length) {
+          throw new Error('Usulan AI belum valid: ' + proposalErrors.join(' ') +
+            ' Tekan Buat Usulan Revisi AI lagi untuk mencoba ulang.');
+        }
         _v21Revision.proposal = proposal;
         const card = document.getElementById('v21RevisionNewCard');
         card.innerHTML = '<h4>Usulan Soal Baru (AI) — periksa &amp; edit</h4>' +
@@ -27221,10 +27361,14 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
           '<p>Belum tersimpan. Tekan <strong>Simpan Soal Revisi</strong> bila sudah benar. ' +
           'Soal baru masuk bank soal; soal lama menjadi Arsip Revisi (tidak terhapus, tidak ikut pilihan acak).</p>';
         document.getElementById('v21RevisionSaveBtn').classList.remove('hidden');
-        status.textContent = '';
+        status.textContent = 'Usulan valid. Periksa lalu tekan Simpan Soal Revisi.';
+        // Generate sukses: tombol AI nonaktif, tinggal simpan.
+        btn.disabled = true;
+        btn.textContent = '✅ Usulan Sudah Dibuat';
+        btn.title = 'Usulan sudah dibuat. Periksa dan simpan soal revisi.';
+        _v21Revision.generated = true;
       } catch (err) {
         status.textContent = err.message;
-      } finally {
         btn.disabled = false;
       }
     }
@@ -27239,6 +27383,10 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         if (pair) o.PairText = pair.value.trim();
       });
       proposal.AnswerKeyRaw = document.getElementById('v21RevKey').value.trim();
+      if (['PG','PGK'].includes(proposal.QuestionType)) {
+        const keyLabels = Array.from(new Set(proposal.AnswerKeyRaw.toUpperCase().match(/[A-H]/g) || []));
+        proposal.Options.forEach(function(o) { o.IsCorrect = keyLabels.includes(o.OptionLabel); });
+      }
       proposal.Discussion = document.getElementById('v21RevDiscussion').value.trim();
       // Validasi yang sama dengan AI Pembuat Soal.
       const savedItems = AIQ.items;
@@ -27534,7 +27682,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       };
     })();
 
-    /* ---------- backend v21.3 ---------- */
+    /* ---------- backend v21.4 ---------- */
     async function callV213Backend(action, payload) {
       const cfg = getSupabaseConfig();
       let resp;
@@ -27779,5 +27927,413 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     document.addEventListener('DOMContentLoaded', function() { v211SyncAiStatus(); });
     v211SyncAiStatus();
   </script>
+  <script>
+    /* ================= v21.4 antre pelanggaran + selesai offline
+       Simulasi/Latihan + edit/terbitkan ulang paket + anti seleksi ================= */
+    async function callV214Backend(action, payload) {
+      const cfg = getSupabaseConfig();
+      let resp;
+      try {
+        resp = await fetch(cfg.url + '/rest/v1/rpc/v21_4_api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': cfg.key,
+            'Authorization': 'Bearer ' + cfg.key },
+          body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
+        });
+      } catch (e) {
+        throw new Error('Koneksi terputus. Data aman di HP dan dikirim otomatis saat internet kembali.');
+      }
+      const raw = await resp.text();
+      let data = null;
+      try { data = raw ? JSON.parse(raw) : null; } catch (e) {}
+      if (!resp.ok) {
+        const detail = data && (data.message || data.hint || data.details)
+          ? String(data.message || data.hint || data.details) : raw.slice(0, 200);
+        throw new Error(resp.status === 404 || /v21_4_api|function|schema cache/i.test(detail)
+          ? 'Backend v21.4 belum dipasang. Jalankan upgrade_v21_4.sql di Supabase (dummy dulu), lalu coba lagi.'
+          : (detail || 'Server gagal memproses permintaan.'));
+      }
+      if (!data || typeof data !== 'object') throw new Error('Respons server tidak dikenal.');
+      if (data.success === false) throw new Error(data.message || 'Permintaan ditolak server.');
+      return data;
+    }
+    function v214IsNetworkError(err) {
+      return navigator.onLine === false ||
+        /koneksi terputus|failed to fetch|networkerror|load failed|tidak menjawab/i
+          .test(String(err && err.message || err || ''));
+    }
+    function v214Username() {
+      return String((STATE.session && STATE.session.Username) || '').trim();
+    }
+    function v214QueueLoad(key) {
+      try {
+        const arr = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function v214QueueSave(key, list) {
+      try { localStorage.setItem(key, JSON.stringify(list.slice(-200))); } catch (e) {}
+    }
+    function v214EventId() {
+      return 'evt-' + Date.now().toString(36) + '-' +
+        Math.random().toString(36).slice(2, 12);
+    }
+
+    /* ---------- antre laporan pelanggaran ujian + Simulasi ---------- */
+    const V214_CHEAT_QUEUE_KEY = 'CBT_CHEAT_QUEUE_V1';
+    let _v214CheatFlushing = false;
+    function v214EnqueueCheat(entry) {
+      const list = v214QueueLoad(V214_CHEAT_QUEUE_KEY);
+      list.push(Object.assign({ id: v214EventId(), at: Date.now(),
+        username: v214Username() }, entry));
+      v214QueueSave(V214_CHEAT_QUEUE_KEY, list);
+      v214FlushCheatQueue();
+    }
+    async function v214FlushCheatQueue() {
+      if (_v214CheatFlushing || navigator.onLine === false || !STATE.token) return false;
+      const username = v214Username();
+      const mine = v214QueueLoad(V214_CHEAT_QUEUE_KEY).filter(function(e) {
+        return !e.username || !username || String(e.username) === String(username);
+      });
+      if (!mine.length) return true;
+      _v214CheatFlushing = true;
+      let allOk = true;
+      try {
+        for (const entry of mine) {
+          try {
+            const res = await callV214Backend(
+              entry.kind === 'sim' ? 'recordSimCheatQueued' : 'recordExamCheatQueued',
+              entry);
+            v214QueueSave(V214_CHEAT_QUEUE_KEY,
+              v214QueueLoad(V214_CHEAT_QUEUE_KEY).filter(function(e) {
+                return e.id !== entry.id;
+              }));
+            v214ApplyCheatResult(entry, res);
+          } catch (err) {
+            allOk = false;
+            break; // tetap di antre, dicoba lagi saat online berikutnya
+          }
+        }
+      } finally { _v214CheatFlushing = false; }
+      return allOk;
+    }
+    function v214ApplyCheatResult(entry, res) {
+      if (!res) return;
+      if (entry.kind === 'exam') {
+        if (STATE.examRunner && String(STATE.examRunner.participantId) === String(entry.participantId)) {
+          // Badge lokal tidak boleh turun karena laporan antre berikutnya
+          // belum sampai server.
+          const queuedHard = v214QueueLoad(V214_CHEAT_QUEUE_KEY)
+            .filter(function(e) { return e.kind === 'exam' && e.severity === 'HARD' &&
+              String(e.participantId) === String(entry.participantId); }).length;
+          if (typeof res.count === 'number') {
+            _cheatCount = Math.max(_cheatCount, res.count + queuedHard);
+          }
+          if (typeof res.softCount === 'number' && !queuedHard) {
+            _softCheatCount = res.softCount;
+          }
+          updateCheatBadge();
+          if (res.autoSubmitted && _cheatListenerActive) {
+            _cheatListenerActive = false;
+            showToast('Batas pelanggaran tercapai. Ujian dikumpulkan otomatis oleh server.', 'error');
+            setTimeout(function() { executeSubmitStudentExam(true); }, 500);
+          }
+        }
+      } else if (entry.kind === 'sim') {
+        const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+        if (state && String(state.session.SessionID) === String(entry.sessionId)) {
+          const queuedHard = v214QueueLoad(V214_CHEAT_QUEUE_KEY)
+            .filter(function(e) { return e.kind === 'sim' && e.severity === 'HARD' &&
+              String(e.sessionId) === String(entry.sessionId); }).length;
+          if (typeof res.hardCount === 'number') {
+            state.cheatHardCount = Math.max(state.cheatHardCount, res.hardCount + queuedHard);
+          }
+          if (typeof res.softCount === 'number' && !queuedHard) {
+            state.cheatSoftCount = res.softCount;
+          }
+          state.session.CheatHardCount = state.cheatHardCount;
+          state.session.CheatSoftCount = state.cheatSoftCount;
+          gtkaUpdateSimCheatStatus();
+          if (res.autoSubmitted && state.session.Status === 'IN_PROGRESS' && !state.finishing) {
+            gtkaSimAntiCheatArmed = false;
+            state.locked = true;
+            gtkaRenderRemotePractice();
+            showCheatAlertToast('Batas pelanggaran keras tercapai. Simulasi diselesaikan otomatis oleh server.');
+            gtkaFinishRemotePracticeInternal();
+          }
+        }
+      }
+    }
+
+    /* ---------- antre jawaban Latihan + selesai Simulasi/Latihan ---------- */
+    const V214_GTKA_ANSWER_QUEUE_KEY = 'CBT_GTKA_ANSWER_QUEUE_V1';
+    const V214_GTKA_FINISH_QUEUE_KEY = 'CBT_GTKA_FINISH_QUEUE_V1';
+    let _v214GtkaFlushing = false;
+    function v214EnqueueGtkaAnswer(entry) {
+      const list = v214QueueLoad(V214_GTKA_ANSWER_QUEUE_KEY).filter(function(e) {
+        return !(String(e.sessionId) === String(entry.sessionId) &&
+          String(e.sessionQuestionId) === String(entry.sessionQuestionId));
+      });
+      list.push(Object.assign({ at: Date.now(), username: v214Username() }, entry));
+      v214QueueSave(V214_GTKA_ANSWER_QUEUE_KEY, list);
+    }
+    function v214EnqueueGtkaFinish(state) {
+      const sessionId = state.session.SessionID;
+      const list = v214QueueLoad(V214_GTKA_FINISH_QUEUE_KEY).filter(function(e) {
+        return String(e.sessionId) !== String(sessionId);
+      });
+      list.push({ sessionId: sessionId, mode: state.session.Mode,
+        username: v214Username(), queuedAt: Date.now() });
+      v214QueueSave(V214_GTKA_FINISH_QUEUE_KEY, list);
+    }
+    function v214GtkaFinishQueued(sessionId) {
+      return v214QueueLoad(V214_GTKA_FINISH_QUEUE_KEY).some(function(e) {
+        return String(e.sessionId) === String(sessionId);
+      });
+    }
+    function v214RenderGtkaFinishStrip() {
+      const body = document.getElementById('gtkaPracticeBody');
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      if (!body || !state) return;
+      let strip = document.getElementById('v214GtkaFinishStrip');
+      if (!strip) {
+        strip = document.createElement('div');
+        strip.id = 'v214GtkaFinishStrip';
+        strip.className = 'v214-finish-strip';
+        strip.setAttribute('role', 'status');
+        strip.innerHTML = '<span id="v214GtkaFinishStripText"></span>' +
+          '<button type="button" class="btn btn-success" style="min-height:44px" ' +
+          'onclick="gtkaClose()">Kembali</button>';
+        body.insertBefore(strip, body.firstChild);
+      }
+      const queued = v214GtkaFinishQueued(state.session.SessionID);
+      strip.classList.toggle('show', queued);
+      const text = document.getElementById('v214GtkaFinishStripText');
+      const label = gtkaIsSimulation(state) ? 'Simulasi' : 'Latihan';
+      if (text) text.textContent = navigator.onLine === false
+        ? '✅ ' + label + ' selesai di HP. Jawaban terkunci dan dikirim otomatis saat internet kembali.'
+        : '✅ ' + label + ' selesai di HP. Sedang mengirim ke server…';
+    }
+    function v214LockGtkaAfterLocalFinish(state) {
+      state.locked = true;
+      state.busy = false;
+      state.finishing = false;
+      state.timeoutFinishFailed = false;
+      gtkaSimAntiCheatArmed = false;
+      document.body.classList.remove('sim-focus-mode');
+      if (typeof v21StopSimCamera === 'function') v21StopSimCamera('selesai-lokal');
+      gtkaStopPracticeTimer(false);
+      gtkaHideTimeoutModal();
+      gtkaRenderRemotePractice();
+      v214RenderGtkaFinishStrip();
+    }
+    async function v214FlushGtkaQueues() {
+      if (_v214GtkaFlushing || navigator.onLine === false || !STATE.token) return false;
+      const username = v214Username();
+      const mine = function(e) {
+        return !e.username || !username || String(e.username) === String(username);
+      };
+      if (!v214QueueLoad(V214_GTKA_ANSWER_QUEUE_KEY).some(mine) &&
+          !v214QueueLoad(V214_GTKA_FINISH_QUEUE_KEY).some(mine)) return true;
+      _v214GtkaFlushing = true;
+      try {
+        // 1) jawaban Simulasi yang menunggu (semua sesi, bukan hanya terbuka)
+        const simPending = (typeof v21SimPendingLoad === 'function')
+          ? v21SimPendingLoad() : [];
+        for (const entry of simPending) {
+          try {
+            await callGameBackend('saveGameAnswer', {
+              SessionID: entry.sessionId,
+              SessionQuestionID: entry.sessionQuestionId,
+              answer: entry.answer, isDoubt: Boolean(entry.isDoubt),
+              responseMs: 0, clientRequestId: gtkaRequestId('sim-answer-flush')
+            });
+            if (typeof v21SimPendingSave === 'function') {
+              v21SimPendingSave(v21SimPendingLoad().filter(function(e) {
+                return !(String(e.sessionId) === String(entry.sessionId) &&
+                  String(e.sessionQuestionId) === String(entry.sessionQuestionId));
+              }));
+            }
+          } catch (err) { return false; }
+        }
+        // 2) jawaban Latihan/Kuis yang menunggu
+        for (const entry of v214QueueLoad(V214_GTKA_ANSWER_QUEUE_KEY).filter(mine)) {
+          try {
+            await callGameBackend('submitGameAnswer', {
+              SessionID: entry.sessionId,
+              SessionQuestionID: entry.sessionQuestionId,
+              answer: entry.answer, responseMs: entry.responseMs || 0,
+              clientRequestId: ('answer:' + entry.sessionId + ':' +
+                entry.sessionQuestionId).slice(0, 160)
+            });
+            v214QueueSave(V214_GTKA_ANSWER_QUEUE_KEY,
+              v214QueueLoad(V214_GTKA_ANSWER_QUEUE_KEY).filter(function(e) {
+                return !(String(e.sessionId) === String(entry.sessionId) &&
+                  String(e.sessionQuestionId) === String(entry.sessionQuestionId));
+              }));
+          } catch (err) {
+            if (/sudah dijawab|sudah selesai|SUBMITTED/i.test(String(err.message || ''))) {
+              v214QueueSave(V214_GTKA_ANSWER_QUEUE_KEY,
+                v214QueueLoad(V214_GTKA_ANSWER_QUEUE_KEY).filter(function(e) {
+                  return !(String(e.sessionId) === String(entry.sessionId) &&
+                    String(e.sessionQuestionId) === String(entry.sessionQuestionId));
+                }));
+              continue;
+            }
+            return false;
+          }
+        }
+        // 3) laporan pelanggaran sebelum selesai, agar batas server berlaku
+        await v214FlushCheatQueue();
+        // 4) penyelesaian sesi
+        for (const entry of v214QueueLoad(V214_GTKA_FINISH_QUEUE_KEY).filter(mine)) {
+          try {
+            const summary = await callGameBackend(
+              entry.mode === 'KUIS_HARIAN' ? 'finishDailyQuiz'
+                : entry.mode === 'SIMULASI_TKA' ? 'finishSimulationSession'
+                : 'finishPracticeSession',
+              { SessionID: entry.sessionId });
+            v214QueueSave(V214_GTKA_FINISH_QUEUE_KEY,
+              v214QueueLoad(V214_GTKA_FINISH_QUEUE_KEY).filter(function(e) {
+                return String(e.sessionId) !== String(entry.sessionId);
+              }));
+            const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+            if (state && String(state.session.SessionID) === String(entry.sessionId)) {
+              if (Array.isArray(summary.questions) && summary.questions.length) {
+                state.questions = summary.questions;
+              }
+              state.session.Status = 'SUBMITTED';
+              state.locked = false;
+              state.busy = false;
+              state.finishing = false;
+              gtkaStopPracticeTimer();
+              gtkaHideTimeoutModal();
+              gtkaRenderRemotePracticeSummary(summary, summary.profile);
+            } else {
+              showToast('Sesi yang menunggu internet berhasil terkirim ke server.', 'success');
+            }
+            gtkaBackendState.studentLoaded = false;
+            if (typeof gtkaLoadStudentGame === 'function') gtkaLoadStudentGame(true);
+          } catch (err) { return false; }
+        }
+        return true;
+      } finally {
+        _v214GtkaFlushing = false;
+        v214RenderGtkaFinishStrip();
+      }
+    }
+    function v214FlushAllQueues() {
+      if (navigator.onLine === false || !STATE.token) return;
+      v214FlushCheatQueue().then(function() { return v214FlushGtkaQueues(); });
+    }
+    window.addEventListener('online', v214FlushAllQueues);
+    window.addEventListener('focus', v214FlushAllQueues);
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) v214FlushAllQueues();
+    });
+    setInterval(v214FlushAllQueues, 8000);
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(v214FlushAllQueues, 1500);
+    });
+
+    /* ---------- blokir seleksi teks / Google Translate saat sesi ---------- */
+    function v214SyncSessionFocus() {
+      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+      const view = document.getElementById('gtkaView');
+      const simActive = Boolean(state && gtkaIsSimulation(state) &&
+        state.session.Status === 'IN_PROGRESS' && !state.locked &&
+        view && !view.classList.contains('hidden'));
+      document.body.classList.toggle('sim-focus-mode', simActive);
+      const runner = document.getElementById('examRunnerView');
+      if (runner) { runner.setAttribute('translate', 'no'); runner.classList.add('notranslate'); }
+      const practice = document.getElementById('gtkaPracticeBody');
+      if (practice) { practice.setAttribute('translate', 'no'); practice.classList.add('notranslate'); }
+    }
+    setInterval(v214SyncSessionFocus, 600);
+    document.addEventListener('selectstart', function(e) {
+      if (!document.body.classList.contains('exam-focus-mode') &&
+          !document.body.classList.contains('sim-focus-mode')) return;
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      e.preventDefault();
+    });
+
+    /* ---------- edit + terbitkan ulang paket ---------- */
+    let _v214EditingPackage = null;
+    async function v214EditPackage(packageId) {
+      showLoading('Memuat paket untuk diedit…');
+      try {
+        const r = await callV214Backend('getPackageForEdit', { PackageID: packageId });
+        const pkg = r.package || {};
+        _v214EditingPackage = pkg;
+        gtkaTeacherShowSection('buat');
+        const bankSel = document.getElementById('gtkaCreateBank');
+        if (bankSel && pkg.BankID &&
+            Array.from(bankSel.options).some(function(o) { return o.value === String(pkg.BankID); })) {
+          bankSel.value = String(pkg.BankID);
+        }
+        document.getElementById('gtkaCreateMode').value = pkg.Mode || 'LATIHAN';
+        document.getElementById('gtkaCreateTitle').value = pkg.Title || '';
+        document.getElementById('gtkaCreateClassLevel').value = pkg.ClassLevel || '';
+        document.getElementById('gtkaCreateDuration').value = pkg.DurationMinutes || 60;
+        document.getElementById('gtkaCreateKkm').value = pkg.KKM == null ? 75 : pkg.KKM;
+        const anti = document.getElementById('gtkaCreateAntiCheatEnabled');
+        if (anti) anti.checked = Boolean(pkg.AntiCheatEnabled);
+        const maxCheat = document.getElementById('gtkaCreateMaxCheatViolations');
+        if (maxCheat) maxCheat.value = pkg.MaxCheatViolations == null ? 3 : pkg.MaxCheatViolations;
+        const publish = document.getElementById('gtkaCreatePublish');
+        if (publish) publish.checked = pkg.Status === 'PUBLISHED';
+        const allowed = String(pkg.AllowedClassIDs || '').split(',')
+          .map(function(x) { return x.trim(); }).filter(Boolean);
+        document.querySelectorAll('[data-gtka-create-class]').forEach(function(input) {
+          input.checked = allowed.includes(String(input.value));
+        });
+        if (typeof gtkaCreateModeChanged === 'function') gtkaCreateModeChanged();
+        if (typeof gtkaCreateAntiCheatChanged === 'function') gtkaCreateAntiCheatChanged();
+        gtkaBackendState.createSelectedIds = (r.questionIds || []).map(String);
+        await gtkaLoadCreateQuestions();
+        document.querySelectorAll('[data-gtka-create-question]').forEach(function(input) {
+          input.checked = gtkaBackendState.createSelectedIds.includes(String(input.value));
+        });
+        if (typeof gtkaSyncCreateSelection === 'function') gtkaSyncCreateSelection();
+        if (typeof gtkaRenderCreateMetadataSummary === 'function') gtkaRenderCreateMetadataSummary();
+        const submit = document.getElementById('gtkaCreateSubmit');
+        if (submit) submit.textContent = pkg.Status === 'PUBLISHED'
+          ? 'Simpan Edit & Terbitkan Ulang' : 'Simpan Edit Paket';
+        const heading = document.querySelector('[data-gtka-teacher-section="buat"] h2');
+        if (heading) heading.textContent = 'Edit Paket: ' + (pkg.Title || '');
+        hideLoading();
+        showToast('Paket dimuat untuk diedit. Sesi siswa yang sedang berjalan tidak berubah.', 'info');
+        const form = document.querySelector('[data-gtka-teacher-section="buat"]');
+        if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        hideLoading();
+        showToast(err.message, 'error');
+      }
+    }
+    function v214CancelEditPackage() {
+      _v214EditingPackage = null;
+      const submit = document.getElementById('gtkaCreateSubmit');
+      if (submit) submit.textContent = 'Simpan Paket TKA';
+      const heading = document.querySelector('[data-gtka-teacher-section="buat"] h2');
+      if (heading) heading.textContent = 'Buat Paket Sederhana dari Bank Soal';
+    }
+    async function v214RepublishPackage(packageId, title) {
+      const confirmed = await showAppConfirm({
+        tone: 'info', icon: 'fa-rotate-right',
+        title: 'Terbitkan Ulang Paket?',
+        message: 'Paket "' + title + '" akan naik paling atas di daftar guru dan siswa. ' +
+          'Isi soal tidak berubah dan sesi yang sedang berjalan tidak terganggu.',
+        cancelText: 'Batal', confirmText: 'Terbitkan Ulang'
+      });
+      if (!confirmed) return;
+      try {
+        await callV214Backend('republishPackage', { PackageID: packageId });
+        showToast('Paket diterbitkan ulang dan naik paling atas.', 'success');
+        await gtkaLoadTeacherGame(true);
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+  </script>
 </body>
 </html>
+
