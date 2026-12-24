@@ -1,7 +1,7 @@
 /* CBT Pro AsyariChie service worker.
    Hanya app shell + aset CDN statis yang di-cache.
    Respons Supabase/RPC, token, jawaban, dan data siswa TIDAK pernah di-cache. */
-const CACHE_VERSION = 'cbt-game-tka-v21-2-ai-retry-paket-terbaru-toolbar-20261223';
+const CACHE_VERSION = 'cbt-game-tka-v21-3-login-mi-offline-submit-sesi-20261224';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 const APP_SHELL = [
