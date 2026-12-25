@@ -2474,7 +2474,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.6</div>
+      <div class="v201-login-version">Versi aplikasi v21.7</div>
     </div>
     </div>
   </div>
@@ -2491,7 +2491,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.6</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21.7</span>
         </div>
       </div>
 
@@ -2575,7 +2575,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.6</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.7</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2810,7 +2810,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.6</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.7</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4387,7 +4387,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.6</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.7</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -13819,18 +13819,30 @@
         row.appendChild(gtkaEl('div', 'gtka-muted', 'Percobaan: ' + attempts +
           (isSimulasi ? ' • Nilai simulasi terbaik: ' : ' • Nilai latihan terbaik: ') + best +
           (pkg.ActiveSessionID ? ' • Sesi sedang berjalan, dapat dilanjutkan.' : '')));
+        if (isSimulasi) {
+          const schedInfo = gtkaEl('div', 'gtka-muted', '');
+          schedInfo.dataset.v217SchedInfo = String(pkg.PackageID);
+          row.appendChild(schedInfo);
+        }
         const actions = gtkaEl('div', 'gtka-inline-actions');
-        actions.appendChild(gtkaButton(
+        const startBtn = gtkaButton(
           pkg.ActiveSessionID ? (isSimulasi ? 'Lanjutkan Simulasi' : 'Lanjutkan Latihan')
             : attempts ? (isSimulasi ? 'Simulasi Lagi' : 'Latihan Lagi')
             : (isSimulasi ? 'Mulai Simulasi TKA' : 'Mulai Latihan Tersinkron'),
           'btn btn-primary', function(){
-            if (isSimulasi) gtkaStartRemoteSimulation(pkg.PackageID, inGameView, Boolean(pkg.AntiCheatEnabled));
+            if (isSimulasi) gtkaStartRemoteSimulation(pkg.PackageID, inGameView, Boolean(pkg.AntiCheatEnabled), Boolean(pkg.ActiveSessionID));
             else gtkaStartRemotePractice(pkg.PackageID, inGameView);
-          }));
+          });
+        if (isSimulasi) {
+          /* v21.7: penanda agar hitung mundur jadwal menemukan tombol ini */
+          startBtn.dataset.v217SimPackage = String(pkg.PackageID);
+          if (pkg.ActiveSessionID) startBtn.dataset.v217Active = '1';
+        }
+        actions.appendChild(startBtn);
         row.appendChild(actions);
         container.appendChild(row);
       });
+      if (isSimulasi && typeof window.v217PaintSchedules === 'function') window.v217PaintSchedules();
     }
     function gtkaRenderStudentMissions(container, inGameView) {
       if (!container) return;
@@ -13934,7 +13946,13 @@
         ? gtkaBackendState.simulationPackages.length + ' paket simulasi terbit tersedia.'
         : 'Belum ada paket simulasi tersinkron yang dapat dimulai.';
     }
-    async function gtkaStartRemoteSimulation(packageId, alreadyInGameView, antiCheatEnabled) {
+    async function gtkaStartRemoteSimulation(packageId, alreadyInGameView, antiCheatEnabled, allowResume) {
+      /* v21.7: jadwal Simulasi ditegakkan juga saat tombol ditekan,
+         bukan hanya dari tombol nonaktif. Sesi aktif boleh dilanjutkan. */
+      if (!allowResume && typeof window.v217ScheduleBlock === 'function') {
+        const blockMsg = window.v217ScheduleBlock(packageId);
+        if (blockMsg) { showToast(blockMsg, 'warning'); return; }
+      }
       if (!alreadyInGameView && !gtkaOpen('simulasi', 'student', {skipChooser:true})) return;
       gtkaShowPanel('Latihan');
       gtkaPracticeSource = 'remote';
@@ -16588,8 +16606,51 @@
           actions.appendChild(archiveBtn);
         }
         row.appendChild(actions);
+        /* v21.7: kontrol Jadwal Simulasi dirender langsung di kartu paket
+           pemilik/admin (sebelumnya injeksi mencari atribut onclick yang
+           tidak pernah ada karena tombol memakai addEventListener). */
+        if ((pkg.Mode === 'SIMULASI' || pkg.Mode === 'CAMPURAN') &&
+            pkg.Status !== 'ARCHIVED' && canEditOwned(pkg.TeacherID, pkg)) {
+          const schedBox = gtkaEl('div', 'gtka-package-anticheat');
+          schedBox.dataset.v217SchedBox = String(pkg.PackageID);
+          const schedTitle = gtkaEl('div', '');
+          schedTitle.appendChild(gtkaEl('strong', '', '🗓️ Jadwal Simulasi (WIB)'));
+          schedTitle.appendChild(document.createElement('br'));
+          schedTitle.appendChild(gtkaEl('span', 'gtka-muted',
+            'Siswa melihat jadwal dan hitung mundur sebelum mulai; tombol aktif lagi tepat pada jam mulai dan terkunci setelah jam tutup. Kosongkan jam tutup bila tidak ada batas akhir.'));
+          schedBox.appendChild(schedTitle);
+          const startLabel = gtkaEl('label', 'gtka-max-cheat', 'Mulai');
+          const startInput = document.createElement('input');
+          startInput.type = 'datetime-local';
+          startInput.id = 'v215SchedStart_' + pkg.PackageID;
+          startInput.style.minHeight = '44px';
+          startInput.setAttribute('aria-label', 'Tanggal dan jam mulai Simulasi ' + gtkaText(pkg.Title));
+          startLabel.appendChild(startInput);
+          schedBox.appendChild(startLabel);
+          const endLabel = gtkaEl('label', 'gtka-max-cheat', 'Tutup');
+          const endInput = document.createElement('input');
+          endInput.type = 'datetime-local';
+          endInput.id = 'v215SchedEnd_' + pkg.PackageID;
+          endInput.style.minHeight = '44px';
+          endInput.setAttribute('aria-label', 'Tanggal dan jam tutup Simulasi ' + gtkaText(pkg.Title));
+          endLabel.appendChild(endInput);
+          schedBox.appendChild(endLabel);
+          const saveSchedBtn = gtkaButton('Simpan Jadwal', 'btn btn-outline', function(){
+            if (typeof window.v215SetSchedule === 'function') window.v215SetSchedule(pkg.PackageID);
+          });
+          schedBox.appendChild(saveSchedBtn);
+          const delSchedBtn = gtkaButton('Hapus Jadwal', 'btn btn-outline', function(){
+            if (typeof window.v215DeleteSchedule === 'function') window.v215DeleteSchedule(pkg.PackageID);
+          });
+          schedBox.appendChild(delSchedBtn);
+          const schedStatus = gtkaEl('div', 'gtka-muted', 'Memuat jadwal…');
+          schedStatus.id = 'v217SchedStatus_' + pkg.PackageID;
+          schedBox.appendChild(schedStatus);
+          row.appendChild(schedBox);
+        }
         container.appendChild(row);
       });
+      if (typeof window.v217PaintSchedules === 'function') window.v217PaintSchedules();
     }
     const _gtkaRenderTeacherPackagesV21 = gtkaRenderTeacherPackages;
     gtkaRenderTeacherPackages = function() {
@@ -24017,7 +24078,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.6';
+    const V20_APP_VERSION = 'v21.7';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -28337,7 +28398,11 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     }
   </script>
 <script>
-/* ================= v21.6 Rocket MTK+BIndo, Kuis Harian streak, Simulasi terjadwal =================
+/* ================= v21.7 Rocket MTK+BIndo, Kuis Harian streak, Simulasi terjadwal =================
+   Perbaikan v21.7: kontrol Jadwal Simulasi dirender langsung di kartu paket
+   pemilik/admin + tombol siswa ditandai data-v217-sim-package (injeksi lama
+   mencari atribut onclick yang tidak ada); Rocket Bahasa Indonesia banyak
+   tipe soal dan tipe sama tidak berurutan. Tanpa SQL baru.
    Perbaikan v21.6 (client-side; SQL v21.6 tetap, v21.6 hanya tambah hapus jadwal):
    bank Rocket didedupe keras per teks soal ternormalisasi + variasi diperluas,
    AI hanya usulan (guru menyimpan), jadwal di-cache (RPC maks ~45 detik),
@@ -28390,27 +28455,265 @@ function mtkQ(level,i){var a,b,c,ans,q,topic;
 var SUBJ=['Adik','Ibu','Guru','Kami','Siswa','Kakak','Ayah','Teman saya'];
 var ACT=[['membaca','buku','perpustakaan'],['menulis','surat','kelas'],['menggambar','gunung','kertas gambar'],['menyapu','lantai','teras'],['memasak','nasi','dapur'],['menanam','bunga','kebun'],['bermain','bola','lapangan'],['belajar','matematika','kelas']];
 function sentAt(n){var s=SUBJ[Math.floor(n/8)%8],a=ACT[n%8];return{subj:s,verb:a[0],obj:a[1],place:a[2],text:s+' '+a[0]+' '+a[1]+' di '+a[2]+'.'}}
+/* --- v21.7 variasi Bahasa Indonesia: banyak tipe soal, bukan hanya sinonim/antonim --- */
+var BIN_MAKNA=[
+['Kata “ringan” pada kalimat “Tas sekolahku ringan” berarti …','tidak berat',['tidak besar','tidak mahal','tidak keras']],
+['Kata “tajam” pada kalimat “Pisau itu sangat tajam” berarti …','mudah memotong',['sangat panjang','berwarna cerah','mudah patah']],
+['Kata “hangat” pada kalimat “Sambutan guru itu hangat” berarti …','ramah dan menyenangkan',['panas sekali','terburu-buru','sangat keras']],
+['Kata “berat” pada kalimat “Soal itu terasa berat” berarti …','sulit',['besar','panjang','mahal']],
+['Kata “terang” pada kalimat “Penjelasan guru sangat terang” berarti …','jelas',['bercahaya','luas','cepat']],
+['Kata “dingin” pada kalimat “Sikapnya dingin kepada teman” berarti …','tidak ramah',['sangat sejuk','sangat tenang','sangat sopan']],
+['Kata “keras” pada kalimat “Ia bekerja keras setiap hari” berarti …','sungguh-sungguh',['tidak lunak','sangat bising','sangat cepat']],
+['Kata “lembut” pada kalimat “Suara ibu lembut” berarti …','halus dan menenangkan',['sangat pelan','sangat tinggi','sangat jelas']],
+['Kata “besar” pada kalimat “Ia mempunyai cita-cita besar” berarti …','tinggi dan mulia',['sangat lebar','sangat berat','sangat jauh']],
+['Kata “kecil” pada kalimat “Kesalahan kecil itu diperbaiki” berarti …','tidak besar pengaruhnya',['sangat pendek','sangat ringan','sangat sempit']],
+['Kata “panjang” pada kalimat “Ia berpikir panjang sebelum menjawab” berarti …','lama dan cermat',['sangat jauh','sangat tinggi','sangat luas']],
+['Kata “dalam” pada kalimat “Makna puisi itu dalam” berarti …','penuh arti',['sangat jauh ke bawah','sangat gelap','sangat sempit']],
+['Kata “tinggi” pada kalimat “Semangat belajarnya tinggi” berarti …','besar',['julang','jauh','luas']],
+['Kata “rendah” pada kalimat “Ia tetap rendah hati” berarti …','tidak sombong',['tidak tinggi','sangat pelan','sangat kecil']],
+['Kata “cepat” pada kalimat “Waktu terasa cepat berlalu” berarti …','singkat terasa',['sangat kencang','sangat jauh','sangat ramai']],
+['Kata “lambat” pada kalimat “Jalan itu lambat karena macet” berarti …','tidak lancar',['sangat jauh','sangat sempit','sangat gelap']],
+['Kata “bersih” pada kalimat “Hatinya bersih dari iri” berarti …','tulus',['tidak kotor','sangat rapi','sangat putih']],
+['Kata “kotor” pada kalimat “Perbuatan kotor itu dilarang” berarti …','tidak jujur',['penuh debu','sangat gelap','sangat kasar']],
+['Kata “manis” pada kalimat “Senyumnya manis” berarti …','menyenangkan dilihat',['banyak gula','sangat lembut','sangat wangi']],
+['Kata “pahit” pada kalimat “Pengalaman pahit itu menjadi pelajaran” berarti …','tidak menyenangkan',['sangat asam','sangat pedas','sangat asin']],
+['Kata “asam” pada kalimat “Wajahnya asam karena kecewa” berarti …','tidak senang',['sangat kecut','sangat pucat','sangat lelah']],
+['Kata “pedas” pada kalimat “Kata-katanya pedas” berarti …','menyakitkan hati',['banyak cabai','sangat keras','sangat cepat']],
+['Kata “asin” pada kalimat “Air laut terasa asin” berarti …','mengandung garam',['sangat pahit','sangat asam','sangat manis']],
+['Kata “tawar” pada kalimat “Air minum itu tawar” berarti …','tidak berasa',['sangat dingin','sangat jernih','sangat segar']]];
+var BIN_GANTI=[
+['Kata ganti orang pertama tunggal adalah …','saya',['kamu','dia','mereka']],
+['Kata ganti orang kedua tunggal adalah …','kamu',['saya','kami','dia']],
+['Kata ganti orang ketiga tunggal adalah …','dia',['aku','kamu','kita']],
+['Kata ganti orang pertama jamak yang tidak mengikutkan lawan bicara adalah …','kami',['kita','mereka','kalian']],
+['Kata ganti orang pertama jamak yang mengikutkan lawan bicara adalah …','kita',['kami','saya','dia']],
+['Kata ganti orang ketiga jamak adalah …','mereka',['kami','kalian','kita']],
+['Kata ganti orang kedua jamak adalah …','kalian',['mereka','kami','dia']],
+['Kata ganti kepemilikan pada kalimat “Buku itu milikku” adalah …','-ku',['-mu','-nya','-lah']],
+['Kata ganti kepemilikan pada kalimat “Pensilmu ada di meja” adalah …','-mu',['-ku','-nya','-kah']],
+['Kata ganti kepemilikan pada kalimat “Rumahnya dekat sekolah” adalah …','-nya',['-ku','-mu','-pun']],
+['Kata ganti penunjuk untuk benda yang dekat adalah …','ini',['itu','sana','tersebut']],
+['Kata ganti penunjuk untuk benda yang jauh adalah …','itu',['ini','sini','begini']],
+['Kata ganti tanya untuk menanyakan orang adalah …','siapa',['apa','kapan','mengapa']],
+['Kata ganti tanya untuk menanyakan waktu adalah …','kapan',['siapa','di mana','berapa']],
+['Kata ganti tanya untuk menanyakan tempat adalah …','di mana',['kapan','mengapa','bagaimana']],
+['Kata ganti tanya untuk menanyakan alasan adalah …','mengapa',['apa','siapa','kapan']],
+['Kata ganti tanya untuk menanyakan cara adalah …','bagaimana',['berapa','kapan','di mana']],
+['Kata ganti tanya untuk menanyakan jumlah adalah …','berapa',['apa','siapa','mengapa']],
+['Kata “beliau” adalah kata ganti untuk …','orang yang dihormati',['diri sendiri','benda jauh','banyak orang']],
+['Kata “anda” adalah kata ganti orang …','kedua',['pertama','ketiga','jamak']]];
+var BIN_HUBUNG=[
+['Ibu memasak … ayah menyapu halaman. Kata hubung yang tepat adalah …','sedangkan',['karena','agar','sehingga']],
+['Ia belajar rajin … ingin menjadi juara. Kata hubung yang tepat adalah …','karena',['tetapi','atau','padahal']],
+['Kami berangkat pagi … tidak terlambat. Kata hubung yang tepat adalah …','agar',['karena','tetapi','melainkan']],
+['Hujan turun deras … jalan menjadi licin. Kata hubung yang tepat adalah …','sehingga',['agar','supaya','meskipun']],
+['Adik ingin bermain, … hujan turun. Kata hubung yang tepat adalah …','tetapi',['karena','agar','sehingga']],
+['Kamu mau teh … kopi? Kata hubung yang tepat adalah …','atau',['dan','karena','tetapi']],
+['Siswa membaca buku … menulis ringkasan. Kata hubung yang tepat adalah …','lalu',['karena','agar','padahal']],
+['… bel berbunyi, siswa masuk kelas. Kata hubung yang tepat adalah …','Ketika',['Agar','Karena','Tetapi']],
+['Kami berdoa … mulai belajar. Kata hubung yang tepat adalah …','sebelum',['sesudah','karena','tetapi']],
+['Siswa pulang … pelajaran selesai. Kata hubung yang tepat adalah …','setelah',['sebelum','agar','karena']],
+['… hujan, upacara tetap dilaksanakan. Kata hubung yang tepat adalah …','Meskipun',['Karena','Agar','Sehingga']],
+['… kamu rajin, kamu akan pandai. Kata hubung yang tepat adalah …','Jika',['Tetapi','Padahal','Melainkan']],
+['Ia bukan malas, … sedang sakit. Kata hubung yang tepat adalah …','melainkan',['tetapi','karena','agar']],
+['Kakak rajin, … adiknya juga rajin. Kata hubung yang tepat adalah …','demikian pula',['sebaliknya','padahal','melainkan']],
+['Ayah bekerja keras … kebutuhan keluarga tercukupi. Kata hubung yang tepat adalah …','supaya',['karena','tetapi','padahal']],
+['Buku itu mahal, … isinya sangat bermanfaat. Kata hubung yang tepat adalah …','namun',['karena','agar','sehingga']],
+['Ia berlari cepat … mengejar bus. Kata hubung yang tepat adalah …','untuk',['tetapi','padahal','melainkan']],
+['Siswa diminta tenang … guru menjelaskan. Kata hubung yang tepat adalah …','saat',['agar','karena','tetapi']],
+['Kami membawa payung … hari mendung. Kata hubung yang tepat adalah …','karena',['agar','tetapi','melainkan']],
+['Ia tetap tersenyum … sedang kecewa. Kata hubung yang tepat adalah …','walaupun',['karena','agar','sehingga']]];
+var BIN_EFEKTIF=[
+['Kalimat yang paling efektif tentang kegiatan membaca adalah …','Siswa membaca buku di perpustakaan.',['Para siswa-siswa membaca buku di perpustakaan.','Siswa membaca buku di dalam perpustakaan sekolah mereka.','Buku dibaca oleh siswa di perpustakaan oleh mereka.']],
+['Kalimat yang paling efektif tentang belanja di pasar adalah …','Ibu membeli sayur di pasar.',['Ibu membeli sayur-sayuran di pasar pagi hari ini tadi.','Sayur dibeli ibu di pasar oleh ibu.','Ibu pergi ke pasar untuk membeli sayur yang akan dibeli.']],
+['Kalimat yang paling efektif tentang berangkat ke sekolah adalah …','Kami berangkat ke sekolah pukul enam.',['Kami berangkat pergi ke sekolah pada pukul enam pagi hari.','Ke sekolah kami berangkat pukul enam oleh kami.','Kami berangkat ke sekolah di pukul enam.']],
+['Kalimat yang paling efektif tentang adik yang lapar adalah …','Adik menangis karena lapar.',['Adik menangis disebabkan karena lapar.','Karena lapar, adik menangis karena lapar.','Adik menangis oleh karena sebab lapar.']],
+['Kalimat yang paling efektif tentang guru menjelaskan pelajaran adalah …','Guru menjelaskan pelajaran dengan jelas.',['Guru menjelaskan pelajaran secara jelas sekali.','Pelajaran dijelaskan guru dengan cara yang jelas oleh guru.','Guru memberi penjelasan pelajaran yang jelas-jelas.']],
+['Kalimat yang paling efektif tentang kebersihan kelas adalah …','Siswa harus menjaga kebersihan kelas.',['Para siswa harus menjaga kebersihan kelas mereka masing-masing.','Kebersihan kelas harus dijaga oleh siswa-siswa.','Siswa wajib harus menjaga kebersihan kelas.']],
+['Kalimat yang paling efektif tentang ayah pulang kerja adalah …','Ayah pulang dari kantor sore hari.',['Ayah pulang kembali dari kantor pada sore hari.','Dari kantor ayah pulang sore hari oleh ayah.','Ayah pulang dari kantor di sore hari.']],
+['Kalimat yang paling efektif tentang buku yang bermanfaat adalah …','Buku itu sangat bermanfaat.',['Buku itu sangat bermanfaat sekali.','Buku itu bermanfaat sangat-sangat.','Buku itu amat sangat bermanfaat.']],
+['Kalimat yang paling efektif tentang menanam pohon adalah …','Kami menanam pohon di halaman sekolah.',['Kami menanam pohon-pohon di halaman sekolah kami.','Pohon ditanam kami di halaman sekolah oleh kami.','Kami melakukan penanaman pohon di halaman sekolah.']],
+['Kalimat yang paling efektif tentang terlambat karena hujan adalah …','Ia datang terlambat karena hujan.',['Ia datang terlambat disebabkan karena hujan.','Karena hujan, ia datang terlambat karena hujan.','Ia terlambat datang oleh sebab hujan.']],
+['Kalimat yang paling efektif tentang rapat guru adalah …','Para guru mengikuti rapat di aula.',['Para guru-guru mengikuti rapat di aula.','Guru-guru para mengikuti rapat di aula sekolah mereka.','Rapat diikuti para guru di aula oleh para guru.']],
+['Kalimat yang paling efektif tentang mengerjakan tugas adalah …','Siswa mengerjakan tugas dengan tekun.',['Siswa mengerjakan tugas-tugas dengan tekun sekali.','Tugas dikerjakan siswa dengan tekun oleh siswa.','Siswa melakukan pengerjaan tugas dengan tekun.']],
+['Kalimat yang paling efektif tentang harga buku adalah …','Harga buku itu lima puluh ribu rupiah.',['Harga buku itu adalah sebesar lima puluh ribu rupiah.','Buku itu harganya lima puluh ribu rupiah uang.','Harga dari buku itu lima puluh ribu rupiah.']],
+['Kalimat yang paling efektif tentang belajar agar pandai adalah …','Kami belajar agar pandai.',['Kami belajar supaya agar pandai.','Agar pandai, kami belajar agar pandai.','Kami belajar untuk supaya pandai.']],
+['Kalimat yang paling efektif tentang bermain bola adalah …','Adik bermain bola di lapangan.',['Adik bermain bola-bolaan di lapangan.','Bola dimainkan adik di lapangan oleh adik.','Adik melakukan permainan bola di lapangan.']],
+['Kalimat yang paling efektif tentang memasak nasi adalah …','Ibu memasak nasi untuk makan malam.',['Ibu memasak nasi untuk keperluan makan malam nanti.','Nasi dimasak ibu untuk makan malam oleh ibu.','Ibu melakukan pemasakan nasi untuk makan malam.']],
+['Kalimat yang paling efektif tentang membuang sampah adalah …','Siswa dilarang membuang sampah sembarangan.',['Siswa dilarang untuk membuang sampah secara sembarangan.','Membuang sampah sembarangan dilarang oleh siswa.','Siswa tidak boleh dilarang membuang sampah sembarangan.']],
+['Kalimat yang paling efektif tentang membaca koran adalah …','Kakak membaca koran setiap pagi.',['Kakak membaca koran-koran setiap pagi hari.','Koran dibaca kakak setiap pagi oleh kakak.','Kakak melakukan pembacaan koran setiap pagi.']],
+['Kalimat yang paling efektif tentang berdoa sebelum belajar adalah …','Kami berdoa sebelum belajar.',['Kami berdoa terlebih dahulu sebelum belajar dimulai.','Sebelum belajar, kami berdoa sebelum belajar.','Kami melakukan doa sebelum belajar.']],
+['Kalimat yang paling efektif tentang tanaman yang subur adalah …','Tanaman itu tumbuh subur karena dirawat.',['Tanaman itu tumbuh subur disebabkan karena dirawat.','Karena dirawat, tanaman itu tumbuh subur karena dirawat.','Tanaman itu tumbuh subur oleh sebab dirawat.']]];
+var BIN_PERIBAHASA=[
+['Peribahasa “bagai air di daun talas” berarti …','tidak tetap pendirian',['sangat bersih','sangat cepat','sangat tenang']],
+['Peribahasa “berat sama dipikul, ringan sama dijinjing” berarti …','bekerja sama dalam suka dan duka',['bekerja sendiri-sendiri','memilih pekerjaan ringan','menghindari pekerjaan berat']],
+['Peribahasa “tak ada gading yang tak retak” berarti …','tidak ada manusia yang sempurna',['semua benda pasti rusak','gading sangat mahal','kesalahan harus disembunyikan']],
+['Peribahasa “sedikit demi sedikit, lama-lama menjadi bukit” berarti …','hasil kecil yang dikumpulkan menjadi besar',['bukit terbentuk sangat cepat','sedikit itu tidak berguna','pekerjaan harus ditunda']],
+['Peribahasa “berakit-rakit ke hulu, berenang-renang ke tepian” berarti …','bersusah dahulu, bersenang kemudian',['bermain air di sungai','bekerja tanpa rencana','menyerah di tengah jalan']],
+['Peribahasa “air beriak tanda tak dalam” berarti …','orang yang banyak bicara biasanya kurang ilmu',['air sungai sangat dangkal','orang pendiam pasti bodoh','bicara keras itu baik']],
+['Peribahasa “tong kosong nyaring bunyinya” berarti …','orang yang kurang ilmu banyak bicara',['tong harus diisi penuh','bunyi keras menandakan isi','diam itu tidak baik']],
+['Peribahasa “bagai katak dalam tempurung” berarti …','wawasannya sempit',['sangat berani','sangat rajin','sangat sabar']],
+['Peribahasa “besar pasak daripada tiang” berarti …','pengeluaran lebih besar daripada penghasilan',['rumah harus kokoh','bekerja harus cepat','hemat itu tidak perlu']],
+['Peribahasa “buah jatuh tidak jauh dari pohonnya” berarti …','sifat anak mirip orang tuanya',['buah selalu jatuh ke tanah','pohon harus ditebang','anak harus jauh dari orang tua']],
+['Peribahasa “di mana bumi dipijak, di situ langit dijunjung” berarti …','menghormati adat tempat tinggal',['berpindah tempat terus','tidak peduli aturan','selalu ingin pulang']],
+['Peribahasa “sambil menyelam minum air” berarti …','sekali bekerja mendapat dua hasil',['berenang sambil minum','bekerja sambil bermain','menghindari pekerjaan']],
+['Peribahasa “kalah jadi abu, menang jadi arang” berarti …','pertengkaran merugikan kedua pihak',['menang selalu untung','abu lebih baik dari arang','bertengkar itu baik']],
+['Peribahasa “malu bertanya sesat di jalan” berarti …','jangan malu bertanya agar tidak salah',['bertanya itu memalukan','jalan harus dihafal','sesat itu biasa']],
+['Peribahasa “rajin pangkal pandai, hemat pangkal kaya” berarti …','rajin dan hemat membawa keberhasilan',['pandai tanpa belajar','kaya tanpa bekerja','hemat membuat miskin']],
+['Peribahasa “seperti air dengan minyak” berarti …','tidak dapat bersatu',['sangat akrab','sangat bersih','sangat cepat']],
+['Peribahasa “bagai pinang dibelah dua” berarti …','sangat mirip',['sangat berbeda','sangat jauh','sangat besar']],
+['Peribahasa “hidup segan mati tak mau” berarti …','dalam keadaan serba sulit',['sangat sehat','sangat bahagia','sangat berani']],
+['Peribahasa “nasi sudah menjadi bubur” berarti …','peristiwa sudah terjadi dan tidak dapat diubah',['nasi harus dimasak lagi','bubur lebih enak','kesalahan boleh diulang']],
+['Peribahasa “ada gula ada semut” berarti …','di tempat yang menguntungkan banyak orang datang',['semut suka gula','gula harus disimpan','tempat manis berbahaya']],
+['Peribahasa “gajah di pelupuk mata tidak tampak, semut di seberang lautan tampak” berarti …','kesalahan sendiri tidak terlihat, kesalahan orang lain terlihat',['mata harus diperiksa','gajah lebih besar dari semut','lautan sangat luas']],
+['Peribahasa “sekali merengkuh dayung, dua tiga pulau terlampaui” berarti …','sekali bekerja beberapa tujuan tercapai',['mendayung sangat jauh','pulau harus dikunjungi','bekerja harus lambat']],
+['Peribahasa “tak kenal maka tak sayang” berarti …','perkenalan menumbuhkan rasa suka',['sayang tanpa kenal','kenal itu tidak penting','jauh membuat sayang']],
+['Peribahasa “bersatu kita teguh, bercerai kita runtuh” berarti …','persatuan membuat kuat',['bercerai membuat kuat','teguh tanpa teman','runtuh itu biasa']]];
+var BIN_IDE=[
+['“Siswa kelas enam rajin berlatih soal. Mereka juga membaca buku setiap hari. Karena itu, nilai mereka meningkat.” Ide pokok paragraf itu adalah …','kerajinan siswa kelas enam',['nilai siswa menurun','siswa bermain setiap hari','buku sangat mahal']],
+['“Hutan sangat bermanfaat bagi manusia. Hutan menghasilkan oksigen dan menahan banjir. Oleh sebab itu, hutan harus dijaga.” Ide pokok paragraf itu adalah …','manfaat hutan bagi manusia',['banjir sangat berbahaya','oksigen tidak penting','manusia menebang hutan']],
+['“Olahraga membuat tubuh sehat. Olahraga juga membuat pikiran segar. Kita sebaiknya berolahraga teratur.” Ide pokok paragraf itu adalah …','manfaat olahraga bagi tubuh',['pikiran harus segar','olahraga membuat lelah','tubuh harus istirahat']],
+['“Perpustakaan sekolah memiliki banyak buku. Siswa dapat meminjam buku cerita dan pelajaran. Perpustakaan juga tempat yang tenang untuk membaca.” Ide pokok paragraf itu adalah …','perpustakaan sekolah dan kegunaannya',['buku cerita sangat mahal','siswa tidak suka membaca','sekolah sangat tenang']],
+['“Air sangat penting bagi kehidupan. Manusia, hewan, dan tumbuhan membutuhkan air. Tanpa air, makhluk hidup tidak dapat bertahan.” Ide pokok paragraf itu adalah …','pentingnya air bagi kehidupan',['hewan hidup di air','tumbuhan tidak butuh air','manusia membuat air']],
+['“Gotong royong membuat pekerjaan cepat selesai. Warga membersihkan selokan bersama. Lingkungan pun menjadi bersih dan sehat.” Ide pokok paragraf itu adalah …','manfaat gotong royong',['selokan sangat kotor','warga bekerja sendiri','lingkungan tidak sehat']],
+['“Membaca menambah pengetahuan. Dari buku kita mengenal dunia. Membaca juga melatih daya ingat.” Ide pokok paragraf itu adalah …','manfaat membaca',['dunia sangat luas','daya ingat menurun','buku sulit dibaca']],
+['“Sampah harus dibuang pada tempatnya. Sampah yang berserakan menimbulkan bau. Lingkungan kotor juga mendatangkan penyakit.” Ide pokok paragraf itu adalah …','pentingnya membuang sampah pada tempatnya',['bau sampah sangat kuat','penyakit mudah datang','tempat sampah jauh']],
+['“Petani menanam padi di sawah. Mereka merawat padi dengan tekun. Saat panen tiba, petani merasa gembira.” Ide pokok paragraf itu adalah …','kegiatan petani menanam padi',['panen membuat sedih','sawah sangat luas','padi tidak dirawat']],
+['“Kucing adalah hewan peliharaan yang lucu. Kucing suka bermain dan tidur. Banyak anak menyayangi kucing.” Ide pokok paragraf itu adalah …','kucing sebagai hewan peliharaan',['anak suka bermain','kucing tidur terus','hewan harus disayangi']],
+['“Cuci tangan mencegah penyakit. Tangan yang bersih bebas dari kuman. Biasakan cuci tangan sebelum makan.” Ide pokok paragraf itu adalah …','pentingnya cuci tangan',['kuman sangat kecil','makan membuat sehat','tangan harus bersih']],
+['“Sekolah kami bersih dan rapi. Siswa membuang sampah pada tempatnya. Guru juga menjaga kebersihan sekolah.” Ide pokok paragraf itu adalah …','kebersihan sekolah kami',['guru sangat rapi','sampah berserakan','siswa bermain di sekolah']],
+['“Hujan membuat tanaman subur. Air hujan meresap ke dalam tanah. Sumur pun terisi kembali.” Ide pokok paragraf itu adalah …','manfaat hujan',['tanah sangat kering','sumur kosong','tanaman layu']],
+['“Disiplin membuat kita berhasil. Siswa disiplin datang tepat waktu. Mereka juga mengerjakan tugas dengan baik.” Ide pokok paragraf itu adalah …','pentingnya disiplin',['tugas sangat sulit','datang terlambat','berhasil tanpa usaha']],
+['“Pasar adalah tempat jual beli. Di pasar dijual sayur, buah, dan kebutuhan lain. Pasar biasanya ramai pada pagi hari.” Ide pokok paragraf itu adalah …','pasar sebagai tempat jual beli',['buah sangat segar','pagi hari sangat ramai','kebutuhan harus dibeli']],
+['“Lebah menghasilkan madu. Madu bermanfaat bagi kesehatan. Lebah juga membantu penyerbukan bunga.” Ide pokok paragraf itu adalah …','manfaat lebah',['bunga sangat indah','kesehatan menurun','madu sangat manis']],
+['“Menabung melatih hemat. Uang tabungan dapat digunakan saat perlu. Anak yang menabung belajar mengatur uang.” Ide pokok paragraf itu adalah …','manfaat menabung',['uang sangat banyak','hemat membuat miskin','anak suka jajan']],
+['“Pohon rindang membuat udara sejuk. Pohon juga menjadi rumah bagi burung. Kita harus menanam pohon.” Ide pokok paragraf itu adalah …','manfaat pohon',['burung suka terbang','udara sangat panas','pohon harus ditebang']],
+['“Internet membantu belajar. Siswa dapat mencari informasi dengan cepat. Namun, internet harus digunakan dengan bijak.” Ide pokok paragraf itu adalah …','internet sebagai alat bantu belajar',['informasi sangat cepat','siswa bermain internet','bijak itu sulit']],
+['“Keluarga adalah tempat pertama belajar. Orang tua mengajarkan kebaikan kepada anak. Anak belajar sopan santun di rumah.” Ide pokok paragraf itu adalah …','keluarga sebagai tempat belajar',['anak harus sopan','rumah sangat nyaman','orang tua bekerja']]];
+var BIN_URUT=[
+['Urutan kalimat yang tepat adalah … (1) Lalu ia berangkat ke sekolah. (2) Adik bangun pagi. (3) Ia sarapan dan mandi.','2-3-1',['1-2-3','3-2-1','2-1-3']],
+['Urutan kalimat yang tepat adalah … (1) Biji mulai tumbuh. (2) Kami menanam biji di pot. (3) Kami menyiramnya setiap hari.','2-3-1',['1-2-3','3-1-2','2-1-3']],
+['Urutan kalimat yang tepat adalah … (1) Air mendidih. (2) Ibu menyalakan kompor. (3) Ibu meletakkan panci berisi air.','2-3-1',['1-3-2','3-2-1','1-2-3']],
+['Urutan kalimat yang tepat adalah … (1) Siswa mengerjakan soal. (2) Guru membagikan soal. (3) Guru menjelaskan petunjuk.','3-2-1',['1-2-3','2-3-1','3-1-2']],
+['Urutan kalimat yang tepat adalah … (1) Telur menetas menjadi ulat. (2) Kupu-kupu bertelur di daun. (3) Ulat berubah menjadi kepompong.','2-1-3',['1-2-3','3-2-1','2-3-1']],
+['Urutan kalimat yang tepat adalah … (1) Kami tiba di pantai. (2) Kami berangkat pagi hari. (3) Kami bermain pasir di pantai.','2-1-3',['1-2-3','3-1-2','2-3-1']],
+['Urutan kalimat yang tepat adalah … (1) Roti matang dan harum. (2) Adonan dimasukkan ke oven. (3) Ibu membuat adonan roti.','3-2-1',['1-2-3','2-3-1','3-1-2']],
+['Urutan kalimat yang tepat adalah … (1) Hujan turun deras. (2) Langit mendung. (3) Jalan menjadi basah.','2-1-3',['1-2-3','3-2-1','2-3-1']],
+['Urutan kalimat yang tepat adalah … (1) Buku dikembalikan ke rak. (2) Siswa meminjam buku. (3) Siswa membaca buku itu.','2-3-1',['1-2-3','3-2-1','2-1-3']],
+['Urutan kalimat yang tepat adalah … (1) Tanaman tumbuh subur. (2) Petani memberi pupuk. (3) Petani menanam bibit.','3-2-1',['1-3-2','2-3-1','3-1-2']],
+['Urutan kalimat yang tepat adalah … (1) Kami menang lomba. (2) Kami berlatih setiap hari. (3) Kami mengikuti lomba.','2-3-1',['1-2-3','3-2-1','2-1-3']],
+['Urutan kalimat yang tepat adalah … (1) Es mencair menjadi air. (2) Es diletakkan di tempat panas. (3) Ibu mengambil es dari kulkas.','3-2-1',['1-2-3','2-3-1','3-1-2']],
+['Urutan kalimat yang tepat adalah … (1) Siswa pulang dengan tertib. (2) Bel pulang berbunyi. (3) Siswa berdoa sebelum pulang.','2-3-1',['1-2-3','3-2-1','2-1-3']],
+['Urutan kalimat yang tepat adalah … (1) Kue siap disajikan. (2) Ibu memanggang kue. (3) Ibu mencampur bahan kue.','3-2-1',['1-3-2','2-3-1','3-1-2']],
+['Urutan kalimat yang tepat adalah … (1) Air sungai meluap. (2) Hujan turun semalaman. (3) Warga mengungsi ke tempat aman.','2-1-3',['1-2-3','3-2-1','2-3-1']],
+['Urutan kalimat yang tepat adalah … (1) Anak ayam keluar dari telur. (2) Induk ayam mengerami telur. (3) Telur mulai retak.','2-3-1',['1-2-3','3-1-2','2-1-3']],
+['Urutan kalimat yang tepat adalah … (1) Lukisan selesai dibuat. (2) Siswa menyiapkan cat dan kertas. (3) Siswa mulai melukis.','2-3-1',['1-2-3','3-2-1','2-1-3']],
+['Urutan kalimat yang tepat adalah … (1) Kami sampai di rumah nenek. (2) Kami naik bus. (3) Kami berangkat dari rumah.','3-2-1',['1-2-3','2-3-1','3-1-2']],
+['Urutan kalimat yang tepat adalah … (1) Gigi menjadi bersih. (2) Adik menggosok gigi. (3) Adik mengambil sikat dan pasta gigi.','3-2-1',['1-3-2','2-3-1','3-1-2']],
+['Urutan kalimat yang tepat adalah … (1) Bunga mekar indah. (2) Kuncup bunga muncul. (3) Tanaman disiram setiap hari.','3-2-1',['1-2-3','2-3-1','3-1-2']]];
+var BIN_SIMPUL=[
+['“Siswa yang rajin membaca memperoleh banyak pengetahuan. Pengetahuan itu membantu mereka menjawab soal.” Kesimpulan bacaan itu adalah …','membaca membantu siswa menjawab soal',['soal sangat sulit','pengetahuan tidak penting','siswa tidak perlu membaca']],
+['“Lingkungan yang bersih membuat warga sehat. Warga pun rajin membersihkan lingkungan.” Kesimpulan bacaan itu adalah …','kebersihan lingkungan menjaga kesehatan',['warga suka kotor','sehat tanpa bersih','lingkungan tidak penting']],
+['“Petani gagal panen karena kemarau panjang. Harga beras pun naik.” Kesimpulan bacaan itu adalah …','kemarau memengaruhi harga beras',['beras sangat murah','petani panen raya','hujan turun deras']],
+['“Anak yang cukup tidur lebih segar di sekolah. Ia juga mudah berkonsentrasi.” Kesimpulan bacaan itu adalah …','tidur cukup membantu belajar',['tidur membuat malas','konsentrasi tidak penting','sekolah sangat jauh']],
+['“Pohon ditebang tanpa ditanam kembali. Akibatnya, banjir sering terjadi.” Kesimpulan bacaan itu adalah …','penebangan pohon menyebabkan banjir',['banjir membawa berkah','pohon tidak berguna','hujan tidak turun']],
+['“Siswa berlatih setiap hari. Akhirnya mereka memenangkan lomba.” Kesimpulan bacaan itu adalah …','latihan membawa kemenangan',['lomba sangat mudah','berlatih itu sia-sia','menang tanpa usaha']],
+['“Air bersih sulit didapat saat kemarau. Warga harus menghemat air.” Kesimpulan bacaan itu adalah …','air harus dihemat saat kemarau',['air sangat melimpah','warga boros air','kemarau membawa hujan']],
+['“Membuang sampah ke sungai mencemari air. Ikan pun banyak yang mati.” Kesimpulan bacaan itu adalah …','sampah di sungai merusak kehidupan ikan',['ikan suka sampah','sungai sangat bersih','air tercemar itu baik']],
+['“Guru memberi contoh yang baik. Siswa meniru perilaku guru.” Kesimpulan bacaan itu adalah …','guru menjadi teladan bagi siswa',['siswa tidak peduli guru','contoh baik tidak penting','guru selalu salah']],
+['“Olahraga teratur menjaga jantung sehat. Tubuh pun terasa bugar.” Kesimpulan bacaan itu adalah …','olahraga baik untuk kesehatan',['jantung tidak penting','bugar tanpa olahraga','olahraga membuat sakit']],
+['“Harga cabai naik karena panen sedikit. Pedagang pun menaikkan harga.” Kesimpulan bacaan itu adalah …','panen sedikit membuat harga naik',['cabai sangat murah','pedagang rugi','panen sangat banyak']],
+['“Anak yang jujur dipercaya teman. Ia juga disukai guru.” Kesimpulan bacaan itu adalah …','kejujuran membuat anak dipercaya',['jujur membuat dijauhi','teman tidak percaya','guru tidak suka jujur']],
+['“Hujan deras membuat jalan banjir. Kendaraan tidak dapat lewat.” Kesimpulan bacaan itu adalah …','banjir menghambat perjalanan',['jalan sangat kering','kendaraan sangat cepat','hujan tidak berpengaruh']],
+['“Menabung sedikit demi sedikit membuat tabungan bertambah. Uang itu berguna saat darurat.” Kesimpulan bacaan itu adalah …','menabung bermanfaat untuk masa depan',['tabungan cepat habis','darurat tidak penting','hemat membuat miskin']],
+['“Siswa yang disiplin jarang terlambat. Mereka juga menyelesaikan tugas tepat waktu.” Kesimpulan bacaan itu adalah …','disiplin membantu siswa tepat waktu',['terlambat itu baik','tugas tidak penting','disiplin membuat lambat']],
+['“Hutan yang lestari menjadi rumah hewan. Hewan pun dapat hidup aman.” Kesimpulan bacaan itu adalah …','hutan lestari melindungi hewan',['hewan tidak butuh rumah','hutan harus ditebang','aman tanpa hutan']],
+['“Makan sayur membuat tubuh kuat. Sayur mengandung vitamin.” Kesimpulan bacaan itu adalah …','sayur baik untuk tubuh',['vitamin tidak penting','sayur membuat lemah','tubuh tidak butuh makan']],
+['“Teknologi memudahkan komunikasi. Orang dapat berbicara jarak jauh.” Kesimpulan bacaan itu adalah …','teknologi membantu komunikasi jarak jauh',['jarak jauh sulit dihubungi','komunikasi tidak penting','teknologi menghambat bicara']],
+['“Kerja sama membuat tugas ringan. Setiap anggota membantu sesuai kemampuan.” Kesimpulan bacaan itu adalah …','kerja sama meringankan tugas',['tugas harus sendiri','membantu itu buruk','kemampuan tidak penting']],
+['“Membaca buku cerita melatih imajinasi. Anak juga mengenal banyak kata baru.” Kesimpulan bacaan itu adalah …','membaca cerita bermanfaat bagi anak',['imajinasi tidak penting','kata baru membingungkan','cerita membuat malas']]];
+var BIN_TANDA=[
+['Tanda baca yang tepat untuk mengakhiri kalimat “Apakah kamu sudah makan” adalah …','?',['.','!',',']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Hore, kita menang” adalah …','!',['.','?',',']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Saya pergi ke sekolah” adalah …','.',['?','!',',']],
+['Tanda baca yang tepat di antara kata “apel” dan “jeruk” pada kalimat “Ibu membeli apel … jeruk, dan mangga” adalah …',',',['.','?','!']],
+['Tanda baca yang tepat untuk mengawali percakapan langsung “Ibu berkata, … Ayo belajar! …” adalah …','tanda petik (“ ”)',['tanda kurung','tanda titik dua','tanda koma']],
+['Tanda baca yang tepat setelah kata “berikut” pada kalimat “Bahan yang diperlukan sebagai berikut … kertas, lem, dan gunting” adalah …',':',['.','?',',']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Siapa nama gurumu” adalah …','?', ['.','!',':']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Awas, ada lubang” adalah …','!',['.','?',',']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Adik tidur lebih awal” adalah …','.',['!','?',':']],
+['Tanda baca yang tepat di antara “Senin” dan “Selasa” pada kalimat “Jadwal piket hari Senin … Selasa, dan Rabu” adalah …',',',['.','!','?']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Kapan kita berangkat” adalah …','?', ['.',',','!']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Wah, indah sekali pemandangan itu” adalah …','!',['.','?',':']],
+['Tanda baca yang tepat setelah nama kota pada alamat “Kedungboto … 24 Desember 2026” adalah …',',',['.','?','!']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Kami belajar Bahasa Indonesia” adalah …','.',['?',',','!']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Mengapa kamu terlambat” adalah …','?', ['.','!',',']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Jangan berlari di kelas” adalah …','!',['.','?',':']],
+['Tanda baca yang tepat di antara “buku” dan “pensil” pada kalimat “Saya membawa buku … pensil, dan penghapus” adalah …',',',['.','!','?']],
+['Tanda baca yang tepat setelah kata “berikut” pada kalimat “Alat yang dibawa sebagai berikut … buku, pensil, dan penghapus” adalah …',':',['.','?',',']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Di mana rumahmu” adalah …','?', ['.',',','!']],
+['Tanda baca yang tepat untuk mengakhiri kalimat “Selamat, kamu juara” adalah …','!',['.','?',':']]];
+var BIN_KAPITAL=[
+['Kalimat dengan huruf kapital yang benar tentang tempat tinggal adalah …','Saya tinggal di Kedungboto.',['saya tinggal di Kedungboto.','Saya tinggal di kedungboto.','saya tinggal di kedungboto']],
+['Penulisan nama hari yang benar adalah …','Senin',['senin','sEnIn','SENIN']],
+['Penulisan nama bulan yang benar adalah …','Januari',['januari','januAri','jAnuari']],
+['Kalimat dengan huruf kapital yang benar tentang nama hari adalah …','Adik lahir pada bulan Mei.',['Adik lahir pada bulan mei.','adik lahir pada bulan Mei.','Adik lahir pada Bulan Mei.']],
+['Penulisan nama orang yang benar adalah …','Imam Asy’ari',['imam asy’ari','Imam asy’ari','imam Asy’ari']],
+['Kalimat dengan huruf kapital yang benar tentang nama bulan adalah …','Kami pergi ke Surabaya.',['Kami pergi ke surabaya.','kami pergi ke Surabaya.','Kami Pergi Ke Surabaya.']],
+['Penulisan nama bahasa yang benar adalah …','Bahasa Indonesia',['bahasa indonesia','Bahasa indonesia','bahasa Indonesia']],
+['Kalimat dengan huruf kapital yang benar tentang bulan kelahiran adalah …','Hari ini hari Selasa.',['Hari ini hari selasa.','hari ini hari Selasa.','Hari Ini Hari Selasa.']],
+['Penulisan gelar yang benar adalah …','S.Pd.',['s.pd.','S.pd','spd.']],
+['Kalimat dengan huruf kapital yang benar tentang nama orang adalah …','Ibu membeli buku di toko Gramedia.',['Ibu membeli buku di toko gramedia.','ibu membeli buku di toko Gramedia.','Ibu Membeli Buku Di Toko Gramedia.']],
+['Penulisan nama sungai yang benar adalah …','Sungai Brantas',['sungai brantas','Sungai brantas','sungai Brantas']],
+['Kalimat dengan huruf kapital yang benar tentang pergi ke kota adalah …','Kami merayakan Hari Kemerdekaan.',['Kami merayakan hari kemerdekaan.','kami merayakan Hari Kemerdekaan.','Kami Merayakan Hari Kemerdekaan.']],
+['Penulisan nama gunung yang benar adalah …','Gunung Bromo',['gunung bromo','Gunung bromo','gunung Bromo']],
+['Kalimat dengan huruf kapital yang benar tentang nama bahasa adalah …','Ayah bekerja di kantor desa.',['Ayah bekerja di Kantor Desa.','ayah bekerja di kantor desa.','Ayah Bekerja Di Kantor Desa.']],
+['Penulisan kata sapaan yang benar dalam surat adalah …','Bapak Kepala Madrasah',['bapak kepala madrasah','Bapak kepala madrasah','bapak Kepala Madrasah']],
+['Kalimat dengan huruf kapital yang benar tentang hari ini adalah …','Siswa kelas enam mengikuti simulasi TKA.',['Siswa kelas enam mengikuti simulasi tka.','siswa kelas enam mengikuti simulasi TKA.','Siswa Kelas Enam Mengikuti Simulasi TKA.']],
+['Penulisan nama kota yang benar adalah …','Pasuruan',['pasuruan','pasuRuan','pAsuruan']],
+['Kalimat dengan huruf kapital yang benar tentang gelar adalah …','Kami belajar pada hari Rabu.',['Kami belajar pada hari rabu.','kami belajar pada hari Rabu.','Kami Belajar Pada Hari Rabu.']],
+['Penulisan nama negara yang benar adalah …','Indonesia',['indonesia','indoNesia','iNdonesia']],
+['Kalimat dengan huruf kapital yang benar tentang toko buku adalah …','Kakak membaca Al-Qur’an setiap malam.',['Kakak membaca al-qur’an setiap malam.','kakak membaca Al-Qur’an setiap malam.','Kakak Membaca Al-Qur’an Setiap Malam.']]];
+var BIN_IMBUHAN=[
+['bermain','ber-','melakukan kegiatan'],['berlari','ber-','melakukan kegiatan'],['bernyanyi','ber-','melakukan kegiatan'],['bersepeda','ber-','melakukan kegiatan'],
+['penulis','pe-','orang yang melakukan'],['pembaca','pe-','orang yang melakukan'],['pelukis','pe-','orang yang melakukan'],['penyanyi','pe-','orang yang melakukan'],
+['terbesar','ter-','paling'],['tercepat','ter-','paling'],['tertinggi','ter-','paling'],['terindah','ter-','paling'],
+['makanan','-an','hasil atau benda'],['minuman','-an','hasil atau benda'],['tulisan','-an','hasil atau benda'],['lukisan','-an','hasil atau benda'],
+['dibaca','di-','dikenai tindakan'],['ditulis','di-','dikenai tindakan'],['dimakan','di-','dikenai tindakan'],['dibuat','di-','dikenai tindakan'],
+['keindahan','ke-…-an','hal atau keadaan'],['kebersihan','ke-…-an','hal atau keadaan'],['kesehatan','ke-…-an','hal atau keadaan'],['keamanan','ke-…-an','hal atau keadaan'],
+['memukul','me-','melakukan tindakan'],['menulis','me-','melakukan tindakan'],['membaca','me-','melakukan tindakan'],['menyapu','me-','melakukan tindakan'],
+['pelajaran','pe-…-an','hal yang dipelajari'],['permainan','pe-…-an','hal yang dimainkan'],['pertanyaan','pe-…-an','hal yang ditanyakan'],['perjalanan','pe-…-an','hal bepergian']];
+function binDataQ(topic,arr,level,i,j){
+ var d=arr[(j+(level-1)*3)%arr.length];
+ return mkQ('BIN-'+level+'-'+i,'BIN',level,topic,d[0],d[1],d[2],'Jawaban yang tepat: '+d[1]+'.',i*7+level)}
 function binQ(level,i){
- if(level<=2){var idx=(i+(level-1)*37)%WORDS.length,w=WORDS[idx],o1=WORDS[(idx+11)%WORDS.length],o2=WORDS[(idx+23)%WORDS.length];
+ var types=level<=1?['Sinonim','Antonim','Kata Ganti','Huruf Kapital','Tanda Baca']
+  :level===2?['Sinonim','Antonim','Kata Baku','Kata Ganti','Huruf Kapital','Tanda Baca']
+  :level===3?['Antonim','Kata Baku','Imbuhan','Kata Hubung','Makna Kata','Tanda Baca']
+  :level===4?['Kata Baku','Imbuhan','Kata Hubung','Makna Kata','Sinonim','Huruf Kapital']
+  :level===5?['Imbuhan','Kata Kerja','Subjek','Predikat','Makna Kata','Peribahasa']
+  :level===6?['Kalimat Efektif','Peribahasa','Imbuhan','Kata Baku','Makna Kata','Kata Hubung']
+  :level===7?['Ide Pokok','Kalimat Efektif','Urutan Kalimat','Peribahasa','Imbuhan','Makna Kata']
+  :level===8?['Ide Pokok','Urutan Kalimat','Kesimpulan','Kalimat Efektif','Tanda Baca','Peribahasa']
+  :level===9?['Kesimpulan','Ide Pokok','Urutan Kalimat','Kalimat Efektif','Imbuhan','Makna Kata']
+  :['Kesimpulan','Ide Pokok','Peribahasa','Kalimat Efektif','Kata Baku','Urutan Kalimat'];
+ var type=types[(i+level)%types.length],j=Math.floor(i/types.length);
+ if(type==='Sinonim'){var idx=(j*3+(level-1)*37)%WORDS.length,w=WORDS[idx],o1=WORDS[(idx+11)%WORDS.length],o2=WORDS[(idx+23)%WORDS.length];
   return mkQ('BIN-'+level+'-'+i,'BIN',level,'Sinonim','Sinonim kata “'+w[0]+'” adalah …',w[1],[w[2],o1[1],o2[2]],'Sinonim berarti persamaan kata: '+w[0]+' = '+w[1]+'.',i+level)}
- if(level<=4){var idx2=(i+(level-3)*37)%WORDS.length,w2=WORDS[idx2],p1=WORDS[(idx2+13)%WORDS.length],p2=WORDS[(idx2+29)%WORDS.length];
+ if(type==='Antonim'){var idx2=(j*3+(level-1)*37)%WORDS.length,w2=WORDS[idx2],p1=WORDS[(idx2+13)%WORDS.length],p2=WORDS[(idx2+29)%WORDS.length];
   return mkQ('BIN-'+level+'-'+i,'BIN',level,'Antonim','Antonim kata “'+w2[0]+'” adalah …',w2[2],[w2[1],p1[2],p2[1]],'Antonim berarti lawan kata: '+w2[0]+' lawan '+w2[2]+'.',i+level)}
- if(level<=6){var idx3=(i+(level-5)*41)%BAKU.length,k=BAKU[idx3];
+ if(type==='Kata Baku'){var idx3=(j*3+(level-1)*41)%BAKU.length,k=BAKU[idx3];
   return mkQ('BIN-'+level+'-'+i,'BIN',level,'Kata Baku','Penulisan kata baku dari kata “'+k[1]+'” yang benar adalah …',k[0],[k[1],BAKU[(idx3+7)%BAKU.length][1],BAKU[(idx3+19)%BAKU.length][1]],'Kata baku sesuai KBBI adalah '+k[0]+'.',i+level)}
- if(level<=8){var s=sentAt(i+(level-7)*32);
-  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Kata Kerja','Kata kerja pada kalimat “'+s.text+'” adalah …',s.verb,[s.subj,s.obj,s.place],'Kata kerja menunjukkan tindakan, yaitu '+s.verb+'.',i+level)}
- var n=i+(level-9)*50,type=n%6,j=Math.floor(n/6);
- if(type===0){var pl=['Kedungboto','Malang','Surabaya','Jakarta','Bandung','Semarang','Yogyakarta','Banyuwangi','Kediri','Blitar','Jember','Madiun','Pasuruan','Probolinggo','Mojokerto','Batu'][j%16];
-  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Huruf Kapital','Kalimat yang menggunakan huruf kapital dengan benar adalah …','Saya tinggal di '+pl+'.',['saya tinggal di '+pl.toLowerCase()+'.','Saya Tinggal Di '+pl+'.','saya tinggal di '+pl],'Nama tempat diawali huruf kapital dan kalimat diawali huruf kapital serta diakhiri titik.',i+level)}
- if(type===1){var t=[['tempat','di mana'],['waktu','kapan'],['orang','siapa'],['alasan','mengapa'],['cara','bagaimana'],['jumlah','berapa'],['benda','apa'],['pilihan','yang mana']][j%8];
-  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Kata Tanya','Kata tanya untuk menanyakan '+t[0]+' adalah …',t[1],['kapan','siapa','mengapa'].filter(function(x){return x!==t[1]}).concat(['di mana']).filter(function(x,ix,arr){return x!==t[1]&&arr.indexOf(x)===ix}).slice(0,3),'Kata tanya '+t[1]+' dipakai untuk menanyakan '+t[0]+'.',i+level)}
- if(type===2){var im=[['bermain','ber-','melakukan kegiatan'],['penulis','pe-','orang yang melakukan'],['terbesar','ter-','paling'],['makanan','-an','hasil atau benda'],['dibaca','di-','dikenai tindakan'],['keindahan','ke-…-an','hal atau keadaan'],['berlari','ber-','melakukan kegiatan'],['pembaca','pe-','orang yang melakukan'],['tercepat','ter-','paling'],['minuman','-an','hasil atau benda'],['ditulis','di-','dikenai tindakan'],['kebersihan','ke-…-an','hal atau keadaan']][j%12];
-  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Imbuhan','Imbuhan '+im[1]+' pada kata “'+im[0]+'” menunjukkan …',im[2],['melakukan kegiatan','orang yang melakukan','paling','hasil atau benda','dikenai tindakan','hal atau keadaan'].filter(function(x){return x!==im[2]}).slice(0,3),'Perhatikan makna imbuhan pada kata '+im[0]+'.',i+level)}
- if(type===3){var tb=[['Apakah kamu sudah makan','?'],['Hore, kita menang','!'],['Saya pergi ke sekolah','.'],['Kapan kita berangkat','?'],['Awas, ada lubang di jalan','!'],['Adik tidur lebih awal','.'],['Siapa nama gurumu','?'],['Wah, pemandangannya indah','!']][j%8];
-  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Tanda Baca','Tanda baca yang tepat untuk mengakhiri kalimat “'+tb[0]+'” adalah …',tb[1],['.','!',',','?'].filter(function(x){return x!==tb[1]}).slice(0,3),'Perhatikan jenis kalimatnya.',i+level)}
- var s2=sentAt(j+(type===4?0:17));
- if(type===4)return mkQ('BIN-'+level+'-'+i,'BIN',level,'Subjek','Subjek pada kalimat “'+s2.text+'” adalah …',s2.subj,[s2.verb,s2.obj,s2.place],'Subjek adalah pelaku dalam kalimat, yaitu '+s2.subj+'.',i+level);
- return mkQ('BIN-'+level+'-'+i,'BIN',level,'Predikat','Predikat pada kalimat “'+s2.text+'” adalah …',s2.verb,[s2.subj,s2.obj,s2.place],'Predikat menunjukkan tindakan subjek, yaitu '+s2.verb+'.',i+level)}
+ if(type==='Imbuhan'){var im=BIN_IMBUHAN[(j+(level-1)*3)%BIN_IMBUHAN.length];
+  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Imbuhan','Imbuhan '+im[1]+' pada kata “'+im[0]+'” menunjukkan …',im[2],['melakukan kegiatan','orang yang melakukan','paling','hasil atau benda','dikenai tindakan','hal atau keadaan','melakukan tindakan','hal yang dipelajari'].filter(function(x){return x!==im[2]}).slice(0,3),'Perhatikan makna imbuhan pada kata '+im[0]+'.',i+level)}
+ if(type==='Kata Kerja'||type==='Subjek'||type==='Predikat'){var s=sentAt(j*5+(level-1)*11);
+  if(type==='Kata Kerja')return mkQ('BIN-'+level+'-'+i,'BIN',level,'Kata Kerja','Kata kerja pada kalimat “'+s.text+'” adalah …',s.verb,[s.subj,s.obj,s.place],'Kata kerja menunjukkan tindakan, yaitu '+s.verb+'.',i+level);
+  if(type==='Subjek')return mkQ('BIN-'+level+'-'+i,'BIN',level,'Subjek','Subjek pada kalimat “'+s.text+'” adalah …',s.subj,[s.verb,s.obj,s.place],'Subjek adalah pelaku dalam kalimat, yaitu '+s.subj+'.',i+level);
+  return mkQ('BIN-'+level+'-'+i,'BIN',level,'Predikat','Predikat pada kalimat “'+s.text+'” adalah …',s.verb,[s.subj,s.obj,s.place],'Predikat menunjukkan tindakan subjek, yaitu '+s.verb+'.',i+level)}
+ var arr={'Makna Kata':BIN_MAKNA,'Kata Ganti':BIN_GANTI,'Kata Hubung':BIN_HUBUNG,'Kalimat Efektif':BIN_EFEKTIF,
+  'Peribahasa':BIN_PERIBAHASA,'Ide Pokok':BIN_IDE,'Urutan Kalimat':BIN_URUT,'Kesimpulan':BIN_SIMPUL,
+  'Tanda Baca':BIN_TANDA,'Huruf Kapital':BIN_KAPITAL}[type];
+ return binDataQ(type,arr,level,i,j)}
 function ipasQ(level,i){
  if(i%4===3){var v=2+((i*7+level*13)%40),cv=[['km','meter',1000],['meter','sentimeter',100],['kg','gram',1000],['liter','mililiter',1000],['jam','menit',60]][Math.floor(i/4)%5];
   var ans=v*cv[2];return mkQ('IPAS-'+level+'-'+i,'IPAS',level,'Satuan',v+' '+cv[0]+' sama dengan … '+cv[1],ans,[ans/10,ans*10,ans+cv[2]],'1 '+cv[0]+' = '+cv[2]+' '+cv[1]+', jadi '+v+' '+cv[0]+' = '+ans+' '+cv[1]+'.',i+level)}
@@ -28448,13 +28751,47 @@ window.v215StartRocket=function(){var mapels=[].slice.call(document.querySelecto
   uniq=shuf(uniq,Date.now()%100000+level*131);
   var fresh=uniq.filter(function(q){return !seenSet.has(normText(q.q))});
   var old=uniq.filter(function(q){return seenSet.has(normText(q.q))});
-  var pick=fresh.concat(old).slice(0,need);
+  /* v21.7: pilih seimbang antar-mapel dan beragam tipe soal */
+  var cand=fresh.concat(old),pick=[],quota={};
+  mapels.forEach(function(m,mi){quota[m]=Math.floor(need/mapels.length)+(mi<(need%mapels.length)?1:0)});
+  /* giliran sisa kuota berputar tiap level agar total mapel seimbang */
+  if(mapels.length>1&&need%mapels.length){var rot=level%mapels.length;
+   mapels.forEach(function(m,mi){quota[m]=Math.floor(need/mapels.length)+(((mi-rot+mapels.length)%mapels.length)<(need%mapels.length)?1:0)})}
+  while(pick.length<need&&cand.length){
+   var pickTopics={},at=-1;
+   pick.forEach(function(q){pickTopics[q.topic]=1});
+   for(var ci=0;ci<cand.length;ci++){
+    if(quota[cand[ci].mapel]>0&&!pickTopics[cand[ci].topic]){at=ci;break}}
+   if(at<0)for(var cj=0;cj<cand.length;cj++){
+    if(quota[cand[cj].mapel]>0){at=cj;break}}
+   if(at<0)for(var ck=0;ck<cand.length;ck++){
+    if(!pickTopics[cand[ck].topic]){at=ck;break}}
+   if(at<0)at=0;
+   var chosen=cand.splice(at,1)[0];
+   if(quota[chosen.mapel]>0)quota[chosen.mapel]--;
+   pick.push(chosen)}
   /* bila pool level ini kurang (tidak seharusnya), pinjam level terdekat yang belum keluar */
   for(var lv2=1;pick.length<need&&lv2<=10;lv2++){if(lv2===level)continue;
    mapels.forEach(function(m){bankFor(m,lv2).forEach(function(q){var k=normText(q.q);
     if(pick.length<need&&!picked.has(k)&&!pick.some(function(p){return normText(p.q)===k}))pick.push(q)})})}
   pick.forEach(function(q){picked.add(normText(q.q))});
-  qs=qs.concat(pick)}
+  /* v21.7: urutan terbaik dalam blok level (coba semua permutasi):
+     tipe sama dan mapel sama sebisa mungkin tidak berurutan */
+  var prevQ=qs[qs.length-1],bestOrder=pick.slice(),bestCost=1e9;
+  (function permute(arr,used,cur){
+   if(cur.length===arr.length){
+    var cost=0,pr=prevQ;
+    cur.forEach(function(q){
+     if(pr&&q.topic===pr.topic)cost+=10;
+     if(pr&&mapels.length>1&&q.mapel===pr.mapel)cost+=3;
+     pr=q});
+    if(cost<bestCost){bestCost=cost;bestOrder=cur.slice()}
+    return}
+   for(var pi=0;pi<arr.length;pi++){
+    if(used[pi])continue;used[pi]=1;cur.push(arr[pi]);
+    permute(arr,used,cur);cur.pop();used[pi]=0}
+  })(pick,{},[]);
+  bestOrder.forEach(function(q){qs.push(q)})}
  var onlyMtk=mapels.length===1&&mapels[0]==='MTK';
  RK={mapels:mapels,qs:qs,idx:0,correct:0,combo:0,bestCombo:0,score:0,time:onlyMtk?30:45,max:onlyMtk?60:90,wrong:[],timer:null};
  SS('seen_'+user(),seenList.concat(qs.map(function(q){return normText(q.q)})).slice(-3000));renderRocket();
@@ -28510,39 +28847,76 @@ function refreshSchedules(force){
   .then(function(rows){schedCache.fetching=false;applySchedulesLocal();return rows})}
 function schedState(sc,now){if(!sc)return'none';var start=new Date(sc.startAt).getTime(),end=sc.endAt?new Date(sc.endAt).getTime():0;
  if(now<start)return'before';if(end&&now>end)return'closed';return'open'}
-function applySchedulesLocal(){var rows=schedCache.rows||LS('schedules',[]);var now=Date.now();
- document.querySelectorAll('button[onclick*="gtkaStartRemoteSimulation"]').forEach(function(b){
-  var m=/gtkaStartRemoteSimulation\(['"]([^'"]+)/.exec(b.getAttribute('onclick')||'');if(!m)return;
-  if(!b.dataset.v216Orig&&!/Mulai dalam|Sudah Tutup/.test(b.textContent))b.dataset.v216Orig=b.textContent.trim();
-  var sc=rows.filter(function(r){return String(r.packageId)===String(m[1])})[0];
-  var st=schedState(sc,now);
-  if(st==='before'){var start=new Date(sc.startAt).getTime();
-   b.dataset.v216Managed='1';b.disabled=true;
-   b.textContent='⏳ '+fmtCountdown(start-now)+' (WIB)';
-   b.title='Simulasi terjadwal '+new Date(start).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB'}
-  else if(st==='closed'){b.dataset.v216Managed='1';b.disabled=true;b.textContent='🔒 Jadwal Simulasi Sudah Tutup'}
-  else if(b.dataset.v216Managed==='1'){
-   /* tepat waktu mulai / jadwal dihapus: tombol aktif lagi dengan label asal (Mulai) */
-   b.dataset.v216Managed='';b.disabled=false;
-   b.textContent=b.dataset.v216Orig||'▶ Mulai Simulasi';b.title=''}});
- return rows}
+function schedFor(packageId){var rows=schedCache.rows||LS('schedules',[]);
+ return rows.filter(function(r){return String(r.packageId)===String(packageId)})[0]||null}
+function fmtWib(ts){return new Date(ts).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',
+ weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB'}
+function fmtWibInput(ts){return new Date(new Date(ts).getTime()+7*3600e3).toISOString().slice(0,16)}
+window.v217ScheduleBlock=function(packageId){var sc=schedFor(packageId);if(!sc)return'';
+ var st=schedState(sc,Date.now());
+ if(st==='before')return '⏳ Simulasi belum dimulai. '+fmtCountdown(new Date(sc.startAt).getTime()-Date.now())+' (mulai '+fmtWib(sc.startAt)+').';
+ if(st==='closed')return '🔒 Jadwal Simulasi sudah tutup ('+fmtWib(sc.endAt)+').';
+ return ''};
+function paintScheduleBoxes(){var now=Date.now();
+ document.querySelectorAll('[data-v217-sched-box]').forEach(function(box){
+  var id=box.getAttribute('data-v217-sched-box'),sc=schedFor(id);
+  var startEl=document.getElementById('v215SchedStart_'+id),
+      endEl=document.getElementById('v215SchedEnd_'+id),
+      statusEl=document.getElementById('v217SchedStatus_'+id);
+  if(sc){
+   var key=sc.startAt+'|'+(sc.endAt||'');
+   if(startEl&&box.dataset.v217Filled!==key&&document.activeElement!==startEl&&document.activeElement!==endEl){
+    startEl.value=fmtWibInput(sc.startAt);
+    if(endEl)endEl.value=sc.endAt?fmtWibInput(sc.endAt):'';
+    box.dataset.v217Filled=key}
+   if(statusEl){var st=schedState(sc,now);
+    statusEl.textContent=st==='before'
+     ?'⏳ Terjadwal: mulai '+fmtWib(sc.startAt)+' • '+fmtCountdown(new Date(sc.startAt).getTime()-now)+(sc.endAt?' • tutup '+fmtWib(sc.endAt):'')
+     :st==='closed'?'🔒 Jadwal sudah tutup ('+fmtWib(sc.endAt)+'). Siswa tidak dapat memulai.'
+     :'✅ Jadwal sedang berlangsung sejak '+fmtWib(sc.startAt)+(sc.endAt?' • tutup '+fmtWib(sc.endAt):' • tanpa batas tutup')}}
+  else{
+   if(box.dataset.v217Filled&&startEl&&document.activeElement!==startEl){startEl.value='';if(endEl)endEl.value='';box.dataset.v217Filled=''}
+   if(statusEl)statusEl.textContent='Belum ada jadwal. Siswa dapat memulai kapan saja setelah paket terbit.'}})}
+function applySchedulesLocal(){var now=Date.now();
+ document.querySelectorAll('button[data-v217-sim-package]').forEach(function(b){
+  var id=b.getAttribute('data-v217-sim-package'),sc=schedFor(id),st=schedState(sc,now);
+  if(!b.dataset.v217Orig&&!/Mulai dalam|Sudah Tutup/.test(b.textContent))b.dataset.v217Orig=b.textContent.trim();
+  var info=document.querySelector('[data-v217-sched-info="'+id+'"]');
+  if(info)info.textContent=!sc?''
+   :st==='before'?'🗓️ Jadwal Simulasi: mulai '+fmtWib(sc.startAt)+' • ⏳ '+fmtCountdown(new Date(sc.startAt).getTime()-now)+(sc.endAt?' • tutup '+fmtWib(sc.endAt):'')
+   :st==='closed'?'🔒 Jadwal Simulasi sudah tutup ('+fmtWib(sc.endAt)+').'
+   :'🗓️ Jadwal Simulasi berlangsung'+(sc.endAt?' sampai '+fmtWib(sc.endAt):'');
+  if(b.dataset.v217Active==='1')return; /* sesi aktif boleh dilanjutkan */
+  if(st==='before'){b.dataset.v217Managed='1';b.disabled=true;
+   b.textContent='⏳ '+fmtCountdown(new Date(sc.startAt).getTime()-now)+' (WIB)';
+   b.title='Simulasi terjadwal '+fmtWib(sc.startAt)}
+  else if(st==='closed'){b.dataset.v217Managed='1';b.disabled=true;b.textContent='🔒 Jadwal Simulasi Sudah Tutup';b.title=''}
+  else if(b.dataset.v217Managed==='1'){
+   b.dataset.v217Managed='';b.disabled=false;
+   b.textContent=b.dataset.v217Orig||'▶ Mulai Simulasi';b.title=''}});
+ paintScheduleBoxes();
+ return schedCache.rows||LS('schedules',[])}
 function applySchedules(){refreshSchedules(false);return applySchedulesLocal()}
-setInterval(function(){if(document.querySelector('button[onclick*="gtkaStartRemoteSimulation"]'))applySchedules()},1000);
-window.v215SetSchedule=async function(packageId){var s=document.getElementById('v215SchedStart_'+packageId),e=document.getElementById('v215SchedEnd_'+packageId);if(!s||!s.value){showToast('Pilih tanggal dan jam mulai dulu.','warning');return}
+window.v217PaintSchedules=function(){refreshSchedules(false);applySchedulesLocal()};
+setInterval(function(){if(document.querySelector('button[data-v217-sim-package],[data-v217-sched-box]'))applySchedules()},1000);
+window.v215SetSchedule=async function(packageId){var s=document.getElementById('v215SchedStart_'+packageId),e=document.getElementById('v215SchedEnd_'+packageId);
+ if(!s||!s.value){showToast('Pilih tanggal dan jam mulai dulu.','warning');return}
+ if(e&&e.value&&e.value<=s.value){showToast('Jam tutup harus setelah jam mulai.','warning');return}
  var rec={packageId:packageId,startAt:new Date(s.value+'+07:00').toISOString(),endAt:e&&e.value?new Date(e.value+'+07:00').toISOString():null};
  var local=LS('schedules',[]).filter(function(r){return String(r.packageId)!==String(packageId)});local.push(rec);SS('schedules',local);
  schedCache.rows=local;schedCache.at=Date.now();applySchedulesLocal();
- try{await rpc('setSchedule',rec);showToast('Jadwal Simulasi tersimpan (WIB). Siswa melihat hitung mundur.','success');refreshSchedules(true)}catch(err){showToast('Jadwal tersimpan di HP ini; server: '+err.message,'warning')}};
+ try{await rpc('setSchedule',rec);showToast('Jadwal Simulasi tersimpan (WIB). Siswa melihat hitung mundur.','success');refreshSchedules(true)}
+ catch(err){showToast('Jadwal tersimpan di HP ini; server: '+err.message,'warning')}};
 window.v215DeleteSchedule=async function(packageId){
  if(typeof showAppConfirm==='function'&&!(await showAppConfirm({tone:'warning',title:'Hapus Jadwal',message:'Hapus jadwal Simulasi ini? Siswa langsung bisa mulai tanpa menunggu jadwal.',cancelText:'Batal',confirmText:'Hapus Jadwal'})))return;
  try{await rpc('deleteSchedule',{packageId:packageId});
   var local=LS('schedules',[]).filter(function(r){return String(r.packageId)!==String(packageId)});SS('schedules',local);
-  schedCache.rows=local;schedCache.at=Date.now();applySchedulesLocal();
+  schedCache.rows=local;schedCache.at=Date.now();
+  var sEl=document.getElementById('v215SchedStart_'+packageId),eEl=document.getElementById('v215SchedEnd_'+packageId);
+  if(sEl)sEl.value='';if(eEl)eEl.value='';
+  applySchedulesLocal();
   showToast('Jadwal Simulasi dihapus.','success');refreshSchedules(true)}
  catch(err){showToast('Gagal menghapus jadwal di server: '+err.message+' (pastikan upgrade_v21_6.sql sudah dijalankan)','error')}};
-function injectScheduleControls(){document.querySelectorAll('button[onclick*="Terbitkan Ulang"],button[onclick*="v214RepublishPackage"]').forEach(function(b){var m=/v214RepublishPackage\(['"]([^'"]+)/.exec(b.getAttribute('onclick')||'');if(!m||document.getElementById('v215SchedStart_'+m[1]))return;
- var div=document.createElement('div');div.className='gtka-row';div.innerHTML='<strong>🗓️ Jadwal Simulasi (WIB)</strong><br><label>Mulai <input type="datetime-local" id="v215SchedStart_'+m[1]+'"></label> <label>Tutup <input type="datetime-local" id="v215SchedEnd_'+m[1]+'"></label> <button class="btn btn-outline" onclick="v215SetSchedule(\''+m[1]+'\')">Simpan Jadwal</button> <button class="btn btn-outline" onclick="v215DeleteSchedule(\''+m[1]+'\')">Hapus Jadwal</button><br><small>Siswa melihat jadwal & hitung mundur sebelum mulai; tombol aktif lagi tepat pada jam mulai; pengingat tampil di dashboard.</small>';b.parentElement.appendChild(div)})}
-setInterval(injectScheduleControls,1500);
 
 /* --- Panel guru Rocket: mapel, tambah/AI usulan/impor soal, statistik --- */
 function injectTeacherRocket(){var sec=document.querySelector('[data-gtka-teacher-section="ranking-rocket"]');if(!sec||document.getElementById('v215TeacherRocket'))return;var set=rocketSettings();
