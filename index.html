@@ -2474,7 +2474,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.7</div>
+      <div class="v201-login-version">Versi aplikasi v21.8</div>
     </div>
     </div>
   </div>
@@ -2491,7 +2491,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.7</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21.8</span>
         </div>
       </div>
 
@@ -2575,7 +2575,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.7</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.8</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2810,7 +2810,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.7</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.8</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4387,7 +4387,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.7</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.8</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -13834,7 +13834,7 @@
             else gtkaStartRemotePractice(pkg.PackageID, inGameView);
           });
         if (isSimulasi) {
-          /* v21.7: penanda agar hitung mundur jadwal menemukan tombol ini */
+          /* v21.8: penanda agar hitung mundur jadwal menemukan tombol ini */
           startBtn.dataset.v217SimPackage = String(pkg.PackageID);
           if (pkg.ActiveSessionID) startBtn.dataset.v217Active = '1';
         }
@@ -13947,7 +13947,7 @@
         : 'Belum ada paket simulasi tersinkron yang dapat dimulai.';
     }
     async function gtkaStartRemoteSimulation(packageId, alreadyInGameView, antiCheatEnabled, allowResume) {
-      /* v21.7: jadwal Simulasi ditegakkan juga saat tombol ditekan,
+      /* v21.8: jadwal Simulasi ditegakkan juga saat tombol ditekan,
          bukan hanya dari tombol nonaktif. Sesi aktif boleh dilanjutkan. */
       if (!allowResume && typeof window.v217ScheduleBlock === 'function') {
         const blockMsg = window.v217ScheduleBlock(packageId);
@@ -16606,7 +16606,7 @@
           actions.appendChild(archiveBtn);
         }
         row.appendChild(actions);
-        /* v21.7: kontrol Jadwal Simulasi dirender langsung di kartu paket
+        /* v21.8: kontrol Jadwal Simulasi dirender langsung di kartu paket
            pemilik/admin (sebelumnya injeksi mencari atribut onclick yang
            tidak pernah ada karena tombol memakai addEventListener). */
         if ((pkg.Mode === 'SIMULASI' || pkg.Mode === 'CAMPURAN') &&
@@ -24078,7 +24078,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.7';
+    const V20_APP_VERSION = 'v21.8';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -28398,8 +28398,8 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     }
   </script>
 <script>
-/* ================= v21.7 Rocket MTK+BIndo, Kuis Harian streak, Simulasi terjadwal =================
-   Perbaikan v21.7: kontrol Jadwal Simulasi dirender langsung di kartu paket
+/* ================= v21.8 Rocket MTK+BIndo, Kuis Harian streak, Simulasi terjadwal =================
+   Perbaikan v21.8: kontrol Jadwal Simulasi dirender langsung di kartu paket
    pemilik/admin + tombol siswa ditandai data-v217-sim-package (injeksi lama
    mencari atribut onclick yang tidak ada); Rocket Bahasa Indonesia banyak
    tipe soal dan tipe sama tidak berurutan. Tanpa SQL baru.
@@ -28455,7 +28455,7 @@ function mtkQ(level,i){var a,b,c,ans,q,topic;
 var SUBJ=['Adik','Ibu','Guru','Kami','Siswa','Kakak','Ayah','Teman saya'];
 var ACT=[['membaca','buku','perpustakaan'],['menulis','surat','kelas'],['menggambar','gunung','kertas gambar'],['menyapu','lantai','teras'],['memasak','nasi','dapur'],['menanam','bunga','kebun'],['bermain','bola','lapangan'],['belajar','matematika','kelas']];
 function sentAt(n){var s=SUBJ[Math.floor(n/8)%8],a=ACT[n%8];return{subj:s,verb:a[0],obj:a[1],place:a[2],text:s+' '+a[0]+' '+a[1]+' di '+a[2]+'.'}}
-/* --- v21.7 variasi Bahasa Indonesia: banyak tipe soal, bukan hanya sinonim/antonim --- */
+/* --- v21.8 variasi Bahasa Indonesia: banyak tipe soal, bukan hanya sinonim/antonim --- */
 var BIN_MAKNA=[
 ['Kata “ringan” pada kalimat “Tas sekolahku ringan” berarti …','tidak berat',['tidak besar','tidak mahal','tidak keras']],
 ['Kata “tajam” pada kalimat “Pisau itu sangat tajam” berarti …','mudah memotong',['sangat panjang','berwarna cerah','mudah patah']],
@@ -28751,7 +28751,7 @@ window.v215StartRocket=function(){var mapels=[].slice.call(document.querySelecto
   uniq=shuf(uniq,Date.now()%100000+level*131);
   var fresh=uniq.filter(function(q){return !seenSet.has(normText(q.q))});
   var old=uniq.filter(function(q){return seenSet.has(normText(q.q))});
-  /* v21.7: pilih seimbang antar-mapel dan beragam tipe soal */
+  /* v21.8: pilih seimbang antar-mapel dan beragam tipe soal */
   var cand=fresh.concat(old),pick=[],quota={};
   mapels.forEach(function(m,mi){quota[m]=Math.floor(need/mapels.length)+(mi<(need%mapels.length)?1:0)});
   /* giliran sisa kuota berputar tiap level agar total mapel seimbang */
@@ -28775,7 +28775,7 @@ window.v215StartRocket=function(){var mapels=[].slice.call(document.querySelecto
    mapels.forEach(function(m){bankFor(m,lv2).forEach(function(q){var k=normText(q.q);
     if(pick.length<need&&!picked.has(k)&&!pick.some(function(p){return normText(p.q)===k}))pick.push(q)})})}
   pick.forEach(function(q){picked.add(normText(q.q))});
-  /* v21.7: urutan terbaik dalam blok level (coba semua permutasi):
+  /* v21.8: urutan terbaik dalam blok level (coba semua permutasi):
      tipe sama dan mapel sama sebisa mungkin tidak berurutan */
   var prevQ=qs[qs.length-1],bestOrder=pick.slice(),bestCost=1e9;
   (function permute(arr,used,cur){
