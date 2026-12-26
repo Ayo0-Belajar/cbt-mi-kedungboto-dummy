@@ -2089,15 +2089,15 @@
     .v201-card-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:6px;font-size:10px}
     /* TTD + stempel menyatu: stempel besar di kiri-bawah, TTD menimpa
        sebagian kanan stempel, nama kepsek tetap di bawah keduanya. */
-    .v2110-sign-wrap{position:relative;height:56px;min-width:140px}
-    .v2110-sign-img{position:absolute;right:0;bottom:2px;z-index:2;max-height:50px;max-width:128px;object-fit:contain}
-    .v2110-stamp-img{position:absolute;right:72px;bottom:-6px;z-index:1;width:64px;height:64px;object-fit:contain;opacity:.85}
+    .v2110-sign-wrap{position:relative;height:52px;min-width:140px}
+    .v2110-sign-img{position:absolute;right:8px;bottom:5px;z-index:2;max-height:40px;max-width:104px;object-fit:contain}
+    .v2110-stamp-img{position:absolute;right:62px;bottom:-2px;z-index:1;width:48px;height:48px;object-fit:contain;opacity:.85}
     .v2110-doc-sign{position:relative;height:72px}
     .v2110-doc-sign .v2110-sign-img{right:calc(50% - 86px);max-height:62px;max-width:172px}
     .v2110-doc-sign .v2110-stamp-img{right:calc(50% + 28px);bottom:-8px;width:80px;height:80px}
     .v201-card-link{max-width:58%;overflow-wrap:anywhere;color:#1d4ed8!important}
     .v201-card-sign{text-align:right;min-width:110px}
-    .v201-card-sign .space{height:44px}
+    .v201-card-sign .space{height:52px}
     @media print{
       .print-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8mm 6mm}
       .exam-card-item{box-shadow:none!important}
@@ -12554,8 +12554,8 @@
       };
       // Menyatu seperti contoh: stempel besar kiri-bawah digambar dulu,
       // lalu TTD digeser ke kanan menimpa sebagian stempel.
-      const stampSize = signH * 1.9;
-      if (t.stamp) add(safeImageSrc(imgs.stamp), centerX - signW / 2 - stampSize * 0.42, topY + signH - stampSize + signH * 0.18, stampSize, stampSize);
+      const stampSize = signH * 1.35;
+      if (t.stamp) add(safeImageSrc(imgs.stamp), centerX - signW / 2 - stampSize * 0.18, topY + signH - stampSize + signH * 0.07, stampSize, stampSize);
       if (t.sign) add(safeImageSrc(imgs.signature), centerX - signW / 2 + signW * 0.16, topY, signW * 0.9, signH);
     }
     /* Logo ber-latar hitam: piksel nyaris hitam dibuat transparan (canvas),
@@ -25136,7 +25136,7 @@
           if (dec(d.principal)) {
             doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
             doc.text('Kepala Sekolah,', x + colW - 3, y + 50, { align: 'right' });
-            v2110DrawSignImagesPdf(doc, 'kartu', x + colW - 20, y + 51, 30, 8);
+            v2110DrawSignImagesPdf(doc, 'kartu', x + colW - 20, y + 50.5, 30, 7.5);
             doc.setFont('helvetica', 'bold');
             doc.text(doc.splitTextToSize(dec(d.principal), 38)[0], x + colW - 3, y + 59.5, { align: 'right' });
             doc.setFont('helvetica', 'normal'); doc.setFontSize(7);
