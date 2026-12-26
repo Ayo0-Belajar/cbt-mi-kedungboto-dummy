@@ -2004,13 +2004,16 @@
       body.printing-custom-area #printPreviewWrapper{border:none!important;box-shadow:none!important;padding:0!important;margin:0!important}
       body.printing-custom-area #printArea{position:static!important;width:auto!important;padding:0!important;margin:0!important}
       body.printing-custom-area .exam-card-item{break-inside:avoid;page-break-inside:avoid}
-      /* Jadwal: printArea berada di tab Cetak yang tersembunyi saat tab Jadwal aktif;
-         paksa tampil hanya saat mencetak agar tidak keluar lembar kosong. */
-      body.printing-custom-area #tabPrintAdmin{display:block!important}
-      body.printing-custom-area #printPreviewWrapper{display:block!important}
-      body.printing-custom-area #printArea,body.printing-custom-area #printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-      @page jadwal-landscape{size:A4 landscape;margin:8mm}
-      body.printing-custom-area #printArea.jadwal-print{page:jadwal-landscape}
+      /* Jadwal dicetak dari root sementara langsung di body (jadwalPrint),
+         bukan printArea di tab tersembunyi: semua isi aplikasi disembunyikan
+         total agar tepat 1 lembar, tanpa lembar kosong. Orientasi diatur
+         @page dinamis: Semua Kelas landscape, lainnya portrait. */
+      body.printing-jadwal>*:not(#jadwalPrintRoot){display:none!important}
+      body.printing-jadwal{margin:0!important;padding:0!important;background:#fff!important}
+      #jadwalPrintRoot{display:block!important;width:100%;margin:0;padding:0;color:#111;background:#fff;break-inside:avoid;page-break-inside:avoid}
+      #jadwalPrintRoot,#jadwalPrintRoot *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      #jadwalPrintRoot table{width:100%!important;table-layout:fixed}
+      #jadwalPrintRoot td,#jadwalPrintRoot th{overflow-wrap:break-word}
       body.printing-custom-area .print-card-grid{gap:10px}
       body.rapor-printing .rapor-page:last-child{page-break-after:auto!important;break-after:auto!important}
     }
@@ -2076,6 +2079,7 @@
     }
     /* Kartu peserta: dokumen putih rapi di preview/cetak/PDF */
     .print-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #jadwalPrintRoot{display:none}
     .exam-card-item{background:#fff!important;color:#0f172a!important;border:1.6px solid #0f172a;border-radius:10px;padding:12px;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
     .exam-card-item *{color:#0f172a}
     .v201-card-head{display:flex;align-items:center;gap:10px;border-bottom:2.5px double #0f172a;padding-bottom:6px;margin-bottom:6px}
@@ -29549,6 +29553,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         jadwalFillConfigForm();
         jadwalRenderLoads();
         jadwalRender();
+        if (typeof v2110LoadSignImages === 'function') v2110LoadSignImages(false).then(() => jadwalRender()).catch(() => {});
         jadwalSetStatus(jadwalState.assignments.length
           ? ('Jadwal siap. ' + jadwalState.assignments.length + ' penugasan, ' + jadwalState.entries.length + ' JP terjadwal.')
           : 'Belum ada penugasan rapor pada periode ini. Isi penugasan di Modul Rapor dulu.', jadwalState.assignments.length ? 'success' : 'warning');
@@ -29648,7 +29653,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       return true;
     }
     const JADWAL_TEACHER_ORDER = ['purwatin', 'laila mufidah', 'achmad haris', 'munadhifah', 'laili mustika', 'hanim amiriyah', 'eka nur', 'imam asy', 'lya fatmala', 'fahril', 'endang ari', 'ainul yaqin'];
-    const JADWAL_TEACHER_COLORS = ['#f1948a', '#82e0aa', '#f9e79f', '#f7dc6f', '#85c1e9', '#a9cce3', '#f5cba7', '#edbb99', '#aed6f1', '#f5b7b1', '#d5d8dc', '#82e0aa'];
+    const JADWAL_TEACHER_COLORS = ['#f44336', '#43a047', '#c0ca33', '#ffb300', '#1e88e5', '#7cb342', '#fdd835', '#fb8c00', '#29b6f6', '#ec407a', '#90a4ae', '#00897b', '#8e24aa', '#6d4c41', '#3949ab', '#00acc1'];
     function jadwalTeacherCodes() {
       const teachers = [];
       const seen = new Set();
@@ -29663,9 +29668,67 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       teachers.forEach((t, i) => { map[t.id] = { code: String.fromCharCode(65 + (i % 26)), color: JADWAL_TEACHER_COLORS[i % JADWAL_TEACHER_COLORS.length], name: t.name }; });
       return map;
     }
-    function jadwalSubjectShort(a) {
-      const labels = { AA: 'Aqidah', QH: 'Qurdist', FIK: 'Fikih', SKI: 'SKI', PP: 'PKn', BI: 'B. Indonesia', BA: 'B. Arab', MTK: 'Matematika', SBDP: 'Seni Rupa', PJOK: 'PJOK', BJ: 'B. Jawa', BIG: 'B. Inggris', IPAS: 'IPAS', NU: 'Ke-NU-an' };
+    function jadwalSubjectFull(a) {
+      const labels = { AA: 'Aqidah', QH: 'Qurdist', FIK: 'Fikih', SKI: 'SKI', PP: 'PKn', BI: 'B.Indonesia', BIN: 'B.Indonesia', BA: 'B.Arab', MTK: 'Matematika', SBDP: 'Seni Rupa', PJOK: 'PJOK', BJ: 'B.Jawa', BIG: 'B.Inggris', IPAS: 'IPAS', NU: 'Ke-NU-an' };
       return labels[a.SubjectCode] || a.SubjectName || a.SubjectCode || '';
+    }
+    function jadwalPrincipalName() {
+      return String((STATE.settings && STATE.settings.PRINCIPAL_NAME) || 'Purwatin, M.Pd.I').trim() || 'Purwatin, M.Pd.I';
+    }
+    function jadwalSignPlaceDate() {
+      const city = (typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : '') || 'Kedungboto';
+      return city + ', ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    function jadwalAllTitle() { return "JADWAL PELAJARAN MI MA'ARIF KEDUNGBOTO PORONG"; }
+    function jadwalAllSubtitle() {
+      const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
+      return 'Tahun Pelajaran ' + (period.AcademicYear || '2026/2027') + ' Semester ' + (period.Semester || 'Genap');
+    }
+    function jadwalSignStageHtml(forPrint, landscape) {
+      const imgs = STATE.signImages || {};
+      const L = (typeof v2110Layout === 'function') ? v2110Layout() : { sign: { x: 0, y: 0, scale: 100 }, stamp: { x: 0, y: 0, scale: 100 } };
+      const style = part => (typeof v2110LayoutStyle === 'function') ? v2110LayoutStyle(part) : '';
+      let html = '';
+      if (safeImageSrc(imgs.stamp)) html += '<img class="v2110-stamp-img" style="' + style(L.stamp) + '" src="' + escapeHtml(safeImageSrc(imgs.stamp)) + '" alt="Stempel sekolah">';
+      if (safeImageSrc(imgs.signature)) html += '<img class="v2110-sign-img" style="' + style(L.sign) + '" src="' + escapeHtml(safeImageSrc(imgs.signature)) + '" alt="Tanda tangan kepala madrasah">';
+      const w = forPrint ? (landscape ? 118 : 104) : 142;
+      return '<div class="v2110-doc-sign" style="--sign-w:' + w + 'px">' + html + '</div>';
+    }
+    function jadwalLegendHtml(codes, forPrint, cols, landscape) {
+      const list = Object.values(codes || {});
+      const fs = forPrint ? 7.5 : 11;
+      const chips = list.map(t => `<span style="display:block;padding:${forPrint ? '1.5px 4px' : '4px 8px'};border:1px solid #666;border-radius:2px;background:${t.color};color:#111;font-size:${fs}px;font-weight:600;line-height:1.2;overflow-wrap:break-word"><strong>${escapeHtml(t.code)}.</strong> ${escapeHtml(String(t.name || '').toUpperCase())}</span>`).join('');
+      const legend = list.length
+        ? `<div style="flex:0 0 ${landscape ? 69 : 62}%;min-width:0"><strong style="font-size:${forPrint ? 8.5 : 12}px">Kode Guru:</strong>` +
+          `<div style="display:grid;grid-template-columns:repeat(${cols || 3},minmax(0,1fr));gap:${forPrint ? 2 : 5}px;margin-top:2px">${chips}</div></div>`
+        : '<div style="flex:1"></div>';
+      const sign = `<div style="flex:1;min-width:${forPrint ? 150 : 180}px;text-align:center;color:#111;font-size:${forPrint ? 8.5 : 12}px;line-height:1.25">` +
+        `<div>${escapeHtml(jadwalSignPlaceDate())}</div><div>Kepala Madrasah</div>` +
+        jadwalSignStageHtml(forPrint, landscape) +
+        `<div><strong>${escapeHtml(jadwalPrincipalName().toUpperCase())}</strong></div></div>`;
+      return `<div style="display:flex;align-items:flex-start;gap:${forPrint ? 10 : 16}px;margin-top:${forPrint ? 4 : 10}px">${legend}${sign}</div>`;
+    }
+    function jadwalDrawSignPdf(docPdf, centerX, topY, W) {
+      const imgs = STATE.signImagesPdf || {};
+      const L = (typeof v2110Layout === 'function') ? v2110Layout() : { sign: { x: 0, y: 0, scale: 100 }, stamp: { x: 0, y: 0, scale: 100 } };
+      const stageH = W * 0.4126;
+      const placed = (x, y, w, h, p) => {
+        const nw = w * p.scale / 100, nh = h * p.scale / 100;
+        return [x + (w - nw) / 2 + p.x / 100 * w, y + (h - nh) / 2 + p.y / 100 * h, nw, nh];
+      };
+      const addContain = (src, x, y, w, h) => {
+        src = safeImageSrc(src);
+        if (!src || !/^data:image\/png;base64,/i.test(src)) return;
+        let iw = w, ih = h;
+        try { const pr = docPdf.getImageProperties(src); if (pr && pr.width && pr.height) { const k = Math.min(w / pr.width, h / pr.height); iw = pr.width * k; ih = pr.height * k; } } catch (e) {}
+        try { docPdf.addImage(src, 'PNG', x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); } catch (e) {}
+      };
+      const stampSize = W * 0.407;
+      let q = placed(centerX - W * 0.3256 - stampSize / 2, topY + stageH - stampSize, stampSize, stampSize, L.stamp);
+      addContain(imgs.stamp, q[0], q[1], q[2], q[3]);
+      q = placed(centerX - W / 2, topY, W, W * 0.3256, L.sign);
+      addContain(imgs.signature, q[0], q[1], q[2], q[3]);
+      return stageH;
     }
     function jadwalGenerate() {
       jadwalReadLoads();
@@ -29770,11 +29833,12 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       });
       return { mode, title, cells };
     }
-    function jadwalCellText(mode, cell) {
+    function jadwalCellText(mode, cell, codes) {
       if (!cell) return '';
       const a = cell.a;
-      if (mode === 'guru' || mode === 'saya') return (a.SubjectCode || a.SubjectName || '') + ' • ' + (a.ClassName || '');
-      return (a.SubjectCode || a.SubjectName || '') + '\n' + (a.TeacherName || '');
+      if (mode === 'guru' || mode === 'saya') return jadwalSubjectFull(a) + ' \u2022 Kelas ' + (a.ClassName || '');
+      const tc = (codes || jadwalTeacherCodes())[cell.entry.TeacherID] || {};
+      return jadwalSubjectFull(a) + (tc.code ? ' (' + tc.code + ')' : '');
     }
     function jadwalAllGridHtml(forPrint) {
       const c = jadwalCfg();
@@ -29787,61 +29851,69 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const byCell = {};
       jadwalState.entries.forEach(e => { byCell[e.ClassID + '|' + e.Day + '|' + e.Slot] = e; });
       const bdr = forPrint ? '#000' : 'var(--border,#ddd)';
-      const fs = forPrint ? 8.5 : 11;
+      const fs = forPrint ? 6.2 : 11;
+      const pad = forPrint ? '0.5px 1.5px' : '4px';
+      const td = extra => `border:1px solid ${bdr};padding:${pad};text-align:center;line-height:1.15;${extra || ''}`;
       let html = `<table style="width:100%;border-collapse:collapse;font-size:${fs}px;min-width:${forPrint ? 0 : 980}px"><thead><tr>` +
-        `<th style="border:1px solid ${bdr};padding:4px">Hari</th><th style="border:1px solid ${bdr};padding:4px">JP</th><th style="border:1px solid ${bdr};padding:4px">Jam</th>` +
-        classes.map(k => `<th style="border:1px solid ${bdr};padding:4px">Kelas ${escapeHtml(k.name)}</th><th style="border:1px solid ${bdr};padding:4px">Kode</th>`).join('') + '</tr></thead><tbody>';
-      const spanRow = (day, label, bg) => `<tr><td style="border:1px solid ${bdr};padding:4px;text-align:center;font-weight:700">${day ? JADWAL_DAYS[day] : ''}</td><td colspan="${2 + classes.length * 2}" style="border:1px solid ${bdr};padding:4px;text-align:center;font-weight:700;letter-spacing:2px;background:${bg}">${escapeHtml(label)}</td></tr>`;
+        `<th style="${td('width:7%')}">Hari</th><th style="${td('width:3.5%')}">JP</th><th style="${td('width:8.5%')}">Jam</th>` +
+        classes.map(k => `<th style="${td()}">Kelas ${escapeHtml(k.name)}</th>`).join('') + '</tr></thead><tbody>';
+      const spanRow = (day, label, bg) => `<tr><td style="${td('font-weight:700')}">${day ? JADWAL_DAYS[day] : ''}</td><td colspan="${2 + classes.length}" style="${td('font-weight:700;letter-spacing:1.5px;background:' + bg + ';color:#111')}">${escapeHtml(label)}</td></tr>`;
       c.days.forEach(day => {
         const maxSlot = c.jpPerDay[day] || 0;
         for (let slot = 1; slot <= maxSlot; slot++) {
           const locked = jadwalLockedLabel(day, slot);
-          if (locked) { html += `<tr><td style="border:1px solid ${bdr};padding:4px;text-align:center;font-weight:700">${slot === 1 ? JADWAL_DAYS[day] : ''}</td><td style="border:1px solid ${bdr};padding:4px;text-align:center">${slot}</td><td style="border:1px solid ${bdr};padding:4px;text-align:center;white-space:nowrap">${jadwalTimeRange(slot)}</td><td colspan="${classes.length * 2}" style="border:1px solid ${bdr};padding:4px;text-align:center;font-weight:700;letter-spacing:2px;background:#f7dc6f;color:#111">${escapeHtml(locked.toUpperCase())}</td></tr>`; continue; }
-          html += `<tr><td style="border:1px solid ${bdr};padding:4px;text-align:center;font-weight:700">${slot === 1 ? JADWAL_DAYS[day] : ''}</td><td style="border:1px solid ${bdr};padding:4px;text-align:center">${slot}</td><td style="border:1px solid ${bdr};padding:4px;text-align:center;white-space:nowrap">${jadwalTimeRange(slot)}</td>`;
+          if (locked) { html += `<tr><td style="${td('font-weight:700')}">${slot === 1 ? JADWAL_DAYS[day] : ''}</td><td style="${td()}">${slot}</td><td style="${td('white-space:nowrap')}">${jadwalTimeRange(slot)}</td><td colspan="${classes.length}" style="${td('font-weight:700;letter-spacing:1.5px;background:#f7dc6f;color:#111')}">${escapeHtml(locked.toUpperCase())}</td></tr>`; continue; }
+          html += `<tr><td style="${td('font-weight:700')}">${slot === 1 ? JADWAL_DAYS[day] : ''}</td><td style="${td()}">${slot}</td><td style="${td('white-space:nowrap')}">${jadwalTimeRange(slot)}</td>`;
           classes.forEach(k => {
             const e = byCell[k.id + '|' + day + '|' + slot];
             const a = e ? (amap[jadwalKey(e)] || e) : null;
             const tc = e ? (codes[e.TeacherID] || { code: '', color: '#fff' }) : null;
             const allowed = jadwalSlotAllowed(day, slot, k.name);
             const bg = a ? tc.color : (allowed ? 'transparent' : 'rgba(128,128,128,.18)');
-            html += `<td style="border:1px solid ${bdr};padding:4px;text-align:center;background:${bg};color:#111">${a ? escapeHtml(jadwalSubjectShort(a)) : ''}</td><td style="border:1px solid ${bdr};padding:4px;text-align:center;font-weight:700;background:${bg};color:#111">${a ? escapeHtml(tc.code) : ''}</td>`;
+            html += `<td style="${td('background:' + bg + ';color:#111')}">${a ? escapeHtml(jadwalSubjectFull(a)) + ' <strong>(' + escapeHtml(tc.code) + ')</strong>' : ''}</td>`;
           });
           html += '</tr>';
-          if (slot === 4 && day <= 5) html += spanRow(0, 'ISTIRAHAT', 'rgba(245,158,11,.18)');
+          if (slot === 4 && day <= 5) html += spanRow(0, 'ISTIRAHAT', '#fde68a');
         }
-        if (day >= 1 && day <= 4) html += spanRow(0, 'Sholat Dhuhur Berjamaah (12.10–12.30)', 'rgba(34,197,94,.18)');
-        if (day === 6) html += spanRow(0, 'ISTIRAHAT', 'rgba(245,158,11,.18)');
+        if (day >= 1 && day <= 4) html += spanRow(0, 'Sholat Dhuhur Berjamaah (12.10\u201312.30)', '#bbf7d0');
+        if (day === 6) html += spanRow(0, 'ISTIRAHAT', '#fde68a');
       });
       html += '</tbody></table>';
-      const legend = Object.values(codes).map(t => `<span style="display:inline-block;margin:2px;padding:3px 8px;border-radius:4px;background:${t.color};color:#111;font-size:${fs}px"><strong>${escapeHtml(t.code)}.</strong> ${escapeHtml(String(t.name || '').toUpperCase())}</span>`).join('');
-      return { title: 'Jadwal Pelajaran Semua Kelas', html: html + `<div style="margin-top:8px"><strong>Kode Guru:</strong><br>${legend}</div>` };
+      return { title: jadwalAllTitle(), html: html + jadwalLegendHtml(codes, forPrint, 3, true) };
     }
     function jadwalGridHtml(forPrint) {
       const c = jadwalCfg();
       const view = jadwalViewData();
       if (view.mode === 'semua') return jadwalAllGridHtml(forPrint);
+      const codes = jadwalTeacherCodes();
       const maxSlot = Math.max(1, ...c.days.map(d => c.jpPerDay[d] || 0));
       const bdr = forPrint ? '#000' : 'var(--border,#ddd)';
-      let html = `<table style="width:100%;border-collapse:collapse;font-size:${forPrint ? 11 : 13}px;min-width:${forPrint ? 0 : 560}px"><thead><tr>` +
-        `<th style="border:1px solid ${bdr};padding:6px;text-align:left">JP / Waktu</th>` +
-        c.days.map(d => `<th style="border:1px solid ${bdr};padding:6px">${JADWAL_DAYS[d]}</th>`).join('') + '</tr></thead><tbody>';
+      const pad = forPrint ? '4px 3px' : '6px';
+      let html = `<table style="width:100%;border-collapse:collapse;font-size:${forPrint ? 9.5 : 13}px;min-width:${forPrint ? 0 : 560}px"><thead><tr>` +
+        `<th style="border:1px solid ${bdr};padding:${pad};text-align:center;width:13%">JP / Waktu</th>` +
+        c.days.map(d => `<th style="border:1px solid ${bdr};padding:${pad}">${JADWAL_DAYS[d]}</th>`).join('') + '</tr></thead><tbody>';
+      const spanRow = label => `<tr><td colspan="${c.days.length + 1}" style="border:1px solid ${bdr};padding:${forPrint ? '3px' : '4px'};text-align:center;font-weight:700;letter-spacing:1.5px;background:#fde68a;color:#111">${escapeHtml(label)}</td></tr>`;
       for (let slot = 1; slot <= maxSlot; slot++) {
-        html += `<tr><td style="border:1px solid ${bdr};padding:6px;white-space:nowrap"><strong>${slot}</strong><br><small>${jadwalTimeRange(slot)}</small></td>`;
+        html += `<tr><td style="border:1px solid ${bdr};padding:${pad};white-space:nowrap;text-align:center"><strong>${slot}</strong><br><small>${jadwalTimeRange(slot)}</small></td>`;
         c.days.forEach(day => {
           const locked = jadwalLockedLabel(day, slot);
           const cell = view.cells[day + '|' + slot];
           const beyond = slot > (c.jpPerDay[day] || 0);
           const clickable = !forPrint && jadwalState.isAdmin && view.mode === 'kelas' && !locked && !beyond && jadwalSlotAllowed(day, slot, (jadwalState.assignments.find(a => a.ClassID === ((document.getElementById('jadwalPick') || {}).value || '')) || {}).ClassName);
-          const text = beyond ? '' : locked ? locked : jadwalCellText(view.mode, cell).replace('\n', '<br><small>') + (cell && view.mode === 'kelas' ? '</small>' : '');
-          html += `<td ${clickable ? `onclick="jadwalEditCell(${day},${slot})" title="Ketuk untuk edit"` : ''} style="border:1px solid ${bdr};padding:6px;text-align:center;${locked ? 'background:rgba(245,158,11,.15);font-weight:700' : ''}${beyond ? 'opacity:.35' : ''}${clickable ? ';cursor:pointer' : ''}">${escapeHtml(text).replace(/&lt;br&gt;/g, '<br>').replace(/&lt;small&gt;/g, '<small>').replace(/&lt;\/small&gt;/g, '</small>')}</td>`;
+          const tc = cell && cell.entry ? codes[cell.entry.TeacherID] : null;
+          const bg = locked ? '#f7dc6f' : (tc ? tc.color : 'transparent');
+          const text = beyond ? '' : locked ? locked : jadwalCellText(view.mode, cell, codes);
+          html += `<td ${clickable ? `onclick="jadwalEditCell(${day},${slot})" title="Ketuk untuk edit"` : ''} style="border:1px solid ${bdr};padding:${pad};text-align:center;line-height:1.25;background:${bg};color:#111;${locked ? 'font-weight:700' : ''}${beyond ? ';opacity:.35' : ''}${clickable ? ';cursor:pointer' : ''}">${escapeHtml(text)}</td>`;
         });
         html += '</tr>';
         const br = c.breaks.find(b => b.after === slot);
-        if (br && slot < maxSlot) html += `<tr><td colspan="${c.days.length + 1}" style="border:1px solid ${bdr};padding:4px;text-align:center;font-weight:700;letter-spacing:2px">ISTIRAHAT (${br.minutes} menit)</td></tr>`;
-        if (slot === 2 && c.days.includes(6)) html += `<tr><td colspan="${c.days.length + 1}" style="border:1px solid ${bdr};padding:4px;text-align:center;font-style:italic">Sabtu: istirahat setelah JP 2</td></tr>`;
-        if (slot === 8) html += `<tr><td colspan="${c.days.length + 1}" style="border:1px solid ${bdr};padding:4px;text-align:center;font-weight:700">Senin–Kamis: Sholat Dhuhur Berjamaah (12.10–12.30)</td></tr>`;
+        if (br && slot < maxSlot) html += spanRow('ISTIRAHAT (' + br.minutes + ' menit)');
+        if (slot === 2 && c.days.includes(6)) html += `<tr><td colspan="${c.days.length + 1}" style="border:1px solid ${bdr};padding:3px;text-align:center;font-style:italic">Sabtu: istirahat setelah JP 2</td></tr>`;
+        if (slot === 8) html += spanRow('Senin\u2013Kamis: Sholat Dhuhur Berjamaah (12.10\u201312.30)');
       }
-      return { title: view.title, html: html + '</tbody></table>' };
+      html += '</tbody></table>';
+      html += jadwalLegendHtml(view.mode === 'kelas' ? codes : {}, forPrint, forPrint ? 2 : 3, false);
+      return { title: view.title, html };
     }
     function jadwalRender() {
       if (!jadwalState.loaded) return;
@@ -29906,43 +29978,86 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       jadwalRender();
       showToast('Sel diubah. Tekan Simpan Jadwal untuk menyimpan.', 'success');
     }
-    function jadwalPrint() {
+    async function jadwalPrint() {
+      if (typeof v2110LoadSignImages === 'function') await v2110LoadSignImages(false).catch(() => {});
+      const mode = (document.getElementById('jadwalViewMode') || {}).value || '';
+      const landscape = mode === 'semua';
       const g = jadwalGridHtml(true);
       const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
-      document.getElementById('printArea').innerHTML =
-        `<div style="text-align:center;margin-bottom:12px"><h2 style="margin:0">${escapeHtml(g.title)}</h2>` +
-        `<div>TP ${escapeHtml(period.AcademicYear || '')} • Semester ${escapeHtml(period.Semester || '')}</div></div>` + g.html;
-      const area = document.getElementById('printArea');
-      area.classList.add('jadwal-print');
-      document.body.classList.add('printing-custom-area');
-      setTimeout(() => { window.print(); setTimeout(() => { document.body.classList.remove('printing-custom-area'); area.classList.remove('jadwal-print'); }, 600); }, 60);
+      let root = document.getElementById('jadwalPrintRoot');
+      if (!root) { root = document.createElement('div'); root.id = 'jadwalPrintRoot'; document.body.appendChild(root); }
+      root.innerHTML =
+        `<div style="text-align:center;margin-bottom:${landscape ? 5 : 8}px"><h2 style="margin:0;font-size:${landscape ? 15 : 17}px">${escapeHtml(g.title)}</h2>` +
+        `<div style="font-size:${landscape ? 9 : 10.5}px">${escapeHtml(landscape ? jadwalAllSubtitle() : ('TP ' + (period.AcademicYear || '') + ' \u2022 Semester ' + (period.Semester || '')))}</div></div>` + g.html;
+      let pageStyle = document.getElementById('jadwalPageStyle');
+      if (!pageStyle) { pageStyle = document.createElement('style'); pageStyle.id = 'jadwalPageStyle'; document.head.appendChild(pageStyle); }
+      pageStyle.textContent = '@media print{@page{size:A4 ' + (landscape ? 'landscape' : 'portrait') + ';margin:' + (landscape ? '5mm' : '8mm') + '}}';
+      document.body.classList.add('printing-jadwal');
+      const cleanup = () => { document.body.classList.remove('printing-jadwal'); if (pageStyle) pageStyle.textContent = ''; window.removeEventListener('afterprint', cleanup); };
+      window.addEventListener('afterprint', cleanup);
+      setTimeout(() => { window.print(); setTimeout(cleanup, 10000); }, 60);
     }
-    function jadwalPdf() {
+    async function jadwalPdf() {
+      if (typeof v2110LoadSignImages === 'function') await v2110LoadSignImages(false).catch(() => {});
       if (!window.jspdf || !window.jspdf.jsPDF) { showToast('PDF belum siap, gunakan Cetak.', 'warning'); return; }
       if (((document.getElementById('jadwalViewMode') || {}).value || '') === 'semua') { jadwalPdfAll(); return; }
-      const c = jadwalCfg(); const view = jadwalViewData();
-      const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      const c = jadwalCfg(); const view = jadwalViewData(); const codes = jadwalTeacherCodes();
+      const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
-      doc.setFontSize(15); doc.text(view.title, 148, 14, { align: 'center' });
-      doc.setFontSize(10); doc.text('TP ' + (period.AcademicYear || '') + ' - Semester ' + (period.Semester || ''), 148, 20, { align: 'center' });
+      doc.setFontSize(15); doc.text(view.title, 105, 13, { align: 'center' });
+      doc.setFontSize(10); doc.text('TP ' + (period.AcademicYear || '') + ' - Semester ' + (period.Semester || ''), 105, 19, { align: 'center' });
       const maxSlot = Math.max(1, ...c.days.map(d => c.jpPerDay[d] || 0));
-      const x0 = 10, y0 = 26, wTime = 26, wDay = (277 - wTime) / c.days.length, rowH = Math.min(16, 170 / (maxSlot + 1));
-      doc.setFontSize(9);
-      const cell = (x, y, w, h, text, bold) => {
-        doc.rect(x, y, w, h); doc.setFont('helvetica', bold ? 'bold' : 'normal');
-        doc.text(doc.splitTextToSize(String(text || ''), w - 2), x + w / 2, y + 4.5, { align: 'center' });
+      const legend = view.mode === 'kelas' ? Object.values(codes) : [];
+      const legendRows = Math.ceil(legend.length / 2);
+      const spanCount = 1 + (maxSlot >= 8 ? 1 : 0);
+      const x0 = 8, y0 = 23, totalW = 194, wTime = 24, wDay = (totalW - wTime) / c.days.length;
+      const tableH = 289 - y0 - 29;
+      const rowH = Math.min(19, tableH / (maxSlot + 1 + spanCount));
+      const hex = h => { const n = parseInt(String(h || '#ffffff').slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+      const cell = (x, y, w, h, text, bold, color) => {
+        if (color) { const [r, g, b] = hex(color); doc.setFillColor(r, g, b); doc.rect(x, y, w, h, 'FD'); } else doc.rect(x, y, w, h);
+        doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(8.5); doc.setTextColor(0, 0, 0);
+        const lines = doc.splitTextToSize(String(text || ''), w - 2);
+        doc.text(lines, x + w / 2, y + h / 2 - (lines.length - 1) * 1.7 + 1.4, { align: 'center' });
       };
       cell(x0, y0, wTime, rowH, 'JP / Waktu', true);
       c.days.forEach((d, i) => cell(x0 + wTime + i * wDay, y0, wDay, rowH, JADWAL_DAYS[d], true));
+      let y = y0 + rowH;
       for (let slot = 1; slot <= maxSlot; slot++) {
-        const y = y0 + slot * rowH;
         cell(x0, y, wTime, rowH, slot + '\n' + jadwalTimeRange(slot), false);
         c.days.forEach((day, i) => {
           const locked = jadwalLockedLabel(day, slot);
           const cl = view.cells[day + '|' + slot];
+          const tc = cl && cl.entry ? codes[cl.entry.TeacherID] : null;
           cell(x0 + wTime + i * wDay, y, wDay, rowH,
-            slot > (c.jpPerDay[day] || 0) ? '' : locked || jadwalCellText(view.mode, cl), !!locked);
+            slot > (c.jpPerDay[day] || 0) ? '' : locked || jadwalCellText(view.mode, cl, codes), !!locked,
+            locked ? '#f7dc6f' : (tc ? tc.color : null));
         });
+        y += rowH;
+        const br = c.breaks.find(b => b.after === slot);
+        if (br && slot < maxSlot) { cell(x0, y, totalW, rowH * 0.62, 'ISTIRAHAT (' + br.minutes + ' menit)', true, '#fde68a'); y += rowH * 0.62; }
+        if (slot === 8) { cell(x0, y, totalW, rowH * 0.62, 'Senin-Kamis: Sholat Dhuhur Berjamaah (12.10-12.30)', true, '#bbf7d0'); y += rowH * 0.62; }
+      }
+      {
+        const fy = y + 5;
+        if (legend.length) {
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(0, 0, 0); doc.text('Kode Guru:', x0, fy);
+          const cols = 2, legendW = 120, chipW = (legendW - (cols - 1) * 2) / cols, chipH = 5.2;
+          legend.forEach((t, i) => {
+            const cx = x0 + (i % cols) * (chipW + 2), cy = fy + 2 + Math.floor(i / cols) * (chipH + 0.8);
+            const [r, g, b] = hex(t.color); doc.setFillColor(r, g, b); doc.setDrawColor(90, 90, 90);
+            doc.rect(cx, cy, chipW, chipH, 'FD');
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(0, 0, 0);
+            doc.text(doc.splitTextToSize(t.code + '. ' + String(t.name || '').toUpperCase(), chipW - 3), cx + 1.5, cy + 3.5);
+          });
+        }
+        const signCx = 168;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(0, 0, 0);
+        doc.text(jadwalSignPlaceDate(), signCx, fy, { align: 'center' });
+        doc.text('Kepala Madrasah', signCx, fy + 4, { align: 'center' });
+        const stageH = jadwalDrawSignPdf(doc, signCx, fy + 5, 38);
+        doc.setFont('helvetica', 'bold');
+        doc.text(jadwalPrincipalName().toUpperCase(), signCx, fy + 5 + stageH + 4, { align: 'center' });
       }
       doc.save(view.title.replace(/\s+/g, '_') + '.pdf');
     }
@@ -29961,7 +30076,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
             const e = byCell[k.id + '|' + day + '|' + slot];
             if (!e) return { text: '', code: '', color: null };
             const a = amap[jadwalKey(e)] || e; const tc = codes[e.TeacherID] || { code: '', color: '#ffffff' };
-            return { text: jadwalSubjectShort(a), code: tc.code, color: tc.color };
+            return { text: jadwalSubjectFull(a) + ' (' + tc.code + ')', code: tc.code, color: tc.color };
           }) });
           if (slot === 4 && day <= 5) rows.push({ day, slot: '', time: '09.20–09.50', span: 'ISTIRAHAT', cells: [] });
         }
@@ -29974,47 +30089,63 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const { classes, rows, codes } = jadwalAllRows();
       const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
       const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-      doc.setFontSize(14); doc.text('JADWAL PELAJARAN SEMUA KELAS', 148, 11, { align: 'center' });
-      doc.setFontSize(9); doc.text('TP ' + (period.AcademicYear || '') + ' - Semester ' + (period.Semester || ''), 148, 16, { align: 'center' });
-      const x0 = 6, y0 = 19, wDay = 16, wJp = 8, wTime = 20;
-      const wClass = (285 - wDay - wJp - wTime) / Math.max(1, classes.length);
-      const rowH = Math.min(6.2, 152 / (rows.length + 1));
+      doc.setFontSize(14); doc.text(jadwalAllTitle(), 148, 8, { align: 'center' });
+      doc.setFontSize(9); doc.text(jadwalAllSubtitle(), 148, 12.5, { align: 'center' });
+      const legend = Object.values(codes);
+      const legendRows = Math.ceil(legend.length / 3);
+      const x0 = 5, y0 = 14.5, totalW = 287, wDay = 12, wJp = 6, wTime = 17;
+      const wClass = (totalW - wDay - wJp - wTime) / Math.max(1, classes.length);
+      const legendH = 30;
+      const spanRows = rows.filter(r => r.span).length;
+      const normalRows = rows.length - spanRows;
+      const avail = 206 - y0 - legendH;
+      const spanH = 2.4;
+      const rowH = Math.min(4.4, (avail - spanRows * spanH) / (normalRows + 1));
       const hex = h => { const n = parseInt(String(h || '#ffffff').slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-      const cell = (x, y, w, text, bold, color) => {
-        if (color) { const [r, g, b] = hex(color); doc.setFillColor(r, g, b); doc.rect(x, y, w, rowH, 'FD'); } else doc.rect(x, y, w, rowH);
-        doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(6.5);
-        doc.text(doc.splitTextToSize(String(text || ''), w - 1), x + w / 2, y + rowH / 2 + 1, { align: 'center' });
+      const cell = (x, y, w, h, text, bold, color, fs) => {
+        if (color) { const [r, g, b] = hex(color); doc.setFillColor(r, g, b); doc.rect(x, y, w, h, 'FD'); } else doc.rect(x, y, w, h);
+        doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(fs || 4.8); doc.setTextColor(0, 0, 0);
+        const lines = doc.splitTextToSize(String(text || ''), w - 1);
+        doc.text(lines, x + w / 2, y + h / 2 - (lines.length - 1) * 0.92 + 0.75, { align: 'center' });
       };
       let x = x0;
-      cell(x, y0, wDay, 'Hari', true); x += wDay; cell(x, y0, wJp, 'JP', true); x += wJp; cell(x, y0, wTime, 'Jam', true); x += wTime;
-      classes.forEach(k => { cell(x, y0, wClass - 7, 'Kelas ' + k.name, true); cell(x + wClass - 7, y0, 7, 'Kode', true); x += wClass; });
-      rows.forEach((r, i) => {
-        const y = y0 + (i + 1) * rowH; let cx = x0;
-        cell(cx, y, wDay, r.slot === 1 ? JADWAL_DAYS[r.day] : '', true); cx += wDay;
-        cell(cx, y, wJp, r.slot, false); cx += wJp;
-        cell(cx, y, wTime, r.time, false); cx += wTime;
-        if (r.span) { cell(cx, y, 285 - wDay - wJp - wTime, r.span, true, '#f7dc6f'); return; }
-        r.cells.forEach(cl => { cell(cx, y, wClass - 7, cl.text, false, cl.color); cell(cx + wClass - 7, y, 7, cl.code, true, cl.color); cx += wClass; });
+      cell(x, y0, wDay, rowH, 'Hari', true); x += wDay; cell(x, y0, wJp, rowH, 'JP', true); x += wJp; cell(x, y0, wTime, rowH, 'Jam', true); x += wTime;
+      classes.forEach(k => { cell(x, y0, wClass, rowH, 'Kelas ' + k.name, true); x += wClass; });
+      let y = y0 + rowH;
+      rows.forEach(r => {
+        const h = r.span ? spanH : rowH; let cx = x0;
+        cell(cx, y, wDay, h, r.slot === 1 ? JADWAL_DAYS[r.day] : '', true); cx += wDay;
+        cell(cx, y, wJp, h, r.slot, false); cx += wJp;
+        cell(cx, y, wTime, h, r.time, false, null, 5.8); cx += wTime;
+        if (r.span) cell(cx, y, totalW - wDay - wJp - wTime, h, r.span, true, '#f7dc6f', 6);
+        else r.cells.forEach(cl => { cell(cx, y, wClass, h, cl.text, false, cl.color); cx += wClass; });
+        y += h;
       });
-      const ly = y0 + (rows.length + 1) * rowH + 5;
+      const ly = y + 4;
       doc.setFontSize(7.5); doc.setFont('helvetica', 'bold'); doc.setTextColor(0, 0, 0);
       doc.text('Kode Guru:', x0, ly);
-      // Legenda berwarna tersusun 3 kolom seperti jadwal dinding.
-      const legend = Object.values(codes);
-      const cols = 3, chipW = (285 - (cols - 1) * 3) / cols, chipH = 5.2;
+      const cols = 3, legendW = 198, chipW = (legendW - (cols - 1) * 2) / cols, chipH = 4.1;
       legend.forEach((t, i) => {
-        const cx = x0 + (i % cols) * (chipW + 3), cy = ly + 2 + Math.floor(i / cols) * (chipH + 1.2);
+        const cx = x0 + (i % cols) * (chipW + 2), cy = ly + 1.4 + Math.floor(i / cols) * (chipH + 0.7);
         const [r, g, b] = hex(t.color);
-        doc.setFillColor(r, g, b); doc.setDrawColor(120, 120, 120);
+        doc.setFillColor(r, g, b); doc.setDrawColor(90, 90, 90);
         doc.rect(cx, cy, chipW, chipH, 'FD');
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(7);
-        doc.text(t.code + '. ' + String(t.name || '').toUpperCase(), cx + 2, cy + chipH / 2 + 1.1, { maxWidth: chipW - 4 });
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(0, 0, 0);
+        doc.text(t.code + '. ' + String(t.name || '').toUpperCase(), cx + 1.5, cy + chipH / 2 + 0.9, { maxWidth: chipW - 3 });
       });
+      const signCx = 248;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(0, 0, 0);
+      doc.text(jadwalSignPlaceDate(), signCx, ly, { align: 'center' });
+      doc.text('Kepala Madrasah', signCx, ly + 4, { align: 'center' });
+      const stageH = jadwalDrawSignPdf(doc, signCx, ly + 5, 38);
+      doc.setFont('helvetica', 'bold');
+      doc.text(jadwalPrincipalName().toUpperCase(), signCx, ly + 5 + stageH + 4, { align: 'center' });
       doc.save('Jadwal_Pelajaran_Semua_Kelas.pdf');
     }
     // Excel berwarna: SheetJS komunitas membuang fill, jadi tulis OOXML langsung
     // (pola sama dengan legger rapor) agar warna per guru ikut tersimpan.
-    async function jadwalSaveColoredExcel(filename, sheetName, title, head, bodyRows, widths, legend) {
+    async function jadwalSaveColoredExcel(filename, sheetName, title, head, bodyRows, widths, legend, opts) {
+      opts = opts || {};
       if (typeof JSZip === 'undefined') { showToast('Excel belum siap, periksa koneksi lalu muat ulang.', 'warning'); return; }
       const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const colL = n => { let t = ''; n++; while (n > 0) { const m = (n - 1) % 26; t = String.fromCharCode(65 + m) + t; n = Math.floor((n - 1) / 26); } return t; };
@@ -30045,25 +30176,52 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       bodyRows.forEach((r, ri) => {
         const rn = ri + 3;
         if (r.span) {
-          merges.push('D' + rn + ':' + lastCol + rn);
-          rowsXml += '<row r="' + rn + '">' + cellXml(rn, 0, 4, r.dayLabel || '') + cellXml(rn, 1, 3, r.slot) +
-            cellXml(rn, 2, 3, r.time) + cellXml(rn, 3, styleFor('#f7dc6f', true), r.span) +
-            Array.from({ length: Math.max(0, totalCols - 4) }, (_, i) => cellXml(rn, 4 + i, styleFor('#f7dc6f', true), '')).join('') + '</row>';
+          const start = r.spanStart === undefined ? 3 : r.spanStart;
+          if (start < totalCols - 1) merges.push(colL(start) + rn + ':' + lastCol + rn);
+          const pre = start === 3
+            ? cellXml(rn, 0, 4, r.dayLabel || '') + cellXml(rn, 1, 3, r.slot) + cellXml(rn, 2, 3, r.time)
+            : Array.from({ length: start }, (_, i) => cellXml(rn, i, 3, '')).join('');
+          rowsXml += '<row r="' + rn + '" ht="13" customHeight="1">' + pre +
+            cellXml(rn, start, styleFor('#f7dc6f', true), r.span) +
+            Array.from({ length: Math.max(0, totalCols - start - 1) }, (_, i) => cellXml(rn, start + 1 + i, styleFor('#f7dc6f', true), '')).join('') + '</row>';
           return;
         }
-        rowsXml += '<row r="' + rn + '">' + r.cells.map((c, i) =>
+        rowsXml += '<row r="' + rn + '" ht="' + (opts.rowHeight || 24) + '" customHeight="1">' + r.cells.map((c, i) =>
           cellXml(rn, i, styleFor(c && c.color, !!(c && c.bold)), c ? c.v : '')).join('') + '</row>';
       });
       let lastRow = bodyRows.length + 2;
-      if (legend && legend.length) {
-        lastRow += 2;
-        rowsXml += '<row r="' + lastRow + '">' + cellXml(lastRow, 0, 4, 'Kode Guru') + '</row>';
-        legend.forEach(t => {
-          lastRow++;
-          merges.push('B' + lastRow + ':' + colL(Math.min(totalCols - 1, 5)) + lastRow);
-          rowsXml += '<row r="' + lastRow + '">' + cellXml(lastRow, 0, styleFor(t.color, true), t.code) +
-            cellXml(lastRow, 1, styleFor(t.color, false), String(t.name || '').toUpperCase()) + '</row>';
-        });
+      if ((legend && legend.length) || opts.footerSign) {
+        const signCols = opts.footerSign ? Math.max(3, Math.round(totalCols * 0.3)) : 0;
+        const signStart = totalCols - signCols;
+        const legendEnd = signStart - 1;
+        const cols = legend && legend.length ? Math.max(1, Math.min(opts.legendCols || 3, legend.length)) : 0;
+        const legendRows = cols ? Math.ceil(legend.length / cols) : 0;
+        const footerRows = Math.max(1 + legendRows, opts.footerSign ? 6 : 0);
+        const signLines = [jadwalSignPlaceDate(), 'Kepala Madrasah', '', '', jadwalPrincipalName().toUpperCase()];
+        for (let fr = 0; fr < footerRows; fr++) {
+          lastRow += fr === 0 ? 2 : 1;
+          let rowCells = '';
+          if (fr === 0 && cols) rowCells += cellXml(lastRow, 0, 4, 'Kode Guru');
+          if (cols && fr > 0 && fr <= legendRows) {
+            const baseSpan = Math.floor((legendEnd + 1) / cols);
+            const extra = (legendEnd + 1) % cols;
+            let start = 0;
+            legend.slice((fr - 1) * cols, fr * cols).forEach((t, j) => {
+              const span = baseSpan + (j < extra ? 1 : 0);
+              const end = start + span - 1;
+              if (end > start) merges.push(colL(start) + lastRow + ':' + colL(end) + lastRow);
+              rowCells += cellXml(lastRow, start, styleFor(t.color, true), t.code + '. ' + String(t.name || '').toUpperCase());
+              for (let k = start + 1; k <= end; k++) rowCells += cellXml(lastRow, k, styleFor(t.color, false), '');
+              start = end + 1;
+            });
+          }
+          if (opts.footerSign && fr < signLines.length) {
+            if (signStart < totalCols - 1) merges.push(colL(signStart) + lastRow + ':' + lastCol + lastRow);
+            rowCells += cellXml(lastRow, signStart, fr === signLines.length - 1 ? 4 : 3, signLines[fr]);
+            for (let k = signStart + 1; k < totalCols; k++) rowCells += cellXml(lastRow, k, 3, '');
+          }
+          rowsXml += '<row r="' + lastRow + '" ht="13" customHeight="1">' + rowCells + '</row>';
+        }
       }
       const colsXml = '<cols>' + widths.map((w, i) =>
         '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '"/>').join('') + '</cols>';
@@ -30076,7 +30234,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         '<sheetData>' + rowsXml + '</sheetData>' +
         '<mergeCells count="' + merges.length + '">' + merges.map(m => '<mergeCell ref="' + m + '"/>').join('') + '</mergeCells>' +
         '<pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>' +
-        '<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>' +
+        '<pageSetup paperSize="9" orientation="' + (opts.orientation || 'landscape') + '" fitToWidth="1" fitToHeight="1"/>' +
         '</worksheet>';
       const fills = '<fills count="' + (colors.length + 2) + '">' +
         '<fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
@@ -30094,10 +30252,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       colors.forEach((c, i) => { xfs += xf(0, i + 2, 'center') + xf(3, i + 2, 'center'); });
       const stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
         '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-        '<fonts count="4"><font><sz val="10"/><name val="Calibri"/></font>' +
+        '<fonts count="4"><font><sz val="9"/><name val="Calibri"/></font>' +
         '<font><b/><sz val="14"/><color rgb="FF1F4E79"/><name val="Calibri"/></font>' +
         '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
-        '<font><b/><sz val="10"/><name val="Calibri"/></font></fonts>' +
+        '<font><b/><sz val="9"/><name val="Calibri"/></font></fonts>' +
         fills.replace('</fills>', '<fill><patternFill patternType="solid"><fgColor rgb="FF1F4E79"/></patternFill></fill></fills>')
           .replace('count="' + (colors.length + 2) + '"', 'count="' + (colors.length + 3) + '"') +
         '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' +
@@ -30128,19 +30286,20 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const { classes, rows, codes } = jadwalAllRows();
       const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
       const head = ['Hari', 'JP', 'Jam'];
-      classes.forEach(k => { head.push('Kelas ' + k.name, 'Kode'); });
+      classes.forEach(k => { head.push('Kelas ' + k.name); });
       const body = rows.map(r => {
         if (r.span) return { span: r.span, dayLabel: r.slot === 1 ? JADWAL_DAYS[r.day] : '', slot: r.slot, time: r.time };
         const cells = [{ v: r.slot === 1 ? JADWAL_DAYS[r.day] : '', bold: true }, { v: r.slot }, { v: r.time }];
-        r.cells.forEach(cl => { cells.push({ v: cl.text, color: cl.color }, { v: cl.code, color: cl.color, bold: true }); });
+        r.cells.forEach(cl => { cells.push({ v: cl.text, color: cl.color }); });
         return { cells };
       });
-      const widths = [11, 6, 14].concat(classes.flatMap(() => [17, 7]));
+      const widths = [11, 6, 14].concat(classes.map(() => 28));
       jadwalSaveColoredExcel('Jadwal_Pelajaran_Semua_Kelas.xlsx', 'Jadwal Semua Kelas',
-        'JADWAL PELAJARAN SEMUA KELAS — TP ' + (period.AcademicYear || '') + ' Semester ' + (period.Semester || ''),
-        head, body, widths, Object.values(codes));
+        jadwalAllTitle() + ' — ' + jadwalAllSubtitle(),
+        head, body, widths, Object.values(codes), { orientation: 'landscape', legendCols: 3, rowHeight: 23, footerSign: true });
     }
-    function jadwalExcel() {
+    async function jadwalExcel() {
+      if (typeof v2110LoadSignImages === 'function') await v2110LoadSignImages(false).catch(() => {});
       if (((document.getElementById('jadwalViewMode') || {}).value || '') === 'semua') { jadwalExcelAll(); return; }
       const c = jadwalCfg(); const view = jadwalViewData(); const codes = jadwalTeacherCodes();
       const maxSlot = Math.max(1, ...c.days.map(d => c.jpPerDay[d] || 0));
@@ -30154,12 +30313,17 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           const tc = cl && cl.entry ? codes[cl.entry.TeacherID] : null;
           cells.push(slot > (c.jpPerDay[day] || 0) ? { v: '' }
             : locked ? { v: locked, color: '#f7dc6f', bold: true }
-            : { v: jadwalCellText(view.mode, cl).replace('\n', ' — '), color: tc ? tc.color : null });
+            : { v: jadwalCellText(view.mode, cl, codes), color: tc ? tc.color : null });
         });
         body.push({ cells });
+        const br = c.breaks.find(b => b.after === slot);
+        if (br && slot < maxSlot) body.push({ span: 'ISTIRAHAT (' + br.minutes + ' menit)', spanStart: 0 });
+        if (slot === 8) body.push({ span: 'Senin-Kamis: Sholat Dhuhur Berjamaah (12.10-12.30)', spanStart: 0 });
       }
       jadwalSaveColoredExcel(view.title.replace(/\s+/g, '_') + '.xlsx', 'Jadwal', view.title.toUpperCase(),
-        head, body, [7, 15].concat(c.days.map(() => 24)), Object.values(codes));
+        head, body, [7, 15].concat(c.days.map(() => 24)),
+        view.mode === 'kelas' ? Object.values(codes) : [],
+        { orientation: 'portrait', legendCols: 2, rowHeight: 30, footerSign: true });
     }
 
 
