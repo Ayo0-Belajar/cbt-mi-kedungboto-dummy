@@ -2489,7 +2489,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.10</div>
+      <div class="v201-login-version">Versi aplikasi v21.11</div>
     </div>
     </div>
   </div>
@@ -2506,7 +2506,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.10</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21.11</span>
         </div>
       </div>
 
@@ -2574,6 +2574,9 @@
         <button class="nav-btn" data-tab="tabRapor" onclick="switchTeacherTab('tabRapor')">
           <i class="fa-solid fa-book-open"></i> Modul Rapor
         </button>
+        <button class="nav-btn" data-tab="tabJadwal" onclick="switchTeacherTab('tabJadwal')">
+          <i class="fa-solid fa-calendar-week"></i> Jadwal Pelajaran
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -2590,7 +2593,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.10</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.11</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2873,7 +2876,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.10</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.11</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4448,6 +4451,79 @@
           </div>
         </section>
 
+        <!-- ==================== MODUL JADWAL PELAJARAN MI v21.11 ==================== -->
+        <section id="tabJadwal" class="teacher-tab hidden">
+          <div class="page-header">
+            <div class="page-title">
+              <h1>Jadwal Pelajaran</h1>
+              <p>Jadwal mengajar dari penugasan Modul Rapor. Admin mengatur hari, JP, istirahat, dan slot terkunci, lalu generate tanpa bentrok guru/kelas. Guru melihat jadwalnya sendiri.</p>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="jadwalLoad(true)" style="min-height:50px">
+              <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang
+            </button>
+          </div>
+          <div id="jadwalStatus" class="rapor-status info" role="status" aria-live="polite">Membuka tab ini akan memuat jadwal dari server.</div>
+
+          <div class="card rapor-card">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-calendar-week" style="color:var(--primary);"></i> Lihat Jadwal</div></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="jadwalPeriodSelect">Periode</label>
+                <select id="jadwalPeriodSelect" class="form-control" onchange="jadwalLoad()"></select>
+              </div>
+              <div class="form-group">
+                <label for="jadwalViewMode">Tampilan</label>
+                <select id="jadwalViewMode" class="form-control" onchange="jadwalRender()">
+                  <option value="saya">Jadwal Saya</option>
+                  <option value="kelas">Per Kelas</option>
+                  <option value="guru">Per Guru</option>
+                </select>
+              </div>
+              <div class="form-group" id="jadwalPickWrap">
+                <label for="jadwalPick" id="jadwalPickLabel">Pilih</label>
+                <select id="jadwalPick" class="form-control" onchange="jadwalRender()"></select>
+              </div>
+            </div>
+            <div id="jadwalNextInfo" class="rapor-note" style="margin:8px 0"></div>
+            <div style="overflow-x:auto"><div id="jadwalGrid"></div></div>
+            <div id="jadwalCellEditor" class="hidden" style="margin-top:12px"></div>
+            <div class="rapor-actions" style="margin-top:12px; flex-wrap:wrap">
+              <button type="button" class="btn btn-outline" onclick="jadwalPrint()"><i class="fa-solid fa-print"></i> Cetak</button>
+              <button type="button" class="btn btn-outline" onclick="jadwalPdf()"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</button>
+              <button type="button" class="btn btn-outline" onclick="jadwalExcel()"><i class="fa-solid fa-file-excel"></i> Unduh Excel</button>
+            </div>
+          </div>
+
+          <div class="card rapor-card hidden" id="jadwalAdminCard">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-gears" style="color:var(--primary);"></i> Pengaturan &amp; Generate (Admin)</div></div>
+            <div class="form-grid">
+              <div class="form-group"><label for="jadwalStart">Jam mulai</label><input type="time" id="jadwalStart" class="form-control" value="07:00"></div>
+              <div class="form-group"><label for="jadwalJpMinutes">Durasi 1 JP (menit)</label><input type="number" id="jadwalJpMinutes" class="form-control" value="35" min="10" max="90"></div>
+              <div class="form-group"><label for="jadwalBreak1After">Istirahat 1 setelah JP</label><input type="number" id="jadwalBreak1After" class="form-control" value="3" min="0" max="20"></div>
+              <div class="form-group"><label for="jadwalBreak1Min">Durasi istirahat 1 (menit)</label><input type="number" id="jadwalBreak1Min" class="form-control" value="20" min="0" max="120"></div>
+              <div class="form-group"><label for="jadwalBreak2After">Istirahat 2 setelah JP</label><input type="number" id="jadwalBreak2After" class="form-control" value="6" min="0" max="20"></div>
+              <div class="form-group"><label for="jadwalBreak2Min">Durasi istirahat 2 (menit)</label><input type="number" id="jadwalBreak2Min" class="form-control" value="15" min="0" max="120"></div>
+            </div>
+            <h3 style="margin:16px 0 8px">Hari aktif &amp; jumlah JP</h3>
+            <div id="jadwalDaysForm" class="form-grid"></div>
+            <h3 style="margin:16px 0 8px">Slot terkunci</h3>
+            <p class="rapor-note">Satu baris satu slot: Hari,JP,Nama. Contoh: Senin,1,Upacara. Slot ini tidak diisi pelajaran.</p>
+            <textarea id="jadwalLockedText" class="form-control" rows="3" placeholder="Senin,1,Upacara"></textarea>
+            <div class="rapor-actions" style="margin-top:12px">
+              <button type="button" class="btn btn-primary" onclick="jadwalSaveConfig(this)"><i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan</button>
+            </div>
+            <h3 style="margin:20px 0 8px">Beban JP per minggu</h3>
+            <p class="rapor-note">Diambil dari penugasan rapor periode ini. Ubah JP/minggu bila perlu, lalu simpan. Generate mengisi sebanyak JP ini tanpa bentrok guru/kelas.</p>
+            <div id="jadwalLoadsWrap" style="overflow-x:auto"></div>
+            <div class="rapor-actions" style="margin-top:12px; flex-wrap:wrap">
+              <button type="button" class="btn btn-outline" onclick="jadwalSaveLoads(this)"><i class="fa-solid fa-floppy-disk"></i> Simpan Beban JP</button>
+              <button type="button" class="btn btn-primary" onclick="jadwalGenerate()"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Jadwal</button>
+              <button type="button" class="btn btn-success" id="jadwalSaveEntriesBtn" onclick="jadwalSaveEntries(this)"><i class="fa-solid fa-check"></i> Simpan Jadwal</button>
+            </div>
+            <div id="jadwalGenerateInfo" class="rapor-note" style="margin-top:8px"></div>
+          </div>
+        </section>
+
       </main>
     </div>
   </div>
@@ -4461,7 +4537,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.10</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.11</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -6120,6 +6196,8 @@
         gtkaLoadTeacherGame(false);
       } else if (tabId === 'tabRapor' && typeof raporLoad === 'function') {
         raporLoad();
+      } else if (tabId === 'tabJadwal' && typeof jadwalLoad === 'function') {
+        jadwalLoad();
       }
     }
 
@@ -24439,7 +24517,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.10';
+    const V20_APP_VERSION = 'v21.11';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -29391,7 +29469,408 @@ if(typeof origOpen==='function'){window.gtkaOpen=function(mode,fromTeacher,optio
 /* muat pengaturan server */
 setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'});if(d.data)SS('settings',d.data);var b=await rpc('getStore',{key:'rocketCustomBank'});if(Array.isArray(b.data)){SS('customBank',b.data);_bankTextCache=null}}catch(e){}},2000);
 })();
-</script>
+
+    /* ================= v21.11: Modul Jadwal Pelajaran MI =================
+       Dari penugasan Modul Rapor. Tampilan mengikuti gaya aplikasi
+       (kartu/tema/tombol yang sama), bukan situs contoh. */
+    const JADWAL_DAYS = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const JADWAL_DEFAULT_JP = { MTK: 6, BI: 6, IPAS: 4, PP: 2, PJOK: 3, SBDP: 2, BA: 3, BJ: 2, BIG: 2, AA: 2, QH: 2, FIK: 2, SKI: 2, NU: 2 };
+    let jadwalState = { loaded: false, isAdmin: false, myTeacherId: '', periodId: '', periods: [], assignments: [], config: null, loads: {}, entries: [], dirty: false, selCell: null };
+    function jadwalDefaultConfig() {
+      return { start: '07:00', jpMinutes: 35, days: [1, 2, 3, 4, 5, 6],
+        jpPerDay: { 1: 8, 2: 8, 3: 8, 4: 8, 5: 6, 6: 6 },
+        breaks: [{ after: 3, minutes: 20 }, { after: 6, minutes: 15 }],
+        locked: [{ day: 1, slot: 1, label: 'Upacara' }] };
+    }
+    function jadwalCfg() {
+      const c = Object.assign(jadwalDefaultConfig(), jadwalState.config || {});
+      c.jpPerDay = Object.assign(jadwalDefaultConfig().jpPerDay, c.jpPerDay || {});
+      if (!Array.isArray(c.days) || !c.days.length) c.days = [1, 2, 3, 4, 5, 6];
+      if (!Array.isArray(c.breaks)) c.breaks = [];
+      if (!Array.isArray(c.locked)) c.locked = [];
+      return c;
+    }
+    async function jadwalRpc(action, payload) {
+      const cfg = getSupabaseConfig();
+      const resp = await fetch(cfg.url + '/rest/v1/rpc/v21_11_api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key },
+        body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
+      });
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok || !data || data.success === false) {
+        throw new Error((data && (data.message || data.hint)) || ('HTTP ' + resp.status + ': jalankan upgrade_v21_11.sql di Supabase proyek ini.'));
+      }
+      return data;
+    }
+    function jadwalKey(a) { return a.TeacherID + '|' + a.ClassID + '|' + a.SubjectID; }
+    function jadwalSetStatus(msg, type) {
+      const el = document.getElementById('jadwalStatus');
+      if (el) { el.textContent = msg; el.className = 'rapor-status ' + (type || 'info'); }
+    }
+    async function jadwalLoad(force) {
+      const sel = document.getElementById('jadwalPeriodSelect');
+      const periodId = (sel && sel.value) || jadwalState.periodId || '';
+      jadwalSetStatus('Memuat jadwal dari server…', 'info');
+      try {
+        const data = await jadwalRpc('getJadwal', { periodId });
+        jadwalState.loaded = true;
+        jadwalState.isAdmin = !!data.isAdmin;
+        jadwalState.myTeacherId = data.myTeacherId || '';
+        jadwalState.periodId = data.periodId || '';
+        jadwalState.periods = data.periods || [];
+        jadwalState.assignments = data.assignments || [];
+        jadwalState.config = (data.config && Object.keys(data.config).length) ? data.config : null;
+        jadwalState.entries = data.entries || [];
+        jadwalState.loads = {};
+        (data.loads || []).forEach(l => { jadwalState.loads[jadwalKey(l)] = l.JPPerWeek; });
+        jadwalState.dirty = false;
+        if (sel) {
+          sel.innerHTML = jadwalState.periods.map(p =>
+            `<option value="${escapeHtml(p.PeriodID)}"${p.PeriodID === jadwalState.periodId ? ' selected' : ''}>${escapeHtml(p.AcademicYear)} • Semester ${escapeHtml(p.Semester)}${p.IsActive ? ' (aktif)' : ''}</option>`).join('')
+            || '<option value="">Belum ada periode rapor</option>';
+        }
+        document.getElementById('jadwalAdminCard').classList.toggle('hidden', !jadwalState.isAdmin);
+        jadwalFillConfigForm();
+        jadwalRenderLoads();
+        jadwalRender();
+        jadwalSetStatus(jadwalState.assignments.length
+          ? ('Jadwal siap. ' + jadwalState.assignments.length + ' penugasan, ' + jadwalState.entries.length + ' JP terjadwal.')
+          : 'Belum ada penugasan rapor pada periode ini. Isi penugasan di Modul Rapor dulu.', jadwalState.assignments.length ? 'success' : 'warning');
+      } catch (err) {
+        jadwalSetStatus(err.message || 'Jadwal gagal dimuat.', 'error');
+        showToast(err.message || 'Jadwal gagal dimuat.', 'error');
+      }
+    }
+    function jadwalFillConfigForm() {
+      const c = jadwalCfg();
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      set('jadwalStart', c.start); set('jadwalJpMinutes', c.jpMinutes);
+      set('jadwalBreak1After', (c.breaks[0] || {}).after || 0); set('jadwalBreak1Min', (c.breaks[0] || {}).minutes || 0);
+      set('jadwalBreak2After', (c.breaks[1] || {}).after || 0); set('jadwalBreak2Min', (c.breaks[1] || {}).minutes || 0);
+      set('jadwalLockedText', c.locked.map(l => JADWAL_DAYS[l.day] + ',' + l.slot + ',' + l.label).join('\n'));
+      const wrap = document.getElementById('jadwalDaysForm');
+      if (wrap) wrap.innerHTML = [1, 2, 3, 4, 5, 6].map(d => `
+        <div class="form-group">
+          <label><input type="checkbox" id="jadwalDayOn${d}" ${c.days.includes(d) ? 'checked' : ''}> ${JADWAL_DAYS[d]}</label>
+          <input type="number" id="jadwalDayJp${d}" class="form-control" min="1" max="14" value="${c.jpPerDay[d] || 8}" aria-label="JP ${JADWAL_DAYS[d]}">
+        </div>`).join('');
+    }
+    function jadwalConfigFromForm() {
+      const num = id => Number((document.getElementById(id) || {}).value || 0);
+      const days = [1, 2, 3, 4, 5, 6].filter(d => { const el = document.getElementById('jadwalDayOn' + d); return el && el.checked; });
+      const jpPerDay = {};
+      [1, 2, 3, 4, 5, 6].forEach(d => { jpPerDay[d] = Math.min(14, Math.max(1, num('jadwalDayJp' + d) || 8)); });
+      const breaks = [[num('jadwalBreak1After'), num('jadwalBreak1Min')], [num('jadwalBreak2After'), num('jadwalBreak2Min')]]
+        .filter(b => b[0] > 0 && b[1] > 0).map(b => ({ after: b[0], minutes: b[1] }));
+      const locked = String((document.getElementById('jadwalLockedText') || {}).value || '').split('\n')
+        .map(line => line.trim()).filter(Boolean).map(line => {
+          const p = line.split(',');
+          const day = JADWAL_DAYS.findIndex(n => n.toLowerCase() === String(p[0] || '').trim().toLowerCase());
+          return { day, slot: Number(p[1] || 0), label: p.slice(2).join(',').trim() || 'Terkunci' };
+        }).filter(l => l.day >= 1 && l.slot >= 1);
+      return { start: (document.getElementById('jadwalStart') || {}).value || '07:00',
+        jpMinutes: Math.min(90, Math.max(10, num('jadwalJpMinutes') || 35)),
+        days: days.length ? days : [1, 2, 3, 4, 5, 6], jpPerDay, breaks, locked };
+    }
+    async function jadwalSaveConfig(btn) {
+      try {
+        const config = jadwalConfigFromForm();
+        await jadwalRpc('saveConfig', { periodId: jadwalState.periodId, config });
+        jadwalState.config = config;
+        jadwalRender();
+        showToast('Pengaturan jadwal tersimpan.', 'success');
+      } catch (err) { showToast(err.message || 'Gagal menyimpan pengaturan.', 'error'); }
+    }
+    function jadwalLoadOf(a) {
+      const v = jadwalState.loads[jadwalKey(a)];
+      return v === undefined ? (JADWAL_DEFAULT_JP[a.SubjectCode] || 2) : v;
+    }
+    function jadwalRenderLoads() {
+      const wrap = document.getElementById('jadwalLoadsWrap');
+      if (!wrap) return;
+      if (!jadwalState.assignments.length) { wrap.innerHTML = '<p class="rapor-note">Belum ada penugasan.</p>'; return; }
+      wrap.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>' +
+        ['Kelas', 'Mata Pelajaran', 'Guru', 'JP/minggu'].map(h => `<th style="border:1px solid var(--border,#ddd);padding:6px;text-align:left">${h}</th>`).join('') +
+        '</tr></thead><tbody>' + jadwalState.assignments.map((a, i) => `<tr>
+          <td style="border:1px solid var(--border,#ddd);padding:6px">${escapeHtml(a.ClassName)}</td>
+          <td style="border:1px solid var(--border,#ddd);padding:6px">${escapeHtml(a.SubjectName)} (${escapeHtml(a.SubjectCode)})</td>
+          <td style="border:1px solid var(--border,#ddd);padding:6px">${escapeHtml(a.TeacherName)}</td>
+          <td style="border:1px solid var(--border,#ddd);padding:6px"><input type="number" min="0" max="40" class="form-control jadwal-load-input" data-idx="${i}" value="${jadwalLoadOf(a)}" style="width:80px"></td>
+        </tr>`).join('') + '</tbody></table>';
+    }
+    function jadwalReadLoads() {
+      document.querySelectorAll('.jadwal-load-input').forEach(inp => {
+        const a = jadwalState.assignments[Number(inp.dataset.idx)];
+        if (a) jadwalState.loads[jadwalKey(a)] = Math.min(40, Math.max(0, Number(inp.value || 0)));
+      });
+    }
+    async function jadwalSaveLoads(btn) {
+      jadwalReadLoads();
+      try {
+        await jadwalRpc('saveLoads', { periodId: jadwalState.periodId,
+          loads: jadwalState.assignments.map(a => ({ TeacherID: a.TeacherID, ClassID: a.ClassID, SubjectID: a.SubjectID, JPPerWeek: jadwalLoadOf(a) })) });
+        showToast('Beban JP tersimpan.', 'success');
+      } catch (err) { showToast(err.message || 'Gagal menyimpan beban JP.', 'error'); }
+    }
+    function jadwalSlots() {
+      const c = jadwalCfg(); const out = [];
+      c.days.forEach(day => { for (let s = 1; s <= (c.jpPerDay[day] || 0); s++) out.push({ day, slot: s }); });
+      return out;
+    }
+    function jadwalLockedLabel(day, slot) {
+      const l = jadwalCfg().locked.find(x => x.day === day && x.slot === slot);
+      return l ? l.label : '';
+    }
+    function jadwalGenerate() {
+      jadwalReadLoads();
+      const slots = jadwalSlots().filter(s => !jadwalLockedLabel(s.day, s.slot));
+      const demands = [];
+      jadwalState.assignments.forEach(a => { for (let i = 0; i < jadwalLoadOf(a); i++) demands.push(a); });
+      const teacherTotal = {};
+      demands.forEach(a => { teacherTotal[a.TeacherID] = (teacherTotal[a.TeacherID] || 0) + 1; });
+      let best = null;
+      for (let attempt = 0; attempt < 80; attempt++) {
+        const rnd = (() => { let seed = 12345 + attempt * 977; return () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; })();
+        const order = demands.slice().sort((x, y) =>
+          (teacherTotal[y.TeacherID] - teacherTotal[x.TeacherID]) || (rnd() - 0.5));
+        const entries = []; const unplaced = [];
+        const teacherBusy = new Set(), classBusy = new Set();
+        order.forEach(a => {
+          const candidates = slots.filter(s =>
+            !teacherBusy.has(a.TeacherID + '|' + s.day + '|' + s.slot) &&
+            !classBusy.has(a.ClassID + '|' + s.day + '|' + s.slot));
+          if (!candidates.length) { unplaced.push(a); return; }
+          const scored = candidates.map(s => {
+            let score = rnd() * 2 + s.slot * 0.05;
+            entries.forEach(e => {
+              if (e.ClassID === a.ClassID && e.SubjectID === a.SubjectID && e.Day === s.day) score += 6;
+              if (e.ClassID === a.ClassID && e.SubjectID === a.SubjectID && e.Day === s.day && Math.abs(e.Slot - s.slot) === 1) score -= 3;
+              if (e.TeacherID === a.TeacherID && e.Day === s.day) score += 0.4;
+            });
+            return { s, score };
+          }).sort((x, y) => x.score - y.score);
+          const pick = scored[0].s;
+          entries.push({ TeacherID: a.TeacherID, ClassID: a.ClassID, SubjectID: a.SubjectID, Day: pick.day, Slot: pick.slot });
+          teacherBusy.add(a.TeacherID + '|' + pick.day + '|' + pick.slot);
+          classBusy.add(a.ClassID + '|' + pick.day + '|' + pick.slot);
+        });
+        if (!best || unplaced.length < best.unplaced.length) best = { entries, unplaced };
+        if (!unplaced.length) break;
+      }
+      jadwalState.entries = best.entries;
+      jadwalState.dirty = true;
+      const info = document.getElementById('jadwalGenerateInfo');
+      if (info) info.textContent = best.unplaced.length
+        ? ('Generate selesai: ' + best.entries.length + ' JP terisi, ' + best.unplaced.length + ' JP belum dapat tempat (tambah JP/hari atau kurangi beban). Periksa grid, lalu tekan Simpan Jadwal.')
+        : ('Generate selesai: semua ' + best.entries.length + ' JP terisi tanpa bentrok guru/kelas. Periksa grid, lalu tekan Simpan Jadwal.');
+      jadwalRender();
+      showToast(best.unplaced.length ? 'Ada JP yang belum dapat tempat.' : 'Jadwal ter-generate tanpa bentrok.', best.unplaced.length ? 'warning' : 'success');
+    }
+    async function jadwalSaveEntries(btn) {
+      try {
+        const data = await jadwalRpc('saveEntries', { periodId: jadwalState.periodId, entries: jadwalState.entries });
+        jadwalState.dirty = false;
+        showToast('Jadwal tersimpan (' + (data.count || jadwalState.entries.length) + ' JP).', 'success');
+        jadwalLoad();
+      } catch (err) { showToast(err.message || 'Gagal menyimpan jadwal.', 'error'); }
+    }
+    function jadwalAssignmentMap() {
+      const m = {};
+      jadwalState.assignments.forEach(a => { m[jadwalKey(a)] = a; });
+      return m;
+    }
+    function jadwalTimeRange(slot) {
+      const c = jadwalCfg();
+      let [h, m] = String(c.start || '07:00').split(':').map(Number);
+      let mins = (h || 7) * 60 + (m || 0);
+      for (let s = 1; s < slot; s++) {
+        mins += c.jpMinutes;
+        c.breaks.forEach(b => { if (b.after === s) mins += b.minutes; });
+      }
+      const fmt = t => String(Math.floor(t / 60)).padStart(2, '0') + '.' + String(t % 60).padStart(2, '0');
+      return fmt(mins) + '–' + fmt(mins + c.jpMinutes);
+    }
+    function jadwalViewData() {
+      const mode = (document.getElementById('jadwalViewMode') || {}).value || 'saya';
+      const pickEl = document.getElementById('jadwalPick');
+      const pickWrap = document.getElementById('jadwalPickWrap');
+      const amap = jadwalAssignmentMap();
+      let title = 'Jadwal Saya', filter = e => e.TeacherID === jadwalState.myTeacherId;
+      if (mode === 'kelas' || mode === 'guru') {
+        const items = [];
+        const seen = new Set();
+        jadwalState.assignments.forEach(a => {
+          const id = mode === 'kelas' ? a.ClassID : a.TeacherID;
+          const name = mode === 'kelas' ? a.ClassName : a.TeacherName;
+          if (!seen.has(id)) { seen.add(id); items.push({ id, name }); }
+        });
+        items.sort((x, y) => x.name.localeCompare(y.name, 'id', { numeric: true }));
+        const prev = pickEl ? pickEl.value : '';
+        if (pickEl) pickEl.innerHTML = items.map(i => `<option value="${escapeHtml(i.id)}">${escapeHtml(i.name)}</option>`).join('');
+        if (pickEl && items.some(i => i.id === prev)) pickEl.value = prev;
+        const chosen = pickEl ? pickEl.value : '';
+        const chosenName = (items.find(i => i.id === chosen) || {}).name || '';
+        title = (mode === 'kelas' ? 'Jadwal Kelas ' : 'Jadwal Guru ') + chosenName;
+        filter = mode === 'kelas' ? (e => e.ClassID === chosen) : (e => e.TeacherID === chosen);
+        if (pickWrap) pickWrap.classList.remove('hidden');
+        const lbl = document.getElementById('jadwalPickLabel');
+        if (lbl) lbl.textContent = mode === 'kelas' ? 'Kelas' : 'Guru';
+      } else if (pickWrap) pickWrap.classList.add('hidden');
+      const cells = {};
+      jadwalState.entries.filter(filter).forEach(e => {
+        const a = amap[jadwalKey(e)] || e;
+        cells[e.Day + '|' + e.Slot] = { entry: e, a };
+      });
+      return { mode, title, cells };
+    }
+    function jadwalCellText(mode, cell) {
+      if (!cell) return '';
+      const a = cell.a;
+      if (mode === 'guru' || mode === 'saya') return (a.SubjectCode || a.SubjectName || '') + ' • ' + (a.ClassName || '');
+      return (a.SubjectCode || a.SubjectName || '') + '\n' + (a.TeacherName || '');
+    }
+    function jadwalGridHtml(forPrint) {
+      const c = jadwalCfg();
+      const view = jadwalViewData();
+      const maxSlot = Math.max(1, ...c.days.map(d => c.jpPerDay[d] || 0));
+      const bdr = forPrint ? '#000' : 'var(--border,#ddd)';
+      let html = `<table style="width:100%;border-collapse:collapse;font-size:${forPrint ? 11 : 13}px;min-width:${forPrint ? 0 : 560}px"><thead><tr>` +
+        `<th style="border:1px solid ${bdr};padding:6px;text-align:left">JP / Waktu</th>` +
+        c.days.map(d => `<th style="border:1px solid ${bdr};padding:6px">${JADWAL_DAYS[d]}</th>`).join('') + '</tr></thead><tbody>';
+      for (let slot = 1; slot <= maxSlot; slot++) {
+        html += `<tr><td style="border:1px solid ${bdr};padding:6px;white-space:nowrap"><strong>${slot}</strong><br><small>${jadwalTimeRange(slot)}</small></td>`;
+        c.days.forEach(day => {
+          const locked = jadwalLockedLabel(day, slot);
+          const cell = view.cells[day + '|' + slot];
+          const beyond = slot > (c.jpPerDay[day] || 0);
+          const clickable = !forPrint && jadwalState.isAdmin && view.mode === 'kelas' && !locked && !beyond;
+          const text = beyond ? '' : locked ? locked : jadwalCellText(view.mode, cell).replace('\n', '<br><small>') + (cell && view.mode === 'kelas' ? '</small>' : '');
+          html += `<td ${clickable ? `onclick="jadwalEditCell(${day},${slot})" title="Ketuk untuk edit"` : ''} style="border:1px solid ${bdr};padding:6px;text-align:center;${locked ? 'background:rgba(245,158,11,.15);font-weight:700' : ''}${beyond ? 'opacity:.35' : ''}${clickable ? ';cursor:pointer' : ''}">${escapeHtml(text).replace(/&lt;br&gt;/g, '<br>').replace(/&lt;small&gt;/g, '<small>').replace(/&lt;\/small&gt;/g, '</small>')}</td>`;
+        });
+        html += '</tr>';
+        const br = c.breaks.find(b => b.after === slot);
+        if (br && slot < maxSlot) html += `<tr><td colspan="${c.days.length + 1}" style="border:1px solid ${bdr};padding:4px;text-align:center;font-style:italic">Istirahat ${br.minutes} menit</td></tr>`;
+      }
+      return { title: view.title, html: html + '</tbody></table>' };
+    }
+    function jadwalRender() {
+      if (!jadwalState.loaded) return;
+      const grid = document.getElementById('jadwalGrid');
+      if (grid) grid.innerHTML = jadwalGridHtml(false).html;
+      const info = document.getElementById('jadwalNextInfo');
+      if (info) {
+        const now = new Date();
+        const today = now.getDay(); // 0 Minggu .. 6 Sabtu; Senin=1
+        const mine = jadwalState.entries.filter(e => e.TeacherID === jadwalState.myTeacherId && e.Day === today)
+          .sort((a, b) => a.Slot - b.Slot);
+        const amap = jadwalAssignmentMap();
+        info.textContent = mine.length
+          ? ('Hari ini (' + JADWAL_DAYS[today] + ') Anda mengajar: ' + mine.map(e => {
+              const a = amap[jadwalKey(e)] || {};
+              return 'JP ' + e.Slot + ' ' + (a.SubjectCode || '') + ' kelas ' + (a.ClassName || '');
+            }).join(' • '))
+          : 'Hari ini tidak ada jadwal mengajar untuk Anda.';
+      }
+    }
+    function jadwalEditCell(day, slot) {
+      const classId = (document.getElementById('jadwalPick') || {}).value || '';
+      const options = jadwalState.assignments.filter(a => a.ClassID === classId);
+      const current = jadwalState.entries.find(e => e.ClassID === classId && e.Day === day && e.Slot === slot);
+      jadwalState.selCell = { day, slot, classId };
+      const wrap = document.getElementById('jadwalCellEditor');
+      if (!wrap) return;
+      wrap.classList.remove('hidden');
+      wrap.innerHTML = `<div class="form-grid"><div class="form-group">
+        <label>Edit ${JADWAL_DAYS[day]} JP ${slot} (${jadwalTimeRange(slot)})</label>
+        <select id="jadwalCellSelect" class="form-control">
+          <option value="">— Kosong —</option>
+          ${options.map(a => `<option value="${escapeHtml(jadwalKey(a))}"${current && jadwalKey(current) === jadwalKey(a) ? ' selected' : ''}>${escapeHtml(a.SubjectName)} — ${escapeHtml(a.TeacherName)}</option>`).join('')}
+        </select></div></div>
+        <div class="rapor-actions" style="margin-top:8px">
+          <button type="button" class="btn btn-primary" onclick="jadwalApplyCell()">Terapkan Sel</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('jadwalCellEditor').classList.add('hidden')">Batal</button>
+        </div>
+        <p class="rapor-note">Setelah edit, tekan Simpan Jadwal di bagian Pengaturan &amp; Generate.</p>`;
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function jadwalApplyCell() {
+      const sel = jadwalState.selCell;
+      if (!sel) return;
+      const val = (document.getElementById('jadwalCellSelect') || {}).value || '';
+      jadwalState.entries = jadwalState.entries.filter(e => !(e.ClassID === sel.classId && e.Day === sel.day && e.Slot === sel.slot));
+      if (val) {
+        const a = jadwalAssignmentMap()[val];
+        const clash = jadwalState.entries.find(e => e.TeacherID === a.TeacherID && e.Day === sel.day && e.Slot === sel.slot);
+        if (clash) {
+          const ca = jadwalAssignmentMap()[jadwalKey(clash)] || {};
+          showToast('Bentrok: ' + a.TeacherName + ' sudah mengajar kelas ' + (ca.ClassName || '') + ' pada jam itu.', 'error');
+          jadwalRender();
+          return;
+        }
+        jadwalState.entries.push({ TeacherID: a.TeacherID, ClassID: a.ClassID, SubjectID: a.SubjectID, Day: sel.day, Slot: sel.slot });
+      }
+      jadwalState.dirty = true;
+      document.getElementById('jadwalCellEditor').classList.add('hidden');
+      jadwalRender();
+      showToast('Sel diubah. Tekan Simpan Jadwal untuk menyimpan.', 'success');
+    }
+    function jadwalPrint() {
+      const g = jadwalGridHtml(true);
+      const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
+      document.getElementById('printArea').innerHTML =
+        `<div style="text-align:center;margin-bottom:12px"><h2 style="margin:0">${escapeHtml(g.title)}</h2>` +
+        `<div>TP ${escapeHtml(period.AcademicYear || '')} • Semester ${escapeHtml(period.Semester || '')}</div></div>` + g.html;
+      document.body.classList.add('printing-custom-area');
+      setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing-custom-area'), 600); }, 60);
+    }
+    function jadwalPdf() {
+      if (!window.jspdf || !window.jspdf.jsPDF) { showToast('PDF belum siap, gunakan Cetak.', 'warning'); return; }
+      const c = jadwalCfg(); const view = jadwalViewData();
+      const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
+      doc.setFontSize(15); doc.text(view.title, 148, 14, { align: 'center' });
+      doc.setFontSize(10); doc.text('TP ' + (period.AcademicYear || '') + ' - Semester ' + (period.Semester || ''), 148, 20, { align: 'center' });
+      const maxSlot = Math.max(1, ...c.days.map(d => c.jpPerDay[d] || 0));
+      const x0 = 10, y0 = 26, wTime = 26, wDay = (277 - wTime) / c.days.length, rowH = Math.min(16, 170 / (maxSlot + 1));
+      doc.setFontSize(9);
+      const cell = (x, y, w, h, text, bold) => {
+        doc.rect(x, y, w, h); doc.setFont('helvetica', bold ? 'bold' : 'normal');
+        doc.text(doc.splitTextToSize(String(text || ''), w - 2), x + w / 2, y + 4.5, { align: 'center' });
+      };
+      cell(x0, y0, wTime, rowH, 'JP / Waktu', true);
+      c.days.forEach((d, i) => cell(x0 + wTime + i * wDay, y0, wDay, rowH, JADWAL_DAYS[d], true));
+      for (let slot = 1; slot <= maxSlot; slot++) {
+        const y = y0 + slot * rowH;
+        cell(x0, y, wTime, rowH, slot + '\n' + jadwalTimeRange(slot), false);
+        c.days.forEach((day, i) => {
+          const locked = jadwalLockedLabel(day, slot);
+          const cl = view.cells[day + '|' + slot];
+          cell(x0 + wTime + i * wDay, y, wDay, rowH,
+            slot > (c.jpPerDay[day] || 0) ? '' : locked || jadwalCellText(view.mode, cl), !!locked);
+        });
+      }
+      doc.save(view.title.replace(/\s+/g, '_') + '.pdf');
+    }
+    function jadwalExcel() {
+      if (!window.XLSX) { showToast('Excel belum siap.', 'warning'); return; }
+      const c = jadwalCfg(); const view = jadwalViewData();
+      const maxSlot = Math.max(1, ...c.days.map(d => c.jpPerDay[d] || 0));
+      const rows = [[view.title], ['JP', 'Waktu'].concat(c.days.map(d => JADWAL_DAYS[d]))];
+      for (let slot = 1; slot <= maxSlot; slot++) {
+        rows.push([slot, jadwalTimeRange(slot)].concat(c.days.map(day => {
+          const locked = jadwalLockedLabel(day, slot);
+          const cl = view.cells[day + '|' + slot];
+          return slot > (c.jpPerDay[day] || 0) ? '' : locked || jadwalCellText(view.mode, cl).replace('\n', ' — ');
+        })));
+      }
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Jadwal');
+      XLSX.writeFile(wb, view.title.replace(/\s+/g, '_') + '.xlsx');
+    }
+
+
+    </script>
 
 </body>
 </html>
