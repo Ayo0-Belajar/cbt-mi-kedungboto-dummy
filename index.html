@@ -29698,9 +29698,11 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const list = Object.values(codes || {});
       const fs = forPrint ? 7.5 : 11;
       const chips = list.map(t => `<span style="display:block;padding:${forPrint ? '1.5px 4px' : '4px 8px'};border:1px solid #666;border-radius:2px;background:${t.color};color:#111;font-size:${fs}px;font-weight:600;line-height:1.2;overflow-wrap:break-word"><strong>${escapeHtml(t.code)}.</strong> ${escapeHtml(String(t.name || '').toUpperCase())}</span>`).join('');
+      const legendCols = cols || 3;
+      const legendRows = Math.max(1, Math.ceil(list.length / legendCols));
       const legend = list.length
         ? `<div style="flex:0 0 ${landscape ? 69 : 62}%;min-width:0"><strong style="font-size:${forPrint ? 8.5 : 12}px">Kode Guru:</strong>` +
-          `<div style="display:grid;grid-template-columns:repeat(${cols || 3},minmax(0,1fr));gap:${forPrint ? 2 : 5}px;margin-top:2px">${chips}</div></div>`
+          `<div style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(${legendRows},auto);grid-template-columns:repeat(${legendCols},minmax(0,1fr));gap:${forPrint ? 2 : 5}px;margin-top:2px">${chips}</div></div>`
         : '<div style="flex:1"></div>';
       const sign = `<div style="flex:1;min-width:${forPrint ? 150 : 180}px;text-align:center;color:#111;font-size:${forPrint ? 8.5 : 12}px;line-height:1.25">` +
         `<div>${escapeHtml(jadwalSignPlaceDate())}</div><div>Kepala Madrasah</div>` +
@@ -30043,8 +30045,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         if (legend.length) {
           doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(0, 0, 0); doc.text('Kode Guru:', x0, fy);
           const cols = 2, legendW = 120, chipW = (legendW - (cols - 1) * 2) / cols, chipH = 5.2;
+          const legendRowCount = Math.ceil(legend.length / cols);
           legend.forEach((t, i) => {
-            const cx = x0 + (i % cols) * (chipW + 2), cy = fy + 2 + Math.floor(i / cols) * (chipH + 0.8);
+            const cx = x0 + Math.floor(i / legendRowCount) * (chipW + 2), cy = fy + 2 + (i % legendRowCount) * (chipH + 0.8);
             const [r, g, b] = hex(t.color); doc.setFillColor(r, g, b); doc.setDrawColor(90, 90, 90);
             doc.rect(cx, cy, chipW, chipH, 'FD');
             doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(0, 0, 0);
@@ -30125,8 +30128,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       doc.setFontSize(7.5); doc.setFont('helvetica', 'bold'); doc.setTextColor(0, 0, 0);
       doc.text('Kode Guru:', x0, ly);
       const cols = 3, legendW = 198, chipW = (legendW - (cols - 1) * 2) / cols, chipH = 4.1;
+      const legendRowCount = Math.ceil(legend.length / cols);
       legend.forEach((t, i) => {
-        const cx = x0 + (i % cols) * (chipW + 2), cy = ly + 1.4 + Math.floor(i / cols) * (chipH + 0.7);
+        const cx = x0 + Math.floor(i / legendRowCount) * (chipW + 2), cy = ly + 1.4 + (i % legendRowCount) * (chipH + 0.7);
         const [r, g, b] = hex(t.color);
         doc.setFillColor(r, g, b); doc.setDrawColor(90, 90, 90);
         doc.rect(cx, cy, chipW, chipH, 'FD');
@@ -30206,7 +30210,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
             const baseSpan = Math.floor((legendEnd + 1) / cols);
             const extra = (legendEnd + 1) % cols;
             let start = 0;
-            legend.slice((fr - 1) * cols, fr * cols).forEach((t, j) => {
+            Array.from({ length: cols }, (_, j) => legend[j * legendRows + (fr - 1)]).filter(Boolean).forEach((t, j) => {
               const span = baseSpan + (j < extra ? 1 : 0);
               const end = start + span - 1;
               if (end > start) merges.push(colL(start) + lastRow + ':' + colL(end) + lastRow);
