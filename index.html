@@ -2087,24 +2087,24 @@
     .v201-card-cred small{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;color:#475569!important}
     .v201-card-cred code{font-size:13px;font-weight:900;letter-spacing:.04em;overflow-wrap:anywhere}
     .v201-card-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:6px;font-size:10px}
-    /* TTD + stempel menyatu: posisi awal (geser 0) TTD tepat di tengah
-       di atas nama kepsek, stempel di kiri bawahnya menimpa sebagian. */
-    .v2110-sign-wrap{position:relative;height:64px;min-width:150px}
-    .v2110-sign-img{position:absolute;left:50%;margin-left:-56px;bottom:12px;z-index:2;width:112px;height:40px;object-fit:contain}
-    .v2110-stamp-img{position:absolute;right:49px;bottom:2px;z-index:1;width:54px;height:54px;object-fit:contain;opacity:.85}
-    .v2110-doc-sign{position:relative;height:72px}
-    .v2110-doc-sign .v2110-sign-img{left:50%;margin-left:-86px;width:172px;height:56px}
-    .v2110-doc-sign .v2110-stamp-img{right:calc(50% + 21px);bottom:-4px;width:70px;height:70px}
-    .v2110-layout-preview{position:relative;height:118px;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;color:#111;text-align:center}
-    .v2110-layout-preview .v2110-sign-img{left:50%;margin-left:-86px;bottom:26px;width:172px;height:56px}
-    .v2110-layout-preview .v2110-stamp-img{right:calc(50% + 21px);bottom:12px;width:70px;height:70px}
+    /* SATU geometri acuan TTD+stempel untuk preview edit, preview/cetak
+       kartu & dokumen, dan PDF (v2110DrawSignImagesPdf memakai rasio sama).
+       Unit W = lebar kotak TTD. Kotak TTD W x 0,3256W tepat di tengah di
+       atas nama, dasarnya 0,087W di atas nama. Stempel 0,407W, pusatnya
+       0,3256W di kiri pusat TTD, dasarnya tepat di atas nama. Tinggi
+       panggung 0,4126W. Konteks hanya mengubah --sign-w (skala). */
+    .v2110-sign-wrap,.v2110-doc-sign,.v2110-layout-stage{--sign-w:112px;position:relative;width:var(--sign-w);height:calc(var(--sign-w)*0.4126);margin:0 auto}
+    .v2110-doc-sign,.v2110-layout-stage{--sign-w:172px}
+    .v2110-sign-img{position:absolute;left:0;bottom:calc(var(--sign-w)*0.087);z-index:2;width:var(--sign-w);height:calc(var(--sign-w)*0.3256);object-fit:contain}
+    .v2110-stamp-img{position:absolute;left:calc(var(--sign-w)*-0.0291);bottom:0;z-index:1;width:calc(var(--sign-w)*0.407);height:calc(var(--sign-w)*0.407);object-fit:contain;opacity:.85}
+    .v2110-layout-preview{background:#fff;border:1px solid var(--border);border-radius:12px;color:#111;text-align:center;padding:6px 0 4px}
     .v2110-layout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     @media(max-width:640px){.v2110-layout-grid{grid-template-columns:1fr}}
     .v2110-layout-grid label{display:flex;justify-content:space-between;font-size:12.5px;margin-top:8px}
     .v2110-layout-grid input[type=range]{width:100%;min-height:36px}
     .v201-card-link{max-width:58%;overflow-wrap:anywhere;color:#1d4ed8!important}
     .v201-card-sign{text-align:center;min-width:150px}
-    .v201-card-sign .space{height:64px}
+    .v201-card-sign .space{height:calc(112px*0.4126)}
     @media print{
       .print-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8mm 6mm}
       .exam-card-item{box-shadow:none!important}
@@ -2814,10 +2814,12 @@
                 <strong>Atur Posisi TTD &amp; Stempel</strong>
                 <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0">Geser sampai pas pada preview. Posisi ini berlaku untuk Kartu, Daftar Hadir, Berita Acara, dan Rapor (preview, cetak, dan PDF), lalu tersimpan saat tombol Simpan Identitas Sekolah ditekan.</p>
                 <div class="v2110-layout-preview" id="v2110LayoutPreview">
-                  <div style="padding-top:6px;font-size:12px">Kepala Sekolah,</div>
-                  <img id="v2110LayoutStampImg" class="v2110-stamp-img" alt="Stempel sekolah">
-                  <img id="v2110LayoutSignImg" class="v2110-sign-img" alt="Tanda tangan kepala sekolah">
-                  <div style="position:absolute;left:0;right:0;bottom:4px;font-size:12px"><strong id="v2110LayoutPrincipalName">Kepala Sekolah</strong></div>
+                  <div style="font-size:12px">Kepala Sekolah,</div>
+                  <div class="v2110-layout-stage">
+                    <img id="v2110LayoutStampImg" class="v2110-stamp-img" alt="Stempel sekolah">
+                    <img id="v2110LayoutSignImg" class="v2110-sign-img" alt="Tanda tangan kepala sekolah">
+                  </div>
+                  <div style="font-size:12px"><strong id="v2110LayoutPrincipalName">Kepala Sekolah</strong></div>
                 </div>
                 <div class="v2110-layout-grid">
                   <div><strong style="font-size:13px">Tanda Tangan</strong>
@@ -6390,6 +6392,10 @@
       try {
         showLoading('Memperkecil gambar ' + SCHOOL_IMAGE_LIMITS[kind].label.toLowerCase() + '...');
         const result = await compressSchoolImage(file, kind);
+        if (kind === 'signature' || kind === 'stamp') {
+          const cropped = await v2110ToTransparentPng(result.dataUrl);
+          if (cropped) result.dataUrl = cropped;
+        }
         schoolImagePending[kind] = result;
         schoolImageRemoved[kind] = false;
         if (els.url) els.url.value = '';
@@ -12650,16 +12656,28 @@
         if (!src || !/^data:image\/png;base64,/i.test(src)) return;
         try { docPdf.addImage(src, 'PNG', x, y, w, h); } catch (e) {}
       };
-      // Menyatu: stempel digambar dulu di kiri bawah, lalu TTD tepat
-      // di tengah di atas nama (geser 0) menimpa sebagian stempel.
+      // Geometri sama persis CSS .v2110-*-stage: W=signW, panggung
+      // 0,4126W (topY = atas panggung, dasar panggung = atas nama),
+      // kotak TTD W x 0,3256W dasarnya 0,087W di atas nama, stempel
+      // 0,407W pusatnya 0,3256W di kiri pusat TTD, dasar di atas nama.
+      // signH lama diabaikan agar tidak ada acuan kedua.
       const L = v2110Layout();
+      const W = signW, stageH = W * 0.4126;
       const placed = (x, y, w, h, p) => {
         const nw = w * p.scale / 100, nh = h * p.scale / 100;
         return [x + (w - nw) / 2 + p.x / 100 * w, y + (h - nh) / 2 + p.y / 100 * h, nw, nh];
       };
-      const stampSize = signH * 1.25;
-      if (t.stamp) { const q = placed(centerX - signW / 2 + stampSize * 0.18, topY + signH - stampSize - signH * 0.025, stampSize, stampSize, L.stamp); add(safeImageSrc(imgs.stamp), q[0], q[1], q[2], q[3]); }
-      if (t.sign) { const q = placed(centerX - signW * 0.45, topY + signH * 0.03, signW * 0.9, signH * 0.92, L.sign); add(safeImageSrc(imgs.signature), q[0], q[1], q[2], q[3]); }
+      // object-fit:contain versi PDF: gambar tidak diregangkan ke kotak.
+      const addContain = (src, x, y, w, h) => {
+        src = safeImageSrc(src);
+        if (!src || !/^data:image\/png;base64,/i.test(src)) return;
+        let iw = w, ih = h;
+        try { const pr = docPdf.getImageProperties(src); if (pr && pr.width && pr.height) { const k = Math.min(w / pr.width, h / pr.height); iw = pr.width * k; ih = pr.height * k; } } catch (e) {}
+        add(src, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+      };
+      const stampSize = W * 0.407;
+      if (t.stamp) { const q = placed(centerX - W * 0.3256 - stampSize / 2, topY + stageH - stampSize, stampSize, stampSize, L.stamp); addContain(imgs.stamp, q[0], q[1], q[2], q[3]); }
+      if (t.sign) { const q = placed(centerX - W / 2, topY, W, W * 0.3256, L.sign); addContain(imgs.signature, q[0], q[1], q[2], q[3]); }
     }
     /* Logo ber-latar hitam: piksel nyaris hitam dibuat transparan (canvas),
        hasil di-cache; gagal/CORS = logo asli. */
@@ -24058,7 +24076,7 @@
       doc.setFont('times', 'normal'); doc.setFontSize(10.5);
       doc.text('Mengetahui,', 105, y + 4, { align: 'center' });
       doc.text('Kepala Madrasah', 105, y + 8.4, { align: 'center' });
-      v2110DrawSignImagesPdf(doc, 'rapor', 105, y + 9, 42, 11);
+      v2110DrawSignImagesPdf(doc, 'rapor', 105, y + 8, 30, 0);
       const principal = raporStr(s.PRINCIPAL_NAME);
       const principalNip = raporStr(s.PRINCIPAL_NIP);
       doc.setFont('times', 'bold');
@@ -24158,7 +24176,7 @@
           doc.text(extra, center, y + 24 + lines.length * 4.4 + 1, { align: 'center' });
         }
       };
-      v2110DrawSignImagesPdf(doc, 'rapor', 105, y + 10, 40, 12);
+      v2110DrawSignImagesPdf(doc, 'rapor', 105, y + 11, 30, 0);
       block(42, ['Orang tua/ Wali,'], '', '');
       block(105, ['Mengetahui,', 'Kepala ' + (raporStr(s.SCHOOL_NAME) || 'Madrasah') + ','],
         principal, principalNip ? raporPrincipalIdLabel(principalNip) + principalNip : '');
@@ -25238,8 +25256,8 @@
             x + 3, y + 50, 48, 6.8, 'normal');
           if (dec(d.principal)) {
             doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
-            doc.text('Kepala Sekolah,', x + colW - 20, y + 50, { align: 'center' });
-            v2110DrawSignImagesPdf(doc, 'kartu', x + colW - 20, y + 50.5, 30, 8);
+            doc.text('Kepala Sekolah,', x + colW - 20, y + 46.8, { align: 'center' });
+            v2110DrawSignImagesPdf(doc, 'kartu', x + colW - 20, y + 48, 24, 0);
             doc.setFont('helvetica', 'bold');
             doc.text(doc.splitTextToSize(dec(d.principal), 38)[0], x + colW - 20, y + 60.1, { align: 'center' });
             doc.setFont('helvetica', 'normal'); doc.setFontSize(7);
