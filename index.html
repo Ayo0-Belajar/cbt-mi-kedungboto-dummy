@@ -29682,7 +29682,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     function jadwalAllTitle() { return "JADWAL PELAJARAN MI MA'ARIF KEDUNGBOTO PORONG"; }
     function jadwalAllSubtitle() {
       const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
-      return 'Tahun Pelajaran ' + (period.AcademicYear || '2026/2027') + ' Semester ' + (period.Semester || 'Genap');
+      return 'TAHUN PELAJARAN ' + (period.AcademicYear || '2026/2027');
     }
     function jadwalSignStageHtml(forPrint, landscape) {
       const imgs = STATE.signImages || {};
@@ -29732,39 +29732,68 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       addContain(imgs.signature, q[0], q[1], q[2], q[3]);
       return stageH;
     }
+    function jadwalIsDitto(entry, prev) {
+      return !!(entry && prev && entry.Slot % 2 === 0 && prev.Day === entry.Day &&
+        prev.Slot === entry.Slot - 1 && prev.ClassID === entry.ClassID &&
+        prev.TeacherID === entry.TeacherID && prev.SubjectID === entry.SubjectID);
+    }
     function jadwalGenerate() {
       jadwalReadLoads();
+      const c = jadwalCfg();
       const slots = jadwalSlots().filter(s => !jadwalLockedLabel(s.day, s.slot));
-      const demands = [];
-      jadwalState.assignments.forEach(a => { for (let i = 0; i < jadwalLoadOf(a); i++) demands.push(a); });
+      // Pola MI: satu mapel 2 JP berurutan dalam blok JP 1-2, 3-4, 5-6, 7-8.
+      const blocks = slots.filter(s => s.slot % 2 === 1 &&
+        !jadwalLockedLabel(s.day, s.slot + 1) &&
+        s.slot + 1 <= (c.jpPerDay[s.day] || 0) &&
+        !c.breaks.some(b => b.after === s.slot));
+      const pairDemands = [], singleDemands = [];
+      jadwalState.assignments.forEach(a => {
+        const load = jadwalLoadOf(a);
+        for (let i = 0; i < Math.floor(load / 2); i++) pairDemands.push(a);
+        if (load % 2) singleDemands.push(a);
+      });
       const teacherTotal = {};
-      demands.forEach(a => { teacherTotal[a.TeacherID] = (teacherTotal[a.TeacherID] || 0) + 1; });
+      jadwalState.assignments.forEach(a => { teacherTotal[a.TeacherID] = (teacherTotal[a.TeacherID] || 0) + jadwalLoadOf(a); });
       let best = null;
-      for (let attempt = 0; attempt < 80; attempt++) {
+      for (let attempt = 0; attempt < 600; attempt++) {
         const rnd = (() => { let seed = 12345 + attempt * 977; return () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; })();
-        const order = demands.slice().sort((x, y) =>
-          (teacherTotal[y.TeacherID] - teacherTotal[x.TeacherID]) || (rnd() - 0.5));
-        const entries = []; const unplaced = [];
+        const entries = [], unplaced = [], singles = singleDemands.slice();
         const teacherBusy = new Set(), classBusy = new Set();
-        order.forEach(a => {
-          const candidates = slots.filter(s =>
-            jadwalSlotAllowed(s.day, s.slot, a.ClassName) &&
-            !teacherBusy.has(a.TeacherID + '|' + s.day + '|' + s.slot) &&
-            !classBusy.has(a.ClassID + '|' + s.day + '|' + s.slot));
+        const busy = (a, day, slot) => teacherBusy.has(a.TeacherID + '|' + day + '|' + slot) ||
+          classBusy.has(a.ClassID + '|' + day + '|' + slot);
+        const assignDay = {}, teacherDay = {}, classDay = {};
+        const bump = (m, k) => { m[k] = (m[k] || 0) + 1; };
+        const put = (a, day, slot) => {
+          entries.push({ TeacherID: a.TeacherID, ClassID: a.ClassID, SubjectID: a.SubjectID, Day: day, Slot: slot });
+          teacherBusy.add(a.TeacherID + '|' + day + '|' + slot);
+          classBusy.add(a.ClassID + '|' + day + '|' + slot);
+          bump(assignDay, a.ClassID + '|' + a.SubjectID + '|' + day);
+          bump(teacherDay, a.TeacherID + '|' + day);
+          bump(classDay, a.ClassID + '|' + day);
+        };
+        const dayScore = (a, day) => rnd() * 2 +
+          (assignDay[a.ClassID + '|' + a.SubjectID + '|' + day] || 0) * 15 +
+          (teacherDay[a.TeacherID + '|' + day] || 0) * 0.3 +
+          (classDay[a.ClassID + '|' + day] || 0) * 0.075;
+        pairDemands.slice().sort((x, y) =>
+          (teacherTotal[y.TeacherID] - teacherTotal[x.TeacherID]) || (rnd() - 0.5)).forEach(a => {
+          const candidates = blocks.filter(b =>
+            jadwalSlotAllowed(b.day, b.slot, a.ClassName) &&
+            jadwalSlotAllowed(b.day, b.slot + 1, a.ClassName) &&
+            !busy(a, b.day, b.slot) && !busy(a, b.day, b.slot + 1));
+          if (!candidates.length) { singles.push(a, a); return; }
+          const pick = candidates.map(b => ({ b, score: dayScore(a, b.day) })).sort((x, y) => x.score - y.score)[0].b;
+          put(a, pick.day, pick.slot);
+          put(a, pick.day, pick.slot + 1);
+        });
+        // Sisa ganjil / blok yang tidak muat diisi JP tunggal agar tidak hilang.
+        singles.sort((x, y) =>
+          (teacherTotal[y.TeacherID] - teacherTotal[x.TeacherID]) || (rnd() - 0.5)).forEach(a => {
+          const candidates = slots.filter(s2 =>
+            jadwalSlotAllowed(s2.day, s2.slot, a.ClassName) && !busy(a, s2.day, s2.slot));
           if (!candidates.length) { unplaced.push(a); return; }
-          const scored = candidates.map(s => {
-            let score = rnd() * 2 + s.slot * 0.05;
-            entries.forEach(e => {
-              if (e.ClassID === a.ClassID && e.SubjectID === a.SubjectID && e.Day === s.day) score += 6;
-              if (e.ClassID === a.ClassID && e.SubjectID === a.SubjectID && e.Day === s.day && Math.abs(e.Slot - s.slot) === 1) score -= 3;
-              if (e.TeacherID === a.TeacherID && e.Day === s.day) score += 0.4;
-            });
-            return { s, score };
-          }).sort((x, y) => x.score - y.score);
-          const pick = scored[0].s;
-          entries.push({ TeacherID: a.TeacherID, ClassID: a.ClassID, SubjectID: a.SubjectID, Day: pick.day, Slot: pick.slot });
-          teacherBusy.add(a.TeacherID + '|' + pick.day + '|' + pick.slot);
-          classBusy.add(a.ClassID + '|' + pick.day + '|' + pick.slot);
+          const pick = candidates.map(b => ({ b, score: dayScore(a, b.day) })).sort((x, y) => x.score - y.score)[0].b;
+          put(a, pick.day, pick.slot);
         });
         if (!best || unplaced.length < best.unplaced.length) best = { entries, unplaced };
         if (!unplaced.length) break;
@@ -29773,10 +29802,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       jadwalState.dirty = true;
       const info = document.getElementById('jadwalGenerateInfo');
       if (info) info.textContent = best.unplaced.length
-        ? ('Generate selesai: ' + best.entries.length + ' JP terisi, ' + best.unplaced.length + ' JP belum dapat tempat (tambah JP/hari atau kurangi beban). Periksa grid, lalu tekan Simpan Jadwal.')
-        : ('Generate selesai: semua ' + best.entries.length + ' JP terisi tanpa bentrok guru/kelas. Periksa grid, lalu tekan Simpan Jadwal.');
+        ? ('Generate selesai: ' + best.entries.length + ' JP terisi dalam blok 2 JP, ' + best.unplaced.length + ' JP belum dapat tempat (tambah JP/hari atau kurangi beban). Periksa grid, lalu tekan Simpan Jadwal.')
+        : ('Generate selesai: semua ' + best.entries.length + ' JP terisi dalam blok 2 JP tanpa bentrok guru/kelas. JP kedua ditulis tanda kutip. Periksa grid, lalu tekan Simpan Jadwal.');
       jadwalRender();
-      showToast(best.unplaced.length ? 'Ada JP yang belum dapat tempat.' : 'Jadwal ter-generate tanpa bentrok.', best.unplaced.length ? 'warning' : 'success');
+      showToast(best.unplaced.length ? 'Ada JP yang belum dapat tempat.' : 'Jadwal ter-generate blok 2 JP tanpa bentrok.', best.unplaced.length ? 'warning' : 'success');
     }
     async function jadwalSaveEntries(btn) {
       try {
@@ -29835,8 +29864,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       });
       return { mode, title, cells };
     }
-    function jadwalCellText(mode, cell, codes) {
+    function jadwalCellText(mode, cell, codes, prevCell) {
       if (!cell) return '';
+      if (jadwalIsDitto(cell.entry, prevCell && prevCell.entry)) return '"';
       const a = cell.a;
       if (mode === 'guru' || mode === 'saya') return jadwalSubjectFull(a) + ' \u2022 Kelas ' + (a.ClassName || '');
       const tc = (codes || jadwalTeacherCodes())[cell.entry.TeacherID] || {};
@@ -29868,11 +29898,12 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           html += `<tr><td style="${td('font-weight:700')}">${slot === 1 ? JADWAL_DAYS[day] : ''}</td><td style="${td()}">${slot}</td><td style="${td('white-space:nowrap')}">${jadwalTimeRange(slot)}</td>`;
           classes.forEach(k => {
             const e = byCell[k.id + '|' + day + '|' + slot];
+            const prevE = byCell[k.id + '|' + day + '|' + (slot - 1)];
             const a = e ? (amap[jadwalKey(e)] || e) : null;
             const tc = e ? (codes[e.TeacherID] || { code: '', color: '#fff' }) : null;
             const allowed = jadwalSlotAllowed(day, slot, k.name);
             const bg = a ? tc.color : (allowed ? 'transparent' : 'rgba(128,128,128,.18)');
-            html += `<td style="${td('background:' + bg + ';color:#111')}">${a ? escapeHtml(jadwalSubjectFull(a)) + ' <strong>(' + escapeHtml(tc.code) + ')</strong>' : ''}</td>`;
+            html += `<td style="${td('background:' + bg + ';color:#111')}">${a ? (jadwalIsDitto(e, prevE) ? '&quot;' : escapeHtml(jadwalSubjectFull(a)) + ' <strong>(' + escapeHtml(tc.code) + ')</strong>') : ''}</td>`;
           });
           html += '</tr>';
           if (slot === 4 && day <= 5) html += spanRow(0, 'ISTIRAHAT', '#fde68a');
@@ -29904,7 +29935,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           const clickable = !forPrint && jadwalState.isAdmin && view.mode === 'kelas' && !locked && !beyond && jadwalSlotAllowed(day, slot, (jadwalState.assignments.find(a => a.ClassID === ((document.getElementById('jadwalPick') || {}).value || '')) || {}).ClassName);
           const tc = cell && cell.entry ? codes[cell.entry.TeacherID] : null;
           const bg = locked ? '#f7dc6f' : (tc ? tc.color : 'transparent');
-          const text = beyond ? '' : locked ? locked : jadwalCellText(view.mode, cell, codes);
+          const text = beyond ? '' : locked ? locked : jadwalCellText(view.mode, cell, codes, view.cells[day + '|' + (slot - 1)]);
           html += `<td ${clickable ? `onclick="jadwalEditCell(${day},${slot})" title="Ketuk untuk edit"` : ''} style="border:1px solid ${bdr};padding:${pad};text-align:center;vertical-align:middle;line-height:1.15;background:${bg};color:#111;${locked ? 'font-weight:700' : ''}${beyond ? ';opacity:.35' : ''}${clickable ? ';cursor:pointer' : ''}">${escapeHtml(text)}</td>`;
         });
         html += '</tr>';
@@ -29990,7 +30021,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (!root) { root = document.createElement('div'); root.id = 'jadwalPrintRoot'; document.body.appendChild(root); }
       root.innerHTML =
         `<div style="text-align:center;font-family:Arial,Helvetica,sans-serif;margin-bottom:${landscape ? 5 : 8}px"><h2 style="margin:0;font-size:${landscape ? 15 : 17}px">${escapeHtml(g.title)}</h2>` +
-        `<div style="font-size:${landscape ? 9 : 10.5}px">${escapeHtml(landscape ? jadwalAllSubtitle() : ('TP ' + (period.AcademicYear || '') + ' \u2022 Semester ' + (period.Semester || '')))}</div></div>` + g.html;
+        `<div style="font-size:${landscape ? 9 : 10.5}px">${escapeHtml(jadwalAllSubtitle())}</div></div>` + g.html;
       let pageStyle = document.getElementById('jadwalPageStyle');
       if (!pageStyle) { pageStyle = document.createElement('style'); pageStyle.id = 'jadwalPageStyle'; document.head.appendChild(pageStyle); }
       pageStyle.textContent = '@media print{@page{size:A4 ' + (landscape ? 'landscape' : 'portrait') + ';margin:' + (landscape ? '5mm' : '8mm') + '}}';
@@ -30007,7 +30038,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
       doc.setFont('helvetica','bold'); doc.setFontSize(15); doc.text(view.title, 105, 13, { align: 'center' });
-      doc.setFontSize(10); doc.text('TP ' + (period.AcademicYear || '') + ' - Semester ' + (period.Semester || ''), 105, 19, { align: 'center' });
+      doc.setFontSize(10); doc.text(jadwalAllSubtitle(), 105, 19, { align: 'center' });
       const maxSlot = Math.max(1, ...c.days.map(d => c.jpPerDay[d] || 0));
       const legend = view.mode === 'kelas' ? Object.values(codes) : [];
       const legendRows = Math.ceil(legend.length / 2);
@@ -30033,7 +30064,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           const cl = view.cells[day + '|' + slot];
           const tc = cl && cl.entry ? codes[cl.entry.TeacherID] : null;
           cell(x0 + wTime + i * wDay, y, wDay, rowH,
-            slot > (c.jpPerDay[day] || 0) ? '' : locked || jadwalCellText(view.mode, cl, codes), !!locked,
+            slot > (c.jpPerDay[day] || 0) ? '' : locked || jadwalCellText(view.mode, cl, codes, view.cells[day + '|' + (slot - 1)]), !!locked,
             locked ? '#f7dc6f' : (tc ? tc.color : null));
         });
         y += rowH;
@@ -30079,8 +30110,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           rows.push({ day, slot, time: jadwalTimeRange(slot), cells: classes.map(k => {
             const e = byCell[k.id + '|' + day + '|' + slot];
             if (!e) return { text: '', code: '', color: null };
+            const prevE = byCell[k.id + '|' + day + '|' + (slot - 1)];
             const a = amap[jadwalKey(e)] || e; const tc = codes[e.TeacherID] || { code: '', color: '#ffffff' };
-            return { text: jadwalSubjectFull(a) + ' (' + tc.code + ')', code: tc.code, color: tc.color };
+            return { text: jadwalIsDitto(e, prevE) ? '"' : jadwalSubjectFull(a) + ' (' + tc.code + ')', code: tc.code, color: tc.color };
           }) });
           if (slot === 4 && day <= 5) rows.push({ day, slot: '', time: '09.20–09.50', span: 'ISTIRAHAT', cells: [] });
         }
@@ -30319,14 +30351,14 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           const tc = cl && cl.entry ? codes[cl.entry.TeacherID] : null;
           cells.push(slot > (c.jpPerDay[day] || 0) ? { v: '' }
             : locked ? { v: locked, color: '#f7dc6f', bold: true }
-            : { v: jadwalCellText(view.mode, cl, codes), color: tc ? tc.color : null });
+            : { v: jadwalCellText(view.mode, cl, codes, view.cells[day + '|' + (slot - 1)]), color: tc ? tc.color : null });
         });
         body.push({ cells });
         const br = c.breaks.find(b => b.after === slot);
         if (br && slot < maxSlot) body.push({ span: 'ISTIRAHAT (' + br.minutes + ' menit)', spanStart: 0 });
         if (slot === 8) body.push({ span: 'Senin-Kamis: Sholat Dhuhur Berjamaah (12.10-12.30)', spanStart: 0 });
       }
-      jadwalSaveColoredExcel(view.title.replace(/\s+/g, '_') + '.xlsx', 'Jadwal', view.title.toUpperCase(),
+      jadwalSaveColoredExcel(view.title.replace(/\s+/g, '_') + '.xlsx', 'Jadwal', view.title.toUpperCase() + ' — ' + jadwalAllSubtitle(),
         head, body, [7, 15].concat(c.days.map(() => 24)),
         view.mode === 'kelas' ? Object.values(codes) : [],
         { orientation: 'portrait', legendCols: 2, rowHeight: 30, footerSign: true });
