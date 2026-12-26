@@ -2004,6 +2004,13 @@
       body.printing-custom-area #printPreviewWrapper{border:none!important;box-shadow:none!important;padding:0!important;margin:0!important}
       body.printing-custom-area #printArea{position:static!important;width:auto!important;padding:0!important;margin:0!important}
       body.printing-custom-area .exam-card-item{break-inside:avoid;page-break-inside:avoid}
+      /* Jadwal: printArea berada di tab Cetak yang tersembunyi saat tab Jadwal aktif;
+         paksa tampil hanya saat mencetak agar tidak keluar lembar kosong. */
+      body.printing-custom-area #tabPrintAdmin{display:block!important}
+      body.printing-custom-area #printPreviewWrapper{display:block!important}
+      body.printing-custom-area #printArea,body.printing-custom-area #printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      @page jadwal-landscape{size:A4 landscape;margin:8mm}
+      body.printing-custom-area #printArea.jadwal-print{page:jadwal-landscape}
       body.printing-custom-area .print-card-grid{gap:10px}
       body.rapor-printing .rapor-page:last-child{page-break-after:auto!important;break-after:auto!important}
     }
@@ -29905,8 +29912,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       document.getElementById('printArea').innerHTML =
         `<div style="text-align:center;margin-bottom:12px"><h2 style="margin:0">${escapeHtml(g.title)}</h2>` +
         `<div>TP ${escapeHtml(period.AcademicYear || '')} • Semester ${escapeHtml(period.Semester || '')}</div></div>` + g.html;
+      const area = document.getElementById('printArea');
+      area.classList.add('jadwal-print');
       document.body.classList.add('printing-custom-area');
-      setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing-custom-area'), 600); }, 60);
+      setTimeout(() => { window.print(); setTimeout(() => { document.body.classList.remove('printing-custom-area'); area.classList.remove('jadwal-print'); }, 600); }, 60);
     }
     function jadwalPdf() {
       if (!window.jspdf || !window.jspdf.jsPDF) { showToast('PDF belum siap, gunakan Cetak.', 'warning'); return; }
@@ -29969,7 +29978,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       doc.setFontSize(9); doc.text('TP ' + (period.AcademicYear || '') + ' - Semester ' + (period.Semester || ''), 148, 16, { align: 'center' });
       const x0 = 6, y0 = 19, wDay = 16, wJp = 8, wTime = 20;
       const wClass = (285 - wDay - wJp - wTime) / Math.max(1, classes.length);
-      const rowH = Math.min(6.2, 168 / (rows.length + 1));
+      const rowH = Math.min(6.2, 152 / (rows.length + 1));
       const hex = h => { const n = parseInt(String(h || '#ffffff').slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
       const cell = (x, y, w, text, bold, color) => {
         if (color) { const [r, g, b] = hex(color); doc.setFillColor(r, g, b); doc.rect(x, y, w, rowH, 'FD'); } else doc.rect(x, y, w, rowH);
@@ -29988,44 +29997,169 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         r.cells.forEach(cl => { cell(cx, y, wClass - 7, cl.text, false, cl.color); cell(cx + wClass - 7, y, 7, cl.code, true, cl.color); cx += wClass; });
       });
       const ly = y0 + (rows.length + 1) * rowH + 5;
-      doc.setFontSize(7); doc.setFont('helvetica', 'bold'); doc.text('Kode Guru:', x0, ly);
-      doc.setFont('helvetica', 'normal');
-      doc.text(doc.splitTextToSize(Object.values(codes).map(t => t.code + '. ' + String(t.name || '').toUpperCase()).join('   '), 280), x0, ly + 4);
+      doc.setFontSize(7.5); doc.setFont('helvetica', 'bold'); doc.setTextColor(0, 0, 0);
+      doc.text('Kode Guru:', x0, ly);
+      // Legenda berwarna tersusun 3 kolom seperti jadwal dinding.
+      const legend = Object.values(codes);
+      const cols = 3, chipW = (285 - (cols - 1) * 3) / cols, chipH = 5.2;
+      legend.forEach((t, i) => {
+        const cx = x0 + (i % cols) * (chipW + 3), cy = ly + 2 + Math.floor(i / cols) * (chipH + 1.2);
+        const [r, g, b] = hex(t.color);
+        doc.setFillColor(r, g, b); doc.setDrawColor(120, 120, 120);
+        doc.rect(cx, cy, chipW, chipH, 'FD');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(7);
+        doc.text(t.code + '. ' + String(t.name || '').toUpperCase(), cx + 2, cy + chipH / 2 + 1.1, { maxWidth: chipW - 4 });
+      });
       doc.save('Jadwal_Pelajaran_Semua_Kelas.pdf');
+    }
+    // Excel berwarna: SheetJS komunitas membuang fill, jadi tulis OOXML langsung
+    // (pola sama dengan legger rapor) agar warna per guru ikut tersimpan.
+    async function jadwalSaveColoredExcel(filename, sheetName, title, head, bodyRows, widths, legend) {
+      if (typeof JSZip === 'undefined') { showToast('Excel belum siap, periksa koneksi lalu muat ulang.', 'warning'); return; }
+      const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const colL = n => { let t = ''; n++; while (n > 0) { const m = (n - 1) % 26; t = String.fromCharCode(65 + m) + t; n = Math.floor((n - 1) / 26); } return t; };
+      const colors = [];
+      const colorIdx = hex => {
+        const key = String(hex || '').replace('#', '').toUpperCase();
+        if (!/^[0-9A-F]{6}$/.test(key)) return 0;
+        let i = colors.indexOf(key); if (i < 0) { colors.push(key); i = colors.length - 1; }
+        return i + 2; // fillId: 0 none, 1 gray125, 2.. warna guru/span
+      };
+      // Kumpulkan warna dulu agar styles.xml lengkap.
+      bodyRows.forEach(r => (r.cells || []).forEach(c => { if (c && c.color) colorIdx(c.color); }));
+      (legend || []).forEach(t => colorIdx(t.color));
+      colorIdx('#f7dc6f');
+      const spanFill = colorIdx('#f7dc6f');
+      // cellXfs: 0 default,1 judul,2 header,3 tengah,4 tengah bold,5 kiri,
+      // lalu per warna: tengah berwarna, tengah bold berwarna.
+      const styleFor = (color, bold) => color ? 6 + (colorIdx(color) - 2) * 2 + (bold ? 1 : 0) : (bold ? 4 : 3);
+      const totalCols = head.length, lastCol = colL(totalCols - 1);
+      const merges = ['A1:' + lastCol + '1'];
+      const cellXml = (r, c, style, value) => {
+        const ref = colL(c) + r;
+        if (value === null || value === undefined || value === '') return '<c r="' + ref + '" s="' + style + '"/>';
+        return '<c r="' + ref + '" s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' + esc(value) + '</t></is></c>';
+      };
+      let rowsXml = '<row r="1" ht="22" customHeight="1">' + cellXml(1, 0, 1, title) + '</row>';
+      rowsXml += '<row r="2" ht="30" customHeight="1">' + head.map((h, i) => cellXml(2, i, 2, h)).join('') + '</row>';
+      bodyRows.forEach((r, ri) => {
+        const rn = ri + 3;
+        if (r.span) {
+          merges.push('D' + rn + ':' + lastCol + rn);
+          rowsXml += '<row r="' + rn + '">' + cellXml(rn, 0, 4, r.dayLabel || '') + cellXml(rn, 1, 3, r.slot) +
+            cellXml(rn, 2, 3, r.time) + cellXml(rn, 3, styleFor('#f7dc6f', true), r.span) +
+            Array.from({ length: Math.max(0, totalCols - 4) }, (_, i) => cellXml(rn, 4 + i, styleFor('#f7dc6f', true), '')).join('') + '</row>';
+          return;
+        }
+        rowsXml += '<row r="' + rn + '">' + r.cells.map((c, i) =>
+          cellXml(rn, i, styleFor(c && c.color, !!(c && c.bold)), c ? c.v : '')).join('') + '</row>';
+      });
+      let lastRow = bodyRows.length + 2;
+      if (legend && legend.length) {
+        lastRow += 2;
+        rowsXml += '<row r="' + lastRow + '">' + cellXml(lastRow, 0, 4, 'Kode Guru') + '</row>';
+        legend.forEach(t => {
+          lastRow++;
+          merges.push('B' + lastRow + ':' + colL(Math.min(totalCols - 1, 5)) + lastRow);
+          rowsXml += '<row r="' + lastRow + '">' + cellXml(lastRow, 0, styleFor(t.color, true), t.code) +
+            cellXml(lastRow, 1, styleFor(t.color, false), String(t.name || '').toUpperCase()) + '</row>';
+        });
+      }
+      const colsXml = '<cols>' + widths.map((w, i) =>
+        '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '"/>').join('') + '</cols>';
+      const sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' +
+        '<dimension ref="A1:' + lastCol + lastRow + '"/>' +
+        '<sheetViews><sheetView workbookViewId="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+        '<sheetFormatPr defaultRowHeight="15"/>' + colsXml +
+        '<sheetData>' + rowsXml + '</sheetData>' +
+        '<mergeCells count="' + merges.length + '">' + merges.map(m => '<mergeCell ref="' + m + '"/>').join('') + '</mergeCells>' +
+        '<pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>' +
+        '<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>' +
+        '</worksheet>';
+      const fills = '<fills count="' + (colors.length + 2) + '">' +
+        '<fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+        colors.map(c => '<fill><patternFill patternType="solid"><fgColor rgb="FF' + c + '"/></patternFill></fill>').join('') + '</fills>';
+      const xf = (fontId, fillId, align) => '<xf numFmtId="0" fontId="' + fontId + '" fillId="' + fillId +
+        '" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="' + align +
+        '" vertical="center" wrapText="1"/></xf>';
+      let xfs = '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+        xf(1, 0, 'center') + xf(2, 2 + colors.indexOf('1F4E79') >= 0 ? 0 : 0, 'center');
+      // header memakai fill khusus ditambah di akhir daftar warna bila belum ada
+      xfs = '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+        xf(1, 0, 'center') +
+        '<xf numFmtId="0" fontId="2" fillId="' + (2 + colors.length) + '" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+        xf(0, 0, 'center') + xf(3, 0, 'center') + xf(0, 0, 'left');
+      colors.forEach((c, i) => { xfs += xf(0, i + 2, 'center') + xf(3, i + 2, 'center'); });
+      const stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<fonts count="4"><font><sz val="10"/><name val="Calibri"/></font>' +
+        '<font><b/><sz val="14"/><color rgb="FF1F4E79"/><name val="Calibri"/></font>' +
+        '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
+        '<font><b/><sz val="10"/><name val="Calibri"/></font></fonts>' +
+        fills.replace('</fills>', '<fill><patternFill patternType="solid"><fgColor rgb="FF1F4E79"/></patternFill></fill></fills>')
+          .replace('count="' + (colors.length + 2) + '"', 'count="' + (colors.length + 3) + '"') +
+        '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' +
+        '<border><left style="thin"><color rgb="FFB4C6E7"/></left><right style="thin"><color rgb="FFB4C6E7"/></right>' +
+        '<top style="thin"><color rgb="FFB4C6E7"/></top><bottom style="thin"><color rgb="FFB4C6E7"/></bottom><diagonal/></border></borders>' +
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+        '<cellXfs count="' + (6 + colors.length * 2) + '">' + xfs + '</cellXfs>' +
+        '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+      const files = {
+        '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+        '_rels/.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+        'xl/workbook.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + esc(sheetName) + '" sheetId="1" r:id="rId1"/></sheets></workbook>',
+        'xl/_rels/workbook.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+        'xl/worksheets/sheet1.xml': sheetXml,
+        'xl/styles.xml': stylesXml
+      };
+      const zip = new JSZip();
+      Object.keys(files).forEach(name => zip.file(name, files[name]));
+      const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('Excel terunduh: ' + filename, 'success');
     }
     function jadwalExcelAll() {
       const { classes, rows, codes } = jadwalAllRows();
+      const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
       const head = ['Hari', 'JP', 'Jam'];
       classes.forEach(k => { head.push('Kelas ' + k.name, 'Kode'); });
-      const data = [['Jadwal Pelajaran Semua Kelas'], head];
-      rows.forEach(r => {
-        if (r.span) { data.push([JADWAL_DAYS[r.day], r.slot, r.time, r.span]); return; }
-        const row = [JADWAL_DAYS[r.day], r.slot, r.time];
-        r.cells.forEach(cl => row.push(cl.text, cl.code));
-        data.push(row);
+      const body = rows.map(r => {
+        if (r.span) return { span: r.span, dayLabel: r.slot === 1 ? JADWAL_DAYS[r.day] : '', slot: r.slot, time: r.time };
+        const cells = [{ v: r.slot === 1 ? JADWAL_DAYS[r.day] : '', bold: true }, { v: r.slot }, { v: r.time }];
+        r.cells.forEach(cl => { cells.push({ v: cl.text, color: cl.color }, { v: cl.code, color: cl.color, bold: true }); });
+        return { cells };
       });
-      data.push([], ['Kode Guru']);
-      Object.values(codes).forEach(t => data.push([t.code, t.name]));
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(data), 'Jadwal Semua Kelas');
-      XLSX.writeFile(wb, 'Jadwal_Pelajaran_Semua_Kelas.xlsx');
+      const widths = [11, 6, 14].concat(classes.flatMap(() => [17, 7]));
+      jadwalSaveColoredExcel('Jadwal_Pelajaran_Semua_Kelas.xlsx', 'Jadwal Semua Kelas',
+        'JADWAL PELAJARAN SEMUA KELAS — TP ' + (period.AcademicYear || '') + ' Semester ' + (period.Semester || ''),
+        head, body, widths, Object.values(codes));
     }
     function jadwalExcel() {
-      if (!window.XLSX) { showToast('Excel belum siap.', 'warning'); return; }
       if (((document.getElementById('jadwalViewMode') || {}).value || '') === 'semua') { jadwalExcelAll(); return; }
-      const c = jadwalCfg(); const view = jadwalViewData();
+      const c = jadwalCfg(); const view = jadwalViewData(); const codes = jadwalTeacherCodes();
       const maxSlot = Math.max(1, ...c.days.map(d => c.jpPerDay[d] || 0));
-      const rows = [[view.title], ['JP', 'Waktu'].concat(c.days.map(d => JADWAL_DAYS[d]))];
+      const head = ['JP', 'Waktu'].concat(c.days.map(d => JADWAL_DAYS[d]));
+      const body = [];
       for (let slot = 1; slot <= maxSlot; slot++) {
-        rows.push([slot, jadwalTimeRange(slot)].concat(c.days.map(day => {
+        const cells = [{ v: slot, bold: true }, { v: jadwalTimeRange(slot) }];
+        c.days.forEach(day => {
           const locked = jadwalLockedLabel(day, slot);
           const cl = view.cells[day + '|' + slot];
-          return slot > (c.jpPerDay[day] || 0) ? '' : locked || jadwalCellText(view.mode, cl).replace('\n', ' — ');
-        })));
+          const tc = cl && cl.entry ? codes[cl.entry.TeacherID] : null;
+          cells.push(slot > (c.jpPerDay[day] || 0) ? { v: '' }
+            : locked ? { v: locked, color: '#f7dc6f', bold: true }
+            : { v: jadwalCellText(view.mode, cl).replace('\n', ' — '), color: tc ? tc.color : null });
+        });
+        body.push({ cells });
       }
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Jadwal');
-      XLSX.writeFile(wb, view.title.replace(/\s+/g, '_') + '.xlsx');
+      jadwalSaveColoredExcel(view.title.replace(/\s+/g, '_') + '.xlsx', 'Jadwal', view.title.toUpperCase(),
+        head, body, [7, 15].concat(c.days.map(() => 24)), Object.values(codes));
     }
 
 
