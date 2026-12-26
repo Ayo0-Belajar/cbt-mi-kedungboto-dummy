@@ -2071,25 +2071,31 @@
     .print-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .exam-card-item{background:#fff!important;color:#0f172a!important;border:1.6px solid #0f172a;border-radius:10px;padding:12px;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
     .exam-card-item *{color:#0f172a}
-    .v201-card-head{display:flex;align-items:center;gap:10px;border-bottom:2.5px double #0f172a;padding-bottom:8px;margin-bottom:9px}
-    .v201-card-logo{width:46px;height:46px;object-fit:contain;flex:0 0 46px}
+    .v201-card-head{display:flex;align-items:center;gap:10px;border-bottom:2.5px double #0f172a;padding-bottom:6px;margin-bottom:6px}
+    .v201-card-logo{width:46px;height:46px;object-fit:contain;flex:0 0 46px;background:transparent}
     .v201-card-title{flex:1;text-align:center;min-width:0}
     .v201-card-title strong{display:block;font-size:13px;letter-spacing:.02em}
     .v201-card-title span{display:block;font-size:11px;font-weight:700;overflow-wrap:anywhere}
     .v201-card-title small{display:block;font-size:10px;color:#334155!important}
     .v201-card-qr{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center}
     .v201-card-qr img,.v201-card-qr canvas{width:64px!important;height:64px!important}
-    .v201-card-rows{display:grid;gap:4px;font-size:11.5px;line-height:1.4}
+    .v201-card-rows{display:grid;gap:2px;font-size:11.5px;line-height:1.35}
     .v201-card-row{display:grid;grid-template-columns:92px 8px minmax(0,1fr);gap:2px}
     .v201-card-row b{overflow-wrap:anywhere}
-    .v201-card-cred{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
-    .v201-card-cred div{border:1px solid #94a3b8;border-radius:8px;padding:6px 8px;background:#f8fafc!important}
+    .v201-card-cred{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}
+    .v201-card-cred div{border:1px solid #94a3b8;border-radius:8px;padding:4px 8px;background:#f8fafc!important}
     .v201-card-cred small{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;color:#475569!important}
     .v201-card-cred code{font-size:13px;font-weight:900;letter-spacing:.04em;overflow-wrap:anywhere}
-    .v201-card-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:9px;font-size:10px}
+    .v201-card-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:6px;font-size:10px}
+    .v2110-sign-wrap{position:relative;height:44px}
+    .v2110-sign-img{position:absolute;right:6px;bottom:0;max-height:44px;max-width:120px;object-fit:contain}
+    .v2110-stamp-img{position:absolute;right:64px;bottom:-4px;width:52px;height:52px;object-fit:contain;opacity:.88}
+    .v2110-doc-sign{position:relative;height:58px}
+    .v2110-doc-sign .v2110-sign-img{right:50%;transform:translateX(50%);max-height:58px;max-width:170px}
+    .v2110-doc-sign .v2110-stamp-img{right:calc(50% + 34px);width:66px;height:66px}
     .v201-card-link{max-width:58%;overflow-wrap:anywhere;color:#1d4ed8!important}
     .v201-card-sign{text-align:right;min-width:110px}
-    .v201-card-sign .space{height:24px}
+    .v201-card-sign .space{height:44px}
     @media print{
       .print-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8mm 6mm}
       .exam-card-item{box-shadow:none!important}
@@ -2474,7 +2480,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.9</div>
+      <div class="v201-login-version">Versi aplikasi v21.10</div>
     </div>
     </div>
   </div>
@@ -2491,7 +2497,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.9</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21.10</span>
         </div>
       </div>
 
@@ -2575,7 +2581,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.9</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.10</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2772,6 +2778,28 @@
                   <button type="button" class="btn btn-outline btn-sm" onclick="removeSchoolImage('logo')"><i class="fa-solid fa-trash"></i> Hapus Logo Upload</button>
                 </div>
               </div>
+              <div class="form-grid" style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border); margin-top:14px;">
+                <div class="form-group" style="margin:0;">
+                  <label>Upload Tanda Tangan Kepala Sekolah (PNG/JPG/WebP)</label>
+                  <input type="file" id="setSignatureFileInput" class="form-control" accept="image/png,image/jpeg,image/webp" onchange="handleSchoolImageFileInput('signature', this)">
+                  <small style="color:var(--text-muted)">Upload sekali, dipakai Kartu/Daftar Hadir/Berita Acara/Rapor bila dicentang tampil pada dokumennya. Default tidak tampil. PNG transparan paling bagus.</small>
+                  <div id="setSignaturePreviewWrap" class="hidden" style="margin-top:10px">
+                    <img id="setSignaturePreview" alt="Pratinjau tanda tangan kepala sekolah" style="max-width:220px;max-height:90px;object-fit:contain;border:1px solid var(--border);border-radius:8px;background:#fff;padding:6px">
+                    <div id="setSignatureImageStatus" style="font-size:12px;color:var(--text-muted);margin:6px 0"></div>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="removeSchoolImage('signature')"><i class="fa-solid fa-trash"></i> Hapus TTD</button>
+                  </div>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label>Upload Stempel Sekolah (PNG/JPG/WebP)</label>
+                  <input type="file" id="setStampFileInput" class="form-control" accept="image/png,image/jpeg,image/webp" onchange="handleSchoolImageFileInput('stamp', this)">
+                  <small style="color:var(--text-muted)">Opsional, tampil menimpa sisi kiri TTD bila dicentang pada dokumennya. Default tidak tampil.</small>
+                  <div id="setStampPreviewWrap" class="hidden" style="margin-top:10px">
+                    <img id="setStampPreview" alt="Pratinjau stempel sekolah" style="width:96px;height:96px;object-fit:contain;border:1px solid var(--border);border-radius:12px;background:#fff;padding:6px">
+                    <div id="setStampImageStatus" style="font-size:12px;color:var(--text-muted);margin:6px 0"></div>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="removeSchoolImage('stamp')"><i class="fa-solid fa-trash"></i> Hapus Stempel</button>
+                  </div>
+                </div>
+              </div>
               <div style="margin-top:16px;">
                 <button type="submit" class="btn btn-primary">
                   <i class="fa-solid fa-floppy-disk"></i> Simpan Identitas Sekolah
@@ -2810,7 +2838,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.9</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.10</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -3830,8 +3858,13 @@
               <label style="display:flex;align-items:center;gap:8px;margin:8px 0 12px;cursor:pointer;font-size:12.5px;">
                 <input type="checkbox" id="printCardResetPassword"> Buat password mudah dibaca 8 karakter pola 1000+4 angka acak (contoh 10001234), aktifkan akun, dan cetak sekali ini (tanpa centang, kartu menampilkan penanda reset)
               </label>
+<label style="display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer;font-size:12.5px;"><input type="checkbox" id="v2110ShowSign_kartu" onchange="v2110SaveDocToggle('kartu')"> Tampilkan gambar TTD Kepala Sekolah pada dokumen ini</label>
+              <label style="display:flex;align-items:center;gap:8px;margin:8px 0 12px;cursor:pointer;font-size:12.5px;"><input type="checkbox" id="v2110ShowStamp_kartu" onchange="v2110SaveDocToggle('kartu')"> Tampilkan stempel sekolah pada dokumen ini</label>
               <button class="btn btn-primary btn-block" onclick="generateExamCardsPreview()">
                 <i class="fa-solid fa-eye"></i> Tampilkan Preview Kartu Peserta
+              </button>
+              <button type="button" id="v2110ExcelPasswordBtn" class="btn btn-success btn-block hidden" style="margin-top:8px" onclick="v2110DownloadPasswordExcel()">
+                <i class="fa-solid fa-file-excel"></i> Unduh Excel Password Kelas Ini (pegangan wali, jangan dibagikan ke grup)
               </button>
             </div>
 
@@ -3849,6 +3882,8 @@
                   <option value="">-- Semua Kelas --</option>
                 </select>
               </div>
+<label style="display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer;font-size:12.5px;"><input type="checkbox" id="v2110ShowSign_hadir" onchange="v2110SaveDocToggle('hadir')"> Tampilkan gambar TTD Kepala Sekolah pada dokumen ini</label>
+              <label style="display:flex;align-items:center;gap:8px;margin:8px 0 12px;cursor:pointer;font-size:12.5px;"><input type="checkbox" id="v2110ShowStamp_hadir" onchange="v2110SaveDocToggle('hadir')"> Tampilkan stempel sekolah pada dokumen ini</label>
               <button class="btn btn-success btn-block" onclick="generateAttendanceSheetPreview()">
                 <i class="fa-solid fa-eye"></i> Tampilkan Preview Daftar Hadir
               </button>
@@ -3886,6 +3921,8 @@
                 <label>Catatan Kejadian Selama Ujian</label>
                 <input type="text" id="baNotes" class="form-control" value="Pelaksanaan ujian berjalan tertib, lancar, dan aman.">
               </div>
+<label style="display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer;font-size:12.5px;"><input type="checkbox" id="v2110ShowSign_berita" onchange="v2110SaveDocToggle('berita')"> Tampilkan gambar TTD Kepala Sekolah pada dokumen ini</label>
+              <label style="display:flex;align-items:center;gap:8px;margin:8px 0 12px;cursor:pointer;font-size:12.5px;"><input type="checkbox" id="v2110ShowStamp_berita" onchange="v2110SaveDocToggle('berita')"> Tampilkan stempel sekolah pada dokumen ini</label>
               <button class="btn btn-warning btn-block" onclick="generateBeritaAcaraPreview()">
                 <i class="fa-solid fa-eye"></i> Tampilkan Preview Berita Acara
               </button>
@@ -4159,6 +4196,8 @@
               <label for="raporPrintStudent">Siswa</label>
               <select id="raporPrintStudent" class="form-control"></select>
             </div>
+<label style="display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer;font-size:12.5px;"><input type="checkbox" id="v2110ShowSign_rapor" onchange="v2110SaveDocToggle('rapor')"> Tampilkan gambar TTD Kepala Sekolah pada dokumen ini</label>
+              <label style="display:flex;align-items:center;gap:8px;margin:8px 0 12px;cursor:pointer;font-size:12.5px;"><input type="checkbox" id="v2110ShowStamp_rapor" onchange="v2110SaveDocToggle('rapor')"> Tampilkan stempel sekolah pada dokumen ini</label>
             <p class="rapor-note">Unduh PDF langsung jadi file di HP (tanpa layar cetak browser): <span data-rapor-label="stsShort">STS</span> tepat 1 halaman per siswa, <span data-rapor-label="sasShort">SAS</span> tepat 2 halaman per siswa. Tombol Cetak adalah cadangan lewat layar cetak browser.</p>
             <div class="rapor-actions">
               <button type="button" class="btn btn-primary" onclick="raporDownloadPdf('sts', false, this)"><i class="fa-solid fa-file-pdf"></i> Unduh PDF <span data-rapor-label="stsShort">STS</span> (1 hal.)</button>
@@ -4387,7 +4426,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.9</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.10</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -5694,6 +5733,8 @@
       if (lhUrlEl) setSchoolImageFormValue('letterhead', s.SCHOOL_LETTERHEAD_IMAGE || '');
       const cardUrlEl = document.getElementById('printCardExamUrl');
       if (cardUrlEl && !cardUrlEl.value) cardUrlEl.value = s.EXAM_PORTAL_URL || '';
+      ['kartu', 'hadir', 'berita', 'rapor'].forEach(d => { try { v2110DocToggle(d); } catch (e) {} });
+      if (STATE.token && STATE.session && STATE.session.Role === 'GURU') v2110LoadSignImages(false);
     }
 
     /* ================= TOMBOL MATA PASSWORD (v19.2, helper bersama) =================
@@ -6231,14 +6272,22 @@
     /* ================= PENGATURAN IDENTITAS SEKOLAH ================= */
     // Gambar logo/kop yang baru dipilih admin. Belum tersimpan sampai form
     // disimpan; server tetap memvalidasi ulang (admin, tipe, ukuran, magic).
-    const schoolImagePending = { logo: null, letterhead: null };
-    const schoolImageRemoved = { logo: false, letterhead: false };
+    const schoolImagePending = { logo: null, letterhead: null, signature: null, stamp: null };
+    const schoolImageRemoved = { logo: false, letterhead: false, signature: false, stamp: false };
     const SCHOOL_IMAGE_LIMITS = {
       logo: { maxWidth: 512, maxHeight: 512, maxBytes: 320 * 1024, label: 'Logo' },
-      letterhead: { maxWidth: 1600, maxHeight: 600, maxBytes: 380 * 1024, label: 'Kop surat' }
+      letterhead: { maxWidth: 1600, maxHeight: 600, maxBytes: 380 * 1024, label: 'Kop surat' },
+      signature: { maxWidth: 900, maxHeight: 420, maxBytes: 300 * 1024, label: 'Tanda tangan' },
+      stamp: { maxWidth: 640, maxHeight: 640, maxBytes: 300 * 1024, label: 'Stempel' }
     };
 
     function schoolImageEls(kind) {
+      if (kind === 'signature' || kind === 'stamp') {
+        const cap = kind === 'signature' ? 'Signature' : 'Stamp';
+        return { url: null, file: document.getElementById('set' + cap + 'FileInput'),
+          wrap: document.getElementById('set' + cap + 'PreviewWrap'), img: document.getElementById('set' + cap + 'Preview'),
+          status: document.getElementById('set' + cap + 'ImageStatus') };
+      }
       return kind === 'logo'
         ? { url: document.getElementById('setSchoolLogoUrl'), file: document.getElementById('setLogoFileInput'),
             wrap: document.getElementById('setLogoPreviewWrap'), img: document.getElementById('setLogoPreview'),
@@ -6254,19 +6303,19 @@
 
     function setSchoolImageFormValue(kind, value) {
       const els = schoolImageEls(kind);
-      if (!els.url) return;
+      if (!els.url && kind !== 'signature' && kind !== 'stamp') return;
       schoolImagePending[kind] = null;
       schoolImageRemoved[kind] = false;
       if (els.file) els.file.value = '';
       if (isSchoolImageDataUrl(value)) {
-        els.url.value = '';
-        els.url.placeholder = 'Gambar upload tersimpan — kosongkan untuk mempertahankannya';
+        if (els.url) { els.url.value = '';
+        els.url.placeholder = 'Gambar upload tersimpan — kosongkan untuk mempertahankannya'; }
         if (els.img) els.img.src = value;
         if (els.status) els.status.textContent = 'Gambar upload saat ini. Pilih file baru untuk mengganti, atau Hapus untuk mengosongkan.';
         if (els.wrap) els.wrap.classList.remove('hidden');
       } else {
-        els.url.value = value || '';
-        els.url.placeholder = 'https://... atau upload gambar di bawah';
+        if (els.url) { els.url.value = value || '';
+        els.url.placeholder = 'https://... atau upload gambar di bawah'; }
         if (els.img) els.img.removeAttribute('src');
         if (els.status) els.status.textContent = '';
         if (els.wrap) els.wrap.classList.add('hidden');
@@ -6351,6 +6400,21 @@
       if (letterheadValue !== undefined) payload.SCHOOL_LETTERHEAD_IMAGE = letterheadValue;
 
       const res = await callBackend('saveSchoolSettings', [STATE.token, payload], 'Menyimpan identitas sekolah...');
+      if (res.success && (schoolImagePending.signature || schoolImageRemoved.signature || schoolImagePending.stamp || schoolImageRemoved.stamp)) {
+        try {
+          const signPayload = {};
+          if (schoolImagePending.signature) signPayload.signature = schoolImagePending.signature.dataUrl;
+          else if (schoolImageRemoved.signature) signPayload.signature = '';
+          if (schoolImagePending.stamp) signPayload.stamp = schoolImagePending.stamp.dataUrl;
+          else if (schoolImageRemoved.stamp) signPayload.stamp = '';
+          const sr = await v2110Rpc('saveSignImages', signPayload);
+          STATE.signImages = { signature: sr.signature || '', stamp: sr.stamp || '' };
+          schoolImagePending.signature = null; schoolImagePending.stamp = null;
+          schoolImageRemoved.signature = false; schoolImageRemoved.stamp = false;
+        } catch (err) {
+          showToast('Identitas tersimpan, tetapi TTD/stempel gagal: ' + ((err && err.message) || err) + ' Pastikan SQL v21.10 sudah dijalankan.', 'error');
+        }
+      }
       if (res.success) {
         STATE.settings = res.settings;
         applySchoolBranding();
@@ -12390,6 +12454,116 @@
       }
     }
 
+
+    /* --- v21.10: TTD kepsek + stempel, toggle per dokumen (default mati) --- */
+    async function v2110Rpc(action, payload) {
+      const cfg = getSupabaseConfig();
+      const resp = await fetch(cfg.url + '/rest/v1/rpc/v21_10_api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key },
+        body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
+      });
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok || !data || data.success === false) {
+        throw new Error((data && (data.message || data.hint)) || ('HTTP ' + resp.status + ': jalankan upgrade_v21_10.sql di Supabase proyek ini.'));
+      }
+      return data;
+    }
+    async function v2110LoadSignImages(force) {
+      if (!STATE.token || (STATE.signImages && !force)) return STATE.signImages || {};
+      try {
+        const r = await v2110Rpc('getSignImages', {});
+        STATE.signImages = { signature: safeImageSrc(r.signature || ''), stamp: safeImageSrc(r.stamp || '') };
+        setSchoolImageFormValue('signature', STATE.signImages.signature);
+        setSchoolImageFormValue('stamp', STATE.signImages.stamp);
+      } catch (e) { STATE.signImages = STATE.signImages || {}; }
+      return STATE.signImages;
+    }
+    function v2110DocToggle(doc) {
+      let prefs = {};
+      try { prefs = JSON.parse(localStorage.getItem('CBT_V2110_SIGN_PREFS') || '{}'); } catch (e) {}
+      const signEl = document.getElementById('v2110ShowSign_' + doc);
+      const stampEl = document.getElementById('v2110ShowStamp_' + doc);
+      if (signEl && signEl.dataset.v2110Init !== '1') { signEl.checked = !!(prefs[doc] && prefs[doc].sign); signEl.dataset.v2110Init = '1'; }
+      if (stampEl && stampEl.dataset.v2110Init !== '1') { stampEl.checked = !!(prefs[doc] && prefs[doc].stamp); stampEl.dataset.v2110Init = '1'; }
+      return { sign: signEl ? !!signEl.checked : !!(prefs[doc] && prefs[doc].sign),
+               stamp: stampEl ? !!stampEl.checked : !!(prefs[doc] && prefs[doc].stamp) };
+    }
+    function v2110SaveDocToggle(doc) {
+      let prefs = {};
+      try { prefs = JSON.parse(localStorage.getItem('CBT_V2110_SIGN_PREFS') || '{}'); } catch (e) {}
+      const signEl = document.getElementById('v2110ShowSign_' + doc);
+      const stampEl = document.getElementById('v2110ShowStamp_' + doc);
+      if (signEl) signEl.dataset.v2110Init = '1';
+      if (stampEl) stampEl.dataset.v2110Init = '1';
+      prefs[doc] = { sign: !!(signEl && signEl.checked), stamp: !!(stampEl && stampEl.checked) };
+      try { localStorage.setItem('CBT_V2110_SIGN_PREFS', JSON.stringify(prefs)); } catch (e) {}
+      if (prefs[doc].sign || prefs[doc].stamp) v2110LoadSignImages(false);
+    }
+    function v2110SignImagesHtml(doc, wrapClass) {
+      const t = v2110DocToggle(doc);
+      const imgs = STATE.signImages || {};
+      let html = '';
+      if (t.stamp && safeImageSrc(imgs.stamp)) html += '<img class="v2110-stamp-img" src="' + escapeHtml(safeImageSrc(imgs.stamp)) + '" alt="Stempel sekolah">';
+      if (t.sign && safeImageSrc(imgs.signature)) html += '<img class="v2110-sign-img" src="' + escapeHtml(safeImageSrc(imgs.signature)) + '" alt="Tanda tangan kepala sekolah">';
+      return '<div class="' + (wrapClass || 'v2110-doc-sign') + '">' + html + '</div>';
+    }
+    function v2110DrawSignImagesPdf(docPdf, docKey, centerX, topY, signW, signH) {
+      const t = v2110DocToggle(docKey);
+      const imgs = STATE.signImages || {};
+      const add = (src, x, y, w, h) => {
+        if (!src || !/^data:image\/(png|jpe?g|webp);base64,/i.test(src)) return;
+        try { docPdf.addImage(src, src.includes('png') ? 'PNG' : 'JPEG', x, y, w, h); } catch (e) {}
+      };
+      if (t.stamp) add(safeImageSrc(imgs.stamp), centerX - signW / 2 - 4, topY, signH, signH);
+      if (t.sign) add(safeImageSrc(imgs.signature), centerX - signW / 2, topY, signW, signH);
+    }
+    /* Logo ber-latar hitam: piksel nyaris hitam dibuat transparan (canvas),
+       hasil di-cache; gagal/CORS = logo asli. */
+    const _v2110LogoCache = {};
+    function v2110TransparentLogo(src) {
+      if (!src) return Promise.resolve(src);
+      if (_v2110LogoCache[src]) return Promise.resolve(_v2110LogoCache[src]);
+      return new Promise(resolve => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth; c.height = img.naturalHeight;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            const d = ctx.getImageData(0, 0, c.width, c.height);
+            let dark = 0;
+            for (let i = 0; i < d.data.length; i += 4) {
+              const m = Math.max(d.data[i], d.data[i + 1], d.data[i + 2]);
+              if (m < 42) { d.data[i + 3] = 0; dark++; }
+              else if (m < 95) { d.data[i + 3] = Math.round(d.data[i + 3] * (m - 42) / 53); dark++; }
+            }
+            if (!dark) { _v2110LogoCache[src] = src; resolve(src); return; }
+            ctx.putImageData(d, 0, 0);
+            const out = c.toDataURL('image/png');
+            _v2110LogoCache[src] = out; resolve(out);
+          } catch (e) { resolve(src); }
+        };
+        img.onerror = () => resolve(src);
+        img.src = src;
+      });
+    }
+    function v2110DownloadPasswordExcel() {
+      const data = window._v2110CardCredentials;
+      if (!data || !data.rows || !data.rows.length) { showToast('Buat password kartu kelas ini dulu, lalu unduh Excelnya.', 'warning'); return; }
+      if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat, coba lagi sebentar.', 'warning'); return; }
+      const rows = [['No', 'Nama Peserta', 'NIS', 'NISN', 'Kelas', 'Username', 'Password']].concat(
+        data.rows.map((r, i) => [i + 1, r.name, r.nis, r.nisn, r.className, r.username, r.password]));
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols'] = [{ wch: 5 }, { wch: 34 }, { wch: 16 }, { wch: 16 }, { wch: 10 }, { wch: 20 }, { wch: 14 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Password Siswa');
+      XLSX.writeFile(wb, 'Password_Siswa_Kelas_' + String(data.className || 'Kelas').replace(/[^\w-]+/g, '_') + '.xlsx');
+      showToast('Excel password kelas ' + data.className + ' terunduh. Simpan aman, jangan dibagikan ke grup.', 'success');
+    }
+
     /* --- CETAK KARTU PESERTA & DAFTAR HADIR SISWA --- */
     function triggerCustomPrintArea() {
       document.body.classList.add('printing-custom-area');
@@ -12457,7 +12631,7 @@
       if (resetPwChk && resetPwChk.checked) {
         if (!clsId) { showToast('Pilih satu kelas tertentu sebelum membuat password baru.', 'warning'); return; }
         if (!await confirmAppAction('Buat Password Acak Kelas Ini?', 'Password mudah dibaca 8 karakter pola 1000+4 angka acak dibuat untuk seluruh siswa di kelas ini. Password lama diganti, akun diaktifkan, sesi lama dilepas, dan password hanya tampil pada kartu kali ini.', 'Ya, Buat Password Baru', 'warning', 'fa-key')) return;
-        // v21.9: bcrypt cost 12 per siswa berat; 18 siswa sekaligus timeout.
+        // v21.10: bcrypt cost 12 per siswa berat; 18 siswa sekaligus timeout.
         // Kirim per batch 4 siswa berurutan, kumpulkan kredensialnya.
         const BATCH = 4;
         let doneCount = 0;
@@ -12467,7 +12641,7 @@
             const pwRes = await callV20Backend('resetStudentCardPasswords',
               [STATE.token, { studentIds: chunk.map(st => st.StudentID) }],
               'Membuat password kartu siswa ' + (i + 1) + '-' + Math.min(i + BATCH, list.length) + ' dari ' + list.length + '...');
-            if (!pwRes || !pwRes.success) throw new Error((pwRes && pwRes.message) ? pwRes.message : 'Gagal membuat password kartu (SQL v21.9).');
+            if (!pwRes || !pwRes.success) throw new Error((pwRes && pwRes.message) ? pwRes.message : 'Gagal membuat password kartu (SQL v21.10).');
             (pwRes.credentials || pwRes.rows || []).forEach(c => { credentialMap[c.StudentID] = c.Password; });
             doneCount += chunk.length;
           }
@@ -12475,11 +12649,20 @@
           const partial = doneCount > 0
             ? ' Password ' + doneCount + ' siswa pertama sudah terlanjur diganti tetapi kartunya belum dicetak. Tekan lagi tombol yang sama untuk mengulang seluruh kelas dari awal agar semua kartu cocok.'
             : '';
-          showToast((err.message || 'Gagal membuat password kartu. Pastikan SQL v21.9 sudah dijalankan di Supabase proyek ini.') + partial, 'error');
+          showToast((err.message || 'Gagal membuat password kartu. Pastikan SQL v21.10 sudah dijalankan di Supabase proyek ini.') + partial, 'error');
           return;
         }
         await refreshTeacherData();
+        window._v2110CardCredentials = {
+          className: (list[0] && list[0].ClassName) || '',
+          rows: list.filter(st => credentialMap[st.StudentID]).map(st => ({
+            name: st.FullName, nis: st.NIS, nisn: st.NISN || '-', className: st.ClassName,
+            username: st.Username, password: credentialMap[st.StudentID] }))
+        };
+        const xlBtn = document.getElementById('v2110ExcelPasswordBtn');
+        if (xlBtn) xlBtn.classList.remove('hidden');
       }
+      await v2110LoadSignImages(false);
 
       const showSign = document.getElementById('printIncludePrincipalSign') ? document.getElementById('printIncludePrincipalSign').checked : true;
       const logoSrc = safeImageSrc(s.SCHOOL_LOGO) || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png';
@@ -12514,12 +12697,17 @@
           </div>
           <div class="v201-card-foot">
             <div class="v201-card-link">${qrLoginPayload ? 'Pindai QR untuk login siswa.<br>' + escapeHtml(cardUrl || '') : (cardUrl ? 'Link ujian:<br>' + escapeHtml(cardUrl) : 'Simpan kartu ini. Jangan berikan password ke orang lain.')}</div>
-            ${showSign ? `<div class="v201-card-sign"><div>Kepala Sekolah,</div><div class="space"></div><div><strong>${escapeHtml(s.PRINCIPAL_NAME || '-')}</strong></div><div>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div></div>` : ''}
+            ${showSign ? `<div class="v201-card-sign"><div>Kepala Sekolah,</div>${v2110SignImagesHtml('kartu', 'v2110-sign-wrap space')}<div><strong>${escapeHtml(s.PRINCIPAL_NAME || '-')}</strong></div><div>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div></div>` : ''}
           </div>
         </div>
       `; }).join('') + `</div>`;
       document.getElementById('printArea').innerHTML = html;
       document.getElementById('printPreviewWrapper').classList.remove('hidden');
+      window._v2110CardClassName = (list[0] && list[0].ClassName) || '';
+      v2110TransparentLogo(logoSrc).then(clean => {
+        if (clean && clean !== logoSrc) document.querySelectorAll('#printArea .v201-card-logo').forEach(el => { el.src = clean; });
+        window._v2110CleanLogo = clean;
+      });
       v201RenderCardQrs();
       v203ScrollToPrintPreview();
     }
@@ -12552,7 +12740,7 @@
       if (attEl) attEl.value = `${attended} / ${totalReg}`;
     }
 
-    function generateBeritaAcaraPreview() {
+    function generateBeritaAcaraPreview() { v2110LoadSignImages(false);
       const examId = document.getElementById('printBaExamSelect').value;
       const ex = STATE.master.exams.find(e => String(e.ExamID) === String(examId));
       if (!ex) {
@@ -12603,7 +12791,7 @@
         ${showSign ? `<div style="text-align:center; margin-top:26px; font-size:12px; page-break-inside:avoid;">
           <div>Mengetahui,</div>
           <div>Kepala Sekolah</div>
-          <div style="height:54px;"></div>
+          ${v2110SignImagesHtml('berita')}
           <div><strong>${escapeHtml(s.PRINCIPAL_NAME || '-')}</strong></div>
           <div>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div>
         </div>` : ''}
@@ -12612,7 +12800,7 @@
       v203ScrollToPrintPreview();
     }
 
-    function generateAttendanceSheetPreview() {
+    function generateAttendanceSheetPreview() { v2110LoadSignImages(false);
       const examId = document.getElementById('printAttExamSelect').value;
       const clsId = document.getElementById('printAttClassSelect').value;
       const ex = STATE.master.exams.find(e => String(e.ExamID) === String(examId));
@@ -12668,7 +12856,7 @@
           </div>
           ${showSign ? `<div style="text-align:center; width:240px;">
             <div>Kepala Sekolah,</div>
-            <div style="height:55px;"></div>
+            ${v2110SignImagesHtml('hadir')}
             <div><strong>${escapeHtml(s.PRINCIPAL_NAME || '-')}</strong></div>
             <div>NIP. ${escapeHtml(s.PRINCIPAL_NIP || '-')}</div>
           </div>` : ''}
@@ -23086,7 +23274,7 @@
       const dateText = kind ? raporLabelDateText(kind)
         : new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
       const signBlock = (role, name, extra) =>
-        '<div><div>' + escapeHtml(role) + '</div><div class="rapor-sign-space"></div>' +
+        '<div><div>' + escapeHtml(role) + '</div>' + v2110SignImagesHtml('rapor') +
         (name ? '<div class="rapor-sign-name">' + escapeHtml(name) + '</div>'
           : '<div class="rapor-sign-name">(........................................)</div>') +
         (extra ? '<div>' + escapeHtml(extra) + '</div>' : '') + '</div>';
@@ -23279,15 +23467,15 @@
       const wali = raporHomeroomName(raporState.waliClassId);
       let city = '';
       try { city = typeof getCleanSchoolCity === 'function' ? getCleanSchoolCity() : ''; } catch (e) { city = ''; }
-      const block = (roleHtml, name, extra) =>
-        '<div><div>' + roleHtml + '</div><div class="rapor-sign-space"></div>' +
+      const block = (roleHtml, name, extra, isPrincipal) =>
+        '<div><div>' + roleHtml + '</div>' + (isPrincipal ? v2110SignImagesHtml('rapor') : '<div class="rapor-sign-space"></div>') +
         (name ? '<div class="rapor-sign-name">' + escapeHtml(name) + '</div>'
           : '<div class="rapor-sign-name">(........................................)</div>') +
         (extra ? '<div>' + escapeHtml(extra) + '</div>' : '') + '</div>';
       return '<div class="rapor-sign-3">' +
         block('Orang tua/ Wali,', '', '') +
         block('Mengetahui,<br>Kepala ' + escapeHtml(raporStr(s.SCHOOL_NAME) || 'Madrasah') + ',',
-          principal, principalNip ? raporPrincipalIdLabel(principalNip) + principalNip : '') +
+          principal, principalNip ? raporPrincipalIdLabel(principalNip) + principalNip : '', true) +
         block(escapeHtml((city ? city + ', ' : '') + raporLabelDateText('sts')) +
           '<br>Guru Kelas ' + escapeHtml(raporClassLabel(raporState.waliClassId)) + ',', wali, '') +
         '</div>';
@@ -23727,6 +23915,7 @@
       doc.setFont('times', 'normal'); doc.setFontSize(10.5);
       doc.text('Mengetahui,', 105, y + 4, { align: 'center' });
       doc.text('Kepala Madrasah', 105, y + 8.4, { align: 'center' });
+      v2110DrawSignImagesPdf(doc, 'rapor', 105, y + 9, 42, 11);
       const principal = raporStr(s.PRINCIPAL_NAME);
       const principalNip = raporStr(s.PRINCIPAL_NIP);
       doc.setFont('times', 'bold');
@@ -23826,6 +24015,7 @@
           doc.text(extra, center, y + 24 + lines.length * 4.4 + 1, { align: 'center' });
         }
       };
+      v2110DrawSignImagesPdf(doc, 'rapor', 105, y + 10, 40, 12);
       block(42, ['Orang tua/ Wali,'], '', '');
       block(105, ['Mengetahui,', 'Kepala ' + (raporStr(s.SCHOOL_NAME) || 'Madrasah') + ','],
         principal, principalNip ? raporPrincipalIdLabel(principalNip) + principalNip : '');
@@ -24088,7 +24278,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.9';
+    const V20_APP_VERSION = 'v21.10';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -24847,6 +25037,7 @@
         : /DAFTAR HADIR/i.test(textAll) ? 'Daftar_Hadir'
         : /BERITA ACARA/i.test(textAll) ? 'Berita_Acara' : 'Dokumen_Cetak';
       const doc = new JsPdf({ unit: 'mm', format: 'a4' });
+      v2110LoadSignImages(false);
       const cards = area.querySelectorAll('.exam-card-item');
       if (cards.length) {
         const dec = v => { try { return decodeURIComponent(v || ''); } catch (e) { return v || ''; } };
@@ -24864,7 +25055,7 @@
           const d = card.dataset;
           doc.setDrawColor(15, 23, 42); doc.setLineWidth(0.45);
           doc.roundedRect(x, y, colW, cardH, 2.5, 2.5);
-          const logo = dec(d.logo);
+          const logo = window._v2110CleanLogo || dec(d.logo);
           if (logo && /^data:image\/(png|jpe?g|webp);base64,/i.test(logo)) {
             try { doc.addImage(logo, logo.includes('png') ? 'PNG' : 'JPEG', x + 3, y + 3, 11, 11); } catch (e) {}
           }
@@ -24888,7 +25079,7 @@
             const used = drawWrapped(row[1], x + 27, yy, colW - 30, 8.5, row[2]);
             yy += Math.max(4.2, used + 0.6);
           });
-          yy = Math.max(yy + 1, y + 38);
+          yy = Math.max(yy + 0.5, y + 35);
           [['USERNAME', dec(d.username)], ['PASSWORD', dec(d.password)]].forEach((cred, i) => {
             const bx = x + 3 + i * ((colW - 8) / 2 + 2), bw = (colW - 8) / 2;
             doc.setFillColor(248, 250, 252); doc.setDrawColor(148, 163, 184); doc.setLineWidth(0.25);
@@ -24901,10 +25092,11 @@
           doc.setTextColor(15, 23, 42);
           const link = dec(d.link);
           drawWrapped(link ? 'Pindai QR untuk login siswa. ' + link : 'Simpan kartu ini. Jangan berikan password ke orang lain.',
-            x + 3, y + 54, 48, 6.8, 'normal');
+            x + 3, y + 50, 48, 6.8, 'normal');
           if (dec(d.principal)) {
             doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
-            doc.text('Kepala Sekolah,', x + colW - 3, y + 53, { align: 'right' });
+            doc.text('Kepala Sekolah,', x + colW - 3, y + 50, { align: 'right' });
+            v2110DrawSignImagesPdf(doc, 'kartu', x + colW - 20, y + 51, 30, 8);
             doc.setFont('helvetica', 'bold');
             doc.text(doc.splitTextToSize(dec(d.principal), 38)[0], x + colW - 3, y + 59.5, { align: 'right' });
             doc.setFont('helvetica', 'normal'); doc.setFontSize(7);
@@ -24930,7 +25122,7 @@
           });
         });
       }
-      doc.save(kind + '_v20.5.pdf');
+      doc.save(kind + (kind === 'Kartu_Peserta' && window._v2110CardClassName ? '_Kelas_' + String(window._v2110CardClassName).replace(/[^\w-]+/g, '_') : '') + '.pdf');
       showToast('PDF ' + kind.replace(/_/g, ' ') + ' berhasil diunduh.', 'success');
     }
 
