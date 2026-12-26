@@ -2500,7 +2500,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.11</div>
+      <div class="v201-login-version">Versi aplikasi v21.12</div>
     </div>
     </div>
   </div>
@@ -2517,7 +2517,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.11</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21.12</span>
         </div>
       </div>
 
@@ -2604,7 +2604,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.11</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.12</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2887,7 +2887,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.11</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.12</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4462,7 +4462,7 @@
           </div>
         </section>
 
-        <!-- ==================== MODUL JADWAL PELAJARAN MI v21.11 ==================== -->
+        <!-- ==================== MODUL JADWAL PELAJARAN MI v21.12 ==================== -->
         <section id="tabJadwal" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
@@ -4524,9 +4524,15 @@
             <div class="rapor-actions" style="margin-top:12px">
               <button type="button" class="btn btn-primary" onclick="jadwalSaveConfig(this)"><i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan</button>
             </div>
-            <h3 style="margin:20px 0 8px">Beban JP per minggu</h3>
-            <p class="rapor-note">Diambil dari penugasan rapor periode ini. Ubah JP/minggu bila perlu, lalu simpan. Generate mengisi sebanyak JP ini tanpa bentrok guru/kelas.</p>
-            <div id="jadwalLoadsWrap" style="overflow-x:auto"></div>
+            <details id="jadwalLoadsDetails" style="margin-top:20px">
+              <summary id="jadwalLoadsSummary" style="cursor:pointer;font-weight:700;font-size:16px;padding:10px 0;min-height:44px">Beban JP per minggu — ketuk untuk membuka</summary>
+              <p class="rapor-note">Diambil dari penugasan rapor periode ini. Lihat per kelas atau per guru, ketuk kelompoknya untuk membuka. Ubah JP/minggu bila perlu, lalu simpan. Generate mengisi sebanyak JP ini tanpa bentrok guru/kelas.</p>
+              <div class="rapor-actions" style="margin:8px 0;flex-wrap:wrap" role="group" aria-label="Tampilan beban JP">
+                <button type="button" class="btn btn-primary" id="jadwalLoadsViewKelas" aria-pressed="true" onclick="jadwalSetLoadsView('kelas')">Per Kelas</button>
+                <button type="button" class="btn btn-outline" id="jadwalLoadsViewGuru" aria-pressed="false" onclick="jadwalSetLoadsView('guru')">Per Guru</button>
+              </div>
+              <div id="jadwalLoadsWrap" style="overflow-x:auto"></div>
+            </details>
             <div class="rapor-actions" style="margin-top:12px; flex-wrap:wrap">
               <button type="button" class="btn btn-outline" onclick="jadwalSaveLoads(this)"><i class="fa-solid fa-floppy-disk"></i> Simpan Beban JP</button>
               <button type="button" class="btn btn-primary" onclick="jadwalGenerate()"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Jadwal</button>
@@ -4549,7 +4555,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.11</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.12</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -24529,7 +24535,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.11';
+    const V20_APP_VERSION = 'v21.12';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -29482,12 +29488,12 @@ if(typeof origOpen==='function'){window.gtkaOpen=function(mode,fromTeacher,optio
 setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'});if(d.data)SS('settings',d.data);var b=await rpc('getStore',{key:'rocketCustomBank'});if(Array.isArray(b.data)){SS('customBank',b.data);_bankTextCache=null}}catch(e){}},2000);
 })();
 
-    /* ================= v21.11: Modul Jadwal Pelajaran MI =================
+    /* ================= v21.12: Modul Jadwal Pelajaran MI =================
        Dari penugasan Modul Rapor. Tampilan mengikuti gaya aplikasi
        (kartu/tema/tombol yang sama), bukan situs contoh. */
     const JADWAL_DAYS = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const JADWAL_DEFAULT_JP = { MTK: 4, BI: 6, IPAS: 4, PP: 2, PJOK: 2, SBDP: 2, BA: 2, BJ: 2, BIG: 2, AA: 2, QH: 2, FIK: 2, SKI: 2, NU: 2 };
-    let jadwalState = { loaded: false, isAdmin: false, myTeacherId: '', periodId: '', periods: [], assignments: [], config: null, loads: {}, entries: [], dirty: false, selCell: null };
+    let jadwalState = { loaded: false, isAdmin: false, myTeacherId: '', periodId: '', periods: [], assignments: [], config: null, loads: {}, loadsView: 'kelas', entries: [], dirty: false, selCell: null };
     function jadwalDefaultConfig() {
       /* Pola foto Jadwal Pelajaran MI Ma'arif Kedungboto 2026/2027:
          JP 35 menit mulai 07.00, istirahat setelah JP4 (09.20-09.50),
@@ -29602,22 +29608,73 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         showToast('Pengaturan jadwal tersimpan.', 'success');
       } catch (err) { showToast(err.message || 'Gagal menyimpan pengaturan.', 'error'); }
     }
+    function jadwalDefaultJp(a) {
+      /* Kelas III punya 14 mapel seperti kelas IV-VI, tetapi JP7-8
+         Senin-Kamis hanya untuk kelas IV-VI, jadi kapasitasnya 30 JP
+         (bukan 38). Default BI 6 + MTK 4 + IPAS 4 membuat beban III
+         36 JP dan 6 JP per kelas III tidak dapat tempat. Default III
+         disesuaikan ke kapasitasnya: total tepat 30 JP. */
+      if (jadwalClassLevel(a.ClassName) === 3) {
+        return a.SubjectCode === 'BI' ? 4 : 2;
+      }
+      return JADWAL_DEFAULT_JP[a.SubjectCode] || 2;
+    }
     function jadwalLoadOf(a) {
       const v = jadwalState.loads[jadwalKey(a)];
-      return v === undefined ? (JADWAL_DEFAULT_JP[a.SubjectCode] || 2) : v;
+      return v === undefined ? jadwalDefaultJp(a) : v;
+    }
+    function jadwalSetLoadsView(view) {
+      jadwalReadLoads();
+      jadwalState.loadsView = view === 'guru' ? 'guru' : 'kelas';
+      jadwalRenderLoads();
     }
     function jadwalRenderLoads() {
       const wrap = document.getElementById('jadwalLoadsWrap');
       if (!wrap) return;
+      const view = jadwalState.loadsView === 'guru' ? 'guru' : 'kelas';
+      ['Kelas', 'Guru'].forEach(name => {
+        const btn = document.getElementById('jadwalLoadsView' + name);
+        if (!btn) return;
+        const active = (name === 'Kelas') === (view === 'kelas');
+        btn.className = 'btn ' + (active ? 'btn-primary' : 'btn-outline');
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      const summary = document.getElementById('jadwalLoadsSummary');
+      const totalJp = jadwalState.assignments.reduce((n, a) => n + jadwalLoadOf(a), 0);
+      if (summary) summary.textContent = 'Beban JP per minggu (' + jadwalState.assignments.length +
+        ' penugasan • total ' + totalJp + ' JP) — ketuk untuk membuka/menutup';
       if (!jadwalState.assignments.length) { wrap.innerHTML = '<p class="rapor-note">Belum ada penugasan.</p>'; return; }
-      wrap.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>' +
-        ['Kelas', 'Mata Pelajaran', 'Guru', 'JP/minggu'].map(h => `<th style="border:1px solid var(--border,#ddd);padding:6px;text-align:left">${h}</th>`).join('') +
-        '</tr></thead><tbody>' + jadwalState.assignments.map((a, i) => `<tr>
-          <td style="border:1px solid var(--border,#ddd);padding:6px">${escapeHtml(a.ClassName)}</td>
-          <td style="border:1px solid var(--border,#ddd);padding:6px">${escapeHtml(a.SubjectName)} (${escapeHtml(a.SubjectCode)})</td>
-          <td style="border:1px solid var(--border,#ddd);padding:6px">${escapeHtml(a.TeacherName)}</td>
-          <td style="border:1px solid var(--border,#ddd);padding:6px"><input type="number" min="0" max="40" class="form-control jadwal-load-input" data-idx="${i}" value="${jadwalLoadOf(a)}" style="width:80px"></td>
-        </tr>`).join('') + '</tbody></table>';
+      const codes = jadwalTeacherCodes();
+      const groups = new Map();
+      jadwalState.assignments.forEach((a, i) => {
+        const key = view === 'guru' ? a.TeacherID : a.ClassID;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push({ a, i });
+      });
+      const groupList = Array.from(groups.values());
+      groupList.sort((x, y) => view === 'guru'
+        ? String((codes[x[0].a.TeacherID] || {}).code || '').localeCompare(String((codes[y[0].a.TeacherID] || {}).code || ''))
+        : (jadwalClassLevel(x[0].a.ClassName) - jadwalClassLevel(y[0].a.ClassName)) ||
+          String(x[0].a.ClassName).localeCompare(String(y[0].a.ClassName), 'id'));
+      const cell = 'border:1px solid var(--border,#ddd);padding:6px';
+      wrap.innerHTML = groupList.map(items => {
+        const first = items[0].a;
+        const groupJp = items.reduce((n, x) => n + jadwalLoadOf(x.a), 0);
+        const title = view === 'guru'
+          ? (((codes[first.TeacherID] || {}).code || '') + '. ' + first.TeacherName)
+          : ('Kelas ' + first.ClassName);
+        const head = view === 'guru' ? ['Kelas', 'Mata Pelajaran', 'JP/minggu'] : ['Mata Pelajaran', 'Guru', 'JP/minggu'];
+        const rows = items.map(({ a, i }) => '<tr>' +
+          (view === 'guru'
+            ? `<td style="${cell}">${escapeHtml(a.ClassName)}</td><td style="${cell}">${escapeHtml(a.SubjectName)} (${escapeHtml(a.SubjectCode)})</td>`
+            : `<td style="${cell}">${escapeHtml(a.SubjectName)} (${escapeHtml(a.SubjectCode)})</td><td style="${cell}">${escapeHtml(a.TeacherName)}</td>`) +
+          `<td style="${cell}"><input type="number" min="0" max="40" class="form-control jadwal-load-input" data-idx="${i}" value="${jadwalLoadOf(a)}" style="width:80px" aria-label="JP per minggu ${escapeHtml(a.SubjectName)} kelas ${escapeHtml(a.ClassName)}"></td></tr>`).join('');
+        return `<details style="border:1px solid var(--border,#ddd);border-radius:10px;padding:4px 10px;margin:8px 0">
+          <summary style="cursor:pointer;font-weight:700;padding:8px 0;min-height:44px">${escapeHtml(title)} — ${items.length} penugasan • ${groupJp} JP/minggu</summary>
+          <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px"><thead><tr>` +
+          head.map(h => `<th style="${cell};text-align:left">${h}</th>`).join('') +
+          '</tr></thead><tbody>' + rows + '</tbody></table></details>';
+      }).join('');
     }
     function jadwalReadLoads() {
       document.querySelectorAll('.jadwal-load-input').forEach(inp => {
@@ -29737,8 +29794,53 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         prev.Slot === entry.Slot - 1 && prev.ClassID === entry.ClassID &&
         prev.TeacherID === entry.TeacherID && prev.SubjectID === entry.SubjectID);
     }
+    function jadwalClassCapacity(className) {
+      return jadwalSlots().filter(s => !jadwalLockedLabel(s.day, s.slot) &&
+        jadwalSlotAllowed(s.day, s.slot, className)).length;
+    }
+    function jadwalTrimOverCapacity() {
+      /* Beban tersimpan lama bisa melebihi kapasitas kelas (mis. III-A/B
+         36 JP padahal slotnya 30). Turunkan beban terbesar per 2 JP
+         sampai muat, dan laporkan penyesuaiannya, jangan diam-diam. */
+      const notes = [];
+      const byClass = new Map();
+      jadwalState.assignments.forEach(a => {
+        if (!byClass.has(a.ClassID)) byClass.set(a.ClassID, []);
+        byClass.get(a.ClassID).push(a);
+      });
+      const priority = { BI: 0, IPAS: 1, MTK: 2 };
+      byClass.forEach(items => {
+        const cap = jadwalClassCapacity(items[0].ClassName);
+        let demand = items.reduce((n, a) => n + jadwalLoadOf(a), 0);
+        if (demand <= cap) return;
+        const before = demand;
+        const changes = [];
+        const changedCount = {};
+        while (demand > cap) {
+          const candidates = items.filter(a => jadwalLoadOf(a) > 2)
+            .sort((x, y) => (jadwalLoadOf(y) - jadwalLoadOf(x)) ||
+              ((changedCount[x.SubjectID] || 0) - (changedCount[y.SubjectID] || 0)) ||
+              ((priority[x.SubjectCode] === undefined ? 9 : priority[x.SubjectCode]) -
+               (priority[y.SubjectCode] === undefined ? 9 : priority[y.SubjectCode])));
+          const target = candidates[0] || items.filter(a => jadwalLoadOf(a) > 0)
+            .sort((x, y) => jadwalLoadOf(y) - jadwalLoadOf(x))[0];
+          if (!target) break;
+          const cut = Math.min(2, demand - cap, jadwalLoadOf(target));
+          const oldLoad = jadwalLoadOf(target);
+          jadwalState.loads[jadwalKey(target)] = oldLoad - cut;
+          changedCount[target.SubjectID] = (changedCount[target.SubjectID] || 0) + 1;
+          demand -= cut;
+          changes.push(jadwalSubjectFull(target) + ' ' + oldLoad + '→' + (oldLoad - cut) + ' JP');
+        }
+        notes.push('Kelas ' + items[0].ClassName + ' bebannya ' + before + ' JP padahal slotnya ' +
+          cap + ' JP, disesuaikan menjadi ' + demand + ' JP (' + changes.join(', ') + ')');
+      });
+      if (notes.length) jadwalRenderLoads();
+      return notes;
+    }
     function jadwalGenerate() {
       jadwalReadLoads();
+      const trimNotes = jadwalTrimOverCapacity();
       const c = jadwalCfg();
       const slots = jadwalSlots().filter(s => !jadwalLockedLabel(s.day, s.slot));
       // Pola MI: satu mapel 2 JP berurutan dalam blok JP 1-2, 3-4, 5-6, 7-8.
@@ -29801,9 +29903,18 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       jadwalState.entries = best.entries;
       jadwalState.dirty = true;
       const info = document.getElementById('jadwalGenerateInfo');
-      if (info) info.textContent = best.unplaced.length
-        ? ('Generate selesai: ' + best.entries.length + ' JP terisi dalam blok 2 JP, ' + best.unplaced.length + ' JP belum dapat tempat (tambah JP/hari atau kurangi beban). Periksa grid, lalu tekan Simpan Jadwal.')
-        : ('Generate selesai: semua ' + best.entries.length + ' JP terisi dalam blok 2 JP tanpa bentrok guru/kelas. JP kedua ditulis tanda kutip. Periksa grid, lalu tekan Simpan Jadwal.');
+      const trimText = trimNotes.length
+        ? ('Beban disesuaikan dengan kapasitas slot: ' + trimNotes.join('; ') +
+           '. Tekan Simpan Beban JP bila setuju. ')
+        : '';
+      if (info) info.textContent = trimText + (best.unplaced.length
+        ? ('Generate selesai: ' + best.entries.length + ' JP terisi dalam blok 2 JP, ' + best.unplaced.length +
+           ' JP belum dapat tempat: ' + Array.from(best.unplaced.reduce((m, a) => {
+             const k = a.ClassName + ' ' + jadwalSubjectFull(a) + ' (' + a.TeacherName + ')';
+             m.set(k, (m.get(k) || 0) + 1); return m;
+           }, new Map())).map(([k, n]) => k + ' ' + n + ' JP').join(', ') +
+           '. Tambah JP/hari atau kurangi beban JP-nya. Periksa grid, lalu tekan Simpan Jadwal.')
+        : ('Generate selesai: semua ' + best.entries.length + ' JP terisi dalam blok 2 JP tanpa bentrok guru/kelas. JP kedua ditulis tanda kutip. Periksa grid, lalu tekan Simpan Jadwal.'));
       jadwalRender();
       showToast(best.unplaced.length ? 'Ada JP yang belum dapat tempat.' : 'Jadwal ter-generate blok 2 JP tanpa bentrok.', best.unplaced.length ? 'warning' : 'success');
     }
