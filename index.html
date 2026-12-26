@@ -2089,15 +2089,15 @@
     .v201-card-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:6px;font-size:10px}
     /* TTD + stempel menyatu: stempel besar di kiri-bawah, TTD menimpa
        sebagian kanan stempel, nama kepsek tetap di bawah keduanya. */
-    .v2110-sign-wrap{position:relative;height:52px;min-width:140px}
-    .v2110-sign-img{position:absolute;right:8px;bottom:5px;z-index:2;max-height:40px;max-width:104px;object-fit:contain}
-    .v2110-stamp-img{position:absolute;right:62px;bottom:-2px;z-index:1;width:48px;height:48px;object-fit:contain;opacity:.85}
+    .v2110-sign-wrap{position:relative;height:64px;min-width:150px}
+    .v2110-sign-img{position:absolute;right:4px;bottom:10px;z-index:2;max-height:44px;max-width:112px;object-fit:contain}
+    .v2110-stamp-img{position:absolute;right:58px;bottom:0;z-index:1;width:62px;height:62px;object-fit:contain;opacity:.85}
     .v2110-doc-sign{position:relative;height:72px}
     .v2110-doc-sign .v2110-sign-img{right:calc(50% - 86px);max-height:62px;max-width:172px}
     .v2110-doc-sign .v2110-stamp-img{right:calc(50% + 28px);bottom:-8px;width:80px;height:80px}
     .v201-card-link{max-width:58%;overflow-wrap:anywhere;color:#1d4ed8!important}
     .v201-card-sign{text-align:right;min-width:110px}
-    .v201-card-sign .space{height:52px}
+    .v201-card-sign .space{height:64px}
     @media print{
       .print-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8mm 6mm}
       .exam-card-item{box-shadow:none!important}
@@ -12494,7 +12494,13 @@
               else if (m > 215) d.data[i + 3] = Math.round(d.data[i + 3] * (242 - m) / 27);
             }
             ctx.putImageData(d, 0, 0);
-            resolve(c.toDataURL('image/png'));
+            let minX=c.width,minY=c.height,maxX=-1,maxY=-1;
+            for(let yy=0;yy<c.height;yy++)for(let xx=0;xx<c.width;xx++){if(d.data[(yy*c.width+xx)*4+3]>12){if(xx<minX)minX=xx;if(xx>maxX)maxX=xx;if(yy<minY)minY=yy;if(yy>maxY)maxY=yy;}}
+            if(maxX<0){resolve('');return;}
+            const pad=4;minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);maxX=Math.min(c.width-1,maxX+pad);maxY=Math.min(c.height-1,maxY+pad);
+            const c2=document.createElement('canvas');c2.width=maxX-minX+1;c2.height=maxY-minY+1;
+            c2.getContext('2d').drawImage(c,minX,minY,c2.width,c2.height,0,0,c2.width,c2.height);
+            resolve(c2.toDataURL('image/png'));
           } catch (e) { resolve(''); }
         };
         img.onerror = () => resolve('');
@@ -12510,6 +12516,8 @@
           signature: await v2110ToTransparentPng(STATE.signImages.signature),
           stamp: await v2110ToTransparentPng(STATE.signImages.stamp)
         };
+        if (STATE.signImagesPdf.signature) STATE.signImages.signature = STATE.signImagesPdf.signature;
+        if (STATE.signImagesPdf.stamp) STATE.signImages.stamp = STATE.signImagesPdf.stamp;
         setSchoolImageFormValue('signature', STATE.signImages.signature);
         setSchoolImageFormValue('stamp', STATE.signImages.stamp);
       } catch (e) { STATE.signImages = STATE.signImages || {}; }
@@ -12554,9 +12562,9 @@
       };
       // Menyatu seperti contoh: stempel besar kiri-bawah digambar dulu,
       // lalu TTD digeser ke kanan menimpa sebagian stempel.
-      const stampSize = signH * 1.35;
+      const stampSize = signH * 1.45;
       if (t.stamp) add(safeImageSrc(imgs.stamp), centerX - signW / 2 - stampSize * 0.18, topY + signH - stampSize + signH * 0.07, stampSize, stampSize);
-      if (t.sign) add(safeImageSrc(imgs.signature), centerX - signW / 2 + signW * 0.16, topY, signW * 0.9, signH);
+      if (t.sign) add(safeImageSrc(imgs.signature), centerX - signW / 2 + signW * 0.10, topY, signW * 0.9, signH);
     }
     /* Logo ber-latar hitam: piksel nyaris hitam dibuat transparan (canvas),
        hasil di-cache; gagal/CORS = logo asli. */
@@ -25136,7 +25144,7 @@
           if (dec(d.principal)) {
             doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
             doc.text('Kepala Sekolah,', x + colW - 3, y + 50, { align: 'right' });
-            v2110DrawSignImagesPdf(doc, 'kartu', x + colW - 20, y + 50.5, 30, 7.5);
+            v2110DrawSignImagesPdf(doc, 'kartu', x + colW - 20, y + 50.5, 30, 8);
             doc.setFont('helvetica', 'bold');
             doc.text(doc.splitTextToSize(dec(d.principal), 38)[0], x + colW - 3, y + 59.5, { align: 'right' });
             doc.setFont('helvetica', 'normal'); doc.setFontSize(7);
