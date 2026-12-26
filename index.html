@@ -2500,7 +2500,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.13</div>
+      <div class="v201-login-version">Versi aplikasi v21.14</div>
     </div>
     </div>
   </div>
@@ -2517,7 +2517,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.13</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21.14</span>
         </div>
       </div>
 
@@ -2604,7 +2604,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.13</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.14</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2887,7 +2887,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.13</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.14</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4462,7 +4462,7 @@
           </div>
         </section>
 
-        <!-- ==================== MODUL JADWAL PELAJARAN MI v21.13 ==================== -->
+        <!-- ==================== MODUL JADWAL PELAJARAN MI v21.14 ==================== -->
         <section id="tabJadwal" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
@@ -4556,7 +4556,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.13</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.14</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -24536,7 +24536,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.13';
+    const V20_APP_VERSION = 'v21.14';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -29489,12 +29489,12 @@ if(typeof origOpen==='function'){window.gtkaOpen=function(mode,fromTeacher,optio
 setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'});if(d.data)SS('settings',d.data);var b=await rpc('getStore',{key:'rocketCustomBank'});if(Array.isArray(b.data)){SS('customBank',b.data);_bankTextCache=null}}catch(e){}},2000);
 })();
 
-    /* ================= v21.13: Modul Jadwal Pelajaran MI =================
+    /* ================= v21.14: Modul Jadwal Pelajaran MI =================
        Dari penugasan Modul Rapor. Tampilan mengikuti gaya aplikasi
        (kartu/tema/tombol yang sama), bukan situs contoh. */
     const JADWAL_DAYS = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const JADWAL_DEFAULT_JP = { MTK: 4, BI: 6, IPAS: 4, PP: 2, PJOK: 2, SBDP: 2, BA: 2, BJ: 2, BIG: 2, AA: 2, QH: 2, FIK: 2, SKI: 2, NU: 2 };
-    let jadwalState = { loaded: false, isAdmin: false, myTeacherId: '', periodId: '', periods: [], assignments: [], config: null, loads: {}, loadsView: 'kelas', entries: [], dirty: false, selCell: null };
+    let jadwalState = { loaded: false, isAdmin: false, myTeacherId: '', periodId: '', periods: [], assignments: [], config: null, loads: {}, loadsView: 'kelas', entries: [], dirty: false, selCell: null, swapSource: null, cellLocks: [] };
     function jadwalDefaultConfig() {
       /* Pola foto Jadwal Pelajaran MI Ma'arif Kedungboto 2026/2027:
          JP 35 menit mulai 07.00, istirahat setelah JP4 (09.20-09.50),
@@ -29514,6 +29514,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (!Array.isArray(c.days) || !c.days.length) c.days = [1, 2, 3, 4, 5, 6];
       if (!Array.isArray(c.breaks)) c.breaks = [];
       if (!Array.isArray(c.locked)) c.locked = [];
+      if (!Array.isArray(c.cellLocks)) c.cellLocks = [];
       return c;
     }
     async function jadwalRpc(action, payload) {
@@ -29548,6 +29549,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         jadwalState.assignments = data.assignments || [];
         jadwalState.config = (data.config && Object.keys(data.config).length) ? data.config : null;
         jadwalState.entries = data.entries || [];
+        jadwalState.cellLocks = (jadwalState.config && Array.isArray(jadwalState.config.cellLocks)) ? jadwalState.config.cellLocks : [];
+        jadwalState.swapSource = null;
         jadwalState.loads = {};
         (data.loads || []).forEach(l => { jadwalState.loads[jadwalKey(l)] = l.JPPerWeek; });
         jadwalState.dirty = false;
@@ -29598,7 +29601,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         }).filter(l => l.day >= 1 && l.slot >= 1);
       return { photoLayout: true, start: (document.getElementById('jadwalStart') || {}).value || '07:00',
         jpMinutes: Math.min(90, Math.max(10, num('jadwalJpMinutes') || 35)),
-        days: days.length ? days : [1, 2, 3, 4, 5, 6], jpPerDay, breaks, locked };
+        days: days.length ? days : [1, 2, 3, 4, 5, 6], jpPerDay, breaks, locked, cellLocks: jadwalState.cellLocks || [] };
     }
     async function jadwalSaveConfig(btn) {
       try {
@@ -29700,6 +29703,47 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const l = jadwalCfg().locked.find(x => x.day === day && x.slot === slot);
       return l ? l.label : '';
     }
+    function jadwalCellLock(day, slot, classId) {
+      return (jadwalState.cellLocks || []).find(l => l.day === day && l.slot === slot && l.classId === classId) || null;
+    }
+    function jadwalIsPjok(a) { return !!a && String(a.SubjectCode || '').toUpperCase() === 'PJOK'; }
+    function jadwalTeacherClash(entries, cand, ignore) {
+      const amap = jadwalAssignmentMap();
+      const candA = amap[jadwalKey(cand)] || cand;
+      const others = entries.filter(e => e !== ignore && e !== cand &&
+        e.TeacherID === cand.TeacherID && e.Day === cand.Day && e.Slot === cand.Slot &&
+        !(e.ClassID === cand.ClassID && e.Day === cand.Day && e.Slot === cand.Slot));
+      if (!others.length) return null;
+      // PJOK boleh digabung: guru sama, sampai 3 kelas bersamaan, semuanya PJOK.
+      if (jadwalIsPjok(candA) && others.length <= 2 && others.every(o => jadwalIsPjok(amap[jadwalKey(o)] || o))) return null;
+      return others[0];
+    }
+    async function jadwalToggleCellLock() {
+      const sel = jadwalState.selCell;
+      if (!sel || !jadwalState.isAdmin) return;
+      const before = (jadwalState.cellLocks || []).slice();
+      const existing = jadwalCellLock(sel.day, sel.slot, sel.classId);
+      if (existing) {
+        jadwalState.cellLocks = before.filter(l => l !== existing);
+      } else {
+        const e = jadwalState.entries.find(x => x.ClassID === sel.classId && x.Day === sel.day && x.Slot === sel.slot) || null;
+        jadwalState.cellLocks = before.concat([{
+          day: sel.day, slot: sel.slot, classId: sel.classId,
+          teacherId: e ? e.TeacherID : '', subjectId: e ? e.SubjectID : ''
+        }]);
+      }
+      try {
+        const config = Object.assign({}, jadwalCfg(), { cellLocks: jadwalState.cellLocks });
+        await jadwalRpc('saveConfig', { periodId: jadwalState.periodId, config });
+        jadwalState.config = config;
+        showToast(existing ? 'Kunci sel dibuka.' : 'Sel terkunci. Generate ulang tidak akan memindahkannya.', 'success');
+        jadwalEditCell(sel.day, sel.slot, encodeURIComponent(sel.classId));
+        jadwalRender();
+      } catch (err) {
+        jadwalState.cellLocks = before;
+        showToast(err.message || 'Gagal menyimpan kunci sel.', 'error');
+      }
+    }
     function jadwalClassLevel(className) {
       const m = String(className || '').trim().toUpperCase().match(/^(VI|IV|V|III|II|I)\b/);
       return m ? { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 }[m[1]] : 0;
@@ -29796,8 +29840,14 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         prev.TeacherID === entry.TeacherID && prev.SubjectID === entry.SubjectID);
     }
     function jadwalClassCapacity(className) {
+      const cls = jadwalState.assignments.find(a => a.ClassName === className) || {};
+      const emptyLocks = (jadwalState.cellLocks || []).filter(l => l.classId === cls.ClassID && !l.teacherId).length;
       return jadwalSlots().filter(s => !jadwalLockedLabel(s.day, s.slot) &&
-        jadwalSlotAllowed(s.day, s.slot, className)).length;
+        jadwalSlotAllowed(s.day, s.slot, className)).length - emptyLocks;
+    }
+    function jadwalLockedCountFor(a) {
+      return (jadwalState.cellLocks || []).filter(l => l.classId === a.ClassID &&
+        l.teacherId === a.TeacherID && l.subjectId === a.SubjectID).length;
     }
     function jadwalTrimOverCapacity() {
       /* Beban tersimpan lama bisa melebihi kapasitas kelas (mis. III-A/B
@@ -29818,15 +29868,15 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         const changes = [];
         const changedCount = {};
         while (demand > cap) {
-          const candidates = items.filter(a => jadwalLoadOf(a) > 2)
+          const candidates = items.filter(a => jadwalLoadOf(a) > Math.max(2, jadwalLockedCountFor(a)))
             .sort((x, y) => (jadwalLoadOf(y) - jadwalLoadOf(x)) ||
               ((changedCount[x.SubjectID] || 0) - (changedCount[y.SubjectID] || 0)) ||
               ((priority[x.SubjectCode] === undefined ? 9 : priority[x.SubjectCode]) -
                (priority[y.SubjectCode] === undefined ? 9 : priority[y.SubjectCode])));
-          const target = candidates[0] || items.filter(a => jadwalLoadOf(a) > 0)
+          const target = candidates[0] || items.filter(a => jadwalLoadOf(a) > jadwalLockedCountFor(a))
             .sort((x, y) => jadwalLoadOf(y) - jadwalLoadOf(x))[0];
           if (!target) break;
-          const cut = Math.min(2, demand - cap, jadwalLoadOf(target));
+          const cut = Math.min(2, demand - cap, jadwalLoadOf(target) - jadwalLockedCountFor(target));
           const oldLoad = jadwalLoadOf(target);
           jadwalState.loads[jadwalKey(target)] = oldLoad - cut;
           changedCount[target.SubjectID] = (changedCount[target.SubjectID] || 0) + 1;
@@ -29842,6 +29892,43 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     function jadwalGenerate() {
       jadwalReadLoads();
       const trimNotes = jadwalTrimOverCapacity();
+      // Kunci sel: divalidasi dulu, tidak boleh diam-diam dipindah/dihapus.
+      const amap0 = jadwalAssignmentMap();
+      const lockProblems = [];
+      const seenLockCell = new Set();
+      (jadwalState.cellLocks || []).forEach(l => {
+        const cls = jadwalState.assignments.find(a => a.ClassID === l.classId) || {};
+        const cellKey = l.classId + '|' + l.day + '|' + l.slot;
+        if (seenLockCell.has(cellKey)) lockProblems.push('kunci ganda di kelas ' + (cls.ClassName || '') + ' ' + JADWAL_DAYS[l.day] + ' JP ' + l.slot);
+        seenLockCell.add(cellKey);
+        if (!cls.ClassName || jadwalLockedLabel(l.day, l.slot) || !jadwalSlotAllowed(l.day, l.slot, cls.ClassName)) {
+          lockProblems.push('kunci di kelas ' + (cls.ClassName || l.classId) + ' ' + (JADWAL_DAYS[l.day] || '') + ' JP ' + l.slot + ' sudah tidak valid');
+          return;
+        }
+        if (l.teacherId) {
+          const a = amap0[l.teacherId + '|' + l.classId + '|' + l.subjectId];
+          if (!a) lockProblems.push('kunci kelas ' + cls.ClassName + ' ' + JADWAL_DAYS[l.day] + ' JP ' + l.slot + ' bukan penugasan periode ini');
+          else if (jadwalLockedCountFor(a) > jadwalLoadOf(a)) lockProblems.push('kunci ' + jadwalSubjectFull(a) + ' kelas ' + cls.ClassName + ' melebihi beban JP-nya (' + jadwalLockedCountFor(a) + ' > ' + jadwalLoadOf(a) + ' JP)');
+        }
+      });
+      const lockedFilled = (jadwalState.cellLocks || []).filter(l => l.teacherId)
+        .map(l => amap0[l.teacherId + '|' + l.classId + '|' + l.subjectId])
+        .filter(Boolean)
+        .map((a, i) => ({ a, lock: (jadwalState.cellLocks || []).filter(l => l.teacherId)[i] }));
+      lockedFilled.forEach(({ a, lock }) => {
+        const cand = { TeacherID: a.TeacherID, ClassID: a.ClassID, SubjectID: a.SubjectID, Day: lock.day, Slot: lock.slot };
+        const others = lockedFilled.filter(x => x.lock !== lock)
+          .map(x => ({ TeacherID: x.a.TeacherID, ClassID: x.a.ClassID, SubjectID: x.a.SubjectID, Day: x.lock.day, Slot: x.lock.slot }));
+        if (jadwalTeacherClash(others, cand, null)) {
+          lockProblems.push('kunci bentrok guru ' + a.TeacherName + ' ' + JADWAL_DAYS[lock.day] + ' JP ' + lock.slot + ' (selain gabungan PJOK sampai 3 kelas)');
+        }
+      });
+      if (lockProblems.length) {
+        const info0 = document.getElementById('jadwalGenerateInfo');
+        if (info0) info0.textContent = 'Generate dibatalkan agar sel terkunci tidak pindah: ' + Array.from(new Set(lockProblems)).join('; ') + '. Buka kunci/perbaiki dulu, lalu generate lagi.';
+        showToast('Ada kunci sel yang bermasalah, generate dibatalkan.', 'error');
+        return;
+      }
       const c = jadwalCfg();
       const slots = jadwalSlots().filter(s => !jadwalLockedLabel(s.day, s.slot));
       // Pola MI: satu mapel 2 JP berurutan dalam blok JP 1-2, 3-4, 5-6, 7-8.
@@ -29851,7 +29938,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         !c.breaks.some(b => b.after === s.slot));
       const pairDemands = [], singleDemands = [];
       jadwalState.assignments.forEach(a => {
-        const load = jadwalLoadOf(a);
+        const load = Math.max(0, jadwalLoadOf(a) - jadwalLockedCountFor(a));
         for (let i = 0; i < Math.floor(load / 2); i++) pairDemands.push(a);
         if (load % 2) singleDemands.push(a);
       });
@@ -29861,19 +29948,27 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       for (let attempt = 0; attempt < 600; attempt++) {
         const rnd = (() => { let seed = 12345 + attempt * 977; return () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; })();
         const entries = [], unplaced = [], singles = singleDemands.slice();
-        const teacherBusy = new Set(), classBusy = new Set();
-        const busy = (a, day, slot) => teacherBusy.has(a.TeacherID + '|' + day + '|' + slot) ||
-          classBusy.has(a.ClassID + '|' + day + '|' + slot);
+        const teacherBusy = new Map(), teacherSlotPjok = new Map(), classBusy = new Set();
+        const busy = (a, day, slot) => {
+          const n = teacherBusy.get(a.TeacherID + '|' + day + '|' + slot) || 0;
+          const teacherClash = n > 0 && !(jadwalIsPjok(a) && n <= 2 && teacherSlotPjok.get(a.TeacherID + '|' + day + '|' + slot));
+          return teacherClash || classBusy.has(a.ClassID + '|' + day + '|' + slot);
+        };
         const assignDay = {}, teacherDay = {}, classDay = {};
         const bump = (m, k) => { m[k] = (m[k] || 0) + 1; };
         const put = (a, day, slot) => {
           entries.push({ TeacherID: a.TeacherID, ClassID: a.ClassID, SubjectID: a.SubjectID, Day: day, Slot: slot });
-          teacherBusy.add(a.TeacherID + '|' + day + '|' + slot);
+          teacherBusy.set(a.TeacherID + '|' + day + '|' + slot, (teacherBusy.get(a.TeacherID + '|' + day + '|' + slot) || 0) + 1);
+          if (!teacherSlotPjok.has(a.TeacherID + '|' + day + '|' + slot)) teacherSlotPjok.set(a.TeacherID + '|' + day + '|' + slot, jadwalIsPjok(a));
           classBusy.add(a.ClassID + '|' + day + '|' + slot);
           bump(assignDay, a.ClassID + '|' + a.SubjectID + '|' + day);
           bump(teacherDay, a.TeacherID + '|' + day);
           bump(classDay, a.ClassID + '|' + day);
         };
+        // Sel terkunci ditempatkan persis, generate mengisi sisanya.
+        lockedFilled.forEach(({ a, lock }) => put(a, lock.day, lock.slot));
+        (jadwalState.cellLocks || []).filter(l => !l.teacherId)
+          .forEach(l => classBusy.add(l.classId + '|' + l.day + '|' + l.slot));
         const dayScore = (a, day) => rnd() * 2 +
           (assignDay[a.ClassID + '|' + a.SubjectID + '|' + day] || 0) * 15 +
           (teacherDay[a.TeacherID + '|' + day] || 0) * 0.3 +
@@ -29915,7 +30010,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
              m.set(k, (m.get(k) || 0) + 1); return m;
            }, new Map())).map(([k, n]) => k + ' ' + n + ' JP').join(', ') +
            '. Tambah JP/hari atau kurangi beban JP-nya. Periksa grid, lalu tekan Simpan Jadwal.')
-        : ('Generate selesai: semua ' + best.entries.length + ' JP terisi dalam blok 2 JP tanpa bentrok guru/kelas. JP kedua ditulis tanda kutip. Periksa grid, lalu tekan Simpan Jadwal.'));
+        : ('Generate selesai: semua ' + best.entries.length + ' JP terisi dalam blok 2 JP tanpa bentrok guru/kelas' + ((jadwalState.cellLocks || []).length ? (', ' + jadwalState.cellLocks.length + ' sel terkunci dipertahankan persis') : '') + '. PJOK boleh gabung sampai 3 kelas guru sama. JP kedua ditulis tanda kutip. Periksa grid, lalu tekan Simpan Jadwal.'));
       jadwalRender();
       showToast(best.unplaced.length ? 'Ada JP yang belum dapat tempat.' : 'Jadwal ter-generate blok 2 JP tanpa bentrok.', best.unplaced.length ? 'warning' : 'success');
     }
@@ -30016,10 +30111,11 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
             const allowed = jadwalSlotAllowed(day, slot, k.name);
             const bg = a ? tc.color : (allowed ? 'transparent' : 'rgba(128,128,128,.18)');
             const clickable = !forPrint && jadwalState.isAdmin && allowed;
+            const cellLock = !forPrint ? jadwalCellLock(day, slot, k.id) : null;
             const pending = jadwalState.swapSource && jadwalState.swapSource.day === day && jadwalState.swapSource.slot === slot && jadwalState.swapSource.classId === k.id;
             const cellStyle = td('background:' + bg + ';color:#111' + (clickable ? ';cursor:pointer;min-height:44px' : '') + (pending ? ';outline:3px solid #f59e0b;outline-offset:-3px;font-weight:800' : ''));
             const cellAttrs = clickable ? ` onclick="jadwalEditCell(${day},${slot},'${encodeURIComponent(k.id)}')" title="Ketuk untuk edit / tukar jadwal kelas ${escapeHtml(k.name)}" role="button" tabindex="0" aria-label="Edit jadwal kelas ${escapeHtml(k.name)} ${JADWAL_DAYS[day]} JP ${slot}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jadwalEditCell(${day},${slot},'${encodeURIComponent(k.id)}')}"` : '';
-            html += `<td${cellAttrs} style="${cellStyle}">${a ? (jadwalIsDitto(e, prevE) ? '&quot;' : escapeHtml(jadwalSubjectFull(a)) + ' <strong>(' + escapeHtml(tc.code) + ')</strong>') : (clickable ? '<span style="opacity:.55">＋</span>' : '')}</td>`;
+            html += `<td${cellAttrs} style="${cellStyle}">${cellLock ? '🔒 ' : ''}${a ? (jadwalIsDitto(e, prevE) ? '&quot;' : escapeHtml(jadwalSubjectFull(a)) + ' <strong>(' + escapeHtml(tc.code) + ')</strong>') : (clickable ? '<span style="opacity:.55">＋</span>' : '')}</td>`;
           });
           html += '</tr>';
           if (slot === 4 && day <= 5) html += spanRow(0, 'ISTIRAHAT', '#fde68a');
@@ -30051,7 +30147,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           const clickable = !forPrint && jadwalState.isAdmin && view.mode === 'kelas' && !locked && !beyond && jadwalSlotAllowed(day, slot, (jadwalState.assignments.find(a => a.ClassID === ((document.getElementById('jadwalPick') || {}).value || '')) || {}).ClassName);
           const tc = cell && cell.entry ? codes[cell.entry.TeacherID] : null;
           const bg = locked ? '#f7dc6f' : (tc ? tc.color : 'transparent');
-          const text = beyond ? '' : locked ? locked : jadwalCellText(view.mode, cell, codes, view.cells[day + '|' + (slot - 1)]);
+          const pickClassId = (document.getElementById('jadwalPick') || {}).value || '';
+          const text = beyond ? '' : locked ? locked : ((!forPrint && view.mode === 'kelas' && jadwalCellLock(day, slot, pickClassId)) ? '🔒 ' : '') + jadwalCellText(view.mode, cell, codes, view.cells[day + '|' + (slot - 1)]);
           html += `<td ${clickable ? `onclick="jadwalEditCell(${day},${slot})" title="Ketuk untuk edit / tukar"` : ''} style="border:1px solid ${bdr};padding:${pad};text-align:center;vertical-align:middle;line-height:1.15;background:${bg};color:#111;${locked ? 'font-weight:700' : ''}${beyond ? ';opacity:.35' : ''}${clickable ? ';cursor:pointer' : ''}">${escapeHtml(text)}</td>`;
         });
         html += '</tr>';
@@ -30075,7 +30172,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           hint.classList.remove('hidden');
           hint.innerHTML = jadwalState.swapSource
             ? '<strong>Mode tukar:</strong> sekarang ketuk sel tujuan untuk menukar jadwalnya. Ketuk sel yang sama lagi untuk batal.'
-            : '<strong>Edit / tukar jadwal:</strong> ketuk sel mapel (atau sel kosong ＋) untuk mengganti mapel/guru, mengosongkan, atau menukar dengan sel lain. Setelah selesai tekan <strong>Simpan Jadwal</strong> di Pengaturan &amp; Generate.';
+            : '<strong>Edit / tukar / kunci jadwal:</strong> ketuk sel mapel (atau sel kosong ＋) untuk mengganti, menukar, atau <strong>mengunci 🔒</strong> agar tidak pindah saat generate ulang. PJOK boleh gabung sampai 3 kelas dengan guru sama (mis. I-A+I-B+IV). Setelah selesai tekan <strong>Simpan Jadwal</strong>.';
         } else hint.classList.add('hidden');
       }
       const info = document.getElementById('jadwalNextInfo');
@@ -30118,6 +30215,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         jadwalSwapCells(src, { day, slot, classId });
         return;
       }
+      const cellLock = jadwalCellLock(day, slot, classId);
       const options = jadwalState.assignments.filter(a => a.ClassID === classId);
       const current = jadwalState.entries.find(e => e.ClassID === classId && e.Day === day && e.Slot === slot);
       jadwalState.selCell = { day, slot, classId };
@@ -30126,15 +30224,16 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       wrap.classList.remove('hidden');
       wrap.innerHTML = `<div class="form-grid"><div class="form-group">
         <label>Edit / Tukar — ${escapeHtml(jadwalCellLabel(day, slot, classId))}</label>
-        <select id="jadwalCellSelect" class="form-control">
+        <select id="jadwalCellSelect" class="form-control"${cellLock ? ' disabled' : ''}>
           <option value="">— Kosongkan sel ini —</option>
           ${options.map(a => `<option value="${escapeHtml(jadwalKey(a))}"${current && jadwalKey(current) === jadwalKey(a) ? ' selected' : ''}>${escapeHtml(a.SubjectName)} — ${escapeHtml(a.TeacherName)}</option>`).join('')}
         </select>
-        <p class="rapor-note" style="margin-top:6px">Pilih mapel/guru lain lalu <strong>Terapkan Sel</strong> untuk mengganti. Atau tekan <strong>Tukar dengan Sel Lain</strong>, lalu ketuk sel tujuan di tabel (boleh kelas lain, asal guru/mapelnya juga mengajar di kelas tujuan).</p>
+        ${cellLock ? '<p class="rapor-note" style="margin-top:6px"><strong>🔒 Sel ini terkunci</strong> dan tidak akan pindah saat generate ulang. Buka kunci dulu bila ingin mengedit/menukar.</p>' : ''}<p class="rapor-note" style="margin-top:6px">Pilih mapel/guru lain lalu <strong>Terapkan Sel</strong> untuk mengganti. Atau tekan <strong>Tukar dengan Sel Lain</strong>, lalu ketuk sel tujuan di tabel (boleh kelas lain, asal guru/mapelnya juga mengajar di kelas tujuan).</p>
         </div></div>
         <div class="rapor-actions" style="margin-top:8px;flex-wrap:wrap">
-          <button type="button" class="btn btn-primary" onclick="jadwalApplyCell()">Terapkan Sel</button>
-          <button type="button" class="btn btn-outline" onclick="jadwalStartSwap()">⇄ Tukar dengan Sel Lain</button>
+          <button type="button" class="btn btn-primary" onclick="jadwalApplyCell()"${cellLock ? ' disabled' : ''}>Terapkan Sel</button>
+          <button type="button" class="btn btn-outline" onclick="jadwalStartSwap()"${cellLock ? ' disabled' : ''}>⇄ Tukar dengan Sel Lain</button>
+          <button type="button" class="btn ${cellLock ? 'btn-primary' : 'btn-outline'}" onclick="jadwalToggleCellLock()">${cellLock ? '🔓 Buka Kunci Sel' : '🔒 Kunci Sel Ini'}</button>
           <button type="button" class="btn btn-outline" onclick="document.getElementById('jadwalCellEditor').classList.add('hidden')">Batal</button>
         </div>
         <p class="rapor-note">Setelah edit/tukar, tekan <strong>Simpan Jadwal</strong> di bagian Pengaturan &amp; Generate agar tersimpan ke server.</p>`;
@@ -30157,6 +30256,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       return a ? { TeacherID: a.TeacherID, ClassID: a.ClassID, SubjectID: a.SubjectID, Day: entry.Day, Slot: entry.Slot } : null;
     }
     function jadwalSwapCells(src, dst) {
+      if (jadwalCellLock(src.day, src.slot, src.classId) || jadwalCellLock(dst.day, dst.slot, dst.classId)) {
+        showToast('Sel terkunci 🔒 tidak bisa ditukar. Buka kuncinya dulu.', 'warning');
+        jadwalState.swapSource = null; jadwalRender(); return;
+      }
       const srcEntry = jadwalState.entries.find(e => e.ClassID === src.classId && e.Day === src.day && e.Slot === src.slot) || null;
       const dstEntry = jadwalState.entries.find(e => e.ClassID === dst.classId && e.Day === dst.day && e.Slot === dst.slot) || null;
       if (!srcEntry && !dstEntry) { showToast('Kedua sel kosong, tidak ada yang ditukar.', 'warning'); return; }
@@ -30174,7 +30277,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const rest = jadwalState.entries.filter(e => e !== srcEntry && e !== dstEntry);
       const candidate = rest.concat([movedToSrc, movedToDst].filter(Boolean));
       for (const moved of [movedToSrc, movedToDst].filter(Boolean)) {
-        const clash = candidate.find(e => e !== moved && e.TeacherID === moved.TeacherID && e.Day === moved.Day && e.Slot === moved.Slot);
+        const clash = jadwalTeacherClash(candidate, moved, moved);
         if (clash) {
           const ma = jadwalAssignmentMap()[jadwalKey(moved)] || {};
           const ca = jadwalAssignmentMap()[jadwalKey(clash)] || {};
@@ -30191,12 +30294,13 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     function jadwalApplyCell() {
       const sel = jadwalState.selCell;
       if (!sel) return;
+      if (jadwalCellLock(sel.day, sel.slot, sel.classId)) { showToast('Sel terkunci 🔒 tidak bisa diedit. Buka kuncinya dulu.', 'warning'); return; }
       const val = (document.getElementById('jadwalCellSelect') || {}).value || '';
       let replacement = null;
       if (val) {
         const a = jadwalAssignmentMap()[val];
         if (!a) { showToast('Penugasan tidak ditemukan.', 'error'); return; }
-        const clash = jadwalState.entries.find(e => e.TeacherID === a.TeacherID && e.Day === sel.day && e.Slot === sel.slot && !(e.ClassID === sel.classId && e.Day === sel.day && e.Slot === sel.slot));
+        const clash = jadwalTeacherClash(jadwalState.entries, { TeacherID: a.TeacherID, ClassID: a.ClassID, SubjectID: a.SubjectID, Day: sel.day, Slot: sel.slot }, null);
         if (clash) {
           const ca = jadwalAssignmentMap()[jadwalKey(clash)] || {};
           showToast('Bentrok: ' + a.TeacherName + ' sudah mengajar kelas ' + (ca.ClassName || '') + ' pada jam itu. Sel tidak diubah.', 'error');
