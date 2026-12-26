@@ -2095,6 +2095,13 @@
     .v2110-doc-sign{position:relative;height:72px}
     .v2110-doc-sign .v2110-sign-img{right:calc(50% - 86px);max-height:56px;max-width:172px}
     .v2110-doc-sign .v2110-stamp-img{right:calc(50% + 21px);bottom:-4px;width:70px;height:70px}
+    .v2110-layout-preview{position:relative;height:118px;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;color:#111;text-align:center}
+    .v2110-layout-preview .v2110-sign-img{right:calc(50% - 86px);bottom:26px;max-height:56px;max-width:172px}
+    .v2110-layout-preview .v2110-stamp-img{right:calc(50% + 21px);bottom:12px;width:70px;height:70px}
+    .v2110-layout-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:640px){.v2110-layout-grid{grid-template-columns:1fr}}
+    .v2110-layout-grid label{display:flex;justify-content:space-between;font-size:12.5px;margin-top:8px}
+    .v2110-layout-grid input[type=range]{width:100%;min-height:36px}
     .v201-card-link{max-width:58%;overflow-wrap:anywhere;color:#1d4ed8!important}
     .v201-card-sign{text-align:right;min-width:110px}
     .v201-card-sign .space{height:64px}
@@ -2801,6 +2808,30 @@
                     <button type="button" class="btn btn-outline btn-sm" onclick="removeSchoolImage('stamp')"><i class="fa-solid fa-trash"></i> Hapus Stempel</button>
                   </div>
                 </div>
+              </div>
+
+              <div style="background:#f8fafc;padding:12px;border-radius:8px;border:1px solid var(--border);margin-top:14px">
+                <strong>Atur Posisi TTD &amp; Stempel</strong>
+                <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0">Geser sampai pas pada preview. Posisi ini berlaku untuk Kartu, Daftar Hadir, Berita Acara, dan Rapor (preview, cetak, dan PDF), lalu tersimpan saat tombol Simpan Identitas Sekolah ditekan.</p>
+                <div class="v2110-layout-preview" id="v2110LayoutPreview">
+                  <div style="padding-top:6px;font-size:12px">Kepala Sekolah,</div>
+                  <img id="v2110LayoutStampImg" class="v2110-stamp-img" alt="Stempel sekolah">
+                  <img id="v2110LayoutSignImg" class="v2110-sign-img" alt="Tanda tangan kepala sekolah">
+                  <div style="position:absolute;left:0;right:0;bottom:4px;font-size:12px"><strong id="v2110LayoutPrincipalName">Kepala Sekolah</strong></div>
+                </div>
+                <div class="v2110-layout-grid">
+                  <div><strong style="font-size:13px">Tanda Tangan</strong>
+                    <label>Geser kiri–kanan <span id="v2110Layout_sign_x_val">0</span></label><input type="range" id="v2110Layout_sign_x" min="-40" max="40" step="1" value="0" oninput="v2110LayoutInput()">
+                    <label>Geser atas–bawah <span id="v2110Layout_sign_y_val">0</span></label><input type="range" id="v2110Layout_sign_y" min="-40" max="40" step="1" value="0" oninput="v2110LayoutInput()">
+                    <label>Ukuran <span id="v2110Layout_sign_scale_val">100%</span></label><input type="range" id="v2110Layout_sign_scale" min="50" max="180" step="5" value="100" oninput="v2110LayoutInput()">
+                  </div>
+                  <div><strong style="font-size:13px">Stempel</strong>
+                    <label>Geser kiri–kanan <span id="v2110Layout_stamp_x_val">0</span></label><input type="range" id="v2110Layout_stamp_x" min="-40" max="40" step="1" value="0" oninput="v2110LayoutInput()">
+                    <label>Geser atas–bawah <span id="v2110Layout_stamp_y_val">0</span></label><input type="range" id="v2110Layout_stamp_y" min="-40" max="40" step="1" value="0" oninput="v2110LayoutInput()">
+                    <label>Ukuran <span id="v2110Layout_stamp_scale_val">100%</span></label><input type="range" id="v2110Layout_stamp_scale" min="50" max="180" step="5" value="100" oninput="v2110LayoutInput()">
+                  </div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" style="margin-top:10px" onclick="v2110LayoutReset()">Kembalikan Posisi Awal</button>
               </div>
               <div style="margin-top:16px;">
                 <button type="submit" class="btn btn-primary">
@@ -6345,6 +6376,7 @@
       if (els.img) els.img.removeAttribute('src');
       if (els.wrap) els.wrap.classList.add('hidden');
       showToast(SCHOOL_IMAGE_LIMITS[kind].label + ' akan dihapus setelah identitas disimpan.', 'success');
+      if (kind === 'signature' || kind === 'stamp') v2110RenderLayoutPreview();
     }
 
     async function compressSchoolImage(file, kind) {
@@ -6365,6 +6397,7 @@
         if (els.status) els.status.textContent = 'Siap disimpan: ' + result.width + '×' + result.height + ' px, ' + Math.max(1, Math.round(result.bytes / 1024)) + ' KB. Tekan Simpan Identitas Sekolah.';
         if (els.wrap) els.wrap.classList.remove('hidden');
         showToast('Gambar siap. Tekan Simpan Identitas Sekolah untuk menyimpannya.', 'success');
+        if (kind === 'signature' || kind === 'stamp') v2110RenderLayoutPreview();
       } catch (err) {
         schoolImagePending[kind] = null;
         input.value = '';
@@ -6404,18 +6437,20 @@
       if (letterheadValue !== undefined) payload.SCHOOL_LETTERHEAD_IMAGE = letterheadValue;
 
       const res = await callBackend('saveSchoolSettings', [STATE.token, payload], 'Menyimpan identitas sekolah...');
-      if (res.success && (schoolImagePending.signature || schoolImageRemoved.signature || schoolImagePending.stamp || schoolImageRemoved.stamp)) {
+      if (res.success && (schoolImagePending.signature || schoolImageRemoved.signature || schoolImagePending.stamp || schoolImageRemoved.stamp || STATE.signLayoutDirty)) {
         try {
           const signPayload = {};
           if (schoolImagePending.signature) signPayload.signature = schoolImagePending.signature.dataUrl;
           else if (schoolImageRemoved.signature) signPayload.signature = '';
           if (schoolImagePending.stamp) signPayload.stamp = schoolImagePending.stamp.dataUrl;
           else if (schoolImageRemoved.stamp) signPayload.stamp = '';
+          if (STATE.signLayoutDirty) signPayload.layout = v2110NormalizeLayout(STATE.signLayout);
           const sr = await v2110Rpc('saveSignImages', signPayload);
           STATE.signImages = { signature: sr.signature || '', stamp: sr.stamp || '' };
           STATE.signImagesPdf = { signature: await v2110ToTransparentPng(STATE.signImages.signature), stamp: await v2110ToTransparentPng(STATE.signImages.stamp) };
           schoolImagePending.signature = null; schoolImagePending.stamp = null;
           schoolImageRemoved.signature = false; schoolImageRemoved.stamp = false;
+          STATE.signLayout = v2110NormalizeLayout(sr.layout || STATE.signLayout); STATE.signLayoutDirty = false; v2110SyncLayoutControls();
         } catch (err) {
           showToast('Identitas tersimpan, tetapi TTD/stempel gagal: ' + ((err && err.message) || err) + ' Pastikan SQL v21.10 sudah dijalankan.', 'error');
         }
@@ -12507,11 +12542,64 @@
         img.src = src;
       });
     }
+    
+    function v2110NormalizeLayout(raw) {
+      let o = raw;
+      if (typeof o === 'string') { try { o = JSON.parse(o || '{}'); } catch (e) { o = {}; } }
+      o = o || {};
+      const num = (v, d, lo, hi) => { const n = Number(v); return Math.min(hi, Math.max(lo, Number.isFinite(n) ? n : d)); };
+      const part = p => ({ x: num(p && p.x, 0, -40, 40), y: num(p && p.y, 0, -40, 40), scale: num(p && p.scale, 100, 50, 180) });
+      return { sign: part(o.sign), stamp: part(o.stamp) };
+    }
+    function v2110Layout() { if (!STATE.signLayout) STATE.signLayout = v2110NormalizeLayout(null); return STATE.signLayout; }
+    function v2110LayoutStyle(part) {
+      const p = v2110NormalizeLayout({ sign: part }).sign;
+      return 'transform:translate(' + p.x + '%,' + p.y + '%) scale(' + (p.scale / 100) + ');transform-origin:center;';
+    }
+    function v2110SyncLayoutControls() {
+      const L = v2110Layout();
+      [['sign', L.sign], ['stamp', L.stamp]].forEach(([k, p]) => {
+        ['x', 'y', 'scale'].forEach(f => {
+          const el = document.getElementById('v2110Layout_' + k + '_' + f);
+          if (el) el.value = p[f];
+          const val = document.getElementById('v2110Layout_' + k + '_' + f + '_val');
+          if (val) val.textContent = f === 'scale' ? p[f] + '%' : p[f];
+        });
+      });
+      v2110RenderLayoutPreview();
+    }
+    function v2110RenderLayoutPreview() {
+      const L = v2110Layout();
+      const imgs = STATE.signImages || {};
+      const signSrc = (schoolImagePending.signature && schoolImagePending.signature.dataUrl) || (!schoolImageRemoved.signature && imgs.signature) || '';
+      const stampSrc = (schoolImagePending.stamp && schoolImagePending.stamp.dataUrl) || (!schoolImageRemoved.stamp && imgs.stamp) || '';
+      const si = document.getElementById('v2110LayoutSignImg');
+      const ti = document.getElementById('v2110LayoutStampImg');
+      if (si) { si.style.cssText = v2110LayoutStyle(L.sign); si.style.display = signSrc ? '' : 'none'; if (signSrc) si.src = signSrc; }
+      if (ti) { ti.style.cssText = v2110LayoutStyle(L.stamp); ti.style.display = stampSrc ? '' : 'none'; if (stampSrc) ti.src = stampSrc; }
+      const nm = document.getElementById('v2110LayoutPrincipalName');
+      if (nm) nm.textContent = (STATE.settings && STATE.settings.PRINCIPAL_NAME) || 'Kepala Sekolah';
+    }
+    function v2110LayoutInput() {
+      const get = id => Number((document.getElementById(id) || {}).value || 0);
+      STATE.signLayout = v2110NormalizeLayout({
+        sign: { x: get('v2110Layout_sign_x'), y: get('v2110Layout_sign_y'), scale: get('v2110Layout_sign_scale') },
+        stamp: { x: get('v2110Layout_stamp_x'), y: get('v2110Layout_stamp_y'), scale: get('v2110Layout_stamp_scale') }
+      });
+      STATE.signLayoutDirty = true;
+      v2110SyncLayoutControls();
+    }
+    function v2110LayoutReset() {
+      STATE.signLayout = v2110NormalizeLayout(null);
+      STATE.signLayoutDirty = true;
+      v2110SyncLayoutControls();
+    }
     async function v2110LoadSignImages(force) {
       if (!STATE.token || (STATE.signImages && !force)) return STATE.signImages || {};
       try {
         const r = await v2110Rpc('getSignImages', {});
         STATE.signImages = { signature: safeImageSrc(r.signature || ''), stamp: safeImageSrc(r.stamp || '') };
+        if (!STATE.signLayoutDirty) STATE.signLayout = v2110NormalizeLayout(r.layout);
         STATE.signImagesPdf = {
           signature: await v2110ToTransparentPng(STATE.signImages.signature),
           stamp: await v2110ToTransparentPng(STATE.signImages.stamp)
@@ -12520,6 +12608,7 @@
         if (STATE.signImagesPdf.stamp) STATE.signImages.stamp = STATE.signImagesPdf.stamp;
         setSchoolImageFormValue('signature', STATE.signImages.signature);
         setSchoolImageFormValue('stamp', STATE.signImages.stamp);
+        v2110SyncLayoutControls();
       } catch (e) { STATE.signImages = STATE.signImages || {}; }
       return STATE.signImages;
     }
@@ -12548,8 +12637,9 @@
       const t = v2110DocToggle(doc);
       const imgs = STATE.signImages || {};
       let html = '';
-      if (t.stamp && safeImageSrc(imgs.stamp)) html += '<img class="v2110-stamp-img" src="' + escapeHtml(safeImageSrc(imgs.stamp)) + '" alt="Stempel sekolah">';
-      if (t.sign && safeImageSrc(imgs.signature)) html += '<img class="v2110-sign-img" src="' + escapeHtml(safeImageSrc(imgs.signature)) + '" alt="Tanda tangan kepala sekolah">';
+      const L = v2110Layout();
+      if (t.stamp && safeImageSrc(imgs.stamp)) html += '<img class="v2110-stamp-img" style="' + v2110LayoutStyle(L.stamp) + '" src="' + escapeHtml(safeImageSrc(imgs.stamp)) + '" alt="Stempel sekolah">';
+      if (t.sign && safeImageSrc(imgs.signature)) html += '<img class="v2110-sign-img" style="' + v2110LayoutStyle(L.sign) + '" src="' + escapeHtml(safeImageSrc(imgs.signature)) + '" alt="Tanda tangan kepala sekolah">';
       return '<div class="' + (wrapClass || 'v2110-doc-sign') + '">' + html + '</div>';
     }
     function v2110DrawSignImagesPdf(docPdf, docKey, centerX, topY, signW, signH) {
@@ -12562,9 +12652,14 @@
       };
       // Menyatu seperti contoh: stempel besar sedikit ke tengah digambar dulu,
       // lalu TTD digeser ke kanan menimpa sebagian stempel.
+      const L = v2110Layout();
+      const placed = (x, y, w, h, p) => {
+        const nw = w * p.scale / 100, nh = h * p.scale / 100;
+        return [x + (w - nw) / 2 + p.x / 100 * w, y + (h - nh) / 2 + p.y / 100 * h, nw, nh];
+      };
       const stampSize = signH * 1.25;
-      if (t.stamp) add(safeImageSrc(imgs.stamp), centerX - signW / 2 + stampSize * 0.18, topY + signH - stampSize - signH * 0.025, stampSize, stampSize);
-      if (t.sign) add(safeImageSrc(imgs.signature), centerX - signW / 2 + signW * 0.10, topY + signH * 0.03, signW * 0.9, signH * 0.92);
+      if (t.stamp) { const q = placed(centerX - signW / 2 + stampSize * 0.18, topY + signH - stampSize - signH * 0.025, stampSize, stampSize, L.stamp); add(safeImageSrc(imgs.stamp), q[0], q[1], q[2], q[3]); }
+      if (t.sign) { const q = placed(centerX - signW / 2 + signW * 0.10, topY + signH * 0.03, signW * 0.9, signH * 0.92, L.sign); add(safeImageSrc(imgs.signature), q[0], q[1], q[2], q[3]); }
     }
     /* Logo ber-latar hitam: piksel nyaris hitam dibuat transparan (canvas),
        hasil di-cache; gagal/CORS = logo asli. */
