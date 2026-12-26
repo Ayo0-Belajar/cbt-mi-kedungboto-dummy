@@ -29697,7 +29697,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     function jadwalLegendHtml(codes, forPrint, cols, landscape) {
       const list = Object.values(codes || {});
       const fs = forPrint ? 7.5 : 11;
-      const chips = list.map(t => `<span style="display:block;padding:${forPrint ? '1.5px 4px' : '4px 8px'};border:1px solid #666;border-radius:2px;background:${t.color};color:#111;font-size:${fs}px;font-weight:600;line-height:1.2;overflow-wrap:break-word"><strong>${escapeHtml(t.code)}.</strong> ${escapeHtml(String(t.name || '').toUpperCase())}</span>`).join('');
+      const chips = list.map(t => `<span style="display:flex;align-items:center;font-family:Arial,Helvetica,sans-serif;padding:${forPrint ? '1.5px 4px' : '4px 8px'};border:1px solid #666;border-radius:2px;background:${t.color};color:#111;font-size:${fs}px;font-weight:600;line-height:1.2;overflow-wrap:break-word"><strong>${escapeHtml(t.code)}.</strong> ${escapeHtml(String(t.name || '').toUpperCase())}</span>`).join('');
       const legendCols = cols || 3;
       const legendRows = Math.max(1, Math.ceil(list.length / legendCols));
       const legend = list.length
@@ -29708,7 +29708,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         `<div>${escapeHtml(jadwalSignPlaceDate())}</div><div>Kepala Madrasah</div>` +
         jadwalSignStageHtml(forPrint, landscape) +
         `<div><strong>${escapeHtml(jadwalPrincipalName().toUpperCase())}</strong></div></div>`;
-      return `<div style="display:flex;align-items:flex-start;gap:${forPrint ? 10 : 16}px;margin-top:${forPrint ? 4 : 10}px">${legend}${sign}</div>`;
+      return `<div style="display:flex;align-items:flex-start;font-family:Arial,Helvetica,sans-serif;gap:${forPrint ? 10 : 16}px;margin-top:${forPrint ? 4 : 10}px">${legend}${sign}</div>`;
     }
     function jadwalDrawSignPdf(docPdf, centerX, topY, W) {
       const imgs = STATE.signImagesPdf || {};
@@ -29855,8 +29855,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const bdr = forPrint ? '#000' : 'var(--border,#ddd)';
       const fs = forPrint ? 6.2 : 11;
       const pad = forPrint ? '0.5px 1.5px' : '4px';
-      const td = extra => `border:1px solid ${bdr};padding:${pad};text-align:center;line-height:1.15;${extra || ''}`;
-      let html = `<table style="width:100%;border-collapse:collapse;font-size:${fs}px;min-width:${forPrint ? 0 : 980}px"><thead><tr>` +
+      const td = extra => `border:1px solid ${bdr};padding:${pad};text-align:center;vertical-align:middle;line-height:1.1;font-family:Arial,Helvetica,sans-serif;${extra || ''}`;
+      let html = `<table style="width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:${fs}px;min-width:${forPrint ? 0 : 980}px"><thead><tr>` +
         `<th style="${td('width:7%')}">Hari</th><th style="${td('width:3.5%')}">JP</th><th style="${td('width:8.5%')}">Jam</th>` +
         classes.map(k => `<th style="${td()}">Kelas ${escapeHtml(k.name)}</th>`).join('') + '</tr></thead><tbody>';
       const spanRow = (day, label, bg) => `<tr><td style="${td('font-weight:700')}">${day ? JADWAL_DAYS[day] : ''}</td><td colspan="${2 + classes.length}" style="${td('font-weight:700;letter-spacing:1.5px;background:' + bg + ';color:#111')}">${escapeHtml(label)}</td></tr>`;
@@ -29891,12 +29891,12 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const maxSlot = Math.max(1, ...c.days.map(d => c.jpPerDay[d] || 0));
       const bdr = forPrint ? '#000' : 'var(--border,#ddd)';
       const pad = forPrint ? '4px 3px' : '6px';
-      let html = `<table style="width:100%;border-collapse:collapse;font-size:${forPrint ? 9.5 : 13}px;min-width:${forPrint ? 0 : 560}px"><thead><tr>` +
-        `<th style="border:1px solid ${bdr};padding:${pad};text-align:center;width:13%">JP / Waktu</th>` +
-        c.days.map(d => `<th style="border:1px solid ${bdr};padding:${pad}">${JADWAL_DAYS[d]}</th>`).join('') + '</tr></thead><tbody>';
-      const spanRow = label => `<tr><td colspan="${c.days.length + 1}" style="border:1px solid ${bdr};padding:${forPrint ? '3px' : '4px'};text-align:center;font-weight:700;letter-spacing:1.5px;background:#fde68a;color:#111">${escapeHtml(label)}</td></tr>`;
+      let html = `<table style="width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:${forPrint ? 9.5 : 13}px;min-width:${forPrint ? 0 : 560}px"><thead><tr>` +
+        `<th style="border:1px solid ${bdr};padding:${pad};text-align:center;vertical-align:middle;width:13%">JP / Waktu</th>` +
+        c.days.map(d => `<th style="border:1px solid ${bdr};padding:${pad};text-align:center;vertical-align:middle">${JADWAL_DAYS[d]}</th>`).join('') + '</tr></thead><tbody>';
+      const spanRow = label => `<tr><td colspan="${c.days.length + 1}" style="border:1px solid ${bdr};padding:${forPrint ? '3px' : '4px'};text-align:center;vertical-align:middle;font-weight:700;letter-spacing:1.5px;background:#fde68a;color:#111">${escapeHtml(label)}</td></tr>`;
       for (let slot = 1; slot <= maxSlot; slot++) {
-        html += `<tr><td style="border:1px solid ${bdr};padding:${pad};white-space:nowrap;text-align:center"><strong>${slot}</strong><br><small>${jadwalTimeRange(slot)}</small></td>`;
+        html += `<tr><td style="border:1px solid ${bdr};padding:${pad};white-space:nowrap;text-align:center;vertical-align:middle"><strong>${slot}</strong><br><small>${jadwalTimeRange(slot)}</small></td>`;
         c.days.forEach(day => {
           const locked = jadwalLockedLabel(day, slot);
           const cell = view.cells[day + '|' + slot];
@@ -29905,12 +29905,12 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           const tc = cell && cell.entry ? codes[cell.entry.TeacherID] : null;
           const bg = locked ? '#f7dc6f' : (tc ? tc.color : 'transparent');
           const text = beyond ? '' : locked ? locked : jadwalCellText(view.mode, cell, codes);
-          html += `<td ${clickable ? `onclick="jadwalEditCell(${day},${slot})" title="Ketuk untuk edit"` : ''} style="border:1px solid ${bdr};padding:${pad};text-align:center;line-height:1.25;background:${bg};color:#111;${locked ? 'font-weight:700' : ''}${beyond ? ';opacity:.35' : ''}${clickable ? ';cursor:pointer' : ''}">${escapeHtml(text)}</td>`;
+          html += `<td ${clickable ? `onclick="jadwalEditCell(${day},${slot})" title="Ketuk untuk edit"` : ''} style="border:1px solid ${bdr};padding:${pad};text-align:center;vertical-align:middle;line-height:1.15;background:${bg};color:#111;${locked ? 'font-weight:700' : ''}${beyond ? ';opacity:.35' : ''}${clickable ? ';cursor:pointer' : ''}">${escapeHtml(text)}</td>`;
         });
         html += '</tr>';
         const br = c.breaks.find(b => b.after === slot);
         if (br && slot < maxSlot) html += spanRow('ISTIRAHAT (' + br.minutes + ' menit)');
-        if (slot === 2 && c.days.includes(6)) html += `<tr><td colspan="${c.days.length + 1}" style="border:1px solid ${bdr};padding:3px;text-align:center;font-style:italic">Sabtu: istirahat setelah JP 2</td></tr>`;
+        if (slot === 2 && c.days.includes(6)) html += `<tr><td colspan="${c.days.length + 1}" style="border:1px solid ${bdr};padding:3px;text-align:center;vertical-align:middle;font-style:italic">Sabtu: istirahat setelah JP 2</td></tr>`;
         if (slot === 8) html += spanRow('Senin\u2013Kamis: Sholat Dhuhur Berjamaah (12.10\u201312.30)');
       }
       html += '</tbody></table>';
@@ -29989,7 +29989,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       let root = document.getElementById('jadwalPrintRoot');
       if (!root) { root = document.createElement('div'); root.id = 'jadwalPrintRoot'; document.body.appendChild(root); }
       root.innerHTML =
-        `<div style="text-align:center;margin-bottom:${landscape ? 5 : 8}px"><h2 style="margin:0;font-size:${landscape ? 15 : 17}px">${escapeHtml(g.title)}</h2>` +
+        `<div style="text-align:center;font-family:Arial,Helvetica,sans-serif;margin-bottom:${landscape ? 5 : 8}px"><h2 style="margin:0;font-size:${landscape ? 15 : 17}px">${escapeHtml(g.title)}</h2>` +
         `<div style="font-size:${landscape ? 9 : 10.5}px">${escapeHtml(landscape ? jadwalAllSubtitle() : ('TP ' + (period.AcademicYear || '') + ' \u2022 Semester ' + (period.Semester || '')))}</div></div>` + g.html;
       let pageStyle = document.getElementById('jadwalPageStyle');
       if (!pageStyle) { pageStyle = document.createElement('style'); pageStyle.id = 'jadwalPageStyle'; document.head.appendChild(pageStyle); }
@@ -30006,7 +30006,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const c = jadwalCfg(); const view = jadwalViewData(); const codes = jadwalTeacherCodes();
       const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
-      doc.setFontSize(15); doc.text(view.title, 105, 13, { align: 'center' });
+      doc.setFont('helvetica','bold'); doc.setFontSize(15); doc.text(view.title, 105, 13, { align: 'center' });
       doc.setFontSize(10); doc.text('TP ' + (period.AcademicYear || '') + ' - Semester ' + (period.Semester || ''), 105, 19, { align: 'center' });
       const maxSlot = Math.max(1, ...c.days.map(d => c.jpPerDay[d] || 0));
       const legend = view.mode === 'kelas' ? Object.values(codes) : [];
@@ -30020,7 +30020,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         if (color) { const [r, g, b] = hex(color); doc.setFillColor(r, g, b); doc.rect(x, y, w, h, 'FD'); } else doc.rect(x, y, w, h);
         doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(8.5); doc.setTextColor(0, 0, 0);
         const lines = doc.splitTextToSize(String(text || ''), w - 2);
-        doc.text(lines, x + w / 2, y + h / 2 - (lines.length - 1) * 1.7 + 1.4, { align: 'center' });
+        const lh = 8.5 * 0.3528 * 1.15;
+        doc.text(lines, x + w / 2, y + h / 2 - (lines.length * lh) / 2 + lh * 0.8, { align: 'center', lineHeightFactor: 1.15 });
       };
       cell(x0, y0, wTime, rowH, 'JP / Waktu', true);
       c.days.forEach((d, i) => cell(x0 + wTime + i * wDay, y0, wDay, rowH, JADWAL_DAYS[d], true));
@@ -30092,7 +30093,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const { classes, rows, codes } = jadwalAllRows();
       const period = jadwalState.periods.find(p => p.PeriodID === jadwalState.periodId) || {};
       const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-      doc.setFontSize(14); doc.text(jadwalAllTitle(), 148, 8, { align: 'center' });
+      doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.text(jadwalAllTitle(), 148, 8, { align: 'center' });
       doc.setFontSize(9); doc.text(jadwalAllSubtitle(), 148, 12.5, { align: 'center' });
       const legend = Object.values(codes);
       const legendRows = Math.ceil(legend.length / 3);
@@ -30109,7 +30110,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         if (color) { const [r, g, b] = hex(color); doc.setFillColor(r, g, b); doc.rect(x, y, w, h, 'FD'); } else doc.rect(x, y, w, h);
         doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(fs || 4.8); doc.setTextColor(0, 0, 0);
         const lines = doc.splitTextToSize(String(text || ''), w - 1);
-        doc.text(lines, x + w / 2, y + h / 2 - (lines.length - 1) * 0.92 + 0.75, { align: 'center' });
+        const lh = (fs || 4.8) * 0.3528 * 1.15;
+        doc.text(lines, x + w / 2, y + h / 2 - (lines.length * lh) / 2 + lh * 0.8, { align: 'center', lineHeightFactor: 1.15 });
       };
       let x = x0;
       cell(x, y0, wDay, rowH, 'Hari', true); x += wDay; cell(x, y0, wJp, rowH, 'JP', true); x += wJp; cell(x, y0, wTime, rowH, 'Jam', true); x += wTime;
@@ -30256,10 +30258,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       colors.forEach((c, i) => { xfs += xf(0, i + 2, 'center') + xf(3, i + 2, 'center'); });
       const stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
         '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-        '<fonts count="4"><font><sz val="9"/><name val="Calibri"/></font>' +
-        '<font><b/><sz val="14"/><color rgb="FF1F4E79"/><name val="Calibri"/></font>' +
-        '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
-        '<font><b/><sz val="9"/><name val="Calibri"/></font></fonts>' +
+        '<fonts count="4"><font><sz val="9"/><name val="Arial"/></font>' +
+        '<font><b/><sz val="14"/><color rgb="FF1F4E79"/><name val="Arial"/></font>' +
+        '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>' +
+        '<font><b/><sz val="9"/><name val="Arial"/></font></fonts>' +
         fills.replace('</fills>', '<fill><patternFill patternType="solid"><fgColor rgb="FF1F4E79"/></patternFill></fill></fills>')
           .replace('count="' + (colors.length + 2) + '"', 'count="' + (colors.length + 3) + '"') +
         '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' +
