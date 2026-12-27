@@ -2427,6 +2427,25 @@
     .v213-submit-strip.show{display:flex}
     html[data-theme="dark"] .v213-submit-strip{background:#052e16;color:#86efac}
     @media(max-width:420px){.exam-doubt-btn{font-size:11px;padding:6px 7px}.gtka-actions.v213-practice-actions .btn{font-size:12px}}
+    /* v22.0 Perangkat Ajar Tahap 1 */
+    .pa-stage{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 14px;min-height:52px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:650;cursor:pointer}
+    .pa-stage.current{border:2px solid var(--warning);background:var(--warning-light)}
+    html[data-theme="dark"] .pa-stage.current{background:#3a2c07;color:#fde68a}
+    .pa-stage .pa-stage-state{margin-left:auto;font-size:13px;font-weight:800;white-space:nowrap}
+    .pa-badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:850;background:var(--warning-light);color:#92400e;border:1px solid var(--warning)}
+    html[data-theme="dark"] .pa-badge{background:#3a2c07;color:#fde68a}
+    .pa-progress{height:10px;background:var(--border);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+    .pa-progress>div{height:100%;background:var(--primary);transition:width .3s}
+    .pa-ai-box{border:2px dashed var(--primary);border-radius:12px;padding:12px;margin-top:12px;background:var(--primary-light)}
+    html[data-theme="dark"] .pa-ai-box{background:#16283f}
+    .pa-tp-card{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--bg-card)}
+    .pa-row-btns{display:flex;gap:8px;flex-wrap:wrap}
+    .pa-row-btns .btn{min-height:46px;flex:1 1 100px}
+    .pa-stage-list{display:grid;gap:8px}
+    #tabPerangkatAjar textarea.form-control{min-height:96px;line-height:1.55}
+    #tabPerangkatAjar .form-control{font-size:16px;min-height:50px;scroll-margin-bottom:110px}
+    #tabPerangkatAjar .btn{min-height:48px;font-size:15px}
+    #tabPerangkatAjar .card{padding:16px}
   </style>
 </head>
 <body>
@@ -2503,7 +2522,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.21</div>
+      <div class="v201-login-version">Versi aplikasi v22.0</div>
     </div>
     </div>
   </div>
@@ -2520,7 +2539,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.21</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.0</span>
         </div>
       </div>
 
@@ -2591,6 +2610,10 @@
         <button class="nav-btn" data-tab="tabJadwal" onclick="switchTeacherTab('tabJadwal')">
           <i class="fa-solid fa-calendar-week"></i> Jadwal Pelajaran
         </button>
+        <div class="nav-section-label hidden" id="paNavLabel">Perangkat Ajar</div>
+        <button class="nav-btn hidden" id="paNavBtn" data-tab="tabPerangkatAjar" onclick="switchTeacherTab('tabPerangkatAjar')">
+          <i class="fa-solid fa-layer-group"></i> Perangkat Ajar <span class="pa-badge" style="margin-left:auto">DRAF</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -2607,7 +2630,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.21</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.0</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2890,7 +2913,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.21</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.0</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4554,6 +4577,21 @@
           </div>
         </section>
 
+        <!-- ==================== PERANGKAT AJAR TAHAP 1 v22.0 ==================== -->
+        <section id="tabPerangkatAjar" class="teacher-tab hidden">
+          <div class="page-header">
+            <div class="page-title">
+              <h1>Perangkat Ajar</h1>
+              <p>Khusus Bang Imam dulu. Alur CP → ATP/TP → KKTP → RPE/Prota/Prosem → RPM Deep Learning Berbasis Cinta. Hasil AI hanya usulan: periksa dan edit dulu, baru simpan.</p>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="paLoadProjects(true)" style="min-height:50px">
+              <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang
+            </button>
+          </div>
+          <div id="paStatus" class="rapor-status info" role="status" aria-live="polite">Membuka menu ini akan memuat proyek Perangkat Ajar dari server.</div>
+          <div id="paRoot"></div>
+        </section>
+
       </main>
     </div>
   </div>
@@ -4567,7 +4605,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.21</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.0</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -6149,6 +6187,13 @@
       try {
         _cheatListenerActive = false;
         if (typeof closeMobileSidebar === 'function') closeMobileSidebar();
+        if (typeof paState !== 'undefined') {
+          paState.loaded = false; paState.projects = []; paState.project = null;
+          paState.cpList = []; paState.tpList = []; paState.kktpMap = {};
+          paState.aiTpProposals = []; paState.openStage = 0;
+          const paRootEl = document.getElementById('paRoot');
+          if (paRootEl) paRootEl.innerHTML = '';
+        }
         if (STATE.examRunner.timerInterval) clearInterval(STATE.examRunner.timerInterval);
         STATE.examRunner = {participantId:'', exam:null, questions:[], answers:{}, currentIndex:0, remainingSeconds:0, timerInterval:null, isPreview:false};
         document.body.classList.remove('exam-focus-mode', 'privacy-blur');
@@ -6213,8 +6258,9 @@
       // kewenangan, ini hanya mencegah tampilan yang menyesatkan.
       if (STATE.session && STATE.session.Role === 'GURU') {
         const role = getCurrentRoleInfo();
-        const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin'];
+        const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin', 'tabPerangkatAjar'];
         if (role.isRestricted && tabId !== 'tabMonitoring') tabId = 'tabMonitoring';
+        else if (tabId === 'tabPerangkatAjar' && !(typeof paIsOwner === 'function' && paIsOwner())) tabId = 'tabDashboard';
         else if (!role.isAdmin && adminOnlyTabs.includes(tabId)) tabId = 'tabDashboard';
       }
       document.querySelectorAll('.teacher-tab').forEach(sec => sec.classList.add('hidden'));
@@ -6239,6 +6285,8 @@
         raporLoad();
       } else if (tabId === 'tabJadwal' && typeof jadwalLoad === 'function') {
         jadwalLoad();
+      } else if (tabId === 'tabPerangkatAjar' && typeof paLoadProjects === 'function') {
+        if (!paState.project) paLoadProjects(false);
       }
     }
 
@@ -11403,7 +11451,7 @@
         STATE.session.FullName || STATE.session.Username || 'Guru',
         ''
       );
-      const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin'];
+      const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin', 'tabPerangkatAjar'];
       document.querySelectorAll('.sidebar-nav .nav-btn').forEach(btn => {
         const t = btn.getAttribute('data-tab');
         if (role.isRestricted) btn.classList.toggle('hidden', t !== 'tabMonitoring');
@@ -11418,6 +11466,18 @@
       document.querySelectorAll('.admin-only-action').forEach(el => {
         el.classList.toggle('hidden', !role.isAdmin);
       });
+      // v22.0 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
+      // labelnya tidak muncul sama sekali untuk guru/wali/proktor lain.
+      const paOwner = role.isAdmin &&
+        String(STATE.session.Username || '').toLowerCase() === 'asyarichie';
+      const paBtn = document.getElementById('paNavBtn');
+      const paLbl = document.getElementById('paNavLabel');
+      if (paBtn) paBtn.classList.toggle('hidden', !paOwner);
+      if (paLbl) paLbl.classList.toggle('hidden', !paOwner);
+      if (!paOwner) {
+        const paSec = document.getElementById('tabPerangkatAjar');
+        if (paSec) paSec.classList.add('hidden');
+      }
       // Pertahanan berlapis: section tab admin-only (Identitas/backup,
       // Data Guru/Mapel/Kelas/Siswa, Ruang & Pengawas, Cetak Kartu) dan
       // tombol-tombol di dalamnya ikut disembunyikan dari non-admin,
@@ -24556,7 +24616,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.21';
+    const V20_APP_VERSION = 'v22.0';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -30914,6 +30974,947 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         { orientation: 'portrait', legendCols: 2, rowHeight: 30, footerSign: true });
     }
 
+
+
+    /* ================= v22.0: Perangkat Ajar Tahap 1 =================
+       Khusus akun Bang Imam (admin AsyariChie). Menu disembunyikan dari
+       peran lain dan server (pa_api) menolak akun selain tersebut.
+       Data di tabel pa_* terpisah. AI memakai kunci Gemini yang sama di
+       Profil Saya → Pengaturan AI (session-only), hasil AI hanya usulan. */
+    const paState = {
+      loaded: false, projects: [], project: null,
+      cpList: [], tpList: [], kktpMap: {}, kktpTpId: '',
+      aiTpProposals: [], openStage: 0, savedNote: ''
+    };
+    const PA_STAGES = [
+      'CP & Analisis CP', 'ATP & TP', 'KKTP', 'RPE · Prota · Prosem',
+      'RPM Berbasis Cinta', 'Bahan Ajar & LKPD',
+      'Kisi-kisi · Kartu Soal · Soal', 'Remedial & Pengayaan',
+      'Teacher Planner & Cetak'
+    ];
+    function paIsOwner() {
+      const s = STATE.session || {};
+      return s.Role === 'GURU' && s.IsAdmin === true &&
+        String(s.Username || '').toLowerCase() === 'asyarichie';
+    }
+    function paSetStatus(msg, type) {
+      const el = document.getElementById('paStatus');
+      if (el) { el.textContent = msg; el.className = 'rapor-status ' + (type || 'info'); }
+    }
+    async function paRpc(action, payload) {
+      const cfg = getSupabaseConfig();
+      const resp = await fetch(cfg.url + '/rest/v1/rpc/pa_api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key },
+        body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
+      });
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok || !data || data.success === false) {
+        throw new Error((data && (data.message || data.hint)) ||
+          ('HTTP ' + resp.status + ': jalankan upgrade_v22_0.sql di Supabase proyek ini (DUMMY).'));
+      }
+      return data;
+    }
+    async function paLoadProjects(force) {
+      if (!paIsOwner()) { paSetStatus('Menu Perangkat Ajar khusus akun Bang Imam dulu.', 'warning'); return; }
+      if (force && paState.project) { await paOpenProject(paState.project.ProjectID); return; }
+      paSetStatus('Memuat proyek Perangkat Ajar dari server…', 'info');
+      try {
+        const data = await paRpc('listProjects', {});
+        paState.loaded = true;
+        paState.projects = data.projects || [];
+        paRender();
+        paSetStatus(paState.projects.length
+          ? 'Perangkat Ajar siap. ' + paState.projects.length + ' proyek. Ketuk proyek untuk membuka 9 tahapnya.'
+          : 'Belum ada proyek. Buat proyek pertama di bawah ini.', 'success');
+      } catch (err) {
+        paSetStatus(err.message || 'Perangkat Ajar gagal dimuat.', 'error');
+        showToast(err.message || 'Perangkat Ajar gagal dimuat.', 'error');
+      }
+    }
+    async function paOpenProject(projectId) {
+      paSetStatus('Membuka proyek…', 'info');
+      try {
+        const data = await paRpc('getProject', { projectId });
+        paState.project = data.project;
+        paState.cpList = data.cpList || [];
+        paState.tpList = data.tpList || [];
+        paState.kktpMap = {};
+        (data.kktpList || []).forEach(k => { paState.kktpMap[k.TPID] = k; });
+        paState.kktpTpId = paState.tpList.length ? paState.tpList[0].TPID : '';
+        paState.aiTpProposals = [];
+        paState.openStage = 0;
+        paRender();
+        paSetStatus('Proyek dibuka. Semua tahap berstatus DRAF sampai Bang Imam periksa dan simpan.', 'success');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        paSetStatus(err.message || 'Proyek gagal dibuka.', 'error');
+        showToast(err.message || 'Proyek gagal dibuka.', 'error');
+      }
+    }
+    function paBackToList() {
+      paState.project = null; paState.openStage = 0;
+      paLoadProjects(true);
+    }
+    /* ----- Hitungan pekan efektif & JP (aturan divisi logika) ----- */
+    function paParseDate(v) {
+      if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+      const d = new Date(v + 'T00:00:00');
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function paSchoolDays(from, toExclusive) {
+      let n = 0; const d = new Date(from);
+      while (d < toExclusive) { if (d.getDay() !== 0) n++; d.setDate(d.getDate() + 1); }
+      return n;
+    }
+    function paCalendarCalc(project) {
+      const cal = (project && project.CalendarJSON) || {};
+      const start = paParseDate(cal.startDate);
+      const bounds = [paParseDate(cal.examDate), paParseDate(cal.satDate)].filter(Boolean);
+      let end = bounds.length ? new Date(Math.min.apply(null, bounds)) : null;
+      if (!end && paParseDate(cal.endDate)) {
+        end = paParseDate(cal.endDate); end.setDate(end.getDate() + 1);
+      }
+      if (!start || !end) return { ok: false, reason: 'Isi tanggal masuk semester dan tanggal TKA/ujian madrasah, SAT, atau hari KBM terakhir dulu.' };
+      if (end <= start) return { ok: false, reason: 'Tanggal batas akhir harus sesudah tanggal masuk semester.' };
+      const ranges = [];
+      (Array.isArray(cal.holidays) ? cal.holidays : []).forEach(h => {
+        const a = paParseDate(h.start), b = paParseDate(h.end);
+        if (a && b && b >= a) ranges.push([a, new Date(b.getTime() + 86400000)]);
+      });
+      const stsA = paParseDate(cal.stsStart), stsB = paParseDate(cal.stsEnd);
+      if (stsA && stsB && stsB >= stsA) ranges.push([stsA, new Date(stsB.getTime() + 86400000)]);
+      // Gabungkan rentang tumpang tindih, potong ke rentang KBM.
+      ranges.sort((x, y) => x[0] - y[0]);
+      const merged = [];
+      ranges.forEach(r => {
+        const a = r[0] < start ? start : r[0];
+        const b = r[1] > end ? end : r[1];
+        if (b <= a) return;
+        const last = merged[merged.length - 1];
+        if (last && a <= last[1]) { if (b > last[1]) last[1] = b; }
+        else merged.push([a, b]);
+      });
+      let off = 0;
+      merged.forEach(r => { off += paSchoolDays(r[0], r[1]); });
+      const total = paSchoolDays(start, end);
+      const effDays = total - off;
+      const jpWeek = Math.max(1, Number(project.JPPerWeek) || 4);
+      return {
+        ok: true, totalDays: total, offDays: off, effDays,
+        effWeeks: effDays / 6,
+        jpEff: Math.floor(effDays / 6 * jpWeek), jpWeek
+      };
+    }
+    function paTpJpTotal() {
+      return paState.tpList.reduce((s, t) => s + (Number(t.JP) > 0 ? Number(t.JP) : 0), 0);
+    }
+    /* ----- Status tahap ----- */
+    function paStageStatus() {
+      const p = paState.project || {};
+      const identityOk = ['SubjectName', 'ClassName', 'AcademicYear', 'Semester']
+        .every(k => String(p[k] || '').trim() !== '');
+      const cpAny = paState.cpList.some(c => String(c.CPText || '').trim() !== '');
+      const cpDone = identityOk && paState.cpList.length > 0 && paState.cpList.every(c =>
+        String(c.CPText || '').trim() !== '' &&
+        String(c.SourceText || '').trim() !== '' &&
+        String(c.AnalysisText || '').trim() !== '' &&
+        String(c.AnalysisText || '').trim() !== String(c.CPText || '').trim());
+      const calc = paCalendarCalc(p);
+      const elements = paState.cpList.map(c => c.ElementName);
+      const tpDone = cpDone && paState.tpList.length > 0 &&
+        elements.every(el => paState.tpList.some(t => String(t.ElementName||'').trim().toLowerCase() === el.trim().toLowerCase())) &&
+        paState.tpList.every(t => String(t.TPText || '').trim() !== '' && Number(t.JP) > 0) &&
+        calc.ok && paTpJpTotal() <= calc.jpEff;
+      const kktpOf = t => paState.kktpMap[t.TPID] || {};
+      const kktpAny = paState.tpList.some(t => {
+        const k = kktpOf(t);
+        return ['G1Text', 'G2Text', 'G3Text', 'G4Text'].some(g => String(k[g] || '').trim() !== '');
+      });
+      const kktpDone = tpDone && paState.tpList.length > 0 && paState.tpList.every(t => {
+        const k = kktpOf(t);
+        const gs = ['G1Text', 'G2Text', 'G3Text', 'G4Text'].map(g => String(k[g] || '').trim());
+        return gs.every(x => x !== '') && new Set(gs).size === 4;
+      });
+      const st = [
+        cpDone ? 'done' : (cpAny ? 'partial' : 'todo'),
+        tpDone ? 'done' : (paState.tpList.length ? 'partial' : 'todo'),
+        kktpDone ? 'done' : (kktpAny ? 'partial' : 'todo'),
+        'todo', 'todo', 'todo', 'todo', 'todo', 'todo'
+      ];
+      return { st, calc, cpDone, tpDone, kktpDone };
+    }
+    /* ----- Render daftar proyek & halaman proyek ----- */
+    function paRender() {
+      const root = document.getElementById('paRoot');
+      if (!root) return;
+      root.innerHTML = paState.project ? paProjectHtml() : paListHtml();
+    }
+    function paListHtml() {
+      const cards = paState.projects.map((p, i) => `
+        <div class="card rapor-card">
+          <div class="card-header"><div class="card-title">
+            <i class="fa-solid fa-book-open" style="color:var(--primary);"></i>
+            ${escapeHtml(p.SubjectName)} · Kelas ${escapeHtml(p.ClassName)}
+            <span class="pa-badge">DRAF</span></div></div>
+          <p class="rapor-note">${escapeHtml(p.AcademicYear)} · Semester ${escapeHtml(p.Semester)} ·
+            ${escapeHtml(p.FormatName)} · ${Number(p.JPPerWeek) || 4} JP/minggu</p>
+          <p class="rapor-note">CP ${Number(p.CPCount) || 0} elemen · TP ${Number(p.TPCount) || 0} ·
+            KKTP lengkap ${Number(p.KKTPCount) || 0}</p>
+          <div class="rapor-actions">
+            <button type="button" class="btn btn-primary" onclick="paOpenProject(paState.projects[${i}].ProjectID)">
+              <i class="fa-solid fa-folder-open"></i> Buka Proyek</button>
+            <button type="button" class="btn btn-outline" onclick="paDeleteProject(${i})">
+              <i class="fa-solid fa-trash"></i> Hapus</button>
+          </div>
+        </div>`).join('');
+      return cards + `
+        <div class="card rapor-card">
+          <div class="card-header"><div class="card-title">
+            <i class="fa-solid fa-plus" style="color:var(--primary);"></i> Buat Proyek Baru</div></div>
+          <div class="form-grid">
+            <div class="form-group"><label for="paNewSubject">Mata Pelajaran</label>
+              <input id="paNewSubject" class="form-control" placeholder="mis. Matematika"></div>
+            <div class="form-group"><label for="paNewClass">Kelas</label>
+              <input id="paNewClass" class="form-control" placeholder="mis. VI"></div>
+            <div class="form-group"><label for="paNewYear">Tahun Pelajaran</label>
+              <input id="paNewYear" class="form-control" value="2026/2027"></div>
+            <div class="form-group"><label for="paNewSemester">Semester</label>
+              <select id="paNewSemester" class="form-control">
+                <option>Genap</option><option>Ganjil</option></select></div>
+            <div class="form-group"><label for="paNewJp">JP per Minggu</label>
+              <input id="paNewJp" type="number" class="form-control" value="4" min="1" max="40"></div>
+          </div>
+          <div class="rapor-actions">
+            <button type="button" class="btn btn-primary" onclick="paCreateProject(this)">
+              <i class="fa-solid fa-plus"></i> Buat Proyek</button>
+          </div>
+        </div>`;
+    }
+    async function paCreateProject(btn) {
+      const subject = document.getElementById('paNewSubject').value.trim();
+      if (!subject) { showToast('Isi mata pelajaran dulu, Bang Imam.', 'warning'); return; }
+      btn.disabled = true;
+      try {
+        const data = await paRpc('saveProject', {
+          subjectName: subject,
+          className: document.getElementById('paNewClass').value.trim(),
+          academicYear: document.getElementById('paNewYear').value.trim(),
+          semester: document.getElementById('paNewSemester').value,
+          jpPerWeek: Number(document.getElementById('paNewJp').value) || 4,
+          calendar: { draft: true, holidays: [] }
+        });
+        showToast('Proyek Perangkat Ajar dibuat.', 'success');
+        await paOpenProject(data.projectId);
+      } catch (err) { showToast(err.message, 'error'); }
+      btn.disabled = false;
+    }
+    async function paDeleteProject(idx) {
+      const p = paState.projects[idx];
+      if (!p) return;
+      const ok = await confirmAppAction('Hapus proyek?',
+        'Proyek ' + p.SubjectName + ' Kelas ' + p.ClassName + ' beserta CP, TP, dan KKTP-nya akan dihapus permanen.',
+        'Ya, Hapus', 'danger', 'fa-trash-can');
+      if (!ok) return;
+      try {
+        await paRpc('deleteProject', { projectId: p.ProjectID });
+        showToast('Proyek dihapus.', 'success');
+        paLoadProjects(true);
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+    function paProjectHtml() {
+      const p = paState.project;
+      const info = paStageStatus();
+      const doneCount = info.st.filter(s => s === 'done').length;
+      const current = info.st.findIndex(s => s !== 'done');
+      const stages = PA_STAGES.map((name, i) => {
+        const s = info.st[i];
+        const icon = s === 'done' ? '✅' : (i === current && i < 3 ? '🟡' : '⬜');
+        const label = s === 'done' ? '✅ Selesai' : (i === current && i < 3 ? '🟡 Lanjut ›' : (i < 3 ? '⬜ Belum' : '🔒 Belum dibangun'));
+        return `<button type="button" class="pa-stage${i === current && i < 3 ? ' current' : ''}"
+          onclick="paToggleStage(${i + 1})" aria-expanded="${paState.openStage === i + 1}">
+          <span>${icon} ${i + 1}. ${escapeHtml(name)}</span>
+          <span class="pa-stage-state">${label}</span></button>` +
+          (paState.openStage === i + 1 ? paStagePanelHtml(i + 1, info) : '');
+      }).join('');
+      return `
+        <div class="card rapor-card">
+          <div class="card-header"><div class="card-title">
+            <i class="fa-solid fa-book-open" style="color:var(--primary);"></i>
+            ${escapeHtml(p.SubjectName)} · Kelas ${escapeHtml(p.ClassName)}
+            <span class="pa-badge">DRAF</span></div></div>
+          <p class="rapor-note">${escapeHtml(p.AcademicYear)} · Semester ${escapeHtml(p.Semester)} ·
+            ${escapeHtml(p.FormatName)} · ${Number(p.JPPerWeek) || 4} JP/minggu</p>
+          <div class="pa-progress" role="progressbar" aria-valuenow="${doneCount}" aria-valuemin="0" aria-valuemax="9">
+            <div style="width:${Math.round(doneCount / 9 * 100)}%"></div></div>
+          <p class="rapor-note">Kemajuan proyek ${doneCount} dari 9 tahap · DRAF menunggu persetujuan guru</p>
+          <div class="rapor-actions">
+            <button type="button" class="btn btn-outline" onclick="paBackToList()">
+              <i class="fa-solid fa-arrow-left"></i> Daftar Proyek</button>
+            <button type="button" class="btn btn-outline" onclick="paDownloadWord()">
+              <i class="fa-solid fa-file-word"></i> Unduh Word</button>
+            <button type="button" class="btn btn-outline" onclick="paDownloadPdf()">
+              <i class="fa-solid fa-file-pdf"></i> Unduh PDF</button>
+          </div>
+          <p class="rapor-note">Hasil AI hanya usulan · periksa dulu, baru simpan.
+            Catatan: data Perangkat Ajar belum masuk backup penuh CBT.</p>
+        </div>
+        ${paCalendarHtml(info)}
+        <div class="card rapor-card">
+          <div class="card-header"><div class="card-title">
+            <i class="fa-solid fa-list-check" style="color:var(--primary);"></i> Tahap Perangkat Ajar</div></div>
+          <div class="pa-stage-list">${stages}</div>
+        </div>`;
+    }
+    function paToggleStage(n) {
+      paState.openStage = paState.openStage === n ? 0 : n;
+      paRender();
+    }
+    function paStagePanelHtml(n, info) {
+      if (n === 1) return paCpHtml();
+      if (n === 2) return paTpHtml(info);
+      if (n === 3) return paKktpHtml();
+      return `<div class="rapor-status info" style="margin:4px 0 8px">
+        Tahap ${n} (${escapeHtml(PA_STAGES[n - 1])}) belum dibangun — menyusul tahap berikutnya.
+        Selesaikan dan simpan tahap 1–3 dulu, datanya nanti dipakai otomatis di tahap ini.</div>`;
+    }
+    /* ----- Kalender madrasah & JP efektif ----- */
+    function paCalendarHtml(info) {
+      const cal = paState.project.CalendarJSON || {};
+      const holidays = Array.isArray(cal.holidays) ? cal.holidays : [];
+      const holRows = holidays.map((h, i) => `
+        <div class="form-grid" style="margin-bottom:8px">
+          <div class="form-group"><label>Libur mulai</label>
+            <input type="date" class="form-control" value="${escapeHtml(h.start || '')}"
+              onchange="paCalHoliday(${i},'start',this.value)"></div>
+          <div class="form-group"><label>Libur selesai</label>
+            <input type="date" class="form-control" value="${escapeHtml(h.end || '')}"
+              onchange="paCalHoliday(${i},'end',this.value)"></div>
+          <div class="form-group"><label>Keterangan libur</label>
+            <input class="form-control" value="${escapeHtml(h.label || '')}"
+              onchange="paCalHoliday(${i},'label',this.value)"></div>
+          <div class="form-group"><label>&nbsp;</label>
+            <button type="button" class="btn btn-outline" style="min-height:48px;width:100%"
+              onclick="paCalRemoveHoliday(${i})"><i class="fa-solid fa-trash"></i> Hapus Libur</button></div>
+        </div>`).join('');
+      const calc = info.calc;
+      const jpTp = paTpJpTotal();
+      let calcHtml;
+      if (!calc.ok) {
+        calcHtml = `<div class="rapor-status warning" style="margin-top:12px">
+          Pekan efektif belum bisa dihitung: ${escapeHtml(calc.reason)}</div>`;
+      } else {
+        const warn = jpTp > calc.jpEff
+          ? `<div class="rapor-status warning" style="margin-top:8px">⚠️ Total JP TP (${jpTp} JP)
+             melebihi JP efektif (${calc.jpEff} JP) sebanyak ${jpTp - calc.jpEff} JP.
+             Kurangi alokasi JP TP atau periksa tanggal kalender.</div>`
+          : `<div class="rapor-status success" style="margin-top:8px">Total JP TP ${jpTp} JP,
+             JP efektif ${calc.jpEff} JP, sisa ${calc.jpEff - jpTp} JP untuk remedial/pengayaan/cadangan.</div>`;
+        calcHtml = `<div class="rapor-status info" style="margin-top:12px">
+          Perkiraan dari pekan efektif (Senin–Sabtu): ${calc.effDays} hari efektif
+          (${calc.totalDays} hari KBM dikurangi ${calc.offDays} hari libur/STS)
+          = ${calc.effWeeks.toFixed(2).replace('.', ',')} pekan × ${calc.jpWeek} JP/minggu
+          = <strong>${calc.jpEff} JP efektif</strong>.</div>${warn}`;
+      }
+      return `
+        <div class="card rapor-card">
+          <div class="card-header"><div class="card-title">
+            <i class="fa-solid fa-calendar-days" style="color:var(--primary);"></i>
+            Kalender Madrasah <span class="pa-badge">DRAF</span></div></div>
+          <p class="rapor-note">Tanggal draf menunggu keterangan kepala sekolah/wakil.
+            Materi dihitung selesai sebelum TKA/ujian madrasah atau SAT (yang paling awal terisi).</p>
+          <div class="form-grid">
+            <div class="form-group"><label for="paCalStart">Masuk Semester</label>
+              <input id="paCalStart" type="date" class="form-control" onchange="paCalField('startDate',this.value)" value="${escapeHtml(cal.startDate || '')}"></div>
+            <div class="form-group"><label for="paCalStsStart">STS Mulai</label>
+              <input id="paCalStsStart" type="date" class="form-control" onchange="paCalField('stsStart',this.value)" value="${escapeHtml(cal.stsStart || '')}"></div>
+            <div class="form-group"><label for="paCalStsEnd">STS Selesai</label>
+              <input id="paCalStsEnd" type="date" class="form-control" onchange="paCalField('stsEnd',this.value)" value="${escapeHtml(cal.stsEnd || '')}"></div>
+            <div class="form-group"><label for="paCalExam">TKA/Ujian Madrasah Mulai</label>
+              <input id="paCalExam" type="date" class="form-control" onchange="paCalField('examDate',this.value)" value="${escapeHtml(cal.examDate || '')}"></div>
+            <div class="form-group"><label for="paCalSat">SAT Mulai</label>
+              <input id="paCalSat" type="date" class="form-control" onchange="paCalField('satDate',this.value)" value="${escapeHtml(cal.satDate || '')}"></div>
+            <div class="form-group"><label for="paCalEnd">Hari KBM Terakhir (bila TKA/SAT belum tahu)</label>
+              <input id="paCalEnd" type="date" class="form-control" onchange="paCalField('endDate',this.value)" value="${escapeHtml(cal.endDate || '')}"></div>
+            <div class="form-group"><label for="paCalJpWeek">JP per Minggu</label>
+              <input id="paCalJpWeek" type="number" class="form-control" min="1" max="40" onchange="paState.project.JPPerWeek=Math.max(1,Number(this.value)||4)"
+                value="${Number(paState.project.JPPerWeek) || 4}"></div>
+          </div>
+          <h3 style="margin:14px 0 8px">Rentang Libur / Non-KBM</h3>
+          ${holRows || '<p class="rapor-note">Belum ada rentang libur.</p>'}
+          <div class="rapor-actions">
+            <button type="button" class="btn btn-outline" onclick="paCalAddHoliday()">
+              <i class="fa-solid fa-plus"></i> Tambah Libur</button>
+            <button type="button" class="btn btn-primary" onclick="paSaveCalendar(this)">
+              <i class="fa-solid fa-floppy-disk"></i> Simpan Kalender</button>
+          </div>
+          ${calcHtml}
+        </div>`;
+    }
+    function paCalField(field, value) {
+      if (!paState.project.CalendarJSON) paState.project.CalendarJSON = {};
+      paState.project.CalendarJSON[field] = value;
+    }
+    function paCalReadForm() {
+      const p = paState.project;
+      const cal = Object.assign({}, p.CalendarJSON || {});
+      cal.startDate = document.getElementById('paCalStart').value;
+      cal.stsStart = document.getElementById('paCalStsStart').value;
+      cal.stsEnd = document.getElementById('paCalStsEnd').value;
+      cal.examDate = document.getElementById('paCalExam').value;
+      cal.satDate = document.getElementById('paCalSat').value;
+      cal.endDate = document.getElementById('paCalEnd').value;
+      cal.draft = true;
+      p.CalendarJSON = cal;
+      p.JPPerWeek = Math.max(1, Number(document.getElementById('paCalJpWeek').value) || 4);
+      return cal;
+    }
+    function paCalAddHoliday() {
+      paCalReadForm();
+      const cal = paState.project.CalendarJSON;
+      if (!Array.isArray(cal.holidays)) cal.holidays = [];
+      cal.holidays.push({ start: '', end: '', label: '' });
+      paRender();
+    }
+    function paCalRemoveHoliday(i) {
+      paCalReadForm();
+      paState.project.CalendarJSON.holidays.splice(i, 1);
+      paRender();
+    }
+    function paCalHoliday(i, field, value) {
+      const cal = paState.project.CalendarJSON || {};
+      if (Array.isArray(cal.holidays) && cal.holidays[i]) cal.holidays[i][field] = value;
+    }
+    async function paSaveCalendar(btn) {
+      const p = paState.project;
+      const cal = paCalReadForm();
+      const calc = paCalendarCalc(p);
+      if (cal.startDate && (cal.examDate || cal.satDate || cal.endDate) && !calc.ok) {
+        showToast(calc.reason, 'warning'); return;
+      }
+      btn.disabled = true;
+      try {
+        await paRpc('saveProject', {
+          projectId: p.ProjectID, subjectName: p.SubjectName,
+          className: p.ClassName, academicYear: p.AcademicYear,
+          semester: p.Semester, formatName: p.FormatName,
+          jpPerWeek: p.JPPerWeek, calendar: cal
+        });
+        paRender();
+        paSetStatus('Kalender tersimpan (DRAF). Pekan efektif dan JP dihitung ulang.', 'success');
+        showToast('Kalender Perangkat Ajar tersimpan.', 'success');
+      } catch (err) { showToast(err.message, 'error'); }
+      btn.disabled = false;
+    }
+    /* ----- Tahap 1: CP per elemen ----- */
+    function paCpHtml() {
+      const cards = paState.cpList.map((c, i) => `
+        <div class="pa-tp-card">
+          <h3 style="margin-bottom:8px">Elemen: ${escapeHtml(c.ElementName)}</h3>
+          <div class="form-group"><label>Capaian Pembelajaran (CP)</label>
+            <textarea class="form-control" rows="5" oninput="paState.cpList[${i}].CPText=this.value"
+              placeholder="Tempel teks CP resmi elemen ini">${escapeHtml(c.CPText || '')}</textarea></div>
+          <div class="form-group"><label>Sumber CP</label>
+            <input class="form-control" value="${escapeHtml(c.SourceText || '')}"
+              oninput="paState.cpList[${i}].SourceText=this.value"
+              placeholder="mis. Buku pegangan guru Matematika 6-2"></div>
+          <div class="form-group"><label>Analisis CP (kompetensi & materi esensial)</label>
+            <textarea class="form-control" rows="5" id="paCpAnalysis${i}"
+              oninput="paState.cpList[${i}].AnalysisText=this.value"
+              placeholder="Hasil analisis: kompetensi yang dituntut dan materi esensialnya">${escapeHtml(c.AnalysisText || '')}</textarea></div>
+          <div id="paCpAi${i}"></div>
+          <div class="pa-row-btns">
+            <button type="button" class="btn btn-outline" onclick="paAiAnalyzeCp(${i},this)">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Analisis CP dengan AI</button>
+            <button type="button" class="btn btn-outline" onclick="paRemoveElement(${i})">
+              <i class="fa-solid fa-trash"></i> Hapus Elemen</button>
+          </div>
+        </div>`).join('');
+      return `<div style="margin:4px 0 8px">
+        <p class="rapor-note">CP diambil dari sumber resmi/buku, AI tidak mengarang CP baru.
+          Analisis AI tampil sebagai usulan terpisah dan tidak menimpa isi yang sudah ada.</p>
+        ${cards || '<p class="rapor-note">Belum ada elemen CP. Tambah elemen dulu.</p>'}
+        <div class="pa-row-btns">
+          <button type="button" class="btn btn-outline" onclick="paAddElement()">
+            <i class="fa-solid fa-plus"></i> Tambah Elemen</button>
+          <button type="button" class="btn btn-primary" onclick="paSaveCp(this)">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan CP & Analisis</button>
+        </div></div>`;
+    }
+    async function paAddElement() {
+      const name = await showAppPrompt({
+        title: 'Tambah elemen CP', message: 'Nama elemen, mis. Geometri atau Bilangan.',
+        inputLabel: 'Nama elemen', confirmText: 'Tambah', tone: 'info'
+      });
+      if (!name) return;
+      if (paState.cpList.some(c => c.ElementName.toLowerCase() === name.toLowerCase())) {
+        showToast('Elemen ' + name + ' sudah ada.', 'warning'); return;
+      }
+      paState.cpList.push({ ElementName: name, CPText: '', AnalysisText: '', SourceText: '', SortOrder: paState.cpList.length + 1 });
+      paRender();
+    }
+    async function paRemoveElement(i) {
+      const c = paState.cpList[i];
+      const ok = await confirmAppAction('Hapus elemen?',
+        'Elemen ' + c.ElementName + ' dan CP/analisisnya dihapus dari daftar. Tekan Simpan CP & Analisis sesudahnya agar tersimpan di server.',
+        'Ya, Hapus', 'danger', 'fa-trash-can');
+      if (!ok) return;
+      paState.cpList.splice(i, 1);
+      paRender();
+    }
+    async function paSaveCp(btn) {
+      btn.disabled = true;
+      try {
+        await paRpc('saveCp', { projectId: paState.project.ProjectID, cpList: paState.cpList });
+        paRender();
+        paSetStatus('CP dan analisis tersimpan.', 'success');
+        showToast('CP Perangkat Ajar tersimpan.', 'success');
+      } catch (err) { showToast(err.message, 'error'); }
+      btn.disabled = false;
+    }
+    /* ----- AI: memakai kunci & rantai model yang sudah ada ----- */
+    async function paAiCall(prompt, statusEl) {
+      const keep = (typeof AIQ !== 'undefined') ? AIQ.referenceAttachment : null;
+      if (typeof AIQ !== 'undefined') AIQ.referenceAttachment = null;
+      try {
+        return await aiCallGemini(prompt, msg => { if (statusEl) statusEl.textContent = msg; });
+      } finally {
+        if (typeof AIQ !== 'undefined') AIQ.referenceAttachment = keep;
+      }
+    }
+    async function paAiAnalyzeCp(i, btn) {
+      const c = paState.cpList[i];
+      if (!String(c.CPText || '').trim()) {
+        showToast('Isi teks CP elemen ' + c.ElementName + ' dulu. AI tidak mengarang CP.', 'warning');
+        return;
+      }
+      const box = document.getElementById('paCpAi' + i);
+      btn.disabled = true;
+      box.innerHTML = '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+        '<p class="rapor-note" id="paCpAiStatus' + i + '">Gemini menganalisis CP…</p></div>';
+      try {
+        const prompt = 'Kamu guru senior MI. Analisis Capaian Pembelajaran berikut untuk mata pelajaran ' +
+          paState.project.SubjectName + ' kelas ' + paState.project.ClassName + ', elemen ' + c.ElementName + '.\n' +
+          'CP: """' + c.CPText + '"""\n' +
+          'Jangan mengarang CP baru dan jangan menambah materi di luar CP ini. ' +
+          'Balas HANYA JSON: {"kompetensi":["..."],"materiEsensial":["..."],"catatan":"..."} ' +
+          'dengan bahasa Indonesia sederhana.';
+        const res = await paAiCall(prompt, document.getElementById('paCpAiStatus' + i));
+        const lines = [];
+        if (Array.isArray(res.kompetensi) && res.kompetensi.length)
+          lines.push('Kompetensi:\n' + res.kompetensi.map(x => '- ' + x).join('\n'));
+        if (Array.isArray(res.materiEsensial) && res.materiEsensial.length)
+          lines.push('Materi esensial:\n' + res.materiEsensial.map(x => '- ' + x).join('\n'));
+        if (res.catatan) lines.push('Catatan: ' + res.catatan);
+        const text = lines.join('\n\n') || JSON.stringify(res);
+        box.innerHTML = `<div class="pa-ai-box">
+          <strong>Usulan AI — draf, periksa dulu</strong>
+          <textarea class="form-control" rows="6" id="paCpAiText${i}" style="margin-top:8px">${escapeHtml(text)}</textarea>
+          <div class="pa-row-btns" style="margin-top:8px">
+            <button type="button" class="btn btn-primary" onclick="paUseCpAi(${i})">
+              <i class="fa-solid fa-check"></i> Pakai Usulan Ini</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('paCpAi${i}').innerHTML=''">
+              Abaikan</button>
+          </div>
+          <p class="rapor-note">Memakai usulan hanya mengisi kolom Analisis CP; tetap tekan Simpan CP & Analisis.</p>
+        </div>`;
+      } catch (err) {
+        box.innerHTML = '';
+        showToast(err.message || 'Analisis AI gagal. Data lama utuh.', 'error');
+      }
+      btn.disabled = false;
+    }
+    async function paUseCpAi(i) {
+      const text = document.getElementById('paCpAiText' + i).value;
+      if (String(paState.cpList[i].AnalysisText || '').trim()) {
+        const ok = await confirmAppAction('Ganti analisis yang ada?',
+          'Kolom Analisis CP elemen ' + paState.cpList[i].ElementName + ' sudah terisi. Usulan AI akan menggantinya di layar (belum tersimpan).',
+          'Ya, Ganti', 'warning');
+        if (!ok) return;
+      }
+      paState.cpList[i].AnalysisText = text;
+      const el = document.getElementById('paCpAnalysis' + i);
+      if (el) el.value = text;
+      document.getElementById('paCpAi' + i).innerHTML = '';
+      showToast('Usulan AI dipakai. Periksa lalu tekan Simpan CP & Analisis.', 'success');
+    }
+    /* ----- Tahap 2: ATP & TP ----- */
+    function paTpHtml(info) {
+      const elements = paState.cpList.map(c => c.ElementName);
+      const cards = paState.tpList.map((t, i) => `
+        <div class="pa-tp-card">
+          <h3 style="margin-bottom:8px">TP ${i + 1}</h3>
+          <div class="form-group"><label>Tujuan Pembelajaran</label>
+            <textarea class="form-control" rows="3" oninput="paState.tpList[${i}].TPText=this.value"
+              placeholder="Peserta didik mampu …">${escapeHtml(t.TPText || '')}</textarea></div>
+          <div class="form-grid">
+            <div class="form-group"><label>Elemen</label>
+              <select class="form-control" onchange="paState.tpList[${i}].ElementName=this.value">
+                <option value="">— pilih elemen —</option>
+                ${elements.map(el => `<option ${el === t.ElementName ? 'selected' : ''}>${escapeHtml(el)}</option>`).join('')}
+              </select></div>
+            <div class="form-group"><label>Materi / Bab</label>
+              <input class="form-control" value="${escapeHtml(t.MaterialName || '')}"
+                oninput="paState.tpList[${i}].MaterialName=this.value" placeholder="mis. Bab 3 Kubus dan Balok"></div>
+            <div class="form-group"><label>Alokasi JP (boleh kosong dulu)</label>
+              <input type="number" class="form-control" min="0" max="200"
+                value="${t.JP === null || t.JP === undefined ? '' : Number(t.JP)}"
+                oninput="paState.tpList[${i}].JP=this.value===''?null:Number(this.value);paTpJpNote()"></div>
+          </div>
+          <div class="pa-row-btns">
+            <button type="button" class="btn btn-outline" onclick="paMoveTp(${i},-1)" ${i === 0 ? 'disabled' : ''}>
+              <i class="fa-solid fa-arrow-up"></i> Naik</button>
+            <button type="button" class="btn btn-outline" onclick="paMoveTp(${i},1)" ${i === paState.tpList.length - 1 ? 'disabled' : ''}>
+              <i class="fa-solid fa-arrow-down"></i> Turun</button>
+            <button type="button" class="btn btn-outline" onclick="paRemoveTp(${i})">
+              <i class="fa-solid fa-trash"></i> Hapus TP</button>
+          </div>
+        </div>`).join('');
+      const calc = info.calc;
+      const jpNote = calc.ok
+        ? 'Total JP TP: <strong id="paTpJpTotal">' + paTpJpTotal() + ' JP</strong> dari JP efektif ' + calc.jpEff + ' JP.'
+        : 'Total JP TP: <strong id="paTpJpTotal">' + paTpJpTotal() + ' JP</strong>. JP efektif belum terhitung — isi kalender madrasah di atas.';
+      return `<div style="margin:4px 0 8px">
+        <p class="rapor-note">Urutan TP adalah alur ATP. ${jpNote}</p>
+        <div id="paTpJpWarn"></div>
+        ${cards || '<p class="rapor-note">Belum ada TP. Tambah TP atau minta usulan AI dari CP tersimpan.</p>'}
+        <div id="paTpAiBox">${paState.aiTpProposals.length ? '' : ''}</div>
+        <div class="pa-row-btns">
+          <button type="button" class="btn btn-outline" onclick="paAddTp()">
+            <i class="fa-solid fa-plus"></i> Tambah TP</button>
+          <button type="button" class="btn btn-outline" onclick="paAiProposeTp(this)">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan TP dari CP</button>
+          <button type="button" class="btn btn-primary" onclick="paSaveTp(this)">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan ATP & TP</button>
+        </div></div>`;
+    }
+    function paTpJpNote() {
+      const el = document.getElementById('paTpJpTotal');
+      if (el) el.textContent = paTpJpTotal() + ' JP';
+      const warn = document.getElementById('paTpJpWarn');
+      if (!warn) return;
+      const calc = paCalendarCalc(paState.project);
+      warn.innerHTML = (calc.ok && paTpJpTotal() > calc.jpEff)
+        ? '<div class="rapor-status warning">⚠️ Total JP TP melebihi JP efektif (' + calc.jpEff +
+          ' JP) sebanyak ' + (paTpJpTotal() - calc.jpEff) + ' JP.</div>' : '';
+    }
+    function paAddTp() {
+      paState.tpList.push({
+        TPID: 'pa-tp-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+        ElementName: paState.cpList.length ? paState.cpList[0].ElementName : '',
+        MaterialName: '', TPText: '', JP: null
+      });
+      paRender();
+    }
+    function paMoveTp(i, dir) {
+      const j = i + dir;
+      if (j < 0 || j >= paState.tpList.length) return;
+      const tmp = paState.tpList[i];
+      paState.tpList[i] = paState.tpList[j];
+      paState.tpList[j] = tmp;
+      paRender();
+    }
+    async function paRemoveTp(i) {
+      const ok = await confirmAppAction('Hapus TP ini?',
+        'TP ' + (i + 1) + ' dihapus dari daftar dan KKTP-nya ikut terhapus setelah Simpan ATP & TP.',
+        'Ya, Hapus', 'danger', 'fa-trash-can');
+      if (!ok) return;
+      paState.tpList.splice(i, 1);
+      paRender();
+    }
+    async function paSaveTp(btn) {
+      const empty = paState.tpList.findIndex(t => !String(t.TPText || '').trim());
+      if (empty >= 0) {
+        showToast('TP ' + (empty + 1) + ' teksnya kosong. Isi atau hapus TP itu dulu.', 'warning');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        await paRpc('saveTp', { projectId: paState.project.ProjectID, tpList: paState.tpList });
+        paRender();
+        paSetStatus('ATP & TP tersimpan (' + paState.tpList.length + ' TP, total ' + paTpJpTotal() + ' JP).', 'success');
+        showToast('ATP & TP tersimpan.', 'success');
+      } catch (err) { showToast(err.message, 'error'); }
+      btn.disabled = false;
+    }
+    async function paAiProposeTp(btn) {
+      const cpSaved = paState.cpList.filter(c => String(c.CPText || '').trim());
+      if (!cpSaved.length) {
+        showToast('Isi dan simpan CP dulu di Tahap 1. AI tidak mengarang CP.', 'warning');
+        return;
+      }
+      const box = document.getElementById('paTpAiBox');
+      btn.disabled = true;
+      box.innerHTML = '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+        '<p class="rapor-note" id="paTpAiStatus">Gemini menyusun usulan TP dari CP…</p></div>';
+      try {
+        const cpText = cpSaved.map(c => 'Elemen ' + c.ElementName + ': ' + c.CPText +
+          (c.AnalysisText ? '\nAnalisis: ' + c.AnalysisText : '')).join('\n\n');
+        const calc = paCalendarCalc(paState.project);
+        const prompt = 'Kamu guru senior MI. Turunkan Tujuan Pembelajaran (TP) dari CP berikut untuk ' +
+          paState.project.SubjectName + ' kelas ' + paState.project.ClassName + ' semester ' + paState.project.Semester + '.\n' +
+          cpText + '\nSatu TP satu kemampuan terukur, urut mudah ke kompleks. ' +
+          (calc.ok ? 'Total alokasi sekitar ' + calc.jpEff + ' JP. ' : '') +
+          'Jangan menambah materi di luar CP. Balas HANYA JSON: ' +
+          '{"tp":[{"element":"...","material":"...","text":"Peserta didik mampu ...","jp":4}]}';
+        const res = await paAiCall(prompt, document.getElementById('paTpAiStatus'));
+        const list = Array.isArray(res.tp) ? res.tp : [];
+        if (!list.length) throw new Error('Gemini tidak mengembalikan usulan TP. Coba lagi sebentar.');
+        paState.aiTpProposals = list.map(x => ({
+          ElementName: String(x.element || ''), MaterialName: String(x.material || ''),
+          TPText: String(x.text || ''), JP: Number(x.jp) > 0 ? Number(x.jp) : null, chosen: true
+        }));
+        paRenderTpAiBox();
+      } catch (err) {
+        box.innerHTML = '';
+        showToast(err.message || 'Usulan TP AI gagal. Data lama utuh.', 'error');
+      }
+      btn.disabled = false;
+    }
+    function paRenderTpAiBox() {
+      const box = document.getElementById('paTpAiBox');
+      if (!box) return;
+      box.innerHTML = `<div class="pa-ai-box">
+        <strong>Usulan AI — draf, periksa dulu</strong>
+        <p class="rapor-note">Centang TP yang dipilih. TP terpilih ditambahkan ke daftar (tidak menimpa TP lama),
+          lalu periksa dan tekan Simpan ATP & TP.</p>
+        ${paState.aiTpProposals.map((x, i) => `
+          <label style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)">
+            <input type="checkbox" style="width:24px;height:24px;flex:none" ${x.chosen ? 'checked' : ''}
+              onchange="paState.aiTpProposals[${i}].chosen=this.checked">
+            <span><strong>${escapeHtml(x.ElementName)}</strong> · ${escapeHtml(x.MaterialName)}
+              ${x.JP ? ' · ' + x.JP + ' JP' : ''}<br>${escapeHtml(x.TPText)}</span>
+          </label>`).join('')}
+        <div class="pa-row-btns" style="margin-top:10px">
+          <button type="button" class="btn btn-primary" onclick="paUseTpAi()">
+            <i class="fa-solid fa-check"></i> Tambahkan TP Terpilih</button>
+          <button type="button" class="btn btn-outline" onclick="paState.aiTpProposals=[];paRenderTpAiBox()">
+            Abaikan Semua</button>
+        </div></div>`;
+    }
+    function paUseTpAi() {
+      const chosen = paState.aiTpProposals.filter(x => x.chosen && x.TPText.trim());
+      if (!chosen.length) { showToast('Belum ada usulan TP yang dicentang.', 'warning'); return; }
+      chosen.forEach(x => {
+        const match = paState.cpList.find(c =>
+          c.ElementName.trim().toLowerCase() === String(x.ElementName||'').trim().toLowerCase()) ||
+          paState.cpList.find(c =>
+            c.ElementName.toLowerCase().includes(String(x.ElementName||'').toLowerCase()) ||
+            String(x.ElementName||'').toLowerCase().includes(c.ElementName.toLowerCase()));
+        if (match) x.ElementName = match.ElementName;
+        paState.tpList.push({
+        TPID: 'pa-tp-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+        ElementName: x.ElementName, MaterialName: x.MaterialName, TPText: x.TPText, JP: x.JP
+        });
+      });
+      paState.aiTpProposals = [];
+      paRender();
+      showToast(chosen.length + ' TP usulan AI ditambahkan. Periksa lalu tekan Simpan ATP & TP.', 'success');
+    }
+    /* ----- Tahap 3: KKTP deskriptif ----- */
+    const PA_KKTP_LABELS = ['Belum mampu', 'Mampu sebagian', 'Mampu dengan baik', 'Mampu sepenuhnya'];
+    function paKktpHtml() {
+      if (!paState.tpList.length) {
+        return `<div style="margin:4px 0 8px"><p class="rapor-note">
+          Belum ada TP. Isi Tahap 2 ATP & TP dulu, KKTP dibuat per TP.</p></div>`;
+      }
+      if (!paState.tpList.some(t => t.TPID === paState.kktpTpId)) {
+        paState.kktpTpId = paState.tpList[0].TPID;
+      }
+      const idx = paState.tpList.findIndex(t => t.TPID === paState.kktpTpId);
+      const t = paState.tpList[idx];
+      const k = paState.kktpMap[t.TPID] || { G1Text: '', G2Text: '', G3Text: '', G4Text: '' };
+      const doneCount = paState.tpList.filter(x => {
+        const kk = paState.kktpMap[x.TPID] || {};
+        return ['G1Text', 'G2Text', 'G3Text', 'G4Text'].every(g => String(kk[g] || '').trim() !== '');
+      }).length;
+      return `<div style="margin:4px 0 8px">
+        <p class="rapor-note">KKTP deskriptif berbasis bukti, 4 gradasi, status <strong>DRAF</strong>.
+          Tanpa interval angka bawaan; KKM Matematika umum 75 hanya acuan, bukan interval otomatis.
+          KKTP lengkap ${doneCount} dari ${paState.tpList.length} TP.</p>
+        <div class="form-group"><label for="paKktpSelect">Pilih TP</label>
+          <select id="paKktpSelect" class="form-control" onchange="paState.kktpTpId=this.value;paRender()">
+            ${paState.tpList.map((x, i) => `<option value="${escapeHtml(x.TPID)}" ${x.TPID === t.TPID ? 'selected' : ''}>
+              TP ${i + 1} · ${escapeHtml(x.ElementName)} — ${escapeHtml(String(x.TPText).slice(0, 60))}…</option>`).join('')}
+          </select></div>
+        <div class="pa-tp-card">
+          <p style="margin-bottom:10px"><strong>TP ${idx + 1}:</strong> ${escapeHtml(t.TPText)}</p>
+          ${PA_KKTP_LABELS.map((label, g) => `
+            <div class="form-group"><label>${g + 1}. ${label}</label>
+              <textarea class="form-control" rows="3" id="paKktpG${g + 1}"
+                oninput="paKktpInput(${g + 1},this.value)"
+                placeholder="Deskripsi bukti: peserta didik ${label.toLowerCase()} …">${escapeHtml(k['G' + (g + 1) + 'Text'] || '')}</textarea></div>`).join('')}
+          <div id="paKktpAiBox"></div>
+          <div class="pa-row-btns">
+            <button type="button" class="btn btn-outline" onclick="paAiProposeKktp(this)">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan KKTP TP Ini</button>
+            <button type="button" class="btn btn-primary" onclick="paSaveKktp(this)">
+              <i class="fa-solid fa-floppy-disk"></i> Simpan KKTP</button>
+          </div>
+        </div></div>`;
+    }
+    function paKktpInput(g, value) {
+      if (!paState.kktpMap[paState.kktpTpId]) {
+        paState.kktpMap[paState.kktpTpId] = { TPID: paState.kktpTpId, G1Text: '', G2Text: '', G3Text: '', G4Text: '' };
+      }
+      paState.kktpMap[paState.kktpTpId]['G' + g + 'Text'] = value;
+    }
+    async function paSaveKktp(btn) {
+      const list = Object.values(paState.kktpMap)
+        .filter(k => paState.tpList.some(t => t.TPID === k.TPID));
+      btn.disabled = true;
+      try {
+        await paRpc('saveKktp', { projectId: paState.project.ProjectID, kktpList: list });
+        paRender();
+        paSetStatus('KKTP tersimpan sebagai DRAF deskriptif.', 'success');
+        showToast('KKTP tersimpan.', 'success');
+      } catch (err) { showToast(err.message, 'error'); }
+      btn.disabled = false;
+    }
+    async function paAiProposeKktp(btn) {
+      const t = paState.tpList.find(x => x.TPID === paState.kktpTpId);
+      if (!t) return;
+      const box = document.getElementById('paKktpAiBox');
+      btn.disabled = true;
+      box.innerHTML = '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+        '<p class="rapor-note" id="paKktpAiStatus">Gemini menyusun usulan KKTP…</p></div>';
+      try {
+        const prompt = 'Kamu guru senior MI. Buat KKTP deskriptif berbasis bukti 4 gradasi untuk TP berikut ' +
+          '(' + paState.project.SubjectName + ' kelas ' + paState.project.ClassName + ', elemen ' + t.ElementName + '):\n' +
+          '"""' + t.TPText + '"""\n' +
+          'Gradasi: 1 belum mampu (meskipun dibantu, sebut titik sulit spesifik), ' +
+          '2 mampu sebagian (masih perlu bantuan pada titik sulit), ' +
+          '3 mampu dengan baik (mandiri dan benar pada tugas rutin), ' +
+          '4 mampu sepenuhnya (mandiri, menjelaskan alasan, menerapkan pada situasi baru). ' +
+          'Tanpa interval angka. Balas HANYA JSON: {"g1":"...","g2":"...","g3":"...","g4":"..."}';
+        const res = await paAiCall(prompt, document.getElementById('paKktpAiStatus'));
+        const gs = [res.g1, res.g2, res.g3, res.g4].map(x => String(x || ''));
+        if (gs.some(x => !x.trim())) throw new Error('Usulan KKTP AI tidak lengkap. Coba lagi sebentar.');
+        box.innerHTML = `<div class="pa-ai-box">
+          <strong>Usulan AI — draf, periksa dulu</strong>
+          ${gs.map((x, g) => `<div class="form-group" style="margin-top:8px">
+            <label>${g + 1}. ${PA_KKTP_LABELS[g]}</label>
+            <textarea class="form-control" rows="3" id="paKktpAiG${g + 1}">${escapeHtml(x)}</textarea></div>`).join('')}
+          <div class="pa-row-btns" style="margin-top:8px">
+            <button type="button" class="btn btn-primary" onclick="paUseKktpAi()">
+              <i class="fa-solid fa-check"></i> Pakai Usulan Ini</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('paKktpAiBox').innerHTML=''">
+              Abaikan</button>
+          </div>
+          <p class="rapor-note">Memakai usulan hanya mengisi kolom KKTP; tetap tekan Simpan KKTP.</p>
+        </div>`;
+      } catch (err) {
+        box.innerHTML = '';
+        showToast(err.message || 'Usulan KKTP AI gagal. Data lama utuh.', 'error');
+      }
+      btn.disabled = false;
+    }
+    async function paUseKktpAi() {
+      const cur = paState.kktpMap[paState.kktpTpId] || {};
+      const hasOld = ['G1Text', 'G2Text', 'G3Text', 'G4Text']
+        .some(g => String(cur[g] || '').trim() !== '');
+      if (hasOld) {
+        const ok = await confirmAppAction('Ganti KKTP yang ada?',
+          'KKTP TP ini sudah terisi. Usulan AI akan menggantinya di layar (belum tersimpan).',
+          'Ya, Ganti', 'warning');
+        if (!ok) return;
+      }
+      for (let g = 1; g <= 4; g++) {
+        const v = document.getElementById('paKktpAiG' + g).value;
+        paKktpInput(g, v);
+        const el = document.getElementById('paKktpG' + g);
+        if (el) el.value = v;
+      }
+      document.getElementById('paKktpAiBox').innerHTML = '';
+      showToast('Usulan KKTP dipakai. Periksa lalu tekan Simpan KKTP.', 'success');
+    }
+    /* ----- Unduh ringkasan Tahap 1 ----- */
+    function paSummaryLines() {
+      const p = paState.project;
+      const info = paStageStatus();
+      const lines = [
+        'PERANGKAT AJAR — RINGKASAN TAHAP 1 (CP · ATP/TP · KKTP)',
+        'DRAF menunggu persetujuan guru',
+        '',
+        'Mata Pelajaran: ' + p.SubjectName,
+        'Kelas: ' + p.ClassName + ' · Tahun Pelajaran: ' + p.AcademicYear + ' · Semester: ' + p.Semester,
+        'Format: ' + p.FormatName + ' · ' + (Number(p.JPPerWeek) || 4) + ' JP/minggu',
+        info.calc.ok
+          ? 'Pekan efektif (perkiraan): ' + info.calc.effWeeks.toFixed(2).replace('.', ',') +
+            ' pekan = ' + info.calc.jpEff + ' JP efektif; total JP TP ' + paTpJpTotal() + ' JP'
+          : 'Pekan efektif: belum terhitung (kalender madrasah belum lengkap)',
+        '',
+        'TAHAP 1 — CAPAIAN PEMBELAJARAN & ANALISIS CP'
+      ];
+      paState.cpList.forEach(c => {
+        lines.push('', 'Elemen: ' + c.ElementName, 'CP: ' + (c.CPText || '-'),
+          'Sumber: ' + (c.SourceText || '-'), 'Analisis: ' + (c.AnalysisText || '-'));
+      });
+      lines.push('', 'TAHAP 2 — ATP & TUJUAN PEMBELAJARAN');
+      paState.tpList.forEach((t, i) => {
+        lines.push((i + 1) + '. [' + t.ElementName + ' · ' + t.MaterialName +
+          (t.JP ? ' · ' + t.JP + ' JP' : ' · JP belum diisi') + '] ' + t.TPText);
+      });
+      lines.push('', 'TAHAP 3 — KKTP DESKRIPTIF (DRAF)');
+      paState.tpList.forEach((t, i) => {
+        const k = paState.kktpMap[t.TPID] || {};
+        lines.push('', 'TP ' + (i + 1) + ': ' + t.TPText);
+        PA_KKTP_LABELS.forEach((label, g) => {
+          lines.push('  ' + (g + 1) + '. ' + label + ': ' + (k['G' + (g + 1) + 'Text'] || '-'));
+        });
+      });
+      return lines;
+    }
+    function paFileBase() {
+      const p = paState.project;
+      return ('Perangkat_Ajar_' + p.SubjectName + '_Kelas_' + p.ClassName + '_' +
+        p.Semester + '_' + String(p.AcademicYear).replace('/', '-'))
+        .replace(/[^A-Za-z0-9_-]+/g, '_');
+    }
+    async function paConfirmDownload() {
+      const done = paStageStatus().st.filter(x => x === 'done').length;
+      if (done >= 3) return true;
+      return confirmAppAction('Unduh ringkasan DRAF?',
+        'Baru ' + done + ' dari 3 tahap Tahap 1 yang selesai. Ringkasan tetap berlabel DRAF. Tetap unduh?',
+        'Tetap Unduh', 'warning');
+    }
+    async function paDownloadWord() {
+      if (!paState.project) return;
+      if (!(await paConfirmDownload())) return;
+      const body = paSummaryLines().map(l =>
+        l === '' ? '<p>&nbsp;</p>' : '<p>' + escapeHtml(l) + '</p>').join('');
+      const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+        'xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8">' +
+        '<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;line-height:1.5}' +
+        'p{margin:0 0 6pt}</style></head><body>' + body + '</body></html>';
+      const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = paFileBase() + '.doc';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showToast('Ringkasan Word diunduh. Buka di HP untuk memeriksa.', 'success');
+    }
+    async function paDownloadPdf() {
+      if (!paState.project) return;
+      if (!(await paConfirmDownload())) return;
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('PDF belum siap, gunakan Unduh Word.', 'warning'); return;
+      }
+      const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(11);
+      let y = 15;
+      paSummaryLines().forEach(line => {
+        const safe = String(line || ' ').replace(/[\u2014\u2013]/g, '-').replace(/\u00b7/g, '|');
+        const wrapped = doc.splitTextToSize(safe, 180);
+        wrapped.forEach(w => {
+          if (y > 282) { doc.addPage(); y = 15; }
+          doc.text(w, 15, y); y += 5.5;
+        });
+      });
+      doc.save(paFileBase() + '.pdf');
+      showToast('Ringkasan PDF diunduh. Buka di HP untuk memeriksa.', 'success');
+    }
 
     </script>
 
