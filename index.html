@@ -2503,7 +2503,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.17</div>
+      <div class="v201-login-version">Versi aplikasi v21.18</div>
     </div>
     </div>
   </div>
@@ -2520,7 +2520,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.17</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21.18</span>
         </div>
       </div>
 
@@ -2607,7 +2607,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.17</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.18</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2890,7 +2890,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.17</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.18</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4465,12 +4465,12 @@
           </div>
         </section>
 
-        <!-- ==================== MODUL JADWAL PELAJARAN MI v21.17 ==================== -->
+        <!-- ==================== MODUL JADWAL PELAJARAN MI v21.18 ==================== -->
         <section id="tabJadwal" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
               <h1>Jadwal Pelajaran</h1>
-              <p>Jadwal mengajar dari penugasan Modul Rapor. Admin mengatur hari, JP, istirahat, dan slot terkunci, lalu generate tanpa bentrok guru/kelas. Guru melihat jadwalnya sendiri.</p>
+              <p>Jadwal mengajar dari penugasan Modul Rapor. Admin dapat menunjuk guru pembuat jadwal (mis. wakil kepala sekolah). Admin dan guru terpilih mengatur, generate, dan mengedit jadwal; guru lain hanya melihat.</p>
             </div>
             <button type="button" class="btn btn-outline" onclick="jadwalLoad(true)" style="min-height:50px">
               <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang
@@ -4512,7 +4512,14 @@
           </div>
 
           <div class="card rapor-card hidden" id="jadwalAdminCard">
-            <div class="card-header"><div class="card-title"><i class="fa-solid fa-gears" style="color:var(--primary);"></i> Pengaturan &amp; Generate (Admin)</div></div>
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-gears" style="color:var(--primary);"></i> Pengaturan &amp; Generate</div></div>
+            <div id="jadwalEditorsWrap" class="hidden" style="margin-bottom:18px">
+              <h3 style="margin:8px 0">Guru Pembuat Jadwal</h3>
+              <p class="rapor-note">Khusus admin: centang guru yang ditunjuk membuat/mengedit jadwal (mis. wakil kepala sekolah), lalu simpan. Guru terpilih bisa mengatur, generate, tukar, kunci, dan simpan jadwal. Guru lain hanya melihat. Kosongkan semua centang untuk mencabut penunjukan.</p>
+              <div id="jadwalEditorsList" style="display:grid;gap:8px;margin:10px 0"></div>
+              <div class="rapor-actions"><button type="button" class="btn btn-primary" onclick="jadwalSaveEditors(this)"><i class="fa-solid fa-user-check"></i> Simpan Penunjukan</button></div>
+              <div id="jadwalEditorsInfo" class="rapor-note" style="margin-top:8px"></div>
+            </div>
             <div class="form-grid">
               <div class="form-group"><label for="jadwalStart">Jam mulai</label><input type="time" id="jadwalStart" class="form-control" value="07:00"></div>
               <div class="form-group"><label for="jadwalJpMinutes">Durasi 1 JP (menit)</label><input type="number" id="jadwalJpMinutes" class="form-control" value="35" min="10" max="90"></div>
@@ -4560,7 +4567,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.17</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.18</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -5130,7 +5137,7 @@
       if (photoUrl === undefined || photoUrl === null || photoUrl === '') {
         photoUrl = (typeof STATE !== 'undefined' && STATE.profile && STATE.profile.PhotoURL) || '';
       }
-      // v21.17: header hanya nama pengguna, tanpa peran/username/kelas.
+      // v21.18: header hanya nama pengguna, tanpa peran/username/kelas.
       el.title = 'Profil Saya — ' + cleanName;
       el.setAttribute('aria-label', el.title);
       el.innerHTML = (typeof profileAvatarHtml === 'function'
@@ -24536,7 +24543,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.17';
+    const V20_APP_VERSION = 'v21.18';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -29489,12 +29496,12 @@ if(typeof origOpen==='function'){window.gtkaOpen=function(mode,fromTeacher,optio
 setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'});if(d.data)SS('settings',d.data);var b=await rpc('getStore',{key:'rocketCustomBank'});if(Array.isArray(b.data)){SS('customBank',b.data);_bankTextCache=null}}catch(e){}},2000);
 })();
 
-    /* ================= v21.17: Modul Jadwal Pelajaran MI =================
+    /* ================= v21.18: Modul Jadwal Pelajaran MI =================
        Dari penugasan Modul Rapor. Tampilan mengikuti gaya aplikasi
        (kartu/tema/tombol yang sama), bukan situs contoh. */
     const JADWAL_DAYS = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const JADWAL_DEFAULT_JP = { MTK: 4, BI: 6, IPAS: 4, PP: 2, PJOK: 2, SBDP: 2, BA: 2, BJ: 2, BIG: 2, AA: 2, QH: 2, FIK: 2, SKI: 2, NU: 2 };
-    let jadwalState = { loaded: false, isAdmin: false, myTeacherId: '', periodId: '', periods: [], assignments: [], config: null, loads: {}, loadsView: 'kelas', entries: [], dirty: false, selCell: null, swapSource: null, swapMode: false, multiMode: false, checkedCells: {}, cellLocks: [] };
+    let jadwalState = { loaded: false, isAdmin: false, canEdit: false, editors: [], teachers: [], myTeacherId: '', periodId: '', periods: [], assignments: [], config: null, loads: {}, loadsView: 'kelas', entries: [], dirty: false, selCell: null, swapSource: null, swapMode: false, multiMode: false, checkedCells: {}, cellLocks: [] };
     function jadwalDefaultConfig() {
       /* Pola foto Jadwal Pelajaran MI Ma'arif Kedungboto 2026/2027:
          JP 35 menit mulai 07.00, istirahat setelah JP4 (09.20-09.50),
@@ -29543,6 +29550,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         const data = await jadwalRpc('getJadwal', { periodId });
         jadwalState.loaded = true;
         jadwalState.isAdmin = !!data.isAdmin;
+        jadwalState.canEdit = !!data.canEdit || jadwalState.isAdmin;
+        jadwalState.editors = data.editors || [];
+        jadwalState.teachers = data.teachers || [];
         jadwalState.myTeacherId = data.myTeacherId || '';
         jadwalState.periodId = data.periodId || '';
         jadwalState.periods = data.periods || [];
@@ -29559,18 +29569,50 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
             `<option value="${escapeHtml(p.PeriodID)}"${p.PeriodID === jadwalState.periodId ? ' selected' : ''}>${escapeHtml(p.AcademicYear)} • Semester ${escapeHtml(p.Semester)}${p.IsActive ? ' (aktif)' : ''}</option>`).join('')
             || '<option value="">Belum ada periode rapor</option>';
         }
-        document.getElementById('jadwalAdminCard').classList.toggle('hidden', !jadwalState.isAdmin);
+        document.getElementById('jadwalAdminCard').classList.toggle('hidden', !jadwalState.canEdit);
+        jadwalRenderEditors();
         jadwalFillConfigForm();
         jadwalRenderLoads();
         jadwalRender();
         if (typeof v2110LoadSignImages === 'function') v2110LoadSignImages(false).then(() => jadwalRender()).catch(() => {});
         jadwalSetStatus(jadwalState.assignments.length
-          ? ('Jadwal siap. ' + jadwalState.assignments.length + ' penugasan, ' + jadwalState.entries.length + ' JP terjadwal.')
+          ? ('Jadwal siap. ' + jadwalState.assignments.length + ' penugasan, ' + jadwalState.entries.length + ' JP terjadwal.' + (jadwalState.isAdmin ? ' Anda admin.' : (jadwalState.canEdit ? ' Anda ditunjuk sebagai pembuat jadwal.' : ' Anda hanya dapat melihat jadwal.')))
           : 'Belum ada penugasan rapor pada periode ini. Isi penugasan di Modul Rapor dulu.', jadwalState.assignments.length ? 'success' : 'warning');
       } catch (err) {
         jadwalSetStatus(err.message || 'Jadwal gagal dimuat.', 'error');
         showToast(err.message || 'Jadwal gagal dimuat.', 'error');
       }
+    }
+
+    function jadwalRenderEditors() {
+      const wrap = document.getElementById('jadwalEditorsWrap');
+      if (!wrap) return;
+      wrap.classList.toggle('hidden', !jadwalState.isAdmin);
+      if (!jadwalState.isAdmin) return;
+      const chosen = {};
+      (jadwalState.editors || []).forEach(e => { chosen[e.TeacherID] = true; });
+      const list = document.getElementById('jadwalEditorsList');
+      if (list) list.innerHTML = (jadwalState.teachers || []).map(t => `
+        <label style="display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:10px;cursor:pointer">
+          <input type="checkbox" class="jadwal-editor-check" value="${escapeHtml(t.TeacherID)}" ${chosen[t.TeacherID] ? 'checked' : ''} style="width:20px;height:20px">
+          <span>${escapeHtml(t.TeacherName || t.TeacherID)}</span>
+        </label>`).join('') || '<p class="rapor-note">Belum ada data guru.</p>';
+      const info = document.getElementById('jadwalEditorsInfo');
+      if (info) info.textContent = (jadwalState.editors || []).length
+        ? ('Sedang ditunjuk: ' + jadwalState.editors.map(e => e.TeacherName || e.TeacherID).join(', ') + '.')
+        : 'Belum ada guru yang ditunjuk; hanya admin yang bisa mengubah jadwal.';
+    }
+    async function jadwalSaveEditors(btn) {
+      if (!jadwalState.isAdmin) { showToast('Hanya admin yang dapat menunjuk guru pembuat jadwal.', 'warning'); return; }
+      const ids = Array.from(document.querySelectorAll('.jadwal-editor-check:checked')).map(el => el.value);
+      try {
+        if (btn) btn.disabled = true;
+        const data = await jadwalRpc('setEditors', { teacherIds: ids });
+        jadwalState.editors = data.editors || [];
+        jadwalRenderEditors();
+        showToast(ids.length ? 'Penunjukan guru pembuat jadwal tersimpan.' : 'Penunjukan dicabut; hanya admin yang bisa mengubah jadwal.', 'success');
+      } catch (err) { showToast(err.message || 'Gagal menyimpan penunjukan.', 'error'); }
+      finally { if (btn) btn.disabled = false; }
     }
     function jadwalFillConfigForm() {
       const c = jadwalCfg();
@@ -29721,7 +29763,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     async function jadwalToggleCellLockAt(day, slot, classId, ev) {
       if (ev) { ev.stopPropagation(); ev.preventDefault(); }
       const sel = { day, slot, classId };
-      if (!jadwalState.isAdmin) return;
+      if (!jadwalState.canEdit) return;
       const before = (jadwalState.cellLocks || []).slice();
       const existing = jadwalCellLock(sel.day, sel.slot, sel.classId);
       if (existing) {
@@ -29810,7 +29852,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const bar = document.getElementById('jadwalBulkBar');
       if (!bar) return;
       const mode = (document.getElementById('jadwalViewMode') || {}).value || '';
-      if (!jadwalState.isAdmin || !(mode === 'semua' || mode === 'kelas')) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+      if (!jadwalState.canEdit || !(mode === 'semua' || mode === 'kelas')) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
       const n = jadwalCheckedList().length;
       const pairs = []; const seen = new Set();
       jadwalState.assignments.forEach(a => {
@@ -30284,7 +30326,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
             const tc = e ? (codes[e.TeacherID] || { code: '', color: '#fff' }) : null;
             const allowed = jadwalSlotAllowed(day, slot, k.name);
             const bg = a ? tc.color : (allowed ? 'transparent' : 'rgba(128,128,128,.18)');
-            const clickable = !forPrint && jadwalState.isAdmin && allowed;
+            const clickable = !forPrint && jadwalState.canEdit && allowed;
             const cellLock = !forPrint ? jadwalCellLock(day, slot, k.id) : null;
             const pending = jadwalState.swapSource && jadwalState.swapSource.day === day && jadwalState.swapSource.slot === slot && jadwalState.swapSource.classId === k.id;
             const checkedCell = !forPrint && !!(jadwalState.checkedCells || {})[jadwalCellKey(day, slot, k.id)];
@@ -30319,7 +30361,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           const locked = jadwalLockedLabel(day, slot);
           const cell = view.cells[day + '|' + slot];
           const beyond = slot > (c.jpPerDay[day] || 0);
-          const clickable = !forPrint && jadwalState.isAdmin && view.mode === 'kelas' && !locked && !beyond && jadwalSlotAllowed(day, slot, (jadwalState.assignments.find(a => a.ClassID === ((document.getElementById('jadwalPick') || {}).value || '')) || {}).ClassName);
+          const clickable = !forPrint && jadwalState.canEdit && view.mode === 'kelas' && !locked && !beyond && jadwalSlotAllowed(day, slot, (jadwalState.assignments.find(a => a.ClassID === ((document.getElementById('jadwalPick') || {}).value || '')) || {}).ClassName);
           const tc = cell && cell.entry ? codes[cell.entry.TeacherID] : null;
           const bg = locked ? '#f7dc6f' : (tc ? tc.color : 'transparent');
           const pickClassId = (document.getElementById('jadwalPick') || {}).value || '';
@@ -30346,7 +30388,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const hint = document.getElementById('jadwalEditHint');
       if (hint) {
         const mode = (document.getElementById('jadwalViewMode') || {}).value || '';
-        if (jadwalState.isAdmin && (mode === 'semua' || mode === 'kelas')) {
+        if (jadwalState.canEdit && (mode === 'semua' || mode === 'kelas')) {
           hint.classList.remove('hidden');
           hint.innerHTML = jadwalState.swapSource
             ? '<strong>Mode tukar aktif:</strong> ketuk sel tujuan untuk menukar. Setelah tertukar mode tetap menyala, tinggal ketuk sel awal berikutnya. Ketuk sel yang sama lagi untuk batal memilih awal.'
@@ -30380,7 +30422,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         (ea ? ' — ' + (ea.SubjectName || '') + ' / ' + (ea.TeacherName || '') : ' — kosong');
     }
     function jadwalEditCell(day, slot, classIdArg) {
-      if (!jadwalState.isAdmin) { showToast('Hanya admin yang bisa mengedit jadwal.', 'warning'); return; }
+      if (!jadwalState.canEdit) { showToast('Hanya admin atau guru pembuat jadwal yang bisa mengedit jadwal.', 'warning'); return; }
       let classId = classIdArg ? decodeURIComponent(classIdArg) : ((document.getElementById('jadwalPick') || {}).value || '');
       const className = (jadwalState.assignments.find(a => a.ClassID === classId) || {}).ClassName || '';
       if (!classId || !className) { showToast('Kelas tidak ditemukan.', 'error'); return; }
