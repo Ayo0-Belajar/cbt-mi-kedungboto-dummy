@@ -2427,7 +2427,7 @@
     .v213-submit-strip.show{display:flex}
     html[data-theme="dark"] .v213-submit-strip{background:#052e16;color:#86efac}
     @media(max-width:420px){.exam-doubt-btn{font-size:11px;padding:6px 7px}.gtka-actions.v213-practice-actions .btn{font-size:12px}}
-    /* v22.0 Perangkat Ajar Tahap 1 */
+    /* v22.0.1 Perangkat Ajar Tahap 1 */
     .pa-stage{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 14px;min-height:52px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:650;cursor:pointer}
     .pa-stage.current{border:2px solid var(--warning);background:var(--warning-light)}
     html[data-theme="dark"] .pa-stage.current{background:#3a2c07;color:#fde68a}
@@ -2522,7 +2522,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.0</div>
+      <div class="v201-login-version">Versi aplikasi v22.0.1</div>
     </div>
     </div>
   </div>
@@ -2539,7 +2539,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.0</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.0.1</span>
         </div>
       </div>
 
@@ -2630,7 +2630,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.0</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.0.1</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2913,7 +2913,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.0</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.0.1</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4577,7 +4577,7 @@
           </div>
         </section>
 
-        <!-- ==================== PERANGKAT AJAR TAHAP 1 v22.0 ==================== -->
+        <!-- ==================== PERANGKAT AJAR TAHAP 1 v22.0.1 ==================== -->
         <section id="tabPerangkatAjar" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
@@ -4605,7 +4605,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.0</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.0.1</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -11466,7 +11466,7 @@
       document.querySelectorAll('.admin-only-action').forEach(el => {
         el.classList.toggle('hidden', !role.isAdmin);
       });
-      // v22.0 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
+      // v22.0.1 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
       // labelnya tidak muncul sama sekali untuk guru/wali/proktor lain.
       const paOwner = role.isAdmin &&
         String(STATE.session.Username || '').toLowerCase() === 'asyarichie';
@@ -18668,7 +18668,8 @@
       return chain;
     }
     function aiGeminiWait(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
-    async function aiCallGemini(prompt, onStatus) {
+    async function aiCallGemini(prompt, onStatus, opts) {
+      opts = opts || {};
       const key = (typeof v211AiKeyValue === 'function') ? v211AiKeyValue() : '';
       if (!key) {
         if (typeof v211RequireAiKey === 'function') v211RequireAiKey();
@@ -18704,8 +18705,10 @@
           const data = await resp.json().catch(() => ({}));
           if (resp.ok) {
             const text = (((data.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || '').join('') || '';
-            if (!text.trim()) throw new Error('Gemini tidak mengembalikan soal. Coba lagi atau persingkat materi referensi.');
-            return aiParseGeminiJson(text);
+            if (!text.trim()) throw new Error(opts.contextLabel
+              ? 'Gemini tidak mengembalikan jawaban untuk ' + opts.contextLabel + '. Coba lagi sebentar.'
+              : 'Gemini tidak mengembalikan soal. Coba lagi atau persingkat materi referensi.');
+            return (typeof opts.parse === 'function') ? opts.parse(text) : aiParseGeminiJson(text);
           }
           const msg = String((data.error && data.error.message) || '');
           if (resp.status === 400 && /api key/i.test(msg)) throw new Error('API key Gemini tidak valid. Periksa key di Profil → Pengaturan AI, pastikan tersalin utuh dari Google AI Studio.');
@@ -24616,7 +24619,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v22.0';
+    const V20_APP_VERSION = 'v22.0.1';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -30976,7 +30979,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
 
 
 
-    /* ================= v22.0: Perangkat Ajar Tahap 1 =================
+    /* ================= v22.0.1: Perangkat Ajar Tahap 1 =================
        Khusus akun Bang Imam (admin AsyariChie). Menu disembunyikan dari
        peran lain dan server (pa_api) menolak akun selain tersebut.
        Data di tabel pa_* terpisah. AI memakai kunci Gemini yang sama di
@@ -31473,11 +31476,139 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       btn.disabled = false;
     }
     /* ----- AI: memakai kunci & rantai model yang sudah ada ----- */
-    async function paAiCall(prompt, statusEl) {
+    /* Parser jawaban AI Perangkat Ajar: BUKAN parser soal. Toleran JSON polos,
+       code fence, teks pembuka/penutup, dan nama field alternatif. */
+    function paAiUnreadable(contextLabel) {
+      return new Error('Jawaban AI untuk ' + (contextLabel || 'Perangkat Ajar') +
+        ' belum dapat dibaca. Coba lagi; bila berulang, ganti model di Pengaturan AI. Data lama utuh.');
+    }
+    function paParseAiJson(text, contextLabel) {
+      const raw = String(text || '').replace(/^﻿/, '').trim();
+      if (!raw) throw paAiUnreadable(contextLabel);
+      const candidates = [];
+      const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenced) candidates.push(fenced[1].trim());
+      candidates.push(raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim());
+      for (let i = 0; i < raw.length; i++) {
+        if (raw[i] !== '{' && raw[i] !== '[') continue;
+        const open = raw[i], close = open === '{' ? '}' : ']';
+        let depth = 0, inStr = false, esc = false;
+        for (let j = i; j < raw.length; j++) {
+          const ch = raw[j];
+          if (inStr) {
+            if (esc) esc = false;
+            else if (ch === '\\') esc = true;
+            else if (ch === '"') inStr = false;
+            continue;
+          }
+          if (ch === '"') inStr = true;
+          else if (ch === open) depth++;
+          else if (ch === close) {
+            depth--;
+            if (depth === 0) { candidates.push(raw.slice(i, j + 1)); break; }
+          }
+        }
+        break;
+      }
+      for (const c of candidates) {
+        if (!c) continue;
+        try { return JSON.parse(c); } catch (e) {}
+        // Toleran koma menggantung sebelum } atau ] (sering dari model kecil).
+        try { return JSON.parse(c.replace(/,\s*([}\]])/g, '$1')); } catch (e) {}
+      }
+      // Bukan JSON: kembalikan teks apa adanya; pemanggil yang memutuskan
+      // (Analisis CP boleh memakai teks, TP/KKTP menolak dengan pesan konteks).
+      return { __paPlainText: raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim() };
+    }
+    function paAiPick(obj, keys) {
+      if (!obj || typeof obj !== 'object') return undefined;
+      for (const k of keys) if (obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return obj[k];
+      const lower = {};
+      Object.keys(obj).forEach(k => { lower[k.toLowerCase().replace(/[\s_-]/g, '')] = obj[k]; });
+      for (const k of keys) {
+        const v = lower[k.toLowerCase().replace(/[\s_-]/g, '')];
+        if (v !== undefined && v !== null && v !== '') return v;
+      }
+      return undefined;
+    }
+    function paAiTextList(v) {
+      if (v === undefined || v === null) return [];
+      if (typeof v === 'string') return v.split(/\n|;/).map(x => x.replace(/^[-•*\d.)\s]+/, '').trim()).filter(Boolean);
+      if (Array.isArray(v)) return v.flatMap(x => paAiTextList(
+        (x && typeof x === 'object') ? paAiPick(x, ['text','teks','nama','name','deskripsi','description','kompetensi','materi']) : x));
+      if (typeof v === 'object') return paAiTextList(paAiPick(v, ['text','teks','nama','name','deskripsi','description']));
+      return [String(v)];
+    }
+    function paNormalizeCpAi(res) {
+      if (!res || typeof res !== 'object') return { kompetensi: [], materiEsensial: [], catatan: '' };
+      if (res.__paPlainText) return { kompetensi: [], materiEsensial: [], catatan: '', plainText: res.__paPlainText };
+      const inner = paAiPick(res, ['analisis','analysis','hasil','result','data']) || res;
+      return {
+        kompetensi: paAiTextList(paAiPick(inner, ['kompetensi','competencies','kompetensiYangDituntut','kemampuan','keterampilan'])),
+        materiEsensial: paAiTextList(paAiPick(inner, ['materiEsensial','materi_esensial','essentialMaterials','materi','pokokMateri','materiPokok'])),
+        catatan: String(paAiPick(inner, ['catatan','note','notes','keterangan','saran']) || '')
+      };
+    }
+    function paNormalizeTpAi(res) {
+      let list = null;
+      if (Array.isArray(res)) list = res;
+      else if (res && typeof res === 'object' && !res.__paPlainText) {
+        list = paAiPick(res, ['tp','tps','tujuanPembelajaran','daftarTp','daftarTP','items','data','result','results','list']);
+        if (!Array.isArray(list)) {
+          const vals = Object.values(res).filter(x => Array.isArray(x));
+          list = vals.length ? vals[0] : null;
+        }
+      }
+      if (!Array.isArray(list)) return [];
+      return list.filter(x => x && (typeof x === 'object' || typeof x === 'string')).map(x => {
+        if (typeof x === 'string') return { ElementName: '', MaterialName: '', TPText: x.trim(), JP: null, chosen: true };
+        const jpRaw = paAiPick(x, ['jp','JP','alokasiJp','alokasiJP','alokasi','jamPelajaran']);
+        const jp = Number(String(jpRaw ?? '').replace(/[^0-9.]/g, ''));
+        return {
+          ElementName: String(paAiPick(x, ['element','elemen','ElementName','namaElemen']) || ''),
+          MaterialName: String(paAiPick(x, ['material','materi','MaterialName','bab','namaMateri']) || ''),
+          TPText: String(paAiPick(x, ['text','tp','TPText','tujuan','tujuanPembelajaran','deskripsi','description']) || '').trim(),
+          JP: jp > 0 ? jp : null, chosen: true
+        };
+      }).filter(x => x.TPText);
+    }
+    function paNormalizeKktpAi(res) {
+      const blank = ['', '', '', ''];
+      if (!res || typeof res !== 'object' || res.__paPlainText) return blank;
+      const inner = paAiPick(res, ['kktp','gradasi','hasil','result','data']) || res;
+      const asText = v => (v && typeof v === 'object')
+        ? String(paAiPick(v, ['deskripsi','description','text','teks','kriteria']) || '')
+        : String(v || '');
+      if (Array.isArray(inner)) {
+        const byLabel = {};
+        inner.forEach(x => {
+          if (x && typeof x === 'object') {
+            const label = String(paAiPick(x, ['label','gradasi','nama','name','tingkat']) || '').toLowerCase();
+            if (label) byLabel[label] = asText(x);
+          }
+        });
+        const labels = ['belum mampu', 'mampu sebagian', 'mampu dengan baik', 'mampu sepenuhnya'];
+        const picked = labels.map(l => byLabel[l] || '');
+        if (picked.some(x => x.trim())) return picked;
+        return [0, 1, 2, 3].map(i => asText(inner[i]));
+      }
+      return [
+        asText(paAiPick(inner, ['g1','gradasi1','belumMampu','belum_mampu'])),
+        asText(paAiPick(inner, ['g2','gradasi2','mampuSebagian','mampu_sebagian'])),
+        asText(paAiPick(inner, ['g3','gradasi3','mampuDenganBaik','mampu_dengan_baik'])),
+        asText(paAiPick(inner, ['g4','gradasi4','mampuSepenuhnya','mampu_sepenuhnya']))
+      ];
+    }
+
+    async function paAiCall(prompt, statusEl, contextLabel) {
       const keep = (typeof AIQ !== 'undefined') ? AIQ.referenceAttachment : null;
       if (typeof AIQ !== 'undefined') AIQ.referenceAttachment = null;
       try {
-        return await aiCallGemini(prompt, msg => { if (statusEl) statusEl.textContent = msg; });
+        // Jalur PA terpisah dari parser soal: retry/fallback model dan kunci
+        // session-only tetap dari aiCallGemini, parse-nya parser PA.
+        return await aiCallGemini(prompt, msg => { if (statusEl) statusEl.textContent = msg; },
+          { contextLabel: contextLabel || 'Perangkat Ajar',
+            parse: text => paParseAiJson(text, contextLabel || 'Perangkat Ajar') });
       } finally {
         if (typeof AIQ !== 'undefined') AIQ.referenceAttachment = keep;
       }
@@ -31499,14 +31630,16 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           'Jangan mengarang CP baru dan jangan menambah materi di luar CP ini. ' +
           'Balas HANYA JSON: {"kompetensi":["..."],"materiEsensial":["..."],"catatan":"..."} ' +
           'dengan bahasa Indonesia sederhana.';
-        const res = await paAiCall(prompt, document.getElementById('paCpAiStatus' + i));
+        const res = paNormalizeCpAi(await paAiCall(prompt, document.getElementById('paCpAiStatus' + i), 'Analisis CP'));
         const lines = [];
         if (Array.isArray(res.kompetensi) && res.kompetensi.length)
           lines.push('Kompetensi:\n' + res.kompetensi.map(x => '- ' + x).join('\n'));
         if (Array.isArray(res.materiEsensial) && res.materiEsensial.length)
           lines.push('Materi esensial:\n' + res.materiEsensial.map(x => '- ' + x).join('\n'));
         if (res.catatan) lines.push('Catatan: ' + res.catatan);
-        const text = lines.join('\n\n') || JSON.stringify(res);
+        if (res.plainText) lines.push(res.plainText);
+        const text = lines.join('\n\n');
+        if (!text.trim()) throw paAiUnreadable('Analisis CP');
         box.innerHTML = `<div class="pa-ai-box">
           <strong>Usulan AI — draf, periksa dulu</strong>
           <textarea class="form-control" rows="6" id="paCpAiText${i}" style="margin-top:8px">${escapeHtml(text)}</textarea>
@@ -31657,13 +31790,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           (calc.ok ? 'Total alokasi sekitar ' + calc.jpEff + ' JP. ' : '') +
           'Jangan menambah materi di luar CP. Balas HANYA JSON: ' +
           '{"tp":[{"element":"...","material":"...","text":"Peserta didik mampu ...","jp":4}]}';
-        const res = await paAiCall(prompt, document.getElementById('paTpAiStatus'));
-        const list = Array.isArray(res.tp) ? res.tp : [];
-        if (!list.length) throw new Error('Gemini tidak mengembalikan usulan TP. Coba lagi sebentar.');
-        paState.aiTpProposals = list.map(x => ({
-          ElementName: String(x.element || ''), MaterialName: String(x.material || ''),
-          TPText: String(x.text || ''), JP: Number(x.jp) > 0 ? Number(x.jp) : null, chosen: true
-        }));
+        const res = await paAiCall(prompt, document.getElementById('paTpAiStatus'), 'usulan TP');
+        const list = paNormalizeTpAi(res);
+        if (!list.length) throw new Error('Jawaban AI untuk usulan TP belum berisi TP yang dapat dibaca. Coba lagi; bila berulang, ganti model di Pengaturan AI. Data lama utuh.');
+        paState.aiTpProposals = list;
         paRenderTpAiBox();
       } catch (err) {
         box.innerHTML = '';
@@ -31787,9 +31917,11 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           '3 mampu dengan baik (mandiri dan benar pada tugas rutin), ' +
           '4 mampu sepenuhnya (mandiri, menjelaskan alasan, menerapkan pada situasi baru). ' +
           'Tanpa interval angka. Balas HANYA JSON: {"g1":"...","g2":"...","g3":"...","g4":"..."}';
-        const res = await paAiCall(prompt, document.getElementById('paKktpAiStatus'));
-        const gs = [res.g1, res.g2, res.g3, res.g4].map(x => String(x || ''));
-        if (gs.some(x => !x.trim())) throw new Error('Usulan KKTP AI tidak lengkap. Coba lagi sebentar.');
+        const res = await paAiCall(prompt, document.getElementById('paKktpAiStatus'), 'usulan KKTP');
+        const gs = paNormalizeKktpAi(res);
+        const missing = PA_KKTP_LABELS.filter((label, g) => !String(gs[g] || '').trim());
+        if (missing.length) throw new Error('Jawaban AI untuk usulan KKTP belum lengkap (gradasi kosong: ' +
+          missing.join(', ') + '). Coba lagi; bila berulang, ganti model di Pengaturan AI. Data lama utuh.');
         box.innerHTML = `<div class="pa-ai-box">
           <strong>Usulan AI — draf, periksa dulu</strong>
           ${gs.map((x, g) => `<div class="form-group" style="margin-top:8px">
