@@ -2045,14 +2045,17 @@
     .theme-panel{top:calc(64px + env(safe-area-inset-top,0px));max-height:calc(var(--visual-vh,100dvh) - 76px);overflow-y:auto}
     .v20-font-controls{justify-content:flex-start;margin:2px 0 12px}
     /* Header HP tidak terpotong */
+    .topbar{height:auto;min-height:64px;gap:16px;padding-top:8px;padding-bottom:8px}
     .topbar-left{min-width:0;flex:1 1 auto}
-    #topbarSchoolTitle{white-space:normal;overflow-wrap:anywhere}
+    #topbarSchoolTitle{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;font-size:15px;line-height:1.3}
+    .topbar-user{flex:0 1 auto;min-width:0;justify-content:flex-end}
+    @media(min-width:769px){.topbar{flex-wrap:nowrap}.topbar-left{flex:1 1 340px}.topbar-identity{max-width:min(34vw,460px)}}
     .topbar .v20-version-badge{flex:0 0 auto}
     /* Tabel HP jadi kartu berlabel, tidak kosong lebar */
     @media(max-width:768px){
       .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
       .topbar-left{display:flex;align-items:center;gap:8px;width:100%}
-      #topbarSchoolTitle{flex:1 1 auto;font-size:14px;line-height:1.3;display:block;-webkit-line-clamp:unset}
+      #topbarSchoolTitle{flex:1 1 auto;font-size:14px;line-height:1.3;display:block;white-space:normal;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset}
       .topbar-user{width:100%}
       .page-header{display:block}
       .page-header .btn,.toolbar-filter .btn{min-height:48px}
@@ -2500,7 +2503,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v21.15</div>
+      <div class="v201-login-version">Versi aplikasi v21.16</div>
     </div>
     </div>
   </div>
@@ -2517,7 +2520,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v21.15</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v21.16</span>
         </div>
       </div>
 
@@ -2604,7 +2607,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.15</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v21.16</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
@@ -2887,7 +2890,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.15</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v21.16</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4462,7 +4465,7 @@
           </div>
         </section>
 
-        <!-- ==================== MODUL JADWAL PELAJARAN MI v21.15 ==================== -->
+        <!-- ==================== MODUL JADWAL PELAJARAN MI v21.16 ==================== -->
         <section id="tabJadwal" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
@@ -4557,7 +4560,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.15</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v21.16</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -24537,7 +24540,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v21.15';
+    const V20_APP_VERSION = 'v21.16';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -29490,7 +29493,7 @@ if(typeof origOpen==='function'){window.gtkaOpen=function(mode,fromTeacher,optio
 setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'});if(d.data)SS('settings',d.data);var b=await rpc('getStore',{key:'rocketCustomBank'});if(Array.isArray(b.data)){SS('customBank',b.data);_bankTextCache=null}}catch(e){}},2000);
 })();
 
-    /* ================= v21.15: Modul Jadwal Pelajaran MI =================
+    /* ================= v21.16: Modul Jadwal Pelajaran MI =================
        Dari penugasan Modul Rapor. Tampilan mengikuti gaya aplikasi
        (kartu/tema/tombol yang sama), bukan situs contoh. */
     const JADWAL_DAYS = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -29773,7 +29776,31 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       jadwalRender();
       showToast(on ? 'Mode tukar aktif dan tetap menyala: ketuk sel awal, ketuk sel tujuan, ulangi seperlunya. Matikan tombol Mode Tukar bila selesai.' : 'Mode tukar dimatikan.', 'info');
     }
-    function jadwalClearChecked() { jadwalState.checkedCells = {}; jadwalRender(); }
+    function jadwalClearChecked() {
+      const n = jadwalCheckedList().length;
+      jadwalState.checkedCells = {};
+      jadwalRender();
+      showToast(n ? ('Semua ceklis dihapus (' + n + ' sel).') : 'Tidak ada ceklis.', 'info');
+    }
+    async function jadwalUnlockAll() {
+      const n = (jadwalState.cellLocks || []).length;
+      if (!n) { showToast('Tidak ada sel terkunci.', 'info'); return; }
+      const ok = await showAppConfirm({ tone: 'warning', title: 'Buka Semua Kunci?', message: n + ' sel terkunci akan dibuka kuncinya. Jadwalnya tidak berubah, tetapi Generate berikutnya boleh memindahkannya.', cancelText: 'Batal', confirmText: 'Buka Semua Kunci' });
+      if (!ok) return;
+      const before = (jadwalState.cellLocks || []).slice();
+      jadwalState.cellLocks = [];
+      try {
+        const config = Object.assign({}, jadwalCfg(), { cellLocks: [] });
+        await jadwalRpc('saveConfig', { periodId: jadwalState.periodId, config });
+        jadwalState.config = config;
+        jadwalRender();
+        showToast(n + ' kunci sel dibuka semua 🔓. Sekarang sel bisa diedit/diisi massal.', 'success');
+      } catch (err) {
+        jadwalState.cellLocks = before;
+        jadwalRender();
+        showToast(err.message || 'Gagal membuka semua kunci.', 'error');
+      }
+    }
     function jadwalCellControls(day, slot, classId) {
       const k = jadwalCellKey(day, slot, classId);
       const checked = !!(jadwalState.checkedCells || {})[k];
@@ -29795,6 +29822,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         if (!seen.has(k)) { seen.add(k); pairs.push(a); }
       });
       pairs.sort((x, y) => String(x.SubjectName).localeCompare(String(y.SubjectName), 'id') || String(x.TeacherName).localeCompare(String(y.TeacherName), 'id'));
+      const subjects = []; const seenSubject = new Set();
+      jadwalState.assignments.forEach(a => { if (!seenSubject.has(a.SubjectID)) { seenSubject.add(a.SubjectID); subjects.push(a); } });
+      subjects.sort((x, y) => String(x.SubjectName).localeCompare(String(y.SubjectName), 'id'));
+      const lockCount = (jadwalState.cellLocks || []).length;
       const prev = (document.getElementById('jadwalBulkSelect') || {}).value || '';
       bar.classList.remove('hidden');
       bar.innerHTML =
@@ -29802,17 +29833,21 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         '<button type="button" class="btn ' + (jadwalState.multiMode ? 'btn-primary' : 'btn-outline') + '" aria-pressed="' + jadwalState.multiMode + '" onclick="jadwalSetMultiMode(!jadwalState.multiMode)">☑ Pilih Banyak' + (jadwalState.multiMode ? ' (Aktif)' : '') + '</button>' +
         '<button type="button" class="btn ' + (jadwalState.swapMode ? 'btn-primary' : 'btn-outline') + '" aria-pressed="' + jadwalState.swapMode + '" onclick="jadwalSetSwapMode(!jadwalState.swapMode)">⇄ Mode Tukar' + (jadwalState.swapMode ? ' (Aktif)' : '') + '</button>' +
         '<strong>' + n + ' sel ter-checklist</strong>' +
-        (n ? '<button type="button" class="btn btn-outline" onclick="jadwalClearChecked()">Bersihkan Checklist</button>' : '') +
+        '<button type="button" class="btn btn-outline" onclick="jadwalClearChecked()"' + (n ? '' : ' disabled') + '>Hapus Semua Ceklis</button>' +
+        '<button type="button" class="btn btn-outline" onclick="jadwalUnlockAll()"' + (lockCount ? '' : ' disabled') + '>🔓 Buka Semua Kunci' + (lockCount ? ' (' + lockCount + ')' : '') + '</button>' +
         '</div>' +
         (n ? '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px">' +
           '<select id="jadwalBulkSelect" class="form-control" style="flex:1;min-width:220px" aria-label="Mapel dan guru untuk isi massal">' +
           '<option value="">— Kosongkan semua sel ter-checklist —</option>' +
-          pairs.map(a => '<option value="' + escapeHtml(a.SubjectID + '|' + a.TeacherID) + '">' + escapeHtml(a.SubjectName) + ' — ' + escapeHtml(a.TeacherName) + '</option>').join('') +
+          '<optgroup label="Mapel saja — guru otomatis sesuai penugasan tiap kelas (disarankan untuk PJOK semua kelas)">' +
+          subjects.map(a => '<option value="subject|' + escapeHtml(a.SubjectID) + '">' + escapeHtml(a.SubjectName) + ' — guru tiap kelas otomatis</option>').join('') + '</optgroup>' +
+          '<optgroup label="Mapel + guru tertentu — hanya kelas yang diajar guru itu">' +
+          pairs.map(a => '<option value="' + escapeHtml(a.SubjectID + '|' + a.TeacherID) + '">' + escapeHtml(a.SubjectName) + ' — ' + escapeHtml(a.TeacherName) + '</option>').join('') + '</optgroup>' +
           '</select>' +
           '<button type="button" class="btn btn-primary" onclick="jadwalApplyBulk()">Isi ' + n + ' Sel Ter-checklist</button>' +
           '<button type="button" class="btn btn-outline" onclick="jadwalBulkLock(true)">🔒 Kunci Ter-checklist</button>' +
           '<button type="button" class="btn btn-outline" onclick="jadwalBulkLock(false)">🔓 Buka Kunci Ter-checklist</button>' +
-          '</div><p class="rapor-note" style="margin-top:6px">Contoh PJOK: checklist sel kelas yang diinginkan, pilih PJOK + gurunya, lalu Isi. Sel yang gurunya tidak mengajar mapel itu di kelas tersebut, sel terkunci 🔒, dan sel bentrok dilewati serta dilaporkan; yang berhasil langsung terisi. PJOK tetap boleh gabung sampai 3 kelas guru sama.</p>' : '');
+          '</div><p class="rapor-note" style="margin-top:6px">Contoh PJOK semua kelas: checklist selnya, pilih “PJOK — guru tiap kelas otomatis”, lalu Isi. Pilihan guru tertentu hanya mengisi kelas yang memang diajar guru itu. Sel terkunci 🔒 tidak berubah — tekan Buka Semua Kunci dulu bila perlu. Sel bentrok dilewati dan dilaporkan alasannya; PJOK tetap boleh gabung sampai 3 kelas guru sama.</p>' : '');
       const sel = document.getElementById('jadwalBulkSelect');
       if (sel && prev) sel.value = prev;
     }
@@ -29820,20 +29855,26 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const list = jadwalCheckedList();
       if (!list.length) { showToast('Checklist dulu sel yang ingin diisi.', 'warning'); return; }
       const val = (document.getElementById('jadwalBulkSelect') || {}).value || '';
-      let subjectId = '', teacherId = '';
-      if (val) { const p = val.split('|'); subjectId = p[0]; teacherId = p.slice(1).join('|'); }
+      let subjectId = '', teacherId = '', subjectAuto = false;
+      if (val) {
+        const p = val.split('|');
+        if (p[0] === 'subject') { subjectAuto = true; subjectId = p.slice(1).join('|'); }
+        else { subjectId = p[0]; teacherId = p.slice(1).join('|'); }
+      }
       let entries = jadwalState.entries.slice();
       const done = [], failed = [];
       list.forEach(cell => {
         const label = jadwalCellLabel(cell.day, cell.slot, cell.classId);
-        if (jadwalCellLock(cell.day, cell.slot, cell.classId)) { failed.push(label + ': terkunci 🔒'); return; }
+        if (jadwalCellLock(cell.day, cell.slot, cell.classId)) { failed.push(label + ': terkunci 🔒 (tekan Buka Semua Kunci dulu)'); return; }
         if (jadwalLockedLabel(cell.day, cell.slot)) { failed.push(label + ': slot terkunci'); return; }
         const className = (jadwalState.assignments.find(a => a.ClassID === cell.classId) || {}).ClassName || '';
         if (!jadwalSlotAllowed(cell.day, cell.slot, className)) { failed.push(label + ': JP ini hanya kelas IV–VI'); return; }
         let replacement = null;
         if (val) {
-          const a = jadwalState.assignments.find(x => x.ClassID === cell.classId && x.SubjectID === subjectId && x.TeacherID === teacherId);
-          if (!a) { failed.push(label + ': guru/mapel terpilih tidak mengajar di kelas ini'); return; }
+          const a = subjectAuto
+            ? jadwalState.assignments.find(x => x.ClassID === cell.classId && x.SubjectID === subjectId)
+            : jadwalState.assignments.find(x => x.ClassID === cell.classId && x.SubjectID === subjectId && x.TeacherID === teacherId);
+          if (!a) { failed.push(label + (subjectAuto ? ': mapel terpilih tidak ada penugasannya di kelas ini' : ': guru terpilih tidak mengajar mapel itu di kelas ini — coba pilihan “guru tiap kelas otomatis”')); return; }
           replacement = { TeacherID: a.TeacherID, ClassID: a.ClassID, SubjectID: a.SubjectID, Day: cell.day, Slot: cell.slot };
           const rest = entries.filter(e => !(e.ClassID === cell.classId && e.Day === cell.day && e.Slot === cell.slot));
           const clash = jadwalTeacherClash(rest, replacement, null);
