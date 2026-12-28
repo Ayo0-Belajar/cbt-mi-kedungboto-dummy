@@ -2427,7 +2427,7 @@
     .v213-submit-strip.show{display:flex}
     html[data-theme="dark"] .v213-submit-strip{background:#052e16;color:#86efac}
     @media(max-width:420px){.exam-doubt-btn{font-size:11px;padding:6px 7px}.gtka-actions.v213-practice-actions .btn{font-size:12px}}
-    /* v22.1.1 Perangkat Ajar */
+    /* v22.1.2 Perangkat Ajar */
     .pa-stage{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 14px;min-height:52px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:650;cursor:pointer}
     .pa-stage.current{border:2px solid var(--warning);background:var(--warning-light)}
     html[data-theme="dark"] .pa-stage.current{background:#3a2c07;color:#fde68a}
@@ -2526,7 +2526,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.1.1</div>
+      <div class="v201-login-version">Versi aplikasi v22.1.2</div>
     </div>
     </div>
   </div>
@@ -2543,7 +2543,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.1.1</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.1.2</span>
         </div>
       </div>
 
@@ -2634,7 +2634,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.1.1</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.1.2</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2917,7 +2917,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.1.1</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.1.2</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4581,7 +4581,7 @@
           </div>
         </section>
 
-        <!-- ==================== PERANGKAT AJAR v22.1.1 ==================== -->
+        <!-- ==================== PERANGKAT AJAR v22.1.2 ==================== -->
         <section id="tabPerangkatAjar" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
@@ -4609,7 +4609,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.1.1</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.1.2</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -11470,7 +11470,7 @@
       document.querySelectorAll('.admin-only-action').forEach(el => {
         el.classList.toggle('hidden', !role.isAdmin);
       });
-      // v22.1.1 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
+      // v22.1.2 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
       // labelnya tidak muncul sama sekali untuk guru/wali/proktor lain.
       const paOwner = role.isAdmin &&
         String(STATE.session.Username || '').toLowerCase() === 'asyarichie';
@@ -24626,7 +24626,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v22.1.1';
+    const V20_APP_VERSION = 'v22.1.2';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -30986,7 +30986,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
 
 
 
-    /* ================= v22.1.1: Perangkat Ajar Tahap 1 + RPE/Prota/Prosem =================
+    /* ================= v22.1.2: Perangkat Ajar Tahap 1 + RPE/Prota/Prosem =================
        Khusus akun Bang Imam (admin AsyariChie). Menu disembunyikan dari
        peran lain dan server (pa_api) menolak akun selain tersebut.
        Data di tabel pa_* terpisah. AI memakai kunci Gemini yang sama di
@@ -31970,7 +31970,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       document.getElementById('paKktpAiBox').innerHTML = '';
       showToast('Usulan KKTP dipakai. Periksa lalu tekan Simpan KKTP.', 'success');
     }
-    /* ----- Tahap 4: RPE, Prota, Prosem (v22.1.1, deterministik) -----
+    /* ----- Tahap 4: RPE, Prota, Prosem (v22.1.2, deterministik) -----
        Pembagian JP dihitung rumus tetap, bukan AI: jumlah RPE-Prota-Prosem
        harus persis sama dan bisa dites. AI tidak dipakai di tahap ini agar
        tidak mengarang tanggal STS/TKA/SAT dan jumlah JP tidak meleset.
@@ -32483,20 +32483,146 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         'RPE/Prota/Prosem di layar belum tersimpan di server. Dokumen tetap berlabel DRAF. Tetap unduh?',
         'Tetap Unduh', 'warning');
     }
+    /* ----- Unduh Word .docx asli (OOXML) v22.1.2 -----
+       HTML berlabel .doc tidak dibuka aplikasi Word di HP, jadi dokumen
+       Perangkat Ajar dibuat sebagai .docx sungguhan memakai JSZip yang
+       sudah dimuat aplikasi (pola sama dengan Ekspor Soal ke Word). */
+    function paDocxEsc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function paDocxRun(text, o) {
+      o = o || {};
+      const sz = Math.round((o.size || 12) * 2);
+      const rPr = '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>' +
+        (o.bold ? '<w:b/><w:bCs/>' : '') + (o.italic ? '<w:i/><w:iCs/>' : '') +
+        '<w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/></w:rPr>';
+      return String(text == null ? '' : text).split('\n').map((part, i) =>
+        (i ? '<w:r><w:br/></w:r>' : '') +
+        '<w:r>' + rPr + '<w:t xml:space="preserve">' + paDocxEsc(part) + '</w:t></w:r>').join('');
+    }
+    function paDocxP(text, o) {
+      o = o || {};
+      const jc = o.align ? '<w:jc w:val="' + o.align + '"/>' : '';
+      const spacing = '<w:spacing w:after="' + (o.after == null ? 120 : o.after) + '" w:line="360" w:lineRule="auto"/>';
+      const border = o.bottomBorder
+        ? '<w:pBdr><w:bottom w:val="double" w:sz="12" w:space="4" w:color="000000"/></w:pBdr>' : '';
+      return '<w:p><w:pPr>' + spacing + jc + border + '</w:pPr>' + paDocxRun(text, o) + '</w:p>';
+    }
+    function paDocxTable(widths, rows) {
+      const total = 9638; // lebar isi A4 margin 2 cm (dxa)
+      const grid = widths.map(w => '<w:gridCol w:w="' + Math.round(total * w) + '"/>').join('');
+      const borders = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
+        .map(b => '<w:' + b + ' w:val="single" w:sz="6" w:space="0" w:color="444444"/>').join('');
+      const body = rows.map(row => '<w:tr>' + row.map(cell => {
+        const c = (cell && typeof cell === 'object') ? cell : { t: cell };
+        const tcPr = '<w:tcPr>' +
+          (c.span ? '<w:gridSpan w:val="' + c.span + '"/>' : '') +
+          (c.shade ? '<w:shd w:val="clear" w:color="auto" w:fill="' + c.shade + '"/>' : '') +
+          '<w:vAlign w:val="top"/></w:tcPr>';
+        return '<w:tc>' + tcPr + paDocxP(c.t == null ? '' : c.t,
+          { bold: !!c.bold, size: 11, align: c.align || '', after: 40 }) + '</w:tc>';
+      }).join('') + '</w:tr>').join('');
+      return '<w:tbl><w:tblPr><w:tblW w:w="' + total + '" w:type="dxa"/>' +
+        '<w:tblBorders>' + borders + '</w:tblBorders>' +
+        '<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>' + grid + '</w:tblGrid>' +
+        body + '</w:tbl>' + paDocxP('', { after: 120 });
+    }
+    async function paMakeDocxBlob(bodyXml) {
+      if (typeof JSZip === 'undefined') {
+        showToast('Pembuat Word belum termuat. Periksa internet lalu coba lagi.', 'warning');
+        return null;
+      }
+      const xh = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+      const contentTypes = xh + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+        '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+      const rels = xh + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+      const docRels = xh + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+      const styles = xh + '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+        '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>' +
+        '<w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="id-ID"/></w:rPr></w:rPrDefault>' +
+        '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+        '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+      const sect = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
+        '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567"/></w:sectPr>';
+      const documentXml = xh + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+        '<w:body>' + bodyXml + sect + '</w:body></w:document>';
+      const zip = new JSZip();
+      zip.file('[Content_Types].xml', contentTypes);
+      zip.file('_rels/.rels', rels);
+      zip.file('word/document.xml', documentXml);
+      zip.file('word/styles.xml', styles);
+      zip.file('word/_rels/document.xml.rels', docRels);
+      return zip.generateAsync({
+        type: 'blob',
+        mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      });
+    }
+    function paSaveDocx(blob, fileBase, okMessage) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileBase + '.docx';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showToast(okMessage, 'success');
+    }
+    function paKopDocx() {
+      const s = STATE.settings || {};
+      const school = s.SCHOOL_NAME || "MI MA'ARIF KEDUNGBOTO";
+      const address = s.SCHOOL_ADDRESS || '';
+      return paDocxP(String(school).toUpperCase(), { bold: true, size: 16, align: 'center', after: 40 }) +
+        (address ? paDocxP(address, { align: 'center', after: 80, bottomBorder: true })
+                 : paDocxP('', { after: 80, bottomBorder: true }));
+    }
+    function paPlanDocxXml() {
+      const p = paState.project;
+      const plan = paEnsurePlan();
+      const rpe = paRpeMonths();
+      const t = paPlanTotals();
+      const head = txt => ({ t: txt, bold: true, shade: 'E8E8E8' });
+      const ctr = txt => ({ t: txt, align: 'center' });
+      const ctrB = txt => ({ t: txt, align: 'center', bold: true });
+      const rpeRows = [[head('Bulan'), head('Hari Efektif'), head('Pekan Efektif'), head('JP Efektif'), head('Keterangan')]]
+        .concat(rpe.map(mo => [mo.label, ctr(mo.unknown ? '?' : mo.effDays),
+          ctr(mo.unknown ? '?' : mo.weeks.toFixed(2).replace('.', ',')),
+          ctr(mo.jp === null ? '?' : mo.jp), mo.note || '']));
+      const protaRows = [[head('No'), head('Program / Materi'), head('JP'), head('Keterangan')]]
+        .concat(plan.prota.map((r, i) => [ctr(i + 1), r.label || '-', ctr(Number(r.jp) || 0), r.note || '']))
+        .concat([[{ t: 'Jumlah', bold: true, span: 2 }, ctrB(t.prota), '']]);
+      const prosemRows = [[head('Bulan'), head('Materi / Kegiatan'), head('JP'), head('Keterangan')]];
+      plan.prosem.forEach(mo => {
+        const rows = (mo.rows || []).filter(r => String(r.label || '').trim() || Number(r.jp) > 0);
+        if (!rows.length) { prosemRows.push([mo.label, '-', ctr(0), '']); return; }
+        rows.forEach((r, i) => prosemRows.push([i === 0 ? mo.label : '', r.label || '-',
+          ctr(Number(r.jp) || 0), r.note || '']));
+      });
+      prosemRows.push([{ t: 'Jumlah', bold: true, span: 2 }, ctrB(t.prosem), '']);
+      return paKopDocx() +
+        paDocxP('RINCIAN PEKAN EFEKTIF, PROGRAM TAHUNAN, DAN PROGRAM SEMESTER',
+          { bold: true, size: 14, align: 'center', after: 40 }) +
+        paDocxP('DRAF — menunggu tanggal kalender madrasah final', { bold: true, align: 'center', after: 160 }) +
+        paDocxP('Mata Pelajaran: ' + p.SubjectName + '\nKelas: ' + p.ClassName +
+          ' · Tahun Pelajaran: ' + p.AcademicYear + ' · Semester: ' + p.Semester +
+          '\nAlokasi: ' + (Number(p.JPPerWeek) || 4) + ' JP/minggu · JP efektif dipakai: ' + t.used.jp + ' JP' +
+          (plan.rpeNote ? '\nCatatan: ' + plan.rpeNote : '')) +
+        paDocxP('Rincian Pekan Efektif (RPE)', { bold: true, size: 13, after: 80 }) +
+        paDocxTable([0.26, 0.14, 0.14, 0.14, 0.32], rpeRows) +
+        paDocxP('Program Tahunan (Prota) Semester ' + p.Semester, { bold: true, size: 13, after: 80 }) +
+        paDocxTable([0.08, 0.42, 0.12, 0.38], protaRows) +
+        paDocxP('Program Semester (Prosem)', { bold: true, size: 13, after: 80 }) +
+        paDocxTable([0.24, 0.38, 0.12, 0.26], prosemRows);
+    }
     async function paDownloadPlanWord() {
       if (!paState.project) return;
       if (!(await paConfirmPlanDownload())) return;
-      const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
-        'xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8">' +
-        '<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;line-height:1.5}' +
-        'table{font-size:11pt}</style></head><body>' + paKopHtml() + paPlanTablesHtml() + '</body></html>';
-      const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = paPlanFileBase() + '.doc';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      showToast('Word RPE/Prota/Prosem diunduh. Buka di HP untuk memeriksa.', 'success');
+      const blob = await paMakeDocxBlob(paPlanDocxXml());
+      if (!blob) return;
+      paSaveDocx(blob, paPlanFileBase(), 'Word RPE/Prota/Prosem (.docx) diunduh. Buka di HP untuk memeriksa.');
     }
     async function paDownloadPlanPdf() {
       if (!paState.project) return;
@@ -32620,19 +32746,15 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     async function paDownloadWord() {
       if (!paState.project) return;
       if (!(await paConfirmDownload())) return;
-      const body = paSummaryLines().map(l =>
-        l === '' ? '<p>&nbsp;</p>' : '<p>' + escapeHtml(l) + '</p>').join('');
-      const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
-        'xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8">' +
-        '<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;line-height:1.5}' +
-        'p{margin:0 0 6pt}</style></head><body>' + body + '</body></html>';
-      const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = paFileBase() + '.doc';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      showToast('Ringkasan Word diunduh. Buka di HP untuk memeriksa.', 'success');
+      const body = paKopDocx() + paSummaryLines().map((l, i) => {
+        if (l === '') return paDocxP('', { after: 60 });
+        if (i === 0) return paDocxP(l, { bold: true, size: 14, align: 'center', after: 40 });
+        if (/^TAHAP \d/.test(l)) return paDocxP(l, { bold: true, size: 13, after: 80 });
+        return paDocxP(l);
+      }).join('');
+      const blob = await paMakeDocxBlob(body);
+      if (!blob) return;
+      paSaveDocx(blob, paFileBase(), 'Ringkasan Word (.docx) diunduh. Buka di HP untuk memeriksa.');
     }
     async function paDownloadPdf() {
       if (!paState.project) return;
