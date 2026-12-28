@@ -2450,7 +2450,7 @@
     #tabPerangkatAjar .form-control{font-size:16px;min-height:50px;scroll-margin-bottom:110px}
     #tabPerangkatAjar .btn{min-height:48px;font-size:15px}
     #tabPerangkatAjar .card{padding:16px}
-    /* v22.2.1 kartu tersimpan + panel lipat */
+    /* v22.3 kartu tersimpan + panel lipat */
     .pa-saved-card{display:block;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);margin-bottom:10px;min-width:0}
     .pa-saved-title{font-weight:800;font-size:16px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word;color:var(--text-main)}
     .pa-saved-sub{margin-top:4px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
@@ -2544,7 +2544,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.2.1</div>
+      <div class="v201-login-version">Versi aplikasi v22.3</div>
     </div>
     </div>
   </div>
@@ -2561,7 +2561,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.2.1</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.3</span>
         </div>
       </div>
 
@@ -2652,7 +2652,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.2.1</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.3</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2935,7 +2935,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.2.1</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.3</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4627,7 +4627,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.2.1</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.3</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -12308,7 +12308,7 @@
     function backupUpgradeHint(message) {
       const msg = String(message || '');
       if (/Permintaan tidak dapat diproses|Action tidak dikenali|exportDatabaseBackup|cbt_backup_|function .* does not exist|undefined_function/i.test(msg)) {
-        return 'Backup penuh belum bisa dibuat: SQL upgrade backup penuh tampaknya belum terpasang di Supabase. Jalankan file upgrade_v22_1.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.';
+        return 'Backup penuh belum bisa dibuat: SQL upgrade backup penuh tampaknya belum terpasang di Supabase. Jalankan file upgrade_v22_3.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.';
       }
       return msg || 'Gagal membuat backup. Coba lagi; bila tetap gagal, periksa koneksi internet.';
     }
@@ -12325,10 +12325,10 @@
         showToast(backupUpgradeHint(res && res.message), 'error');
         return;
       }
-      const fullTables = ['tka_topics', 'tka_packages', 'game_sessions', 'points_ledger', 'remedial_assignments', 'rooms', 'supervisors', 'pa_projects', 'pa_cp', 'pa_tp', 'pa_kktp', 'pa_plan', 'pa_rpm', 'pa_material', 'pa_meta'];
+      const fullTables = ['tka_topics', 'tka_packages', 'game_sessions', 'points_ledger', 'remedial_assignments', 'rooms', 'supervisors', 'pa_projects', 'pa_cp', 'pa_tp', 'pa_kktp', 'pa_plan', 'pa_rpm', 'pa_material', 'pa_assessment', 'pa_meta'];
       if (!res.tables || res.backupScope !== 'FULL_CBT_GAME_TKA_ROOMS'
           || fullTables.some(function (t) { return !Array.isArray(res.tables[t]); })) {
-        showToast('Server masih memakai SQL lama, jadi backup yang dihasilkan belum backup penuh. Jalankan file upgrade_v22_1.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.', 'error');
+        showToast('Server masih memakai SQL lama, jadi backup yang dihasilkan belum backup penuh. Jalankan file upgrade_v22_3.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.', 'error');
         return;
       }
       const backup = Object.assign({}, res, {
@@ -12366,7 +12366,7 @@
         'tka_blueprints', 'daily_challenges', 'game_sessions', 'game_session_questions',
         'game_answers', 'points_ledger', 'student_game_profiles', 'badges',
         'student_badges', 'student_topic_mastery', 'remedial_assignments',
-        'pa_projects', 'pa_cp', 'pa_tp', 'pa_kktp', 'pa_plan', 'pa_rpm', 'pa_material', 'pa_meta'
+        'pa_projects', 'pa_cp', 'pa_tp', 'pa_kktp', 'pa_plan', 'pa_rpm', 'pa_material', 'pa_assessment', 'pa_meta'
       ];
       let tableOrder = coreTables.slice();
       let restoreStarted = false;
@@ -24644,7 +24644,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v22.2.1';
+    const V20_APP_VERSION = 'v22.3';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -31013,7 +31013,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       loaded: false, projects: [], project: null,
       cpList: [], tpList: [], kktpMap: {}, kktpTpId: '',
       aiTpProposals: [], openStage: 0, savedNote: '', plan: null,
-      rpmList: [], materialList: [], rpmDrafts: {}, matDraft: null
+      rpmList: [], materialList: [], rpmDrafts: {}, matDraft: null,
+      assessment: null, assessDraft: null
     };
     const PA_STAGES = [
       'CP & Analisis CP', 'ATP & TP', 'KKTP', 'RPE · Prota · Prosem',
@@ -31040,7 +31041,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || data.success === false) {
         throw new Error((data && (data.message || data.hint)) ||
-          ('HTTP ' + resp.status + ': jalankan upgrade_v22_2.sql di Supabase proyek ini (DUMMY).'));
+          ('HTTP ' + resp.status + ': jalankan upgrade_v22_3.sql di Supabase proyek ini (DUMMY).'));
       }
       return data;
     }
@@ -31076,6 +31077,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         paState.rpmList = data.rpmList || [];
         paState.materialList = data.materialList || [];
         paState.rpmDrafts = {}; paState.matDraft = null;
+        paState.assessment = data.assessment || null; paState.assessDraft = null;
         paState.openStage = 0;
         paRender();
         paSetStatus('Proyek dibuka. Semua tahap berstatus DRAF sampai Bang Imam periksa dan simpan.', 'success');
@@ -31178,6 +31180,11 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         paState.cpList.every(c => (paState.materialList || []).some(m =>
           String(m.ElementName || '').trim().toLowerCase() ===
           String(c.ElementName || '').trim().toLowerCase()));
+      const assessDoc = (paState.assessment && paState.assessment.DocJSON) || {};
+      const assessItems = Array.isArray(assessDoc.items) ? assessDoc.items : [];
+      const assessKisi = Array.isArray(assessDoc.kisi) ? assessDoc.kisi : [];
+      const assessDone = paState.tpList.length > 0 && assessItems.length > 0 &&
+        paState.tpList.every(t => assessKisi.some(k => k.tpId === t.TPID && Number(k.count) > 0));
       const st = [
         cpDone ? 'done' : (cpAny ? 'partial' : 'todo'),
         tpDone ? 'done' : (paState.tpList.length ? 'partial' : 'todo'),
@@ -31185,7 +31192,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         planState,
         rpmDone ? 'done' : ((paState.rpmList || []).length ? 'partial' : 'todo'),
         matDone ? 'done' : ((paState.materialList || []).length ? 'partial' : 'todo'),
-        'todo', 'todo', 'todo'
+        assessDone ? 'done' : (assessItems.length || assessKisi.length ? 'partial' : 'todo'),
+        'todo', 'todo'
       ];
       return { st, calc, cpDone, tpDone, kktpDone };
     }
@@ -31274,9 +31282,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const current = info.st.findIndex(s => s !== 'done');
       const stages = PA_STAGES.map((name, i) => {
         const s = info.st[i];
-        const icon = s === 'done' ? '✅' : (i === current && i < 6 ? '🟡' : '⬜');
-        const label = s === 'done' ? '✅ Selesai' : (i === current && i < 6 ? '🟡 Lanjut ›' : (i < 6 ? '⬜ Belum' : '🔒 Belum dibangun'));
-        return `<button type="button" class="pa-stage${i === current && i < 6 ? ' current' : ''}"
+        const icon = s === 'done' ? '✅' : (i === current && i < 7 ? '🟡' : '⬜');
+        const label = s === 'done' ? '✅ Selesai' : (i === current && i < 7 ? '🟡 Lanjut ›' : (i < 7 ? '⬜ Belum' : '🔒 Belum dibangun'));
+        return `<button type="button" class="pa-stage${i === current && i < 7 ? ' current' : ''}"
           onclick="paToggleStage(${i + 1})" aria-expanded="${paState.openStage === i + 1}">
           <span>${icon} ${i + 1}. ${escapeHtml(name)}</span>
           <span class="pa-stage-state">${label}</span></button>` +
@@ -31322,9 +31330,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (n === 4) return paPlanHtml();
       if (n === 5) return paRpmHtml();
       if (n === 6) return paMaterialHtml();
+      if (n === 7) return paAssessHtml();
       return `<div class="rapor-status info" style="margin:4px 0 8px">
         Tahap ${n} (${escapeHtml(PA_STAGES[n - 1])}) belum dibangun — menyusul tahap berikutnya.
-        Selesaikan dan simpan tahap 1–6 dulu, datanya nanti dipakai otomatis di tahap ini.</div>`;
+        Selesaikan dan simpan tahap 1–7 dulu, datanya nanti dipakai otomatis di tahap ini.</div>`;
     }
     /* ----- Kalender madrasah & JP efektif ----- */
     function paCalendarHtml(info) {
@@ -33506,6 +33515,361 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (!blob) return;
       paSaveDocx(blob, paMaterialFileBase(m),
         'Word ' + (m.Kind === 'bahan' ? 'bahan ajar' : 'LKPD') + ' (.docx) diunduh. Buka di HP untuk memeriksa.');
+    }
+    /* ----- Tahap 7 Kisi-kisi, Kartu Soal & Soal (mandiri di pa_*) ----- */
+    const PA_FORMS = [['PG','Pilihan Ganda (PG)'],['PGK','Pilihan Ganda Kompleks (PGK)'],
+      ['BENAR_SALAH','Benar–Salah'],['ISIAN','Isian'],['URAIAN','Uraian']];
+    const PA_LEVELS = [['L1','L1 · Mengingat/memahami'],['L2','L2 · Menerapkan'],
+      ['L3','L3 · Menganalisis (HOTS sederhana)']];
+    function paFormLabel(f){ const x=PA_FORMS.find(y=>y[0]===f); return x?x[1]:f; }
+    function paAssessDraft() {
+      if (!paState.assessDraft) {
+        const a = paState.assessment || null;
+        const doc = (a && a.DocJSON) || {};
+        paState.assessDraft = {
+          assessmentId: a ? a.AssessmentID : '',
+          title: (a && a.Title) || 'Kisi-kisi dan Kartu Soal',
+          savedAt: a ? (a.UpdatedAt || '') : '',
+          kisi: Array.isArray(doc.kisi) ? JSON.parse(JSON.stringify(doc.kisi)) : [],
+          items: Array.isArray(doc.items) ? JSON.parse(JSON.stringify(doc.items)) : [],
+          aiProposals: [], aiTpId: ''
+        };
+      }
+      return paState.assessDraft;
+    }
+    function paAssessTp(tpId){ return paState.tpList.find(t=>t.TPID===tpId) || null; }
+    function paAssessCheck(d) {
+      d = d || paAssessDraft();
+      const perTp = paState.tpList.map((t,i)=>{
+        const rows = d.kisi.filter(k=>k.tpId===t.TPID);
+        const planned = rows.reduce((s,k)=>s+(Number(k.count)||0),0);
+        const made = d.items.filter(x=>x.tpId===t.TPID).length;
+        return { tp:t, idx:i, planned, made, covered: planned>0 };
+      });
+      const plannedTotal = perTp.reduce((s,x)=>s+x.planned,0);
+      const uncovered = perTp.filter(x=>!x.covered);
+      return { perTp, plannedTotal, madeTotal:d.items.length, uncovered,
+        diff: d.items.length - plannedTotal };
+    }
+    function paAssessValidate(d) {
+      const errs = [];
+      (d.items||[]).forEach((it,i)=>{
+        const n = i+1;
+        if (!String(it.question||'').trim()) errs.push('Soal nomor '+n+' masih kosong.');
+        if (!paAssessTp(it.tpId)) errs.push('Soal nomor '+n+': TP belum dipilih.');
+        if (!String(it.indicator||'').trim()) errs.push('Soal nomor '+n+': indikator soal belum diisi.');
+        const opts = Array.isArray(it.options)?it.options:[];
+        if (it.form==='PG') {
+          if (!/^[A-D]$/.test(String(it.key||'').trim())) errs.push('Soal nomor '+n+': kunci PG harus tepat satu huruf A–D.');
+          ['A','B','C','D'].forEach((L,j)=>{ if(!String(opts[j]||'').trim()) errs.push('Soal nomor '+n+': pilihan '+L+' masih kosong.'); });
+          const norm = opts.slice(0,4).map(o=>String(o||'').trim().toLowerCase());
+          if (new Set(norm).size!==norm.length) errs.push('Soal nomor '+n+': ada pilihan jawaban yang sama persis.');
+        } else if (it.form==='PGK') {
+          const keys = String(it.key||'').split(',').map(x=>x.trim()).filter(Boolean);
+          if (keys.length<2 || keys.some(k=>!/^[A-D]$/.test(k)) || new Set(keys).size!==keys.length)
+            errs.push('Soal nomor '+n+': kunci PGK harus minimal dua huruf A–D berbeda, dipisah koma (mis. A,C).');
+          ['A','B','C','D'].forEach((L,j)=>{ if(!String(opts[j]||'').trim()) errs.push('Soal nomor '+n+': pilihan '+L+' masih kosong.'); });
+        } else if (it.form==='BENAR_SALAH') {
+          if (!['Benar','Salah'].includes(String(it.key||'').trim())) errs.push('Soal nomor '+n+': kunci Benar–Salah harus Benar atau Salah.');
+        } else if (it.form==='ISIAN' || it.form==='URAIAN') {
+          if (!String(it.key||'').trim()) errs.push('Soal nomor '+n+': kunci/pedoman jawaban wajib diisi.');
+        } else errs.push('Soal nomor '+n+': bentuk soal tidak valid.');
+        if (!String(it.scoring||'').trim()) errs.push('Soal nomor '+n+': pedoman penskoran/pembahasan belum diisi.');
+      });
+      return errs;
+    }
+    function paAssessHtml() {
+      const d = paAssessDraft();
+      if (!paState.tpList.length) return '<div class="rapor-status warning" style="margin:4px 0 8px">Isi TP di Tahap 2 dulu; kisi-kisi dibuat per TP.</div>';
+      if (!d.aiTpId) d.aiTpId = paState.tpList[0].TPID;
+      const chk = paAssessCheck(d);
+      const errs = paAssessValidate(d);
+      const checkHtml = '<div class="rapor-status '+(chk.uncovered.length||chk.diff!==0?'warning':'success')+'" style="margin:8px 0">' +
+        (chk.uncovered.length
+          ? '⚠️ TP belum tercakup kisi-kisi: '+chk.uncovered.map(x=>'TP '+(x.idx+1)).join(', ')+'. '
+          : '✅ Semua '+paState.tpList.length+' TP tercakup kisi-kisi. ') +
+        'Rencana kisi-kisi '+chk.plannedTotal+' soal, kartu soal dibuat '+chk.madeTotal+' soal' +
+        (chk.diff===0 ? ' — jumlah cocok.' : ' — selisih '+(chk.diff>0?'+':'')+chk.diff+' soal.') +
+        (errs.length ? '<br>⚠️ '+escapeHtml(errs[0])+(errs.length>1?' (dan '+(errs.length-1)+' masalah lain)':'') : (d.items.length?' Kartu soal valid.':'')) +
+        '</div>';
+      const tpOptions = sel => paState.tpList.map((t,i)=>
+        '<option value="'+escapeHtml(t.TPID)+'"'+(t.TPID===sel?' selected':'')+'>TP '+(i+1)+' · '+
+        escapeHtml(t.ElementName)+' — '+escapeHtml(String(t.TPText||'').slice(0,60))+'</option>').join('');
+      const formOptions = sel => PA_FORMS.map(f=>'<option value="'+f[0]+'"'+(f[0]===sel?' selected':'')+'>'+f[1]+'</option>').join('');
+      const levelOptions = sel => PA_LEVELS.map(f=>'<option value="'+f[0]+'"'+(f[0]===sel?' selected':'')+'>'+f[1]+'</option>').join('');
+      const kisiRows = d.kisi.map((k,i)=>{
+        const nums = d.items.map((x,j)=>x.tpId===k.tpId?j+1:null).filter(Boolean);
+        return '<div class="pa-saved-card"><div class="pa-saved-title">Baris kisi-kisi '+(i+1)+'</div>' +
+        '<div class="form-grid">' +
+        '<div class="form-group"><label>TP</label><select class="form-control" onchange="paKisiField('+i+',\'tpId\',this.value)">'+tpOptions(k.tpId)+'</select></div>' +
+        '<div class="form-group"><label>Level kognitif</label><select class="form-control" onchange="paKisiField('+i+',\'level\',this.value)">'+levelOptions(k.level)+'</select></div>' +
+        '<div class="form-group"><label>Bentuk soal</label><select class="form-control" onchange="paKisiField('+i+',\'form\',this.value)">'+formOptions(k.form)+'</select></div>' +
+        '<div class="form-group"><label>Jumlah soal</label><input type="number" min="0" max="50" class="form-control" value="'+(Number(k.count)||0)+'" onchange="paKisiField('+i+',\'count\',this.value)"></div>' +
+        '</div><div class="form-group"><label>Indikator soal</label>' +
+        '<textarea class="form-control" rows="2" onchange="paKisiField('+i+',\'indicator\',this.value)">'+escapeHtml(k.indicator||'')+'</textarea></div>' +
+        '<p class="rapor-note">Nomor soal TP ini yang sudah dibuat: '+(nums.length?nums.join(', '):'belum ada')+'</p>' +
+        '<div class="pa-saved-actions"><button type="button" class="btn btn-outline" onclick="paKisiRemove('+i+')">Hapus Baris</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paItemAddFromKisi('+i+')">+ Kartu Soal dari Baris Ini</button></div></div>';
+      }).join('');
+      const itemCards = d.items.map((it,i)=>{
+        const tp = paAssessTp(it.tpId); const tpIdx = paState.tpList.findIndex(t=>t.TPID===it.tpId);
+        const filled = String(it.question||'').trim()!=='' && String(it.key||'').trim()!=='';
+        let body = '<div class="form-grid">' +
+          '<div class="form-group"><label>TP</label><select class="form-control" onchange="paItemField('+i+',\'tpId\',this.value)">'+tpOptions(it.tpId)+'</select></div>' +
+          '<div class="form-group"><label>Level kognitif</label><select class="form-control" onchange="paItemField('+i+',\'level\',this.value)">'+levelOptions(it.level)+'</select></div>' +
+          '<div class="form-group"><label>Bentuk soal</label><select class="form-control" onchange="paItemField('+i+',\'form\',this.value)">'+formOptions(it.form)+'</select></div></div>' +
+          '<div class="form-group"><label>Indikator soal</label><textarea class="form-control" rows="2" onchange="paItemField('+i+',\'indicator\',this.value)">'+escapeHtml(it.indicator||'')+'</textarea></div>' +
+          '<div class="form-group"><label>Stimulus (opsional)</label><textarea class="form-control" rows="2" onchange="paItemField('+i+',\'stimulus\',this.value)">'+escapeHtml(it.stimulus||'')+'</textarea></div>' +
+          '<div class="form-group"><label>Soal nomor '+(i+1)+'</label><textarea class="form-control" rows="3" onchange="paItemField('+i+',\'question\',this.value)">'+escapeHtml(it.question||'')+'</textarea></div>';
+        if (it.form==='PG' || it.form==='PGK') {
+          body += ['A','B','C','D'].map((L,j)=>
+            '<div class="form-group"><label>Pilihan '+L+'</label><input class="form-control" value="'+
+            escapeHtml((it.options||[])[j]||'')+'" onchange="paItemOption('+i+','+j+',this.value)"></div>').join('') +
+            '<div class="form-group"><label>Kunci '+(it.form==='PG'?'(satu huruf A–D)':'(minimal dua huruf, mis. A,C)')+
+            '</label><input class="form-control" value="'+escapeHtml(it.key||'')+'" onchange="paItemField('+i+',\'key\',this.value)"></div>';
+        } else if (it.form==='BENAR_SALAH') {
+          body += '<div class="form-group"><label>Kunci</label><select class="form-control" onchange="paItemField('+i+',\'key\',this.value)">' +
+            '<option value="">— pilih —</option>' +
+            ['Benar','Salah'].map(v=>'<option'+(it.key===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div>';
+        } else {
+          body += '<div class="form-group"><label>Kunci / jawaban yang diharapkan</label><textarea class="form-control" rows="2" onchange="paItemField('+i+',\'key\',this.value)">'+escapeHtml(it.key||'')+'</textarea></div>';
+        }
+        body += '<div class="form-group"><label>Pedoman penskoran / pembahasan (file guru saja)</label>' +
+          '<textarea class="form-control" rows="2" onchange="paItemField('+i+',\'scoring\',this.value)">'+escapeHtml(it.scoring||'')+'</textarea></div>' +
+          '<div class="pa-saved-actions">' +
+          '<button type="button" class="btn btn-outline" onclick="paItemMove('+i+',-1)">↑ Naik</button>' +
+          '<button type="button" class="btn btn-outline" onclick="paItemMove('+i+',1)">↓ Turun</button>' +
+          '<button type="button" class="btn btn-outline" onclick="paItemDuplicate('+i+')">Duplikat</button>' +
+          '<button type="button" class="btn btn-outline" onclick="paItemRemove('+i+')">Hapus Soal</button></div>';
+        return paFoldHtml('Soal '+(i+1)+' · '+paFormLabel(it.form)+' · '+(tp?('TP '+(tpIdx+1)):'TP belum dipilih')+
+          ' · '+String(it.question||'(belum diisi)').slice(0,50), filled, body, i===0);
+      }).join('');
+      const proposals = (d.aiProposals||[]).map((pr,i)=>
+        '<div class="pa-saved-card"><div class="pa-saved-title">Usulan AI '+(i+1)+' · '+escapeHtml(paFormLabel(pr.form))+'</div>' +
+        '<div class="pa-saved-sub rapor-note">'+escapeHtml(pr.question||'')+
+        ((pr.options||[]).some(o=>o)?'<br>'+pr.options.map((o,j)=>'ABCD'[j]+'. '+escapeHtml(o)).join('<br>'):'')+
+        '<br>Kunci: '+escapeHtml(pr.key||'-')+'</div>' +
+        '<div class="pa-saved-actions"><button type="button" class="btn btn-primary" onclick="paUseAiItem('+i+')">Pakai sebagai Draf Soal</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paDropAiItem('+i+')">Buang Usulan</button></div></div>').join('');
+      const savedCard = d.savedAt
+        ? '<div class="pa-saved-card"><div class="pa-saved-title">'+escapeHtml(d.title)+' · Tersimpan</div>' +
+          '<div class="pa-saved-sub rapor-note">'+d.kisi.length+' baris kisi-kisi · '+d.items.length+
+          ' kartu soal mandiri di Perangkat Ajar (tidak masuk bank soal CBT).</div>' +
+          '<div class="pa-saved-actions">' +
+          '<button type="button" class="btn btn-outline" onclick="paAssessDownload(\'kisi\',\'word\')">Word Kisi-kisi</button>' +
+          '<button type="button" class="btn btn-outline" onclick="paAssessDownload(\'kisi\',\'pdf\')">PDF Kisi-kisi</button>' +
+          '<button type="button" class="btn btn-outline" onclick="paAssessDownload(\'guru\',\'word\')">Word Kartu Guru</button>' +
+          '<button type="button" class="btn btn-outline" onclick="paAssessDownload(\'guru\',\'pdf\')">PDF Kartu Guru</button>' +
+          '<button type="button" class="btn btn-outline" onclick="paAssessDownload(\'siswa\',\'word\')">Word Soal Siswa</button>' +
+          '<button type="button" class="btn btn-outline" onclick="paAssessDownload(\'siswa\',\'pdf\')">PDF Soal Siswa</button>' +
+          '</div></div>' : '';
+      return '<div style="margin:4px 0 8px" data-pa-fold-root>' +
+        '<p class="rapor-note">Kisi-kisi dan kartu soal <strong>mandiri</strong> di data Perangkat Ajar, ' +
+        'tidak nyambung bank soal CBT. Kunci dan pedoman hanya di file guru, tidak ikut soal siswa. ' +
+        'Hasil AI hanya usulan: periksa/edit, pakai sebagai draf, lalu simpan.</p>' +
+        checkHtml +
+        '<div class="form-group"><label>Judul dokumen</label><input class="form-control" value="'+
+        escapeHtml(d.title)+'" onchange="paAssessField(\'title\',this.value)"></div>' +
+        '<h4>Kisi-kisi per TP</h4>' + (kisiRows || '<p class="rapor-note">Belum ada baris kisi-kisi.</p>') +
+        '<div class="rapor-actions"><button type="button" class="btn btn-outline" onclick="paKisiAdd()">+ Baris Kisi-kisi</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paKisiFillDefaults()">Isi Kerangka 8 TP</button></div>' +
+        '<h4>AI Usulkan Soal per TP</h4>' +
+        '<div class="form-grid"><div class="form-group"><label>TP tujuan</label>' +
+        '<select class="form-control" onchange="paAssessField(\'aiTpId\',this.value)">'+tpOptions(d.aiTpId)+'</select></div>' +
+        '<div class="form-group"><label>Jumlah usulan</label><input id="paAiItemCount" type="number" min="1" max="10" value="3" class="form-control"></div></div>' +
+        '<div class="rapor-actions"><button type="button" class="btn btn-primary" onclick="paAiItems(this)">✨ AI Usulkan Soal TP Ini</button></div>' +
+        '<div id="paAiItemBox">'+proposals+'</div>' +
+        '<h4>Kartu Soal</h4>' + paFoldToolsHtml() +
+        (itemCards || '<p class="rapor-note">Belum ada kartu soal. Tambah manual atau pakai usulan AI.</p>') +
+        '<div class="rapor-actions"><button type="button" class="btn btn-outline" onclick="paItemAdd()">+ Kartu Soal Kosong</button>' +
+        '<button type="button" class="btn btn-primary" onclick="paSaveAssessment(this)">💾 Simpan Kisi-kisi & Kartu Soal</button></div>' +
+        savedCard + '</div>';
+    }
+    function paAssessField(k,v){ paAssessDraft()[k]=v; }
+    function paKisiField(i,k,v){ const d=paAssessDraft(); if(!d.kisi[i])return;
+      d.kisi[i][k]= k==='count' ? Math.max(0,Math.min(50,Number(v)||0)) : v; paRender(); }
+    function paKisiAdd(){ const d=paAssessDraft();
+      d.kisi.push({tpId:paState.tpList[0].TPID,indicator:'',level:'L2',form:'PG',count:2}); paRender(); }
+    async function paKisiFillDefaults(){
+      const d=paAssessDraft();
+      if (d.kisi.length) { const ok=await confirmAppAction('Ganti kisi-kisi?',
+        'Kerangka baru akan mengganti '+d.kisi.length+' baris kisi-kisi yang ada. Kartu soal tidak dihapus.',
+        'Ya, Ganti','warning'); if(!ok) return; }
+      d.kisi = paState.tpList.map(t=>({ tpId:t.TPID, level:'L2', form:'PG', count:2,
+        indicator:'Peserta didik dapat menunjukkan pencapaian TP: '+String(t.TPText||'').replace(/\.$/,'')+'.' }));
+      paRender(); showToast('Kerangka kisi-kisi '+d.kisi.length+' TP terisi. Periksa indikator, level, bentuk, dan jumlahnya.','success');
+    }
+    function paKisiRemove(i){ paAssessDraft().kisi.splice(i,1); paRender(); }
+    function paItemBlank(tpId,src){ return { tpId:tpId||paState.tpList[0].TPID,
+      indicator:(src&&src.indicator)||'', level:(src&&src.level)||'L2',
+      form:(src&&src.form)||'PG', stimulus:'', question:'', options:['','','',''],
+      key:'', scoring:'' }; }
+    function paItemAdd(){ paAssessDraft().items.push(paItemBlank()); paRender(); }
+    function paItemAddFromKisi(i){ const k=paAssessDraft().kisi[i]; if(!k)return;
+      paAssessDraft().items.push(paItemBlank(k.tpId,k)); paRender(); }
+    function paItemField(i,k,v){ const d=paAssessDraft(); if(!d.items[i])return;
+      d.items[i][k]=v; if(k==='form'||k==='tpId') paRender(); }
+    function paItemOption(i,j,v){ const d=paAssessDraft(); if(!d.items[i])return;
+      if(!Array.isArray(d.items[i].options)) d.items[i].options=['','','',''];
+      d.items[i].options[j]=v; }
+    function paItemMove(i,dir){ const d=paAssessDraft(); const j=i+dir;
+      if(j<0||j>=d.items.length)return; const t=d.items[i]; d.items[i]=d.items[j]; d.items[j]=t; paRender(); }
+    function paItemDuplicate(i){ const d=paAssessDraft();
+      d.items.splice(i+1,0,JSON.parse(JSON.stringify(d.items[i]))); paRender(); }
+    async function paItemRemove(i){ const ok=await confirmAppAction('Hapus soal?',
+      'Soal nomor '+(i+1)+' akan dihapus dari draf. Nomor soal lain bergeser.',
+      'Ya, Hapus','danger','fa-trash-can'); if(!ok)return;
+      paAssessDraft().items.splice(i,1); paRender(); }
+    async function paAiItems(btn){
+      const d=paAssessDraft(); const tp=paAssessTp(d.aiTpId);
+      if(!tp){ showToast('Pilih TP tujuan dulu.','warning'); return; }
+      const count=Math.max(1,Math.min(10,Number((document.getElementById('paAiItemCount')||{}).value)||3));
+      const rows=d.kisi.filter(k=>k.tpId===tp.TPID);
+      const plan=rows.length?rows.map(k=>k.count+' soal '+k.form+' level '+k.level+', indikator: '+k.indicator).join('; ')
+        : count+' soal PG level L2';
+      const box=document.getElementById('paAiItemBox');
+      btn.disabled=true;
+      if(box) box.innerHTML='<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>'+
+        '<p class="rapor-note" id="paAiItemStatus">Gemini menyusun soal…</p></div>';
+      try{
+        const prompt='Kamu guru senior MI. Buat '+count+' soal '+paState.project.SubjectName+
+          ' kelas '+paState.project.ClassName+' untuk TP berikut. TP: "'+tp.TPText+
+          '" Elemen: '+tp.ElementName+'. Materi: '+(tp.MaterialName||'-')+
+          '. Rencana kisi-kisi: '+plan+'. Soal harus sesuai TP, bahasa sederhana anak MI, '+
+          'satu kunci PG yang pasti, pilihan pengecoh masuk akal dan tidak sama persis. '+
+          'Balas HANYA JSON array soal dengan field: QuestionType (PG/PGK/BENAR_SALAH/ISIAN/URAIAN), '+
+          'QuestionText, StimulusText, Options (array objek OptionText dan IsCorrect), '+
+          'AnswerKeyRaw (huruf kunci untuk PG/PGK, Benar/Salah, atau jawaban isian/uraian), '+
+          'Discussion (pembahasan/pedoman penskoran), CognitiveLevel.';
+        const keep=(typeof AIQ!=='undefined')?AIQ.referenceAttachment:null;
+        let list;
+        try{
+          if(typeof AIQ!=='undefined') AIQ.referenceAttachment=null;
+          // Parser soal yang benar (bawaan aiCallGemini), bukan parser PA non-soal.
+          list=await aiCallGemini(prompt,msg=>{const el=document.getElementById('paAiItemStatus');
+            if(el)el.textContent=msg;},{contextLabel:'Usulan Soal Perangkat Ajar'});
+        } finally { if(typeof AIQ!=='undefined') AIQ.referenceAttachment=keep; }
+        d.aiProposals=(list||[]).map((raw,i)=>{
+          const n=(typeof aiNormalizeItem==='function')?aiNormalizeItem(raw,i):raw;
+          let form=String(n.QuestionType||'PG').toUpperCase();
+          if(form==='ESSAY') form='URAIAN';
+          if(!PA_FORMS.some(f=>f[0]===form)) form='PG';
+          const opts=(n.Options||[]).map(o=>String(o.OptionText||'').trim());
+          while(opts.length<4)opts.push('');
+          let key=String(n.AnswerKeyRaw||'').trim();
+          if(form==='PG') key=(key.toUpperCase().match(/[A-D]/)||[''])[0];
+          if(form==='PGK') key=Array.from(new Set(key.toUpperCase().match(/[A-D]/g)||[])).join(',');
+          const row=rows[0]||{};
+          return { tpId:tp.TPID, indicator:row.indicator||('Menunjukkan pencapaian TP: '+tp.TPText),
+            level:['L1','L2','L3'].includes(row.level)?row.level:'L2', form,
+            stimulus:String(n.StimulusText||''), question:String(n.QuestionText||''),
+            options:opts.slice(0,4), key, scoring:String(n.Discussion||'') };
+        }).filter(x=>x.question.trim());
+        if(!d.aiProposals.length) throw new Error('Usulan AI kosong. Coba generate ulang.');
+        paRender();
+        showToast(d.aiProposals.length+' usulan soal AI siap diperiksa. Belum tersimpan.','success');
+      }catch(err){
+        if(box)box.innerHTML='<div class="pa-ai-box"><strong>AI belum berhasil</strong><p class="rapor-note">'+
+          escapeHtml(err.message||'Coba lagi sebentar.')+'</p></div>';
+        showToast(err.message||'AI gagal menyusun soal.','error');
+      }
+      btn.disabled=false;
+    }
+    function paUseAiItem(i){ const d=paAssessDraft(); const pr=d.aiProposals[i]; if(!pr)return;
+      d.items.push(JSON.parse(JSON.stringify(pr))); d.aiProposals.splice(i,1); paRender();
+      showToast('Usulan masuk draf kartu soal nomor '+d.items.length+'. Periksa/edit, lalu Simpan.','success'); }
+    function paDropAiItem(i){ paAssessDraft().aiProposals.splice(i,1); paRender(); }
+    async function paSaveAssessment(btn){
+      const d=paAssessDraft();
+      if(!d.kisi.length){ showToast('Isi minimal satu baris kisi-kisi dulu.','warning'); return; }
+      if(!d.items.length){ showToast('Belum ada kartu soal. Tambah manual atau pakai usulan AI dulu.','warning'); return; }
+      const errs=paAssessValidate(d);
+      if(errs.length){ showToast(errs[0],'warning'); return; }
+      btn.disabled=true;
+      try{
+        const data=await paRpc('saveAssessment',{ projectId:paState.project.ProjectID,
+          assessmentId:d.assessmentId||'', title:d.title,
+          doc:{ kisi:d.kisi, items:d.items } });
+        d.assessmentId=data.assessmentId; d.savedAt=data.updatedAt||new Date().toISOString();
+        paState.assessment={ AssessmentID:d.assessmentId, Title:d.title,
+          DocJSON:{kisi:d.kisi,items:d.items}, UpdatedAt:d.savedAt };
+        paRender();
+        showToast('Kisi-kisi & '+d.items.length+' kartu soal tersimpan (DRAF).','success');
+      }catch(err){ showToast(err.message||'Kisi-kisi/kartu soal gagal disimpan.','error'); }
+      btn.disabled=false;
+    }
+    function paAssessHeadLines(title){
+      const p=paState.project;
+      return [title,'DRAF menunggu persetujuan guru','',
+        'Mata Pelajaran: '+p.SubjectName,
+        'Kelas: '+p.ClassName+' · Tahun Pelajaran: '+p.AcademicYear+' · Semester: '+p.Semester,''];
+    }
+    function paKisiLines(){
+      const d=paAssessDraft(); const chk=paAssessCheck(d);
+      const lines=paAssessHeadLines('KISI-KISI SOAL — '+String(d.title||'').toUpperCase());
+      d.kisi.forEach((k,i)=>{ const tp=paAssessTp(k.tpId);
+        const tpIdx=paState.tpList.findIndex(t=>t.TPID===k.tpId);
+        const nums=d.items.map((x,j)=>x.tpId===k.tpId?j+1:null).filter(Boolean);
+        lines.push((i+1)+'. TP '+(tpIdx+1)+' ['+(tp?tp.ElementName:'-')+'] '+(tp?tp.TPText:'-'),
+          '   Indikator: '+(k.indicator||'-'),
+          '   Level: '+k.level+' · Bentuk: '+paFormLabel(k.form)+' · Jumlah rencana: '+(Number(k.count)||0)+
+          ' · Nomor soal dibuat: '+(nums.length?nums.join(', '):'belum ada')); });
+      lines.push('','Jumlah rencana: '+chk.plannedTotal+' soal · Kartu soal dibuat: '+chk.madeTotal+' soal'+
+        (chk.uncovered.length?' · TP belum tercakup: '+chk.uncovered.map(x=>'TP '+(x.idx+1)).join(', '):' · Semua TP tercakup.'));
+      return lines;
+    }
+    function paKartuLines(){
+      const d=paAssessDraft();
+      const lines=paAssessHeadLines('KARTU SOAL GURU — '+String(d.title||'').toUpperCase());
+      lines.push('Dokumen guru: memuat kunci dan pedoman penskoran. Jangan dibagikan ke siswa.','');
+      d.items.forEach((it,i)=>{ const tp=paAssessTp(it.tpId);
+        const tpIdx=paState.tpList.findIndex(t=>t.TPID===it.tpId);
+        lines.push('KARTU SOAL NOMOR '+(i+1),
+          'TP '+(tpIdx+1)+' ['+(tp?tp.ElementName:'-')+']: '+(tp?tp.TPText:'-'),
+          'Indikator: '+(it.indicator||'-'),
+          'Level: '+it.level+' · Bentuk: '+paFormLabel(it.form));
+        if(String(it.stimulus||'').trim())lines.push('Stimulus: '+it.stimulus);
+        lines.push('Soal: '+it.question);
+        if(it.form==='PG'||it.form==='PGK')
+          (it.options||[]).slice(0,4).forEach((o,j)=>lines.push('   '+'ABCD'[j]+'. '+o));
+        lines.push('Kunci: '+(it.key||'-'),'Pedoman penskoran/pembahasan: '+(it.scoring||'-'),'');
+      });
+      return lines;
+    }
+    function paSiswaLines(){
+      const d=paAssessDraft(); const p=paState.project;
+      const lines=['SOAL '+String(p.SubjectName||'').toUpperCase()+' KELAS '+String(p.ClassName||'').toUpperCase(),
+        'DRAF menunggu persetujuan guru','',
+        'Nama: ______________________   Kelas: '+p.ClassName,'',
+        'Kerjakan soal berikut dengan teliti.',''];
+      d.items.forEach((it,i)=>{
+        if(String(it.stimulus||'').trim())lines.push(it.stimulus);
+        lines.push((i+1)+'. '+it.question);
+        if(it.form==='PG'||it.form==='PGK')
+          (it.options||[]).slice(0,4).forEach((o,j)=>lines.push('   '+'ABCD'[j]+'. '+o));
+        else if(it.form==='BENAR_SALAH')lines.push('   Benar / Salah (lingkari jawabanmu)');
+        else if(it.form==='ISIAN')lines.push('   Jawaban: ______________________');
+        else lines.push('   Jawaban: ________________________________________','   ________________________________________');
+        lines.push('');
+      });
+      return lines;
+    }
+    function paAssessFileBase(kind){
+      const names={kisi:'Kisi_Kisi',guru:'Kartu_Soal_Guru',siswa:'Soal_Siswa'};
+      return (names[kind]+'_'+paState.project.SubjectName+'_Kelas_'+paState.project.ClassName+
+        '_'+paState.project.Semester+'_'+String(paState.project.AcademicYear).replace('/','-'))
+        .replace(/[^A-Za-z0-9_-]+/g,'_');
+    }
+    async function paAssessDownload(kind,format){
+      const d=paAssessDraft();
+      if(!d.savedAt){ showToast('Simpan kisi-kisi & kartu soal dulu sebelum unduh.','warning'); return; }
+      const lines=kind==='kisi'?paKisiLines():(kind==='guru'?paKartuLines():paSiswaLines());
+      const label=kind==='kisi'?'Kisi-kisi':(kind==='guru'?'Kartu soal guru':'Soal siswa (tanpa kunci)');
+      if(format==='pdf'){ paDownloadLinesPdf(lines,paAssessFileBase(kind),
+        'PDF '+label+' diunduh. Buka di HP untuk memeriksa.'); return; }
+      const blob=await paMakeDocxBlob(paLinesDocxXml(lines));
+      if(!blob)return;
+      paSaveDocx(blob,paAssessFileBase(kind),'Word '+label+' (.docx) diunduh. Buka di HP untuk memeriksa.');
     }
     /* ----- Unduh ringkasan Tahap 1 ----- */
     function paSummaryLines() {
