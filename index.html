@@ -2544,7 +2544,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.4.1</div>
+      <div class="v201-login-version">Versi aplikasi v22.5</div>
     </div>
     </div>
   </div>
@@ -2561,7 +2561,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.4.1</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.5</span>
         </div>
       </div>
 
@@ -2652,7 +2652,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.4.1</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.5</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2935,7 +2935,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.4.1</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.5</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4627,7 +4627,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.4.1</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.5</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -31015,6 +31015,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       aiTpProposals: [], openStage: 0, savedNote: '', plan: null,
       rpmList: [], materialList: [], rpmDrafts: {}, matDraft: null,
       assessment: null, assessDraft: null,
+      remedial: null, remedialDraft: null,
       access: null, assignTeachers: null, foldOpen: {}
     };
     const PA_STAGES = [
@@ -31071,7 +31072,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || data.success === false) {
         throw new Error((data && (data.message || data.hint)) ||
-          ('HTTP ' + resp.status + ': jalankan upgrade_v22_4.sql di Supabase proyek ini (DUMMY).'));
+          ('HTTP ' + resp.status + ': jalankan upgrade_v22_5.sql di Supabase proyek ini (DUMMY).'));
       }
       return data;
     }
@@ -31109,6 +31110,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         paState.materialList = data.materialList || [];
         paState.rpmDrafts = {}; paState.matDraft = null;
         paState.assessment = data.assessment || null; paState.assessDraft = null;
+        paState.remedial = data.remedial || null; paState.remedialDraft = null;
         paState.foldOpen = {};
         paState.openStage = 0;
         paRender();
@@ -31217,6 +31219,16 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const assessKisi = Array.isArray(assessDoc.kisi) ? assessDoc.kisi : [];
       const assessDone = paState.tpList.length > 0 && assessItems.length > 0 &&
         paState.tpList.every(t => assessKisi.some(k => k.tpId === t.TPID && Number(k.count) > 0));
+      const remedialDoc = (paState.remedial && paState.remedial.DocJSON) || {};
+      const remedialItems = Array.isArray(remedialDoc.items) ? remedialDoc.items : [];
+      const remedialDone = paState.tpList.length > 0 && paState.tpList.every(t => {
+        const it = remedialItems.find(x => x.tpId === t.TPID) || {};
+        return ['reteach','guided','equivalent','enrichment']
+          .every(k => String(it[k] || '').trim() !== '');
+      });
+      const remedialAny = remedialItems.some(it =>
+        ['reteach','guided','equivalent','enrichment','cinta']
+          .some(k => String(it[k] || '').trim() !== ''));
       const st = [
         cpDone ? 'done' : (cpAny ? 'partial' : 'todo'),
         tpDone ? 'done' : (paState.tpList.length ? 'partial' : 'todo'),
@@ -31225,7 +31237,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         rpmDone ? 'done' : ((paState.rpmList || []).length ? 'partial' : 'todo'),
         matDone ? 'done' : ((paState.materialList || []).length ? 'partial' : 'todo'),
         assessDone ? 'done' : (assessItems.length || assessKisi.length ? 'partial' : 'todo'),
-        'todo', 'todo'
+        remedialDone ? 'done' : (remedialAny ? 'partial' : 'todo'), 'todo'
       ];
       return { st, calc, cpDone, tpDone, kktpDone };
     }
@@ -31233,7 +31245,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     function paRender() {
       const root = document.getElementById('paRoot');
       if (!root) return;
-      // v22.4.1: render ulang tidak boleh menutup panel lipat yang sedang
+      // v22.5: render ulang tidak boleh menutup panel lipat yang sedang
       // diedit (mis. kartu soal sesudah memilih TP/bentuk soal) dan tidak
       // boleh menghilangkan fokus pilihan yang baru diganti.
       if (!paState.foldOpen) paState.foldOpen = {};
@@ -31280,18 +31292,18 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
             ${t.ProjectCount ? '· ' + Number(t.ProjectCount) + ' proyek' : ''}</span>
           </label>`).join('')
           : '<p class="rapor-note">Tidak ada guru yang bisa ditunjuk.</p>');
-      return `<div class="card rapor-card">
-        <div class="card-header"><div class="card-title">
-          <i class="fa-solid fa-user-check" style="color:var(--primary);"></i>
-          Guru Pelaksana Perangkat Ajar</div></div>
-        <p class="rapor-note">Centang guru yang ditunjuk mengerjakan proyek
+      const assignedCount = list ? list.filter(t => t.Assigned).length : 0;
+      const inner = `<p class="rapor-note">Centang guru yang ditunjuk mengerjakan proyek
           Perangkat Ajar miliknya sendiri. Guru tidak ditunjuk tidak melihat
           menu ini. Admin tetap bisa melihat semua proyek.</p>
         ${body}
         <div class="rapor-actions">
           <button type="button" class="btn btn-primary" onclick="paSaveAssignments()">
             <i class="fa-solid fa-floppy-disk"></i> Simpan Penunjukan</button>
-        </div></div>`;
+        </div>`;
+      return paFoldHtml('👤 Guru Pelaksana Perangkat Ajar', assignedCount > 0,
+        inner, false, 'panel:assign',
+        !list ? 'Memuat…' : (assignedCount ? assignedCount + ' guru ditunjuk' : 'Belum ada ditunjuk'));
     }
     async function paLoadAssignments() {
       if (!paIsAdmin()) return;
@@ -31395,9 +31407,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const current = info.st.findIndex(s => s !== 'done');
       const stages = PA_STAGES.map((name, i) => {
         const s = info.st[i];
-        const icon = s === 'done' ? '✅' : (i === current && i < 7 ? '🟡' : '⬜');
-        const label = s === 'done' ? '✅ Selesai' : (i === current && i < 7 ? '🟡 Lanjut ›' : (i < 7 ? '⬜ Belum' : '🔒 Belum dibangun'));
-        return `<button type="button" class="pa-stage${i === current && i < 7 ? ' current' : ''}"
+        const icon = s === 'done' ? '✅' : (i === current && i < 8 ? '🟡' : '⬜');
+        const label = s === 'done' ? '✅ Selesai' : (i === current && i < 8 ? '🟡 Lanjut ›' : (i < 8 ? '⬜ Belum' : '🔒 Belum dibangun'));
+        return `<button type="button" class="pa-stage${i === current && i < 8 ? ' current' : ''}"
           onclick="paToggleStage(${i + 1})" aria-expanded="${paState.openStage === i + 1}">
           <span>${icon} ${i + 1}. ${escapeHtml(name)}</span>
           <span class="pa-stage-state">${label}</span></button>` +
@@ -31444,9 +31456,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (n === 5) return paRpmHtml();
       if (n === 6) return paMaterialHtml();
       if (n === 7) return paAssessHtml();
+      if (n === 8) return paRemedialHtml();
       return `<div class="rapor-status info" style="margin:4px 0 8px">
         Tahap ${n} (${escapeHtml(PA_STAGES[n - 1])}) belum dibangun — menyusul tahap berikutnya.
-        Selesaikan dan simpan tahap 1–7 dulu, datanya nanti dipakai otomatis di tahap ini.</div>`;
+        Selesaikan dan simpan tahap 1–8 dulu, datanya nanti dipakai otomatis di tahap ini.</div>`;
     }
     /* ----- Kalender madrasah & JP efektif ----- */
     function paCalendarHtml(info) {
@@ -31486,11 +31499,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           = ${calc.effWeeks.toFixed(2).replace('.', ',')} pekan × ${calc.jpWeek} JP/minggu
           = <strong>${calc.jpEff} JP efektif</strong>.</div>${warn}`;
       }
-      return `
-        <div class="card rapor-card">
-          <div class="card-header"><div class="card-title">
-            <i class="fa-solid fa-calendar-days" style="color:var(--primary);"></i>
-            Kalender Madrasah <span class="pa-badge">DRAF</span></div></div>
+      const calInner = `
           <p class="rapor-note">Tanggal draf menunggu keterangan kepala sekolah/wakil.
             Materi dihitung selesai sebelum TKA/ujian madrasah atau SAT (yang paling awal terisi).</p>
           <div class="form-grid">
@@ -31518,8 +31527,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
             <button type="button" class="btn btn-primary" onclick="paSaveCalendar(this)">
               <i class="fa-solid fa-floppy-disk"></i> Simpan Kalender</button>
           </div>
-          ${calcHtml}
-        </div>`;
+          ${calcHtml}`;
+      return paFoldHtml('🗓️ Kalender Madrasah · DRAF', calc.ok, calInner,
+        false, 'panel:calendar',
+        calc.ok ? calc.jpEff + ' JP efektif · DRAF' : 'DRAF · belum lengkap');
     }
     function paCalField(field, value) {
       if (!paState.project.CalendarJSON) paState.project.CalendarJSON = {};
@@ -32975,7 +32986,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       });
       return d;
     }
-    function paFoldHtml(title, filled, body, open, key) {
+    function paFoldHtml(title, filled, body, open, key, statusText) {
       const remembered = key && paState.foldOpen &&
         Object.prototype.hasOwnProperty.call(paState.foldOpen, key);
       const isOpen = remembered ? !!paState.foldOpen[key] : !!open;
@@ -32984,7 +32995,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         (isOpen ? ' open' : '') + '><summary>' +
         '<span class="pa-fold-title">' + escapeHtml(title) + '</span>' +
         '<span class="pa-fold-status' + (filled ? ' filled' : '') + '">' +
-        (filled ? '✅ Terisi' : '⬜ Kosong') + '</span>' +
+        (statusText || (filled ? '✅ Terisi' : '⬜ Kosong')) + '</span>' +
         '<span class="pa-fold-chev" aria-hidden="true">▾</span></summary>' +
         '<div class="pa-fold-body">' + body + '</div></details>';
     }
@@ -34010,6 +34021,301 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const blob=await paMakeDocxBlob(paLinesDocxXml(lines));
       if(!blob)return;
       paSaveDocx(blob,paAssessFileBase(kind),'Word '+label+' (.docx) diunduh. Buka di HP untuk memeriksa.');
+    }
+
+    /* ----- Tahap 8: Remedial & Pengayaan per TP (v22.5) ----- */
+    function paRemedialMode(tp) {
+      const el = String((tp && tp.ElementName) || '');
+      const draft = (paState.rpmDrafts || {})[el];
+      if (draft && draft.mode) return draft.mode === 'deep' ? 'deep' : 'cinta';
+      const saved = (typeof paRpmOf === 'function') ? paRpmOf(el) : null;
+      const doc = (saved && saved.DocJSON) || {};
+      return doc.mode === 'deep' ? 'deep' : 'cinta';
+    }
+    function paRemedialDraft() {
+      if (!paState.remedialDraft) {
+        const r = paState.remedial || null;
+        const doc = (r && r.DocJSON) || {};
+        const savedItems = Array.isArray(doc.items) ? doc.items : [];
+        paState.remedialDraft = {
+          remedialId: r ? r.RemedialID : '',
+          title: (r && r.Title) || 'Remedial & Pengayaan per TP',
+          savedAt: r ? (r.UpdatedAt || '') : '',
+          items: paState.tpList.map(t => {
+            const old = savedItems.find(x => x.tpId === t.TPID) || {};
+            return { tpId: t.TPID, reteach: old.reteach || '', guided: old.guided || '',
+              equivalent: old.equivalent || '', enrichment: old.enrichment || '',
+              cinta: old.cinta || '' };
+          }),
+          ai: null
+        };
+      }
+      // TP bisa bertambah/berubah sesudah draf dibuat: sinkronkan per TP,
+      // isian lama per TP dipertahankan.
+      const d = paState.remedialDraft;
+      d.items = paState.tpList.map(t => d.items.find(x => x.tpId === t.TPID) ||
+        { tpId: t.TPID, reteach: '', guided: '', equivalent: '', enrichment: '', cinta: '' });
+      return d;
+    }
+    function paRemedialField(i, k, v) {
+      const d = paRemedialDraft(); if (d.items[i]) d.items[i][k] = v;
+    }
+    function paRemedialValidate(d) {
+      const errs = [];
+      const labels = { reteach: 'pengajaran ulang', guided: 'contoh terbimbing',
+        equivalent: 'soal setara', enrichment: 'pengayaan', cinta: 'kaitan nilai berbasis cinta' };
+      paState.tpList.forEach((t, i) => {
+        const it = d.items[i] || {};
+        ['reteach','guided','equivalent','enrichment'].forEach(k => {
+          if (!String(it[k] || '').trim())
+            errs.push('TP ' + (i + 1) + ': ' + labels[k] + ' belum diisi.');
+        });
+        if (paRemedialMode(t) === 'cinta' && !String(it.cinta || '').trim())
+          errs.push('TP ' + (i + 1) + ': ' + labels.cinta + ' belum diisi (mode Berbasis Cinta).');
+      });
+      return errs;
+    }
+    function paRemedialHtml() {
+      const d = paRemedialDraft();
+      if (!paState.tpList.length)
+        return '<div class="rapor-status warning" style="margin:4px 0 8px">Isi TP di Tahap 2 dulu; remedial & pengayaan dibuat per TP.</div>';
+      const errs = paRemedialValidate(d);
+      const doneTp = paState.tpList.filter((t, i) => {
+        const it = d.items[i] || {};
+        return ['reteach','guided','equivalent','enrichment']
+          .every(k => String(it[k] || '').trim() !== '');
+      }).length;
+      const panels = paState.tpList.map((t, i) => {
+        const it = d.items[i];
+        const k = paState.kktpMap[t.TPID] || {};
+        const mode = paRemedialMode(t);
+        const filled = ['reteach','guided','equivalent','enrichment']
+          .every(x => String(it[x] || '').trim() !== '');
+        const field = (key, label, rows) =>
+          '<div class="form-group"><label>' + label + '</label>' +
+          '<textarea class="form-control" rows="' + rows + '" onchange="paRemedialField(' + i +
+          ',\'' + key + '\',this.value)">' + escapeHtml(it[key] || '') + '</textarea></div>';
+        let body = '<p class="rapor-note"><strong>TP ' + (i + 1) + ' · ' +
+          escapeHtml(t.ElementName) + (t.MaterialName ? ' · ' + escapeHtml(t.MaterialName) : '') +
+          '</strong><br>' + escapeHtml(t.TPText) + '</p>' +
+          '<p class="rapor-note">Acuan KKTP — Belum mampu: ' + escapeHtml(k.G1Text || '(KKTP belum diisi)') +
+          '<br>Mampu sebagian: ' + escapeHtml(k.G2Text || '-') +
+          '<br>Mampu sepenuhnya: ' + escapeHtml(k.G4Text || '-') + '</p>' +
+          '<p class="rapor-note">Mode modul ' + escapeHtml(t.ElementName) + ': <strong>' +
+          (mode === 'cinta' ? 'Deep Learning Berbasis Cinta' : 'Deep Learning saja') +
+          '</strong> (diikuti dari Tahap 5).</p>' +
+          '<h4>Remedial</h4>' +
+          field('reteach', 'Pengajaran ulang ringkas', 4) +
+          field('guided', 'Contoh terbimbing', 4) +
+          field('equivalent', 'Soal setara (dengan kunci/pedoman singkat)', 4) +
+          '<h4>Pengayaan</h4>' +
+          field('enrichment', 'Tantangan lanjutan TP yang sama', 4);
+        if (mode === 'cinta')
+          body += field('cinta', 'Kaitan Nilai Berbasis Cinta', 3);
+        body += '<div class="pa-row-btns"><button type="button" class="btn btn-outline" ' +
+          'onclick="paAiRemedial(' + i + ',this)">' +
+          '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan TP Ini</button></div>' +
+          '<div id="paRemAi' + i + '">' + paRemedialAiHtml(i) + '</div>';
+        return paFoldHtml('TP ' + (i + 1) + ' · ' + String(t.TPText || '').slice(0, 60),
+          filled, body, i === 0, 'remedial:tp:' + t.TPID);
+      }).join('');
+      const savedCard = d.savedAt
+        ? '<div class="pa-saved-card"><div class="pa-saved-title">' + escapeHtml(d.title) +
+          ' · Tersimpan</div><div class="pa-saved-sub rapor-note">' +
+          paState.tpList.length + ' TP · remedial dan pengayaan per TP.</div>' +
+          '<div class="pa-saved-actions">' +
+          '<button type="button" class="btn btn-outline" onclick="paRemedialDownload(\'word\')">Word Remedial & Pengayaan</button>' +
+          '<button type="button" class="btn btn-outline" onclick="paRemedialDownload(\'pdf\')">PDF Remedial & Pengayaan</button>' +
+          '</div></div>' : '';
+      return '<div style="margin:4px 0 8px" data-pa-fold-root>' +
+        '<p class="rapor-note">Per TP mengikuti KKTP Tahap 3, tanpa interval nilai baru. ' +
+        'Remedial untuk yang belum mencapai KKTP, pengayaan untuk yang sudah melampaui. ' +
+        'Hasil AI hanya usulan: periksa/edit, pakai, lalu simpan.</p>' +
+        '<div class="rapor-status ' + (errs.length ? 'warning' : 'success') + '" style="margin:8px 0">' +
+        (errs.length
+          ? '⚠️ ' + doneTp + ' dari ' + paState.tpList.length + ' TP lengkap. ' +
+            escapeHtml(errs[0]) + (errs.length > 1 ? ' (dan ' + (errs.length - 1) + ' kekurangan lain)' : '')
+          : '✅ Semua ' + paState.tpList.length + ' TP lengkap remedial & pengayaannya.') +
+        '</div>' +
+        '<div class="form-group"><label>Judul dokumen</label>' +
+        '<input class="form-control" value="' + escapeHtml(d.title) +
+        '" onchange="paRemedialDraft().title=this.value"></div>' +
+        paFoldToolsHtml() + panels +
+        '<div class="rapor-actions">' +
+        '<button type="button" class="btn btn-outline" onclick="paRemedialFillDefaults()">' +
+        '<i class="fa-solid fa-list-check"></i> Isi Draf Awal Semua TP</button>' +
+        '<button type="button" class="btn btn-primary" onclick="paSaveRemedial(this)">' +
+        '<i class="fa-solid fa-floppy-disk"></i> Simpan Remedial & Pengayaan</button></div>' +
+        savedCard + '</div>';
+    }
+    function paRemedialFillDefaults() {
+      const d = paRemedialDraft();
+      paState.tpList.forEach((t, i) => {
+        const it = d.items[i]; const k = paState.kktpMap[t.TPID] || {};
+        if (!String(it.reteach || '').trim())
+          it.reteach = 'Guru mengulang inti TP dengan contoh nyata yang lebih sederhana, ' +
+            'memeriksa miskonsepsi dari hasil asesmen, lalu peserta didik mencoba kembali ' +
+            'dengan pendampingan. Sasaran: peserta didik yang masih pada gradasi "' +
+            (k.G1Text || 'belum mampu') + '" dan "' + (k.G2Text || 'mampu sebagian') + '".';
+        if (!String(it.guided || '').trim())
+          it.guided = 'Contoh dikerjakan guru langkah demi langkah sambil bertanya, ' +
+            'kemudian contoh serupa dikerjakan peserta didik berpasangan dengan petunjuk, ' +
+            'terakhir satu contoh mandiri singkat tentang: ' + t.TPText;
+        if (!String(it.equivalent || '').trim())
+          it.equivalent = 'Soal setara tingkat kesulitan sama dengan asesmen TP ini ' +
+            '(angka/konteks diganti, konsep sama), dikerjakan mandiri. ' +
+            'Pedoman: benar konsep dan langkah = tuntas; bila masih keliru, ulangi contoh terbimbing.';
+        if (!String(it.enrichment || '').trim())
+          it.enrichment = 'Tantangan lanjutan untuk peserta didik yang sudah "' +
+            (k.G4Text || 'mampu sepenuhnya') + '": soal pemecahan masalah/konteks baru ' +
+            'yang tetap pada TP ini, lalu presentasikan strategi dan alasannya.';
+        if (paRemedialMode(t) === 'cinta' && !String(it.cinta || '').trim())
+          it.cinta = 'Nilai berbasis cinta dianyamkan pada pendampingan remedial dan ' +
+            'tantangan pengayaan TP ini: saling membantu, jujur pada proses, dan ' +
+            'bersyukur atas kemajuan sekecil apa pun.';
+      });
+      paRender();
+      showToast('Draf awal terisi untuk kolom kosong. Periksa/edit tiap TP, lalu simpan.', 'success');
+    }
+    function paRemedialAiHtml(i) {
+      const d = paRemedialDraft();
+      if (!d.ai || d.ai.tpIndex !== i) return '';
+      const f = d.ai.fields;
+      const labels = { reteach: 'Pengajaran ulang', guided: 'Contoh terbimbing',
+        equivalent: 'Soal setara', enrichment: 'Pengayaan', cinta: 'Kaitan Berbasis Cinta' };
+      return '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+        Object.keys(labels).filter(k => f[k] !== undefined).map(k =>
+          '<div class="form-group"><label>' + labels[k] + '</label>' +
+          '<textarea class="form-control" rows="4" id="paRemAiField_' + k + '">' +
+          escapeHtml(f[k] || '') + '</textarea></div>').join('') +
+        '<div class="pa-row-btns"><button type="button" class="btn btn-primary" ' +
+        'onclick="paUseRemedialAi(' + i + ')"><i class="fa-solid fa-check"></i> Pakai Usulan Ini</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paRemedialDraft().ai=null;paRender()">Abaikan</button></div>' +
+        '<p class="rapor-note">Memakai usulan hanya mengisi kolom TP ini; tetap tekan Simpan.</p></div>';
+    }
+    async function paAiRemedial(i, btn) {
+      const t = paState.tpList[i]; if (!t) return;
+      const k = paState.kktpMap[t.TPID] || {};
+      const mode = paRemedialMode(t);
+      const box = document.getElementById('paRemAi' + i);
+      btn.disabled = true;
+      if (box) box.innerHTML = '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+        '<p class="rapor-note" id="paRemAiStatus' + i + '">Gemini menyusun usulan…</p></div>';
+      try {
+        const prompt = 'Kamu guru senior MI. Susun remedial dan pengayaan ' +
+          paState.project.SubjectName + ' kelas ' + paState.project.ClassName +
+          ' untuk satu TP. TP: "' + t.TPText + '" Elemen: ' + t.ElementName +
+          '. Materi: ' + (t.MaterialName || '-') +
+          '. KKTP deskriptif — Belum mampu: ' + (k.G1Text || '-') +
+          '; Mampu sebagian: ' + (k.G2Text || '-') +
+          '; Mampu dengan baik: ' + (k.G3Text || '-') +
+          '; Mampu sepenuhnya: ' + (k.G4Text || '-') +
+          '. Jangan mengarang interval nilai baru. Bahasa sederhana anak MI. ' +
+          (mode === 'cinta'
+            ? 'Mode Deep Learning Berbasis Cinta: sertakan kaitan nilai berbasis cinta pada kegiatan dan refleksi. '
+            : 'Mode Deep Learning saja: jangan memaksakan unsur berbasis cinta. ') +
+          'Balas HANYA JSON: {"reteach":"pengajaran ulang ringkas","guided":"contoh terbimbing",' +
+          '"equivalent":"soal setara beserta kunci/pedoman singkat","enrichment":"tantangan lanjutan TP sama"' +
+          (mode === 'cinta' ? ',"cinta":"kaitan nilai berbasis cinta"' : '') + '}.';
+        const res = await paAiCall(prompt, document.getElementById('paRemAiStatus' + i),
+          'Remedial & Pengayaan TP ' + (i + 1));
+        const pick = key => String(paAiPick(res, [key]) || '').trim();
+        const fields = { reteach: pick('reteach'), guided: pick('guided'),
+          equivalent: pick('equivalent'), enrichment: pick('enrichment') };
+        if (mode === 'cinta') fields.cinta = pick('cinta');
+        if (!fields.reteach && !fields.guided && !fields.equivalent && !fields.enrichment)
+          throw paAiUnreadable('Remedial & Pengayaan TP ' + (i + 1));
+        paRemedialDraft().ai = { tpIndex: i, fields };
+        paRender();
+        showToast('Usulan AI TP ' + (i + 1) + ' siap diperiksa. Belum tersimpan.', 'success');
+      } catch (err) {
+        if (box) box.innerHTML = '';
+        showToast(err.message || 'Usulan AI gagal. Data lama utuh.', 'error');
+      }
+      btn.disabled = false;
+    }
+    async function paUseRemedialAi(i) {
+      const d = paRemedialDraft();
+      if (!d.ai || d.ai.tpIndex !== i) return;
+      const it = d.items[i];
+      const has = Object.keys(d.ai.fields).some(k => String(it[k] || '').trim());
+      if (has) {
+        const ok = await confirmAppAction('Timpa isi TP ' + (i + 1) + '?',
+          'Kolom remedial/pengayaan TP ini sudah ada isinya dan akan ditimpa usulan AI di draf.',
+          'Timpa', 'warning');
+        if (!ok) return;
+      }
+      Object.keys(d.ai.fields).forEach(k => {
+        const el = document.getElementById('paRemAiField_' + k);
+        it[k] = el ? el.value : d.ai.fields[k];
+      });
+      d.ai = null;
+      paRender();
+      showToast('Usulan dipakai untuk TP ' + (i + 1) + '. Periksa lalu tekan Simpan.', 'success');
+    }
+    async function paSaveRemedial(btn) {
+      const d = paRemedialDraft();
+      const errs = paRemedialValidate(d);
+      if (errs.length) { showToast(errs[0], 'warning'); return; }
+      btn.disabled = true;
+      try {
+        const data = await paRpc('saveRemedial', { projectId: paState.project.ProjectID,
+          remedialId: d.remedialId || '', title: d.title,
+          doc: { items: d.items } });
+        d.remedialId = data.remedialId;
+        d.savedAt = data.updatedAt || new Date().toISOString();
+        paState.remedial = { RemedialID: d.remedialId, Title: d.title,
+          DocJSON: { items: d.items }, UpdatedAt: d.savedAt };
+        paRender();
+        showToast('Remedial & pengayaan ' + d.items.length + ' TP tersimpan (DRAF).', 'success');
+      } catch (err) { showToast(err.message || 'Remedial & pengayaan gagal disimpan.', 'error'); }
+      btn.disabled = false;
+    }
+    function paRemedialLines() {
+      const d = paRemedialDraft(); const p = paState.project;
+      const lines = ['REMEDIAL & PENGAYAAN PER TP — ' + String(d.title || '').toUpperCase(),
+        'DRAF menunggu persetujuan guru', '',
+        'Mata Pelajaran: ' + p.SubjectName,
+        'Kelas: ' + p.ClassName + ' · Tahun Pelajaran: ' + p.AcademicYear +
+        ' · Semester: ' + p.Semester, ''];
+      paState.tpList.forEach((t, i) => {
+        const it = d.items[i] || {};
+        const k = paState.kktpMap[t.TPID] || {};
+        const mode = paRemedialMode(t);
+        lines.push('TP ' + (i + 1) + ' [' + t.ElementName +
+          (t.MaterialName ? ' · ' + t.MaterialName : '') + ']: ' + t.TPText,
+          'Acuan KKTP: Belum mampu: ' + (k.G1Text || '-') +
+          ' | Mampu sebagian: ' + (k.G2Text || '-') +
+          ' | Mampu sepenuhnya: ' + (k.G4Text || '-'),
+          '', 'Remedial — Pengajaran Ulang', it.reteach || '-',
+          '', 'Remedial — Contoh Terbimbing', it.guided || '-',
+          '', 'Remedial — Soal Setara', it.equivalent || '-',
+          '', 'Pengayaan — Tantangan Lanjutan', it.enrichment || '-');
+        if (mode === 'cinta')
+          lines.push('', 'Kaitan Nilai Berbasis Cinta', it.cinta || '-');
+        lines.push('');
+      });
+      return lines;
+    }
+    function paRemedialFileBase() {
+      const p = paState.project;
+      return ('Remedial_Pengayaan_' + p.SubjectName + '_Kelas_' + p.ClassName +
+        '_' + p.Semester + '_' + String(p.AcademicYear).replace('/', '-'))
+        .replace(/[^A-Za-z0-9_-]+/g, '_');
+    }
+    async function paRemedialDownload(format) {
+      const d = paRemedialDraft();
+      if (!d.savedAt) { showToast('Simpan remedial & pengayaan dulu sebelum unduh.', 'warning'); return; }
+      const lines = paRemedialLines();
+      if (format === 'pdf') {
+        paDownloadLinesPdf(lines, paRemedialFileBase(),
+          'PDF remedial & pengayaan diunduh. Buka di HP untuk memeriksa.');
+        return;
+      }
+      const blob = await paMakeDocxBlob(paLinesDocxXml(lines));
+      if (!blob) return;
+      paSaveDocx(blob, paRemedialFileBase(),
+        'Word remedial & pengayaan (.docx) diunduh. Buka di HP untuk memeriksa.');
     }
     /* ----- Unduh ringkasan Tahap 1 ----- */
     function paSummaryLines() {
