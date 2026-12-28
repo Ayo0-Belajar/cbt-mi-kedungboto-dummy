@@ -2544,7 +2544,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.3</div>
+      <div class="v201-login-version">Versi aplikasi v22.4</div>
     </div>
     </div>
   </div>
@@ -2561,7 +2561,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.3</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.4</span>
         </div>
       </div>
 
@@ -2652,7 +2652,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.3</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.4</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2935,7 +2935,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.3</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.4</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4604,7 +4604,7 @@
           <div class="page-header">
             <div class="page-title">
               <h1>Perangkat Ajar</h1>
-              <p>Khusus Bang Imam dulu. Alur CP → ATP/TP → KKTP → RPE/Prota/Prosem → RPM Deep Learning Berbasis Cinta. Hasil AI hanya usulan: periksa dan edit dulu, baru simpan.</p>
+              <p>Admin dan guru pelaksana yang ditunjuk admin. Alur CP → ATP/TP → KKTP → RPE/Prota/Prosem → RPM Deep Learning Berbasis Cinta. Hasil AI hanya usulan: periksa dan edit dulu, baru simpan.</p>
             </div>
             <button type="button" class="btn btn-outline" onclick="paLoadProjects(true)" style="min-height:50px">
               <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang
@@ -4627,7 +4627,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.3</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.4</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -5188,17 +5188,21 @@
     /**
      * Format teks soal dengan dukungan tag aman (<b>, <i>, <u>, <br>, <ul>, <ol>, <li>)
      */
-    // v21.21: nama profil admin lama "Administrator CBT" bukan nama orang.
-    // Header admin harus nama asli; nama sesi yang asli didahulukan.
+    // v22.4: nama tampil header dari profil akun itu sendiri
+    // (DisplayName), tidak pernah nama orang yang ditulis keras di kode.
+    // Di dummy admin tampil "Admin Dummy" sesuai profilnya; render awal
+    // sebelum profil termuat tidak boleh menimpa dengan nama asli.
     function headerDisplayName(name) {
       const clean = String(name || '').trim();
       const genericAdmin = /^(administrator|admin)(\s+cbt)?$/i.test(clean);
       if (!genericAdmin) return clean;
       const sess = (typeof STATE !== 'undefined' && STATE.session) || {};
+      const prof = (typeof STATE !== 'undefined' && STATE.profile) || {};
+      const disp = String(prof.DisplayName || '').trim();
+      if (disp) return disp;
       const uname = String(sess.Username || '').toLowerCase();
       const full = String(sess.FullName || '').trim();
       if (full && !/^(administrator|admin)(\s+cbt)?$/i.test(full) && full.toLowerCase() !== uname) return full;
-      if (sess.IsAdmin === true || uname === 'asyarichie') return "Imam Asy'ari, S.Pd";
       return clean;
     }
     function renderTopbarIdentity(elementId, iconClass, name, meta, photoUrl) {
@@ -6211,6 +6215,7 @@
         if (typeof closeMobileSidebar === 'function') closeMobileSidebar();
         if (typeof paState !== 'undefined') {
           paState.loaded = false; paState.projects = []; paState.project = null;
+          paState.access = null; paState.assignTeachers = null;
           paState.cpList = []; paState.tpList = []; paState.kktpMap = {};
           paState.aiTpProposals = []; paState.openStage = 0; paState.plan = null;
           const paRootEl = document.getElementById('paRoot');
@@ -11488,17 +11493,12 @@
       document.querySelectorAll('.admin-only-action').forEach(el => {
         el.classList.toggle('hidden', !role.isAdmin);
       });
-      // v22.2 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
-      // labelnya tidak muncul sama sekali untuk guru/wali/proktor lain.
-      const paOwner = role.isAdmin &&
-        String(STATE.session.Username || '').toLowerCase() === 'asyarichie';
-      const paBtn = document.getElementById('paNavBtn');
-      const paLbl = document.getElementById('paNavLabel');
-      if (paBtn) paBtn.classList.toggle('hidden', !paOwner);
-      if (paLbl) paLbl.classList.toggle('hidden', !paOwner);
-      if (!paOwner) {
-        const paSec = document.getElementById('tabPerangkatAjar');
-        if (paSec) paSec.classList.add('hidden');
+      // v22.4 Perangkat Ajar: admin + guru pelaksana yang ditunjuk admin.
+      // Menu tidak muncul sama sekali untuk guru lain/wali/proktor/siswa;
+      // guru dicek ke server (pa_api access) sebelum menu ditampilkan.
+      if (typeof paApplyNavVisibility === 'function') paApplyNavVisibility();
+      if (!role.isAdmin && typeof paCheckAccess === 'function') {
+        paCheckAccess().then(() => paApplyNavVisibility()).catch(() => {});
       }
       // Pertahanan berlapis: section tab admin-only (Identitas/backup,
       // Data Guru/Mapel/Kelas/Siswa, Ruang & Pengawas, Cetak Kartu) dan
@@ -31014,7 +31014,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       cpList: [], tpList: [], kktpMap: {}, kktpTpId: '',
       aiTpProposals: [], openStage: 0, savedNote: '', plan: null,
       rpmList: [], materialList: [], rpmDrafts: {}, matDraft: null,
-      assessment: null, assessDraft: null
+      assessment: null, assessDraft: null,
+      access: null, assignTeachers: null
     };
     const PA_STAGES = [
       'CP & Analisis CP', 'ATP & TP', 'KKTP', 'RPE · Prota · Prosem',
@@ -31022,10 +31023,39 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       'Kisi-kisi · Kartu Soal · Soal', 'Remedial & Pengayaan',
       'Teacher Planner & Cetak'
     ];
-    function paIsOwner() {
+    function paIsAdmin() {
       const s = STATE.session || {};
-      return s.Role === 'GURU' && s.IsAdmin === true &&
-        String(s.Username || '').toLowerCase() === 'asyarichie';
+      return s.Role === 'GURU' && s.IsAdmin === true;
+    }
+    function paIsOwner() {
+      // Admin selalu boleh; guru hanya bila ditunjuk admin (dicek server
+      // lewat aksi access, hasilnya di paState.access).
+      if (paIsAdmin()) return true;
+      return !!(paState.access && paState.access.allowed);
+    }
+    async function paCheckAccess() {
+      const s = STATE.session || {};
+      if (s.Role !== 'GURU') { paState.access = null; return false; }
+      if (paIsAdmin()) {
+        paState.access = { allowed: true, isAdmin: true, assigned: false };
+        return true;
+      }
+      try {
+        const data = await paRpc('access', {});
+        paState.access = data;
+      } catch (e) { paState.access = { allowed: false }; }
+      return paIsOwner();
+    }
+    function paApplyNavVisibility() {
+      const show = paIsOwner();
+      const btn = document.getElementById('paNavBtn');
+      const lbl = document.getElementById('paNavLabel');
+      if (btn) btn.classList.toggle('hidden', !show);
+      if (lbl) lbl.classList.toggle('hidden', !show);
+      if (!show) {
+        const sec = document.getElementById('tabPerangkatAjar');
+        if (sec) sec.classList.add('hidden');
+      }
     }
     function paSetStatus(msg, type) {
       const el = document.getElementById('paStatus');
@@ -31041,12 +31071,12 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || data.success === false) {
         throw new Error((data && (data.message || data.hint)) ||
-          ('HTTP ' + resp.status + ': jalankan upgrade_v22_3.sql di Supabase proyek ini (DUMMY).'));
+          ('HTTP ' + resp.status + ': jalankan upgrade_v22_4.sql di Supabase proyek ini (DUMMY).'));
       }
       return data;
     }
     async function paLoadProjects(force) {
-      if (!paIsOwner()) { paSetStatus('Menu Perangkat Ajar khusus akun Bang Imam dulu.', 'warning'); return; }
+      if (!paIsOwner()) { paSetStatus('Menu Perangkat Ajar khusus admin dan guru pelaksana yang ditunjuk admin.', 'warning'); return; }
       if (force && paState.project) { await paOpenProject(paState.project.ProjectID); return; }
       paSetStatus('Memuat proyek Perangkat Ajar dari server…', 'info');
       try {
@@ -31054,6 +31084,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         paState.loaded = true;
         paState.projects = data.projects || [];
         paRender();
+        if (paIsAdmin() && !paState.assignTeachers) paLoadAssignments();
         paSetStatus(paState.projects.length
           ? 'Perangkat Ajar siap. ' + paState.projects.length + ' proyek. Ketuk proyek untuk membuka 9 tahapnya.'
           : 'Belum ada proyek. Buat proyek pertama di bawah ini.', 'success');
@@ -31203,6 +31234,54 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (!root) return;
       root.innerHTML = paState.project ? paProjectHtml() : paListHtml();
     }
+    function paAssignPanelHtml() {
+      if (!paIsAdmin()) return '';
+      const list = paState.assignTeachers;
+      const body = !list
+        ? '<p class="rapor-note">Memuat daftar guru…</p>'
+        : (list.length ? list.map((t, i) => `
+          <label style="display:flex;gap:10px;align-items:center;min-height:48px;padding:6px 0">
+            <input type="checkbox" id="paAssign_${i}" ${t.Assigned ? 'checked' : ''}
+              style="width:22px;height:22px;flex:0 0 auto">
+            <span><b>${escapeHtml(t.FullName)}</b> (${escapeHtml(t.Username)})
+            ${t.ProjectCount ? '· ' + Number(t.ProjectCount) + ' proyek' : ''}</span>
+          </label>`).join('')
+          : '<p class="rapor-note">Tidak ada guru yang bisa ditunjuk.</p>');
+      return `<div class="card rapor-card">
+        <div class="card-header"><div class="card-title">
+          <i class="fa-solid fa-user-check" style="color:var(--primary);"></i>
+          Guru Pelaksana Perangkat Ajar</div></div>
+        <p class="rapor-note">Centang guru yang ditunjuk mengerjakan proyek
+          Perangkat Ajar miliknya sendiri. Guru tidak ditunjuk tidak melihat
+          menu ini. Admin tetap bisa melihat semua proyek.</p>
+        ${body}
+        <div class="rapor-actions">
+          <button type="button" class="btn btn-primary" onclick="paSaveAssignments()">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Penunjukan</button>
+        </div></div>`;
+    }
+    async function paLoadAssignments() {
+      if (!paIsAdmin()) return;
+      try {
+        const data = await paRpc('listAssignments', {});
+        paState.assignTeachers = data.teachers || [];
+        if (!paState.project) paRender();
+      } catch (e) { /* panel tetap menampilkan memuat; status utama di paStatus */ }
+    }
+    async function paSaveAssignments() {
+      const list = paState.assignTeachers || [];
+      const usernames = list.filter((t, i) => {
+        const el = document.getElementById('paAssign_' + i);
+        return el && el.checked;
+      }).map(t => t.Username);
+      try {
+        await paRpc('saveAssignments', { usernames });
+        showToast('Penunjukan guru pelaksana tersimpan: ' +
+          (usernames.length ? usernames.join(', ') : 'tidak ada guru ditunjuk') + '.', 'success');
+        paState.assignTeachers = null;
+        await paLoadAssignments();
+      } catch (err) { showToast(err.message || 'Penunjukan gagal disimpan.', 'error'); }
+    }
     function paListHtml() {
       const cards = paState.projects.map((p, i) => `
         <div class="card rapor-card">
@@ -31210,6 +31289,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
             <i class="fa-solid fa-book-open" style="color:var(--primary);"></i>
             ${escapeHtml(p.SubjectName)} · Kelas ${escapeHtml(p.ClassName)}
             <span class="pa-badge">DRAF</span></div></div>
+          <p class="rapor-note">Pemilik: <b>${escapeHtml(p.OwnerName || p.OwnerUsername || '-')}</b></p>
           <p class="rapor-note">${escapeHtml(p.AcademicYear)} · Semester ${escapeHtml(p.Semester)} ·
             ${escapeHtml(p.FormatName)} · ${Number(p.JPPerWeek) || 4} JP/minggu</p>
           <p class="rapor-note">CP ${Number(p.CPCount) || 0} elemen · TP ${Number(p.TPCount) || 0} ·
@@ -31221,7 +31301,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
               <i class="fa-solid fa-trash"></i> Hapus</button>
           </div>
         </div>`).join('');
-      return cards + `
+      return paAssignPanelHtml() + cards + `
         <div class="card rapor-card">
           <div class="card-header"><div class="card-title">
             <i class="fa-solid fa-plus" style="color:var(--primary);"></i> Buat Proyek Baru</div></div>
@@ -32748,8 +32828,11 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       ['glosarium', 'Q. Glosarium'],
       ['pustaka', 'R. Daftar Pustaka']];
     function paTeacherName() {
+      const proj = paState.project || {};
+      if (proj.OwnerName) return proj.OwnerName;
       const s = STATE.session || {};
-      return s.FullName || "Imam Asy'ari, S.Pd";
+      const prof = STATE.profile || {};
+      return prof.DisplayName || s.FullName || s.Username || 'Guru';
     }
     function paPrincipalName() {
       const s = STATE.settings || {};
