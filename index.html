@@ -2427,7 +2427,7 @@
     .v213-submit-strip.show{display:flex}
     html[data-theme="dark"] .v213-submit-strip{background:#052e16;color:#86efac}
     @media(max-width:420px){.exam-doubt-btn{font-size:11px;padding:6px 7px}.gtka-actions.v213-practice-actions .btn{font-size:12px}}
-    /* v22.1 Perangkat Ajar */
+    /* v22.1.1 Perangkat Ajar */
     .pa-stage{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 14px;min-height:52px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:650;cursor:pointer}
     .pa-stage.current{border:2px solid var(--warning);background:var(--warning-light)}
     html[data-theme="dark"] .pa-stage.current{background:#3a2c07;color:#fde68a}
@@ -2526,7 +2526,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.1</div>
+      <div class="v201-login-version">Versi aplikasi v22.1.1</div>
     </div>
     </div>
   </div>
@@ -2543,7 +2543,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.1</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.1.1</span>
         </div>
       </div>
 
@@ -2634,7 +2634,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.1</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.1.1</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2917,7 +2917,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.1</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.1.1</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4581,7 +4581,7 @@
           </div>
         </section>
 
-        <!-- ==================== PERANGKAT AJAR v22.1 ==================== -->
+        <!-- ==================== PERANGKAT AJAR v22.1.1 ==================== -->
         <section id="tabPerangkatAjar" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
@@ -4609,7 +4609,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.1</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.1.1</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -11470,7 +11470,7 @@
       document.querySelectorAll('.admin-only-action').forEach(el => {
         el.classList.toggle('hidden', !role.isAdmin);
       });
-      // v22.1 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
+      // v22.1.1 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
       // labelnya tidak muncul sama sekali untuk guru/wali/proktor lain.
       const paOwner = role.isAdmin &&
         String(STATE.session.Username || '').toLowerCase() === 'asyarichie';
@@ -12427,7 +12427,9 @@
         const detailRows = tableOrder.map(tbl => '<div style="display:flex;justify-content:space-between;gap:12px"><span>' + escapeHtml(tbl) + '</span><strong>' + counts[tbl] + '</strong></div>').join('');
         const first = await showAppConfirm({
           title: mode === 'REPLACE' ? 'Restore Timpa Total?' : 'Restore Gabung Data?',
-          message: 'File "' + file.name + '" valid dan berisi ' + totalRows + ' baris. Mode: ' + mode + '.' + (strippedSecrets ? ' ' + strippedSecrets + ' field kredensial/token lama diabaikan demi keamanan.' : '') + ' Password akun yang sudah ada dipertahankan; akun baru tanpa password akan nonaktif sampai direset admin.',
+          message: 'File "' + file.name + '" valid dan berisi ' + totalRows + ' baris. Mode: ' + mode + '.' + (strippedSecrets ? ' ' + strippedSecrets + ' field kredensial/token lama diabaikan demi keamanan.' : '') + ' Password akun yang sudah ada dipertahankan; akun baru tanpa password akan nonaktif sampai direset admin.' + (Array.isArray(parsed.tables.pa_projects)
+            ? (mode === 'REPLACE' ? ' File memuat Perangkat Ajar: restore REPLACE ikut menimpa data Perangkat Ajar saat ini.' : ' File memuat Perangkat Ajar: data Perangkat Ajar digabung/diperbarui.')
+            : ' File backup lama tanpa Perangkat Ajar: data Perangkat Ajar saat ini dipertahankan.'),
           detailsHtml: detailRows,
           confirmText: mode === 'REPLACE' ? 'Lanjut Konfirmasi Timpa' : 'Ya, Restore Gabung',
           cancelText: 'Batal Restore',
@@ -24624,7 +24626,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v22.1';
+    const V20_APP_VERSION = 'v22.1.1';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -30984,7 +30986,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
 
 
 
-    /* ================= v22.1: Perangkat Ajar Tahap 1 + RPE/Prota/Prosem =================
+    /* ================= v22.1.1: Perangkat Ajar Tahap 1 + RPE/Prota/Prosem =================
        Khusus akun Bang Imam (admin AsyariChie). Menu disembunyikan dari
        peran lain dan server (pa_api) menolak akun selain tersebut.
        Data di tabel pa_* terpisah. AI memakai kunci Gemini yang sama di
@@ -31968,7 +31970,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       document.getElementById('paKktpAiBox').innerHTML = '';
       showToast('Usulan KKTP dipakai. Periksa lalu tekan Simpan KKTP.', 'success');
     }
-    /* ----- Tahap 4: RPE, Prota, Prosem (v22.1, deterministik) -----
+    /* ----- Tahap 4: RPE, Prota, Prosem (v22.1.1, deterministik) -----
        Pembagian JP dihitung rumus tetap, bukan AI: jumlah RPE-Prota-Prosem
        harus persis sama dan bisa dites. AI tidak dipakai di tahap ini agar
        tidak mengarang tanggal STS/TKA/SAT dan jumlah JP tidak meleset.
