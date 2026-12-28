@@ -2450,6 +2450,24 @@
     #tabPerangkatAjar .form-control{font-size:16px;min-height:50px;scroll-margin-bottom:110px}
     #tabPerangkatAjar .btn{min-height:48px;font-size:15px}
     #tabPerangkatAjar .card{padding:16px}
+    /* v22.2.1 kartu tersimpan + panel lipat */
+    .pa-saved-card{display:block;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);margin-bottom:10px;min-width:0}
+    .pa-saved-title{font-weight:800;font-size:16px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word;color:var(--text-main)}
+    .pa-saved-sub{margin-top:4px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
+    .pa-saved-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .pa-saved-actions .btn{min-height:48px;width:100%;min-width:0}
+    .pa-fold{border:1px solid var(--border);border-radius:12px;background:var(--bg-card);margin-bottom:10px;overflow:hidden}
+    .pa-fold>summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:12px 14px;cursor:pointer;font-weight:750;line-height:1.4;list-style:none;color:var(--text-main)}
+    .pa-fold>summary::-webkit-details-marker{display:none}
+    .pa-fold>summary .pa-fold-title{flex:1;min-width:0;overflow-wrap:anywhere}
+    .pa-fold>summary .pa-fold-chev{transition:transform .2s;flex:none}
+    .pa-fold[open]>summary .pa-fold-chev{transform:rotate(180deg)}
+    .pa-fold-body{padding:4px 14px 14px;border-top:1px solid var(--border)}
+    .pa-fold-status{flex:none;font-size:12px;font-weight:850;border-radius:999px;padding:3px 9px;border:1px solid var(--border);color:var(--text-muted)}
+    .pa-fold-status.filled{background:#dcfce7;color:#14532d;border-color:#22c55e}
+    html[data-theme="dark"] .pa-fold-status.filled{background:#052e16;color:#86efac}
+    .pa-fold-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+    .pa-fold-tools .btn{min-height:48px;width:100%}
   </style>
 </head>
 <body>
@@ -2526,7 +2544,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.2</div>
+      <div class="v201-login-version">Versi aplikasi v22.2.1</div>
     </div>
     </div>
   </div>
@@ -2543,7 +2561,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.2</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.2.1</span>
         </div>
       </div>
 
@@ -2634,7 +2652,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.2</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.2.1</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2917,7 +2935,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.2</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.2.1</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4609,7 +4627,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.2</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.2.1</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -24626,7 +24644,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v22.2';
+    const V20_APP_VERSION = 'v22.2.1';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -32832,6 +32850,23 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       });
       return d;
     }
+    function paFoldHtml(title, filled, body, open) {
+      return '<details class="pa-fold"' + (open ? ' open' : '') + '><summary>' +
+        '<span class="pa-fold-title">' + escapeHtml(title) + '</span>' +
+        '<span class="pa-fold-status' + (filled ? ' filled' : '') + '">' +
+        (filled ? '✅ Terisi' : '⬜ Kosong') + '</span>' +
+        '<span class="pa-fold-chev" aria-hidden="true">▾</span></summary>' +
+        '<div class="pa-fold-body">' + body + '</div></details>';
+    }
+    function paFoldAll(btn, open) {
+      const root = btn.closest('[data-pa-fold-root]') || document;
+      root.querySelectorAll('details.pa-fold').forEach(d => { d.open = open; });
+    }
+    function paFoldToolsHtml() {
+      return '<div class="pa-fold-tools">' +
+        '<button type="button" class="btn btn-outline" onclick="paFoldAll(this,true)">Buka Semua</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paFoldAll(this,false)">Tutup Semua</button></div>';
+    }
     function paRpmHtml() {
       const groups = paModuleGroups();
       if (!groups.length) {
@@ -32855,18 +32890,21 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         (d.cinta.includes(ci) ? 'checked ' : '') +
         'onchange="paRpmCintaToggle(' + gi + ',' + ci + ',this.checked)">' +
         '<span>' + escapeHtml(name) + '</span></label>').join('');
-      const sectionHtml = PA_RPM_SECTIONS.map(([key, label]) =>
-        '<div class="form-group"><label for="paRpmSec' + gi + key + '">' + escapeHtml(label) + '</label>' +
-        '<textarea id="paRpmSec' + gi + key + '" class="form-control" rows="4" ' +
-        'oninput="paRpmField(' + gi + ',\'sections\',\'' + key + '\',this.value)">' +
-        escapeHtml(d.sections[key] || '') + '</textarea>' +
-        '<div class="pa-row-btns" style="margin-top:6px">' +
-        '<button type="button" class="btn btn-outline" onclick="paAiRpmSection(' + gi + ',\'' + key + '\',this)">' +
-        '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Bagian Ini</button></div>' +
-        '<div id="paRpmAi' + gi + key + '"></div></div>').join('');
+      const sectionFold = ([key, label]) =>
+        paFoldHtml(label, !!String(d.sections[key] || '').trim(),
+          '<div class="form-group"><label for="paRpmSec' + gi + key + '">' + escapeHtml(label) + '</label>' +
+          '<textarea id="paRpmSec' + gi + key + '" class="form-control" rows="4" ' +
+          'oninput="paRpmField(' + gi + ',\'sections\',\'' + key + '\',this.value)">' +
+          escapeHtml(d.sections[key] || '') + '</textarea>' +
+          '<div class="pa-row-btns" style="margin-top:6px">' +
+          '<button type="button" class="btn btn-outline" onclick="paAiRpmSection(' + gi + ',\'' + key + '\',this)">' +
+          '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Bagian Ini</button></div>' +
+          '<div id="paRpmAi' + gi + key + '"></div></div>', false);
+      const sectionHtml = PA_RPM_SECTIONS.slice(0, 6).map(sectionFold).join('');
+      const sectionHtml2 = PA_RPM_SECTIONS.slice(6).map(sectionFold).join('');
       const meetingHtml = d.meetings.map((m, mi) =>
-        '<div class="pa-tp-card"><h3 style="margin-bottom:4px">Pertemuan ' + (mi + 1) +
-        ' (2 JP · 70 menit)</h3>' +
+        paFoldHtml('J. Kegiatan Pertemuan ' + (mi + 1) + ' (2 JP · 70 menit)',
+          !!(String(m.fokus || '').trim() && String(m.kegiatan || '').trim()),
         '<div class="form-group"><label>Fokus / TP pertemuan ini</label>' +
         '<textarea class="form-control" rows="2" oninput="paRpmMeeting(' + gi + ',' + mi + ',\'fokus\',this.value)">' +
         escapeHtml(m.fokus || '') + '</textarea></div>' +
@@ -32878,8 +32916,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Kegiatan</button>' +
         '<button type="button" class="btn btn-outline" onclick="paRpmMeetingRemove(' + gi + ',' + mi + ')">' +
         '<i class="fa-solid fa-trash"></i> Hapus Pertemuan</button></div>' +
-        '<div id="paRpmAiMeet' + gi + '_' + mi + '"></div></div>').join('');
-      return '<div class="pa-tp-card"><h3 style="margin-bottom:4px">Modul Elemen ' +
+        '<div id="paRpmAiMeet' + gi + '_' + mi + '"></div>', false)).join('');
+      return '<div class="pa-tp-card" data-pa-fold-root><h3 style="margin-bottom:4px">Modul Elemen ' +
         escapeHtml(g.element) + (d.savedAt ? ' · tersimpan' : ' · belum disimpan') + '</h3>' +
         '<div class="form-grid">' +
         '<div class="form-group"><label>Judul modul / bab</label>' +
@@ -32893,13 +32931,18 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         '<option value="cinta"' + (cinta ? ' selected' : '') + '>Deep Learning Berbasis Cinta</option>' +
         '<option value="deep"' + (!cinta ? ' selected' : '') + '>Deep Learning saja</option>' +
         '</select></div></div>' +
-        '<p class="rapor-note">A. Identitas otomatis: ' + escapeHtml(paState.project.SubjectName) +
-        ' kelas ' + escapeHtml(paState.project.ClassName) + ', ' + escapeHtml(paState.project.AcademicYear) +
-        ' semester ' + escapeHtml(paState.project.Semester) + ', guru ' + escapeHtml(paTeacherName()) +
-        ', kepala ' + escapeHtml(paPrincipalName()) + '.</p>' +
-        '<p class="rapor-note">D. CP &amp; TP diambil dari Tahap 1–2 (' + g.tps.length + ' TP elemen ini).</p>' +
+        paFoldToolsHtml() +
+        paFoldHtml('A. Identitas Modul', true,
+          '<p class="rapor-note">Identitas otomatis: ' + escapeHtml(paState.project.SubjectName) +
+          ' kelas ' + escapeHtml(paState.project.ClassName) + ', ' + escapeHtml(paState.project.AcademicYear) +
+          ' semester ' + escapeHtml(paState.project.Semester) + ', guru ' + escapeHtml(paTeacherName()) +
+          ', kepala ' + escapeHtml(paPrincipalName()) + '.</p>', true) +
+        paFoldHtml('D. CP & TP', g.tps.length > 0,
+          '<p class="rapor-note">CP &amp; TP diambil dari Tahap 1–2 (' + g.tps.length + ' TP elemen ini).</p>' +
+          (g.tps.length ? '<p class="rapor-note">' + g.tps.map((t, i) => (i + 1) + '. ' + escapeHtml(t.TPText)).join('<br>') + '</p>' : ''), false) +
         (cinta
-          ? '<div class="form-group"><label>E. Nilai Berbasis Cinta — pilih Panca Cinta modul ini</label>' +
+          ? paFoldHtml('E. Nilai Berbasis Cinta', !!(d.cinta.length && String(d.cintaText || '').trim()),
+            '<div class="form-group"><label>Pilih Panca Cinta modul ini</label>' +
             cintaChecks +
             '<textarea class="form-control" rows="4" placeholder="Kaitan nilai cinta dengan kegiatan dan refleksi" ' +
             'oninput="paRpmField(' + gi + ',\'cintaText\',\'\',this.value)">' +
@@ -32907,10 +32950,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
             '<div class="pa-row-btns" style="margin-top:6px">' +
             '<button type="button" class="btn btn-outline" onclick="paAiRpmSection(' + gi + ',\'cintaText\',this)">' +
             '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Kaitan Cinta</button></div>' +
-            '<div id="paRpmAi' + gi + 'cintaText"></div></div>'
+            '<div id="paRpmAi' + gi + 'cintaText"></div></div>', false)
           : '<p class="rapor-note">Mode Deep Learning saja: bagian Nilai Berbasis Cinta tidak tampil ' +
             'di dokumen. Isian cinta lama tetap tersimpan dan muncul lagi bila mode diganti.</p>') +
-        sectionHtml + meetingHtml +
+        sectionHtml + meetingHtml + sectionHtml2 +
         '<div class="pa-row-btns">' +
         '<button type="button" class="btn btn-outline" onclick="paRpmFillDefaults(' + gi + ')">' +
         '<i class="fa-solid fa-list-check"></i> Isi Draf Awal Bagian Kosong</button>' +
@@ -33232,17 +33275,17 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const rpm = g ? paRpmDraft(g) : null;
       const meetCount = rpm ? Math.max(1, rpm.meetings.length) : 1;
       const list = (paState.materialList || []).map((m, i) =>
-        '<div class="pa-plan-row"><div><strong>' +
+        '<div class="pa-saved-card"><div class="pa-saved-title">' +
         escapeHtml((m.Kind === 'bahan' ? 'Bahan Ajar' : 'LKPD') + ' · ' + m.ElementName +
-          ' · Pertemuan ' + m.MeetingNo) + '</strong><br><span class="rapor-note">' +
-        escapeHtml(m.Title || '') + '</span></div>' +
-        '<div class="pa-row-btns">' +
+          ' · Pertemuan ' + m.MeetingNo) + '</div><div class="pa-saved-sub rapor-note">' +
+        escapeHtml(m.Title || '') + '</div>' +
+        '<div class="pa-saved-actions">' +
         '<button type="button" class="btn btn-outline" onclick="paMaterialOpen(' + i + ')">Buka/Edit</button>' +
         '<button type="button" class="btn btn-outline" onclick="paMaterialDownload(' + i + ',\'word\')">Word</button>' +
         '<button type="button" class="btn btn-outline" onclick="paMaterialDownload(' + i + ',\'pdf\')">PDF</button>' +
         '<button type="button" class="btn btn-outline" onclick="paMaterialDelete(' + i + ')">Hapus</button>' +
         '</div></div>').join('');
-      return '<div style="margin:4px 0 8px">' +
+      return '<div style="margin:4px 0 8px" data-pa-fold-root>' +
         '<p class="rapor-note">Bahan ajar ringkas dan LKPD siap cetak per modul/pertemuan, ' +
         'dari TP dan RPM tersimpan. Hasil AI hanya usulan: periksa/edit, pakai, lalu simpan.</p>' +
         '<div class="form-grid">' +
@@ -33265,12 +33308,14 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         'oninput="paMaterialField(\'title\',this.value)"></div></div>' +
         '<p class="rapor-note">Modul ini punya ' + meetCount + ' pertemuan di Tahap 5' +
         (rpm && rpm.savedAt ? ' (tersimpan).' : ' (belum disimpan; simpan RPM dulu agar acuan sama).') + '</p>' +
+        paFoldToolsHtml() +
         [['tujuan', 'Tujuan belajar pertemuan ini'], ['isi', d.kind === 'bahan' ? 'Materi ringkas' : 'Petunjuk dan kegiatan LKPD'],
          ['tugas', d.kind === 'bahan' ? 'Contoh dan latihan' : 'Tugas / soal LKPD'],
-         ['penilaian', 'Penilaian / rubrik singkat']].map(([key, label]) =>
-          '<div class="form-group"><label>' + label + '</label>' +
+         ['penilaian', 'Penilaian / rubrik singkat']].map(([key, label], fi) =>
+           paFoldHtml(label, !!String(d[key] || '').trim(),
+            '<div class="form-group"><label>' + label + '</label>' +
           '<textarea class="form-control" rows="6" oninput="paMaterialField(\'' + key + '\',this.value)">' +
-          escapeHtml(d[key] || '') + '</textarea></div>').join('') +
+             escapeHtml(d[key] || '') + '</textarea></div>', fi === 0)).join('') +
         '<div id="paMatAi"></div>' +
         '<div class="pa-row-btns">' +
         '<button type="button" class="btn btn-outline" onclick="paMaterialFillDefaults()">' +
