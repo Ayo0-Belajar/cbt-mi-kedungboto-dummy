@@ -2544,7 +2544,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.4</div>
+      <div class="v201-login-version">Versi aplikasi v22.4.1</div>
     </div>
     </div>
   </div>
@@ -2561,7 +2561,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.4</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.4.1</span>
         </div>
       </div>
 
@@ -2652,7 +2652,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.4</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.4.1</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2935,7 +2935,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.4</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.4.1</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4627,7 +4627,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.4</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.4.1</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -31015,7 +31015,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       aiTpProposals: [], openStage: 0, savedNote: '', plan: null,
       rpmList: [], materialList: [], rpmDrafts: {}, matDraft: null,
       assessment: null, assessDraft: null,
-      access: null, assignTeachers: null
+      access: null, assignTeachers: null, foldOpen: {}
     };
     const PA_STAGES = [
       'CP & Analisis CP', 'ATP & TP', 'KKTP', 'RPE · Prota · Prosem',
@@ -31109,6 +31109,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         paState.materialList = data.materialList || [];
         paState.rpmDrafts = {}; paState.matDraft = null;
         paState.assessment = data.assessment || null; paState.assessDraft = null;
+        paState.foldOpen = {};
         paState.openStage = 0;
         paRender();
         paSetStatus('Proyek dibuka. Semua tahap berstatus DRAF sampai Bang Imam periksa dan simpan.', 'success');
@@ -31232,7 +31233,39 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     function paRender() {
       const root = document.getElementById('paRoot');
       if (!root) return;
+      // v22.4.1: render ulang tidak boleh menutup panel lipat yang sedang
+      // diedit (mis. kartu soal sesudah memilih TP/bentuk soal) dan tidak
+      // boleh menghilangkan fokus pilihan yang baru diganti.
+      if (!paState.foldOpen) paState.foldOpen = {};
+      root.querySelectorAll('details.pa-fold[data-pa-fold-key]').forEach(d => {
+        paState.foldOpen[d.dataset.paFoldKey] = d.open;
+      });
+      const active = document.activeElement;
+      let focusIndex = -1;
+      if (active && root.contains(active) && active.tagName === 'SELECT') {
+        focusIndex = Array.from(root.querySelectorAll('input,select,textarea')).indexOf(active);
+      }
+      const scrollY = window.scrollY;
       root.innerHTML = paState.project ? paProjectHtml() : paListHtml();
+      if (scrollY) window.scrollTo(0, scrollY);
+      if (focusIndex >= 0) {
+        const el = root.querySelectorAll('input,select,textarea')[focusIndex];
+        if (el && el.tagName === 'SELECT') el.focus({ preventScroll: true });
+      }
+    }
+    function paFoldToggle(el) {
+      if (!paState.foldOpen) paState.foldOpen = {};
+      if (el && el.dataset && el.dataset.paFoldKey) {
+        paState.foldOpen[el.dataset.paFoldKey] = !!el.open;
+      }
+    }
+    function paFoldReveal(key) {
+      if (!paState.foldOpen) paState.foldOpen = {};
+      paState.foldOpen[key] = true;
+      paRender();
+      const el = document.querySelector(
+        'details.pa-fold[data-pa-fold-key="' + key + '"]');
+      if (el) el.scrollIntoView({ block: 'center' });
     }
     function paAssignPanelHtml() {
       if (!paIsAdmin()) return '';
@@ -32942,8 +32975,13 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       });
       return d;
     }
-    function paFoldHtml(title, filled, body, open) {
-      return '<details class="pa-fold"' + (open ? ' open' : '') + '><summary>' +
+    function paFoldHtml(title, filled, body, open, key) {
+      const remembered = key && paState.foldOpen &&
+        Object.prototype.hasOwnProperty.call(paState.foldOpen, key);
+      const isOpen = remembered ? !!paState.foldOpen[key] : !!open;
+      return '<details class="pa-fold"' +
+        (key ? ' data-pa-fold-key="' + escapeHtml(key) + '" ontoggle="paFoldToggle(this)"' : '') +
+        (isOpen ? ' open' : '') + '><summary>' +
         '<span class="pa-fold-title">' + escapeHtml(title) + '</span>' +
         '<span class="pa-fold-status' + (filled ? ' filled' : '') + '">' +
         (filled ? '✅ Terisi' : '⬜ Kosong') + '</span>' +
@@ -32952,7 +32990,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     }
     function paFoldAll(btn, open) {
       const root = btn.closest('[data-pa-fold-root]') || document;
-      root.querySelectorAll('details.pa-fold').forEach(d => { d.open = open; });
+      root.querySelectorAll('details.pa-fold').forEach(d => {
+        d.open = open; paFoldToggle(d);
+      });
     }
     function paFoldToolsHtml() {
       return '<div class="pa-fold-tools">' +
@@ -32991,7 +33031,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           '<div class="pa-row-btns" style="margin-top:6px">' +
           '<button type="button" class="btn btn-outline" onclick="paAiRpmSection(' + gi + ',\'' + key + '\',this)">' +
           '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Bagian Ini</button></div>' +
-          '<div id="paRpmAi' + gi + key + '"></div></div>', false);
+          '<div id="paRpmAi' + gi + key + '"></div></div>', false,
+          'rpm:' + gi + ':sec:' + key);
       const sectionHtml = PA_RPM_SECTIONS.slice(0, 6).map(sectionFold).join('');
       const sectionHtml2 = PA_RPM_SECTIONS.slice(6).map(sectionFold).join('');
       const meetingHtml = d.meetings.map((m, mi) =>
@@ -33008,7 +33049,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Kegiatan</button>' +
         '<button type="button" class="btn btn-outline" onclick="paRpmMeetingRemove(' + gi + ',' + mi + ')">' +
         '<i class="fa-solid fa-trash"></i> Hapus Pertemuan</button></div>' +
-        '<div id="paRpmAiMeet' + gi + '_' + mi + '"></div>', false)).join('');
+        '<div id="paRpmAiMeet' + gi + '_' + mi + '"></div>', false,
+        'rpm:' + gi + ':meet:' + mi)).join('');
       return '<div class="pa-tp-card" data-pa-fold-root><h3 style="margin-bottom:4px">Modul Elemen ' +
         escapeHtml(g.element) + (d.savedAt ? ' · tersimpan' : ' · belum disimpan') + '</h3>' +
         '<div class="form-grid">' +
@@ -33028,10 +33070,12 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           '<p class="rapor-note">Identitas otomatis: ' + escapeHtml(paState.project.SubjectName) +
           ' kelas ' + escapeHtml(paState.project.ClassName) + ', ' + escapeHtml(paState.project.AcademicYear) +
           ' semester ' + escapeHtml(paState.project.Semester) + ', guru ' + escapeHtml(paTeacherName()) +
-          ', kepala ' + escapeHtml(paPrincipalName()) + '.</p>', true) +
+          ', kepala ' + escapeHtml(paPrincipalName()) + '.</p>', true,
+          'rpm:' + gi + ':A') +
         paFoldHtml('D. CP & TP', g.tps.length > 0,
           '<p class="rapor-note">CP &amp; TP diambil dari Tahap 1–2 (' + g.tps.length + ' TP elemen ini).</p>' +
-          (g.tps.length ? '<p class="rapor-note">' + g.tps.map((t, i) => (i + 1) + '. ' + escapeHtml(t.TPText)).join('<br>') + '</p>' : ''), false) +
+          (g.tps.length ? '<p class="rapor-note">' + g.tps.map((t, i) => (i + 1) + '. ' + escapeHtml(t.TPText)).join('<br>') + '</p>' : ''), false,
+          'rpm:' + gi + ':D') +
         (cinta
           ? paFoldHtml('E. Nilai Berbasis Cinta', !!(d.cinta.length && String(d.cintaText || '').trim()),
             '<div class="form-group"><label>Pilih Panca Cinta modul ini</label>' +
@@ -33042,7 +33086,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
             '<div class="pa-row-btns" style="margin-top:6px">' +
             '<button type="button" class="btn btn-outline" onclick="paAiRpmSection(' + gi + ',\'cintaText\',this)">' +
             '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Kaitan Cinta</button></div>' +
-            '<div id="paRpmAi' + gi + 'cintaText"></div></div>', false)
+            '<div id="paRpmAi' + gi + 'cintaText"></div></div>', false,
+            'rpm:' + gi + ':E')
           : '<p class="rapor-note">Mode Deep Learning saja: bagian Nilai Berbasis Cinta tidak tampil ' +
             'di dokumen. Isian cinta lama tetap tersimpan dan muncul lagi bila mode diganti.</p>') +
         sectionHtml + meetingHtml + sectionHtml2 +
@@ -33087,7 +33132,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     function paRpmMeetingAdd(gi) {
       const g = paModuleGroups()[gi]; if (!g) return;
       paRpmDraft(g).meetings.push({ fokus: '', kegiatan: '' });
-      paRender();
+      paFoldReveal('rpm:' + gi + ':meet:' + (paRpmDraft(g).meetings.length - 1));
     }
     async function paRpmMeetingRemove(gi, mi) {
       const g = paModuleGroups()[gi]; if (!g) return;
@@ -33407,7 +33452,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
            paFoldHtml(label, !!String(d[key] || '').trim(),
             '<div class="form-group"><label>' + label + '</label>' +
           '<textarea class="form-control" rows="6" oninput="paMaterialField(\'' + key + '\',this.value)">' +
-             escapeHtml(d[key] || '') + '</textarea></div>', fi === 0)).join('') +
+             escapeHtml(d[key] || '') + '</textarea></div>', fi === 0,
+            'mat:' + key)).join('') +
         '<div id="paMatAi"></div>' +
         '<div class="pa-row-btns">' +
         '<button type="button" class="btn btn-outline" onclick="paMaterialFillDefaults()">' +
@@ -33682,7 +33728,11 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const levelOptions = sel => PA_LEVELS.map(f=>'<option value="'+f[0]+'"'+(f[0]===sel?' selected':'')+'>'+f[1]+'</option>').join('');
       const kisiRows = d.kisi.map((k,i)=>{
         const nums = d.items.map((x,j)=>x.tpId===k.tpId?j+1:null).filter(Boolean);
-        return '<div class="pa-saved-card"><div class="pa-saved-title">Baris kisi-kisi '+(i+1)+'</div>' +
+        const tpRow = paAssessTp(k.tpId);
+        const tpRowIdx = paState.tpList.findIndex(t=>t.TPID===k.tpId);
+        return paFoldHtml('Baris kisi-kisi '+(i+1)+' · '+(tpRow?('TP '+(tpRowIdx+1)):'TP belum dipilih')+
+          ' · '+paFormLabel(k.form)+' · '+(Number(k.count)||0)+' soal',
+          !!String(k.indicator||'').trim(),
         '<div class="form-grid">' +
         '<div class="form-group"><label>TP</label><select class="form-control" onchange="paKisiField('+i+',\'tpId\',this.value)">'+tpOptions(k.tpId)+'</select></div>' +
         '<div class="form-group"><label>Level kognitif</label><select class="form-control" onchange="paKisiField('+i+',\'level\',this.value)">'+levelOptions(k.level)+'</select></div>' +
@@ -33692,7 +33742,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         '<textarea class="form-control" rows="2" onchange="paKisiField('+i+',\'indicator\',this.value)">'+escapeHtml(k.indicator||'')+'</textarea></div>' +
         '<p class="rapor-note">Nomor soal TP ini yang sudah dibuat: '+(nums.length?nums.join(', '):'belum ada')+'</p>' +
         '<div class="pa-saved-actions"><button type="button" class="btn btn-outline" onclick="paKisiRemove('+i+')">Hapus Baris</button>' +
-        '<button type="button" class="btn btn-outline" onclick="paItemAddFromKisi('+i+')">+ Kartu Soal dari Baris Ini</button></div></div>';
+        '<button type="button" class="btn btn-outline" onclick="paItemAddFromKisi('+i+')">+ Kartu Soal dari Baris Ini</button></div>',
+        i===0, 'assess:kisi:'+i);
       }).join('');
       const itemCards = d.items.map((it,i)=>{
         const tp = paAssessTp(it.tpId); const tpIdx = paState.tpList.findIndex(t=>t.TPID===it.tpId);
@@ -33725,7 +33776,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           '<button type="button" class="btn btn-outline" onclick="paItemDuplicate('+i+')">Duplikat</button>' +
           '<button type="button" class="btn btn-outline" onclick="paItemRemove('+i+')">Hapus Soal</button></div>';
         return paFoldHtml('Soal '+(i+1)+' · '+paFormLabel(it.form)+' · '+(tp?('TP '+(tpIdx+1)):'TP belum dipilih')+
-          ' · '+String(it.question||'(belum diisi)').slice(0,50), filled, body, i===0);
+          ' · '+String(it.question||'(belum diisi)').slice(0,50), filled, body, i===0,
+          'assess:item:'+i);
       }).join('');
       const proposals = (d.aiProposals||[]).map((pr,i)=>
         '<div class="pa-saved-card"><div class="pa-saved-title">Usulan AI '+(i+1)+' · '+escapeHtml(paFormLabel(pr.form))+'</div>' +
@@ -33772,7 +33824,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     function paKisiField(i,k,v){ const d=paAssessDraft(); if(!d.kisi[i])return;
       d.kisi[i][k]= k==='count' ? Math.max(0,Math.min(50,Number(v)||0)) : v; paRender(); }
     function paKisiAdd(){ const d=paAssessDraft();
-      d.kisi.push({tpId:paState.tpList[0].TPID,indicator:'',level:'L2',form:'PG',count:2}); paRender(); }
+      d.kisi.push({tpId:paState.tpList[0].TPID,indicator:'',level:'L2',form:'PG',count:2});
+      paFoldReveal('assess:kisi:'+(d.kisi.length-1)); }
     async function paKisiFillDefaults(){
       const d=paAssessDraft();
       if (d.kisi.length) { const ok=await confirmAppAction('Ganti kisi-kisi?',
@@ -33787,9 +33840,11 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       indicator:(src&&src.indicator)||'', level:(src&&src.level)||'L2',
       form:(src&&src.form)||'PG', stimulus:'', question:'', options:['','','',''],
       key:'', scoring:'' }; }
-    function paItemAdd(){ paAssessDraft().items.push(paItemBlank()); paRender(); }
+    function paItemAdd(){ const d=paAssessDraft(); d.items.push(paItemBlank());
+      paFoldReveal('assess:item:'+(d.items.length-1)); }
     function paItemAddFromKisi(i){ const k=paAssessDraft().kisi[i]; if(!k)return;
-      paAssessDraft().items.push(paItemBlank(k.tpId,k)); paRender(); }
+      const d=paAssessDraft(); d.items.push(paItemBlank(k.tpId,k));
+      paFoldReveal('assess:item:'+(d.items.length-1)); }
     function paItemField(i,k,v){ const d=paAssessDraft(); if(!d.items[i])return;
       d.items[i][k]=v; if(k==='form'||k==='tpId') paRender(); }
     function paItemOption(i,j,v){ const d=paAssessDraft(); if(!d.items[i])return;
@@ -33798,7 +33853,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     function paItemMove(i,dir){ const d=paAssessDraft(); const j=i+dir;
       if(j<0||j>=d.items.length)return; const t=d.items[i]; d.items[i]=d.items[j]; d.items[j]=t; paRender(); }
     function paItemDuplicate(i){ const d=paAssessDraft();
-      d.items.splice(i+1,0,JSON.parse(JSON.stringify(d.items[i]))); paRender(); }
+      d.items.splice(i+1,0,JSON.parse(JSON.stringify(d.items[i])));
+      paFoldReveal('assess:item:'+(i+1)); }
     async function paItemRemove(i){ const ok=await confirmAppAction('Hapus soal?',
       'Soal nomor '+(i+1)+' akan dihapus dari draf. Nomor soal lain bergeser.',
       'Ya, Hapus','danger','fa-trash-can'); if(!ok)return;
@@ -33859,7 +33915,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       btn.disabled=false;
     }
     function paUseAiItem(i){ const d=paAssessDraft(); const pr=d.aiProposals[i]; if(!pr)return;
-      d.items.push(JSON.parse(JSON.stringify(pr))); d.aiProposals.splice(i,1); paRender();
+      d.items.push(JSON.parse(JSON.stringify(pr))); d.aiProposals.splice(i,1);
+      paFoldReveal('assess:item:'+(d.items.length-1));
       showToast('Usulan masuk draf kartu soal nomor '+d.items.length+'. Periksa/edit, lalu Simpan.','success'); }
     function paDropAiItem(i){ paAssessDraft().aiProposals.splice(i,1); paRender(); }
     async function paSaveAssessment(btn){
