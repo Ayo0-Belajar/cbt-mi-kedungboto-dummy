@@ -2427,7 +2427,7 @@
     .v213-submit-strip.show{display:flex}
     html[data-theme="dark"] .v213-submit-strip{background:#052e16;color:#86efac}
     @media(max-width:420px){.exam-doubt-btn{font-size:11px;padding:6px 7px}.gtka-actions.v213-practice-actions .btn{font-size:12px}}
-    /* v22.0.1 Perangkat Ajar Tahap 1 */
+    /* v22.1 Perangkat Ajar */
     .pa-stage{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 14px;min-height:52px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:650;cursor:pointer}
     .pa-stage.current{border:2px solid var(--warning);background:var(--warning-light)}
     html[data-theme="dark"] .pa-stage.current{background:#3a2c07;color:#fde68a}
@@ -2442,6 +2442,10 @@
     .pa-row-btns{display:flex;gap:8px;flex-wrap:wrap}
     .pa-row-btns .btn{min-height:46px;flex:1 1 100px}
     .pa-stage-list{display:grid;gap:8px}
+    .pa-plan-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);margin-bottom:8px;min-height:52px}
+    .pa-plan-row>div:first-child{flex:1;min-width:0}
+    .pa-plan-jp{font-weight:850;font-size:16px;white-space:nowrap;color:var(--primary-dark)}
+    html[data-theme="dark"] .pa-plan-jp{color:#93c5fd}
     #tabPerangkatAjar textarea.form-control{min-height:96px;line-height:1.55}
     #tabPerangkatAjar .form-control{font-size:16px;min-height:50px;scroll-margin-bottom:110px}
     #tabPerangkatAjar .btn{min-height:48px;font-size:15px}
@@ -2522,7 +2526,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.0.1</div>
+      <div class="v201-login-version">Versi aplikasi v22.1</div>
     </div>
     </div>
   </div>
@@ -2539,7 +2543,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.0.1</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.1</span>
         </div>
       </div>
 
@@ -2630,7 +2634,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.0.1</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.1</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2888,7 +2892,7 @@
               <div class="card-title"><i class="fa-solid fa-database" style="color:var(--primary);"></i> Backup &amp; Restore Database CBT_PRO_ASYARICHIE</div>
             </div>
             <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
-              Ekspor <strong>backup penuh</strong> CBT, Game TKA (paket/sesi/poin/remedial/topik), serta ruang/proktor ke satu file JSON, tanpa password/token/secret. Restore tetap menerima backup lama <strong>CBT_PRO_UNIVERSAL</strong> dan format v5.2; bagian Game/ruang yang tidak ada pada backup lama dipertahankan.
+              Ekspor <strong>backup penuh</strong> CBT, Game TKA (paket/sesi/poin/remedial/topik), ruang/proktor, serta Perangkat Ajar (pa_*) ke satu file JSON, tanpa password/token/secret. Restore tetap menerima backup lama <strong>CBT_PRO_UNIVERSAL</strong> dan format v5.2; bagian Game/ruang/Perangkat Ajar yang tidak ada pada backup lama dipertahankan.
             </p>
             <div class="form-grid" style="align-items:end;">
               <div>
@@ -2913,7 +2917,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.0.1</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.1</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4577,7 +4581,7 @@
           </div>
         </section>
 
-        <!-- ==================== PERANGKAT AJAR TAHAP 1 v22.0.1 ==================== -->
+        <!-- ==================== PERANGKAT AJAR v22.1 ==================== -->
         <section id="tabPerangkatAjar" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
@@ -4605,7 +4609,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.0.1</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.1</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -6190,7 +6194,7 @@
         if (typeof paState !== 'undefined') {
           paState.loaded = false; paState.projects = []; paState.project = null;
           paState.cpList = []; paState.tpList = []; paState.kktpMap = {};
-          paState.aiTpProposals = []; paState.openStage = 0;
+          paState.aiTpProposals = []; paState.openStage = 0; paState.plan = null;
           const paRootEl = document.getElementById('paRoot');
           if (paRootEl) paRootEl.innerHTML = '';
         }
@@ -11466,7 +11470,7 @@
       document.querySelectorAll('.admin-only-action').forEach(el => {
         el.classList.toggle('hidden', !role.isAdmin);
       });
-      // v22.0.1 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
+      // v22.1 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
       // labelnya tidak muncul sama sekali untuk guru/wali/proktor lain.
       const paOwner = role.isAdmin &&
         String(STATE.session.Username || '').toLowerCase() === 'asyarichie';
@@ -12286,7 +12290,7 @@
     function backupUpgradeHint(message) {
       const msg = String(message || '');
       if (/Permintaan tidak dapat diproses|Action tidak dikenali|exportDatabaseBackup|cbt_backup_|function .* does not exist|undefined_function/i.test(msg)) {
-        return 'Backup penuh belum bisa dibuat: SQL upgrade backup penuh tampaknya belum terpasang di Supabase. Jalankan file upgrade_backup_penuh_restore_atomik.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.';
+        return 'Backup penuh belum bisa dibuat: SQL upgrade backup penuh tampaknya belum terpasang di Supabase. Jalankan file upgrade_v22_1.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.';
       }
       return msg || 'Gagal membuat backup. Coba lagi; bila tetap gagal, periksa koneksi internet.';
     }
@@ -12303,10 +12307,10 @@
         showToast(backupUpgradeHint(res && res.message), 'error');
         return;
       }
-      const fullTables = ['tka_topics', 'tka_packages', 'game_sessions', 'points_ledger', 'remedial_assignments', 'rooms', 'supervisors'];
+      const fullTables = ['tka_topics', 'tka_packages', 'game_sessions', 'points_ledger', 'remedial_assignments', 'rooms', 'supervisors', 'pa_projects', 'pa_cp', 'pa_tp', 'pa_kktp', 'pa_plan', 'pa_meta'];
       if (!res.tables || res.backupScope !== 'FULL_CBT_GAME_TKA_ROOMS'
           || fullTables.some(function (t) { return !Array.isArray(res.tables[t]); })) {
-        showToast('Server masih memakai SQL lama, jadi backup yang dihasilkan belum backup penuh. Jalankan file upgrade_backup_penuh_restore_atomik.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.', 'error');
+        showToast('Server masih memakai SQL lama, jadi backup yang dihasilkan belum backup penuh. Jalankan file upgrade_v22_1.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.', 'error');
         return;
       }
       const backup = Object.assign({}, res, {
@@ -12343,7 +12347,8 @@
         'rooms', 'supervisors', 'tka_topics', 'tka_packages', 'tka_package_questions',
         'tka_blueprints', 'daily_challenges', 'game_sessions', 'game_session_questions',
         'game_answers', 'points_ledger', 'student_game_profiles', 'badges',
-        'student_badges', 'student_topic_mastery', 'remedial_assignments'
+        'student_badges', 'student_topic_mastery', 'remedial_assignments',
+        'pa_projects', 'pa_cp', 'pa_tp', 'pa_kktp', 'pa_plan', 'pa_meta'
       ];
       let tableOrder = coreTables.slice();
       let restoreStarted = false;
@@ -24619,7 +24624,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v22.0.1';
+    const V20_APP_VERSION = 'v22.1';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -30979,7 +30984,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
 
 
 
-    /* ================= v22.0.1: Perangkat Ajar Tahap 1 =================
+    /* ================= v22.1: Perangkat Ajar Tahap 1 + RPE/Prota/Prosem =================
        Khusus akun Bang Imam (admin AsyariChie). Menu disembunyikan dari
        peran lain dan server (pa_api) menolak akun selain tersebut.
        Data di tabel pa_* terpisah. AI memakai kunci Gemini yang sama di
@@ -30987,7 +30992,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     const paState = {
       loaded: false, projects: [], project: null,
       cpList: [], tpList: [], kktpMap: {}, kktpTpId: '',
-      aiTpProposals: [], openStage: 0, savedNote: ''
+      aiTpProposals: [], openStage: 0, savedNote: '', plan: null
     };
     const PA_STAGES = [
       'CP & Analisis CP', 'ATP & TP', 'KKTP', 'RPE · Prota · Prosem',
@@ -31014,7 +31019,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || data.success === false) {
         throw new Error((data && (data.message || data.hint)) ||
-          ('HTTP ' + resp.status + ': jalankan upgrade_v22_0.sql di Supabase proyek ini (DUMMY).'));
+          ('HTTP ' + resp.status + ': jalankan upgrade_v22_1.sql di Supabase proyek ini (DUMMY).'));
       }
       return data;
     }
@@ -31046,6 +31051,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         (data.kktpList || []).forEach(k => { paState.kktpMap[k.TPID] = k; });
         paState.kktpTpId = paState.tpList.length ? paState.tpList[0].TPID : '';
         paState.aiTpProposals = [];
+        paState.plan = data.plan || null;
         paState.openStage = 0;
         paRender();
         paSetStatus('Proyek dibuka. Semua tahap berstatus DRAF sampai Bang Imam periksa dan simpan.', 'success');
@@ -31139,11 +31145,12 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         const gs = ['G1Text', 'G2Text', 'G3Text', 'G4Text'].map(g => String(k[g] || '').trim());
         return gs.every(x => x !== '') && new Set(gs).size === 4;
       });
+      const planState = (typeof paPlanStageState === 'function') ? paPlanStageState() : 'todo';
       const st = [
         cpDone ? 'done' : (cpAny ? 'partial' : 'todo'),
         tpDone ? 'done' : (paState.tpList.length ? 'partial' : 'todo'),
         kktpDone ? 'done' : (kktpAny ? 'partial' : 'todo'),
-        'todo', 'todo', 'todo', 'todo', 'todo', 'todo'
+        planState, 'todo', 'todo', 'todo', 'todo', 'todo'
       ];
       return { st, calc, cpDone, tpDone, kktpDone };
     }
@@ -31232,9 +31239,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const current = info.st.findIndex(s => s !== 'done');
       const stages = PA_STAGES.map((name, i) => {
         const s = info.st[i];
-        const icon = s === 'done' ? '✅' : (i === current && i < 3 ? '🟡' : '⬜');
-        const label = s === 'done' ? '✅ Selesai' : (i === current && i < 3 ? '🟡 Lanjut ›' : (i < 3 ? '⬜ Belum' : '🔒 Belum dibangun'));
-        return `<button type="button" class="pa-stage${i === current && i < 3 ? ' current' : ''}"
+        const icon = s === 'done' ? '✅' : (i === current && i < 4 ? '🟡' : '⬜');
+        const label = s === 'done' ? '✅ Selesai' : (i === current && i < 4 ? '🟡 Lanjut ›' : (i < 4 ? '⬜ Belum' : '🔒 Belum dibangun'));
+        return `<button type="button" class="pa-stage${i === current && i < 4 ? ' current' : ''}"
           onclick="paToggleStage(${i + 1})" aria-expanded="${paState.openStage === i + 1}">
           <span>${icon} ${i + 1}. ${escapeHtml(name)}</span>
           <span class="pa-stage-state">${label}</span></button>` +
@@ -31260,7 +31267,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
               <i class="fa-solid fa-file-pdf"></i> Unduh PDF</button>
           </div>
           <p class="rapor-note">Hasil AI hanya usulan · periksa dulu, baru simpan.
-            Catatan: data Perangkat Ajar belum masuk backup penuh CBT.</p>
+            Data Perangkat Ajar ikut backup penuh CBT (tabel pa_*).</p>
         </div>
         ${paCalendarHtml(info)}
         <div class="card rapor-card">
@@ -31277,9 +31284,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (n === 1) return paCpHtml();
       if (n === 2) return paTpHtml(info);
       if (n === 3) return paKktpHtml();
+      if (n === 4) return paPlanHtml();
       return `<div class="rapor-status info" style="margin:4px 0 8px">
         Tahap ${n} (${escapeHtml(PA_STAGES[n - 1])}) belum dibangun — menyusul tahap berikutnya.
-        Selesaikan dan simpan tahap 1–3 dulu, datanya nanti dipakai otomatis di tahap ini.</div>`;
+        Selesaikan dan simpan tahap 1–4 dulu, datanya nanti dipakai otomatis di tahap ini.</div>`;
     }
     /* ----- Kalender madrasah & JP efektif ----- */
     function paCalendarHtml(info) {
@@ -31960,6 +31968,594 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       document.getElementById('paKktpAiBox').innerHTML = '';
       showToast('Usulan KKTP dipakai. Periksa lalu tekan Simpan KKTP.', 'success');
     }
+    /* ----- Tahap 4: RPE, Prota, Prosem (v22.1, deterministik) -----
+       Pembagian JP dihitung rumus tetap, bukan AI: jumlah RPE-Prota-Prosem
+       harus persis sama dan bisa dites. AI tidak dipakai di tahap ini agar
+       tidak mengarang tanggal STS/TKA/SAT dan jumlah JP tidak meleset.
+       Semua angka DRAF selama tanggal kalender madrasah belum final. */
+    const PA_MONTH_NAMES = ['Januari','Februari','Maret','April','Mei','Juni',
+      'Juli','Agustus','September','Oktober','November','Desember'];
+    function paPlanMonths() {
+      const p = paState.project || {};
+      const cal = p.CalendarJSON || {};
+      const start = paParseDate(cal.startDate);
+      const year = start ? start.getFullYear()
+        : (parseInt(String(p.AcademicYear || '').slice(0, 4), 10) || new Date().getFullYear());
+      const genap = String(p.Semester || 'Genap').toLowerCase() !== 'ganjil';
+      const first = genap ? 0 : 6;
+      return [0,1,2,3,4,5].map(i => {
+        const m = first + i;
+        return { key: year + '-' + String(m + 1).padStart(2, '0'),
+          label: PA_MONTH_NAMES[m] + ' ' + year, year, month: m };
+      });
+    }
+    function paCalRanges(cal) {
+      const ranges = [];
+      (Array.isArray(cal.holidays) ? cal.holidays : []).forEach(h => {
+        const a = paParseDate(h.start), b = paParseDate(h.end);
+        if (a && b && b >= a) ranges.push([a, new Date(b.getTime() + 86400000)]);
+      });
+      const stsA = paParseDate(cal.stsStart), stsB = paParseDate(cal.stsEnd);
+      if (stsA && stsB && stsB >= stsA) ranges.push([stsA, new Date(stsB.getTime() + 86400000)]);
+      return ranges;
+    }
+    function paOffDays(from, toExclusive, ranges) {
+      // Gabungkan rentang libur/STS yang tumpang tindih, potong ke [from,to).
+      const clipped = ranges.map(r => [
+        r[0] < from ? from : r[0], r[1] > toExclusive ? toExclusive : r[1]
+      ]).filter(r => r[1] > r[0]).sort((x, y) => x[0] - y[0]);
+      const merged = [];
+      clipped.forEach(r => {
+        const last = merged[merged.length - 1];
+        if (last && r[0] <= last[1]) { if (r[1] > last[1]) last[1] = r[1]; }
+        else merged.push([r[0], r[1]]);
+      });
+      return merged.reduce((s, r) => s + paSchoolDays(r[0], r[1]), 0);
+    }
+    function paRpeMonths() {
+      const p = paState.project || {};
+      const cal = p.CalendarJSON || {};
+      const start = paParseDate(cal.startDate);
+      const calc = paCalendarCalc(p);
+      const bounds = [paParseDate(cal.examDate), paParseDate(cal.satDate)].filter(Boolean);
+      let end = bounds.length ? new Date(Math.min.apply(null, bounds)) : null;
+      if (!end && paParseDate(cal.endDate)) {
+        end = paParseDate(cal.endDate); end.setDate(end.getDate() + 1);
+      }
+      const ranges = paCalRanges(cal);
+      const jpWeek = Math.max(1, Number(p.JPPerWeek) || 4);
+      let cumDays = 0, cumJp = 0;
+      return paPlanMonths().map((mo, idx) => {
+        const mStart = new Date(mo.year, mo.month, 1);
+        const mEnd = new Date(mo.year, mo.month + 1, 1);
+        const from = start && start > mStart ? start : mStart;
+        const to = end && end < mEnd ? end : mEnd;
+        const afterEnd = !!(end && mStart >= end);
+        const unknown = !end && idx === 5; // bulan terakhir menunggu tanggal akhir
+        let school = 0, off = 0, eff = 0;
+        if (start && to > from && !afterEnd) {
+          school = paSchoolDays(from, to);
+          off = paOffDays(from, to, ranges);
+          eff = Math.max(0, school - off);
+        }
+        cumDays += eff;
+        // JP bulan dari kumulatif agar jumlah bulan = JP efektif total.
+        const newCumJp = Math.floor(cumDays / 6 * jpWeek);
+        const jp = unknown ? null : (newCumJp - cumJp);
+        if (!unknown) cumJp = newCumJp;
+        return Object.assign({}, mo, {
+          schoolDays: school, offDays: off, effDays: eff,
+          weeks: eff / 6, jp, afterEnd, unknown,
+          note: afterEnd ? 'Setelah batas akhir materi (TKA/SAT)'
+            : unknown ? 'Menunggu tanggal akhir KBM/STS/TKA/SAT'
+            : (off ? 'Termasuk libur/STS tercatat ' + off + ' hari' : 'Libur lain belum dicatat')
+        });
+      });
+    }
+    function paJpEffUsed() {
+      const plan = paState.plan || {};
+      const manual = Number(plan.jpEffManual);
+      if (manual > 0) return { jp: Math.round(manual), source: 'manual' };
+      const calc = paCalendarCalc(paState.project);
+      if (calc.ok) return { jp: calc.jpEff, source: 'kalender' };
+      return { jp: 72, source: 'asumsi' }; // 18 pekan x 4 JP, berlabel asumsi draf
+    }
+    function paBabGroups() {
+      const groups = [];
+      paState.tpList.forEach(t => {
+        const label = String(t.MaterialName || t.ElementName || 'Materi').split(' — ')[0].trim() || 'Materi';
+        let g = groups.find(x => x.label.toLowerCase() === label.toLowerCase());
+        if (!g) { g = { label, element: t.ElementName || '', tps: [] }; groups.push(g); }
+        g.tps.push(t);
+      });
+      return groups;
+    }
+    function paProtaProposal(jpTotal, babCount) {
+      // Rumus usulan: cadangan STS 2 + SAT 2 + remedial/pengayaan 4 = 8 JP;
+      // bab pertama lebih besar (selisih 8 untuk 2 bab: 64->32/24, 72->36/28,
+      // 80->40/32, 42->21/13). JP kecil: cadangan turun, tetap bisa diedit.
+      const J = Math.max(0, Math.round(Number(jpTotal) || 0));
+      let reserve = 8;
+      if (J < 26) reserve = J >= 17 ? 4 : 0;
+      if (J <= reserve) reserve = Math.max(0, J - babCount);
+      const sisa = J - reserve;
+      const babs = [];
+      if (babCount === 2) {
+        const first = Math.min(sisa, Math.ceil(sisa / 2) + (reserve === 8 ? 4 : 2));
+        babs.push(first, sisa - first);
+      } else if (babCount > 0) {
+        const base = Math.floor(sisa / babCount);
+        let rest = sisa - base * babCount;
+        for (let i = 0; i < babCount; i++) babs.push(base + (rest-- > 0 ? 1 : 0));
+      }
+      const sts = reserve >= 8 ? 2 : (reserve >= 4 ? 1 : 0);
+      const sat = reserve >= 8 ? 2 : (reserve >= 4 ? 1 : 0);
+      return { babs, sts, sat, remedial: Math.max(0, reserve - sts - sat), reserve };
+    }
+    function paPlanDefault() {
+      const used = paJpEffUsed();
+      const groups = paBabGroups();
+      const prop = paProtaProposal(used.jp, Math.max(1, groups.length));
+      const prota = groups.map((g, i) => ({
+        key: 'bab' + (i + 1), kind: 'bab', label: g.label,
+        jp: prop.babs[i] || 0, note: g.element || ''
+      }));
+      if (!prota.length) prota.push({ key: 'bab1', kind: 'bab', label: 'Materi', jp: prop.babs[0] || 0, note: '' });
+      prota.push(
+        { key: 'sts', kind: 'sts', label: 'STS (Sumatif Tengah Semester)', jp: prop.sts, note: 'Tanggal menunggu kalender madrasah' },
+        { key: 'sat', kind: 'sat', label: 'SAT (Sumatif Akhir Tahun)', jp: prop.sat, note: 'Tanggal menunggu kalender madrasah' },
+        { key: 'remedial', kind: 'remedial', label: 'Remedial & Pengayaan', jp: prop.remedial, note: '' }
+      );
+      const plan = { version: 1, jpEffManual: null, rpeNote: '', prota, prosem: [], savedAt: '' };
+      plan.prosem = paProsemWaterfall(plan);
+      return plan;
+    }
+    function paProsemWaterfall(plan) {
+      // Isi blok Prota berurutan ke kapasitas JP bulan RPE. Sisa yang tidak
+      // muat tampil sebagai baris belum terjadwal, tidak dipaksa ke bulan lain.
+      const months = paRpeMonths();
+      const blocks = (plan.prota || []).filter(r => Number(r.jp) > 0)
+        .map(r => ({ label: r.label, left: Math.round(Number(r.jp)) }));
+      let bi = 0;
+      const prosem = months.map(mo => {
+        const rows = [];
+        let cap = mo.jp === null ? 0 : mo.jp;
+        while (cap > 0 && bi < blocks.length) {
+          const take = Math.min(cap, blocks[bi].left);
+          rows.push({ label: blocks[bi].label, jp: take, note: '' });
+          blocks[bi].left -= take; cap -= take;
+          if (blocks[bi].left <= 0) bi++;
+        }
+        return { month: mo.key, label: mo.label, rows };
+      });
+      const sisa = blocks.reduce((s, b) => s + b.left, 0);
+      if (sisa > 0) {
+        prosem.push({ month: 'belum', label: 'Belum Terjadwal', rows: blocks
+          .filter(b => b.left > 0)
+          .map(b => ({ label: b.label, jp: b.left, note: 'Menunggu tanggal akhir/kapasitas bulan' })) });
+      }
+      return prosem;
+    }
+    function paEnsurePlan() {
+      if (!paState.plan || typeof paState.plan !== 'object') paState.plan = paPlanDefault();
+      if (!Array.isArray(paState.plan.prota)) paState.plan.prota = [];
+      if (!Array.isArray(paState.plan.prosem)) paState.plan.prosem = [];
+      return paState.plan;
+    }
+    function paPlanTotals() {
+      const plan = paEnsurePlan();
+      const prota = plan.prota.reduce((s, r) => s + (Number(r.jp) > 0 ? Number(r.jp) : 0), 0);
+      const prosemMonths = plan.prosem.map(mo => ({
+        month: mo.month, label: mo.label,
+        jp: (mo.rows || []).reduce((s, r) => s + (Number(r.jp) > 0 ? Number(r.jp) : 0), 0)
+      }));
+      const prosem = prosemMonths.reduce((s, m) => s + m.jp, 0);
+      return { prota, prosem, prosemMonths, used: paJpEffUsed() };
+    }
+    function paPlanStageState() {
+      if (!paState.plan || !paState.plan.savedAt) {
+        return paState.plan ? 'partial' : 'todo';
+      }
+      const t = paPlanTotals();
+      const rpe = paRpeMonths();
+      const overCap = t.prosemMonths.some(m => {
+        const cap = rpe.find(x => x.key === m.month);
+        return cap && cap.jp !== null && m.jp > cap.jp;
+      });
+      const unscheduled = t.prosemMonths.some(m => m.month === 'belum' && m.jp > 0);
+      return (t.prota > 0 && t.prota === t.used.jp && t.prosem === t.prota && !overCap && !unscheduled)
+        ? 'done' : 'partial';
+    }
+    function paPlanWarnHtml() {
+      const t = paPlanTotals();
+      const warns = [];
+      if (t.used.source === 'asumsi') warns.push('JP efektif belum terhitung dari kalender; usulan memakai asumsi draf 72 JP (18 pekan). Isi tanggal TKA/SAT/akhir KBM di Kalender Madrasah agar angka mengikuti kalender.');
+      if (t.prota > t.used.jp) warns.push('⚠️ Total Prota ' + t.prota + ' JP melebihi JP efektif ' + t.used.jp + ' JP sebanyak ' + (t.prota - t.used.jp) + ' JP. Kurangi alokasi atau periksa kalender.');
+      else if (t.prota < t.used.jp) warns.push('Total Prota ' + t.prota + ' JP, masih ada sisa ' + (t.used.jp - t.prota) + ' JP dari JP efektif ' + t.used.jp + ' JP yang belum dialokasikan.');
+      if (t.prosem !== t.prota) warns.push('Total Prosem ' + t.prosem + ' JP belum sama dengan total Prota ' + t.prota + ' JP (selisih ' + Math.abs(t.prosem - t.prota) + ' JP).');
+      const rpe = paRpeMonths();
+      t.prosemMonths.forEach(m => {
+        const cap = rpe.find(x => x.key === m.month);
+        if (cap && cap.jp !== null && m.jp > cap.jp) {
+          warns.push('⚠️ Prosem ' + m.label + ' ' + m.jp + ' JP melebihi kapasitas RPE bulan itu ' + cap.jp + ' JP.');
+        }
+        if (m.month === 'belum' && m.jp > 0) warns.push(m.jp + ' JP belum terjadwal di bulan mana pun (menunggu tanggal akhir/kapasitas).');
+      });
+      if (!warns.length) return '<div class="rapor-status success" id="paPlanWarn">Jumlah RPE, Prota, dan Prosem cocok: ' + t.prota + ' JP (DRAF).</div>';
+      return '<div class="rapor-status warning" id="paPlanWarn">' + warns.map(escapeHtml).join('<br>') + '</div>';
+    }
+    function paPlanLive() {
+      const t = paPlanTotals();
+      const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      set('paProtaTotal', t.prota + ' JP');
+      set('paProsemTotal', t.prosem + ' JP');
+      set('paJpEffUsed', t.used.jp + ' JP');
+      t.prosemMonths.forEach((m, i) => set('paProsemMonthTotal' + i, m.jp + ' JP'));
+      const warn = document.getElementById('paPlanWarnWrap');
+      if (warn) warn.innerHTML = paPlanWarnHtml();
+    }
+    function paPlanHtml() {
+      const plan = paEnsurePlan();
+      const calc = paCalendarCalc(paState.project);
+      const rpe = paRpeMonths();
+      const t = paPlanTotals();
+      const rpeRows = rpe.map(mo => `
+        <div class="pa-plan-row">
+          <div><strong>${escapeHtml(mo.label)}</strong><br>
+            <span class="rapor-note">${mo.unknown ? 'Hari efektif belum bisa dihitung'
+              : mo.effDays + ' hari efektif · ' + mo.weeks.toFixed(2).replace('.', ',') + ' pekan'} ·
+              ${escapeHtml(mo.note)}</span></div>
+          <div class="pa-plan-jp">${mo.jp === null ? '?' : mo.jp + ' JP'}</div>
+        </div>`).join('');
+      const protaRows = plan.prota.map((r, i) => `
+        <div class="pa-tp-card">
+          <div class="form-group"><label>Program / Materi</label>
+            <input class="form-control" value="${escapeHtml(r.label || '')}"
+              oninput="paState.plan.prota[${i}].label=this.value"></div>
+          <div class="form-grid">
+            <div class="form-group"><label>Alokasi JP</label>
+              <input type="number" class="form-control" min="0" max="400" value="${Number(r.jp) || 0}"
+                oninput="paState.plan.prota[${i}].jp=this.value===''?0:Number(this.value);paPlanLive()"></div>
+            <div class="form-group"><label>Keterangan</label>
+              <input class="form-control" value="${escapeHtml(r.note || '')}"
+                oninput="paState.plan.prota[${i}].note=this.value"></div>
+          </div>
+          <div class="pa-row-btns">
+            <button type="button" class="btn btn-outline" onclick="paProtaRemove(${i})">
+              <i class="fa-solid fa-trash"></i> Hapus Baris</button>
+          </div>
+        </div>`).join('');
+      const prosemCards = plan.prosem.map((mo, mi) => {
+        const cap = rpe.find(x => x.key === mo.month);
+        const capTxt = mo.month === 'belum' ? 'menunggu kapasitas'
+          : cap && cap.jp !== null ? 'kapasitas RPE ' + cap.jp + ' JP' : 'kapasitas belum diketahui';
+        const rows = (mo.rows || []).map((r, ri) => `
+          <div class="form-grid" style="margin-bottom:8px">
+            <div class="form-group"><label>Materi / Kegiatan</label>
+              <input class="form-control" value="${escapeHtml(r.label || '')}"
+                oninput="paState.plan.prosem[${mi}].rows[${ri}].label=this.value"></div>
+            <div class="form-group"><label>JP</label>
+              <input type="number" class="form-control" min="0" max="400" value="${Number(r.jp) || 0}"
+                oninput="paState.plan.prosem[${mi}].rows[${ri}].jp=this.value===''?0:Number(this.value);paPlanLive()"></div>
+            <div class="form-group"><label>Keterangan</label>
+              <input class="form-control" value="${escapeHtml(r.note || '')}"
+                oninput="paState.plan.prosem[${mi}].rows[${ri}].note=this.value"></div>
+            <div class="form-group"><label>&nbsp;</label>
+              <button type="button" class="btn btn-outline" style="min-height:48px;width:100%"
+                onclick="paProsemRemove(${mi},${ri})"><i class="fa-solid fa-trash"></i> Hapus</button></div>
+          </div>`).join('');
+        return `<div class="pa-tp-card">
+          <h3 style="margin-bottom:4px">${escapeHtml(mo.label)}</h3>
+          <p class="rapor-note">Terpakai <strong id="paProsemMonthTotal${mi}">${t.prosemMonths[mi] ? t.prosemMonths[mi].jp : 0} JP</strong> · ${capTxt}</p>
+          ${rows || '<p class="rapor-note">Belum ada baris bulan ini.</p>'}
+          <div class="pa-row-btns">
+            <button type="button" class="btn btn-outline" onclick="paProsemAdd(${mi})">
+              <i class="fa-solid fa-plus"></i> Tambah Baris ${escapeHtml(mo.label)}</button>
+          </div>
+        </div>`;
+      }).join('');
+      return `<div style="margin:4px 0 8px">
+        <p class="rapor-note">RPE, Prota, dan Prosem berlabel <strong>DRAF</strong> selama tanggal
+          kalender madrasah belum final dari kepala sekolah/wakil. Pembagian JP dihitung rumus tetap
+          (bukan AI) agar jumlahnya persis; semua angka bisa diubah Bang Imam lalu disimpan.</p>
+        <div id="paPlanWarnWrap">${paPlanWarnHtml()}</div>
+        <h3 style="margin:16px 0 8px">Rincian Pekan Efektif (RPE)</h3>
+        <p class="rapor-note">${calc.ok
+          ? 'Dari kalender draf: ' + calc.effDays + ' hari efektif = ' + calc.effWeeks.toFixed(2).replace('.', ',') +
+            ' pekan × ' + calc.jpWeek + ' JP/minggu = <strong>' + calc.jpEff + ' JP efektif</strong>.'
+          : 'Kalender belum lengkap: ' + escapeHtml(calc.reason)}</p>
+        ${rpeRows}
+        <div class="form-grid" style="margin-top:10px">
+          <div class="form-group"><label for="paJpManual">JP Efektif Dipakai (manual, kosong = otomatis)</label>
+            <input id="paJpManual" type="number" class="form-control" min="0" max="400"
+              value="${plan.jpEffManual ? Number(plan.jpEffManual) : ''}" placeholder="otomatis"
+              oninput="paState.plan.jpEffManual=this.value===''?null:Number(this.value);paPlanLive()"></div>
+          <div class="form-group"><label>JP Efektif Dipakai Sekarang</label>
+            <input class="form-control" id="paJpEffUsed" value="${t.used.jp} JP" readonly></div>
+          <div class="form-group"><label for="paRpeNote">Catatan RPE</label>
+            <input id="paRpeNote" class="form-control" value="${escapeHtml(plan.rpeNote || '')}"
+              oninput="paState.plan.rpeNote=this.value" placeholder="mis. menunggu tanggal STS dari wakil"></div>
+        </div>
+        <div class="pa-row-btns">
+          <button type="button" class="btn btn-primary" onclick="paSavePlan('RPE',this)">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan RPE</button>
+        </div>
+        <h3 style="margin:18px 0 8px">Program Tahunan (Prota) Semester ${escapeHtml(paState.project.Semester)}</h3>
+        <p class="rapor-note">Usulan awal: bab pertama lebih besar, cadangan STS + SAT + remedial/pengayaan 8 JP.
+          Total Prota <strong id="paProtaTotal">${t.prota} JP</strong>.</p>
+        ${protaRows}
+        <div class="pa-row-btns">
+          <button type="button" class="btn btn-outline" onclick="paProtaAdd()">
+            <i class="fa-solid fa-plus"></i> Tambah Baris Prota</button>
+          <button type="button" class="btn btn-outline" onclick="paPlanRepropose()">
+            <i class="fa-solid fa-rotate"></i> Usulkan Ulang JP</button>
+          <button type="button" class="btn btn-primary" onclick="paSavePlan('Prota',this)">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Prota</button>
+        </div>
+        <h3 style="margin:18px 0 8px">Program Semester (Prosem)</h3>
+        <p class="rapor-note">Pembagian per bulan mengikuti kapasitas RPE dan urutan materi.
+          Total Prosem <strong id="paProsemTotal">${t.prosem} JP</strong>.</p>
+        ${prosemCards}
+        <div class="pa-row-btns">
+          <button type="button" class="btn btn-outline" onclick="paProsemRebuild()">
+            <i class="fa-solid fa-rotate"></i> Susun Ulang Prosem dari Prota</button>
+          <button type="button" class="btn btn-primary" onclick="paSavePlan('Prosem',this)">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Prosem</button>
+        </div>
+        <h3 style="margin:18px 0 8px">Unduh RPE · Prota · Prosem</h3>
+        <div class="pa-row-btns">
+          <button type="button" class="btn btn-outline" onclick="paDownloadPlanWord()">
+            <i class="fa-solid fa-file-word"></i> Unduh Word RPE/Prota/Prosem</button>
+          <button type="button" class="btn btn-outline" onclick="paDownloadPlanPdf()">
+            <i class="fa-solid fa-file-pdf"></i> Unduh PDF RPE/Prota/Prosem</button>
+        </div>
+        <p class="rapor-note">Dokumen berkop madrasah dan berlabel DRAF. Simpan dulu sebelum mengunduh agar isi dokumen sama dengan server.</p>
+      </div>`;
+    }
+    function paProtaAdd() {
+      paEnsurePlan().prota.push({ key: 'lain' + Date.now().toString(36), kind: 'lain', label: '', jp: 0, note: '' });
+      paRender();
+    }
+    async function paProtaRemove(i) {
+      const r = paEnsurePlan().prota[i];
+      const ok = await confirmAppAction('Hapus baris Prota?',
+        'Baris "' + (r.label || '(kosong)') + '" dihapus dari layar. Tekan Simpan Prota sesudahnya agar tersimpan di server.',
+        'Ya, Hapus', 'danger', 'fa-trash-can');
+      if (!ok) return;
+      paState.plan.prota.splice(i, 1);
+      paRender();
+    }
+    function paProsemAdd(mi) {
+      const mo = paEnsurePlan().prosem[mi];
+      if (!Array.isArray(mo.rows)) mo.rows = [];
+      mo.rows.push({ label: '', jp: 0, note: '' });
+      paRender();
+    }
+    async function paProsemRemove(mi, ri) {
+      const r = paEnsurePlan().prosem[mi].rows[ri];
+      const ok = await confirmAppAction('Hapus baris Prosem?',
+        'Baris "' + (r.label || '(kosong)') + '" dihapus dari layar. Tekan Simpan Prosem sesudahnya agar tersimpan di server.',
+        'Ya, Hapus', 'danger', 'fa-trash-can');
+      if (!ok) return;
+      paState.plan.prosem[mi].rows.splice(ri, 1);
+      paRender();
+    }
+    async function paPlanRepropose() {
+      const ok = await confirmAppAction('Usulkan ulang JP Prota?',
+        'Alokasi JP Prota dan pembagian Prosem di layar diganti usulan rumus dari JP efektif sekarang. Isian manual yang belum disimpan hilang.',
+        'Ya, Usulkan Ulang', 'warning', 'fa-rotate');
+      if (!ok) return;
+      const keepManual = paEnsurePlan().jpEffManual;
+      const keepNote = paState.plan.rpeNote;
+      paState.plan = paPlanDefault();
+      paState.plan.jpEffManual = keepManual;
+      paState.plan.rpeNote = keepNote;
+      // Usulan mengikuti JP manual bila ada.
+      if (keepManual) {
+        const groups = paBabGroups();
+        const prop = paProtaProposal(Number(keepManual), Math.max(1, groups.length));
+        let bi = 0;
+        paState.plan.prota.forEach(r => {
+          if (r.kind === 'bab') r.jp = prop.babs[bi++] || 0;
+          else if (r.kind === 'sts') r.jp = prop.sts;
+          else if (r.kind === 'sat') r.jp = prop.sat;
+          else if (r.kind === 'remedial') r.jp = prop.remedial;
+        });
+        paState.plan.prosem = paProsemWaterfall(paState.plan);
+      }
+      paRender();
+      showToast('Usulan JP baru dibuat di layar. Periksa lalu tekan Simpan Prota dan Simpan Prosem.', 'success');
+    }
+    async function paProsemRebuild() {
+      const ok = await confirmAppAction('Susun ulang Prosem dari Prota?',
+        'Pembagian Prosem per bulan di layar diganti susunan otomatis mengikuti Prota dan kapasitas RPE. Editan Prosem yang belum disimpan hilang.',
+        'Ya, Susun Ulang', 'warning', 'fa-rotate');
+      if (!ok) return;
+      paEnsurePlan().prosem = paProsemWaterfall(paState.plan);
+      paRender();
+      showToast('Prosem disusun ulang di layar. Periksa lalu tekan Simpan Prosem.', 'success');
+    }
+    async function paSavePlan(section, btn) {
+      const plan = paEnsurePlan();
+      const bad = [];
+      plan.prota.forEach((r, i) => {
+        if (!Number.isInteger(Number(r.jp)) || Number(r.jp) < 0) bad.push('Prota baris ' + (i + 1));
+        r.jp = Math.max(0, Math.round(Number(r.jp) || 0));
+      });
+      plan.prosem.forEach(mo => (mo.rows || []).forEach(r => {
+        if (!Number.isInteger(Number(r.jp)) || Number(r.jp) < 0) bad.push('Prosem ' + mo.label);
+        r.jp = Math.max(0, Math.round(Number(r.jp) || 0));
+      }));
+      if (bad.length) {
+        showToast('JP harus bilangan bulat 0 atau lebih. Periksa: ' + bad.join(', ') + '.', 'warning');
+        return;
+      }
+      const t = paPlanTotals();
+      if (t.prota > t.used.jp) {
+        const ok = await confirmAppAction('Total Prota melebihi JP efektif',
+          'Total Prota ' + t.prota + ' JP melebihi JP efektif ' + t.used.jp + ' JP sebanyak ' +
+          (t.prota - t.used.jp) + ' JP. Tetap simpan sebagai DRAF?',
+          'Tetap Simpan DRAF', 'warning', 'fa-triangle-exclamation');
+        if (!ok) return;
+      }
+      btn.disabled = true;
+      try {
+        plan.savedAt = new Date().toISOString();
+        const data = await paRpc('savePlan', { projectId: paState.project.ProjectID, plan });
+        if (data.planUpdatedAt) plan.savedAt = data.planUpdatedAt;
+        paRender();
+        paSetStatus(section + ' tersimpan sebagai DRAF. Total Prota ' + t.prota +
+          ' JP, Prosem ' + t.prosem + ' JP, JP efektif ' + t.used.jp + ' JP.', 'success');
+        showToast(section + ' tersimpan (DRAF).', 'success');
+      } catch (err) { showToast(err.message, 'error'); }
+      btn.disabled = false;
+    }
+    /* ----- Unduh RPE/Prota/Prosem berkop ----- */
+    function paKopHtml() {
+      if (typeof renderDocumentLetterheadHtml === 'function') {
+        try { return renderDocumentLetterheadHtml(''); } catch (e) {}
+      }
+      const s = STATE.settings || {};
+      const school = s.SCHOOL_NAME || "MI MA'ARIF KEDUNGBOTO";
+      const address = s.SCHOOL_ADDRESS || '';
+      return '<div style="text-align:center;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:14px">' +
+        '<div style="font-size:16pt;font-weight:bold;text-transform:uppercase">' + escapeHtml(school) + '</div>' +
+        (address ? '<div>' + escapeHtml(address) + '</div>' : '') + '</div>';
+    }
+    function paPlanTablesHtml() {
+      const p = paState.project;
+      const plan = paEnsurePlan();
+      const rpe = paRpeMonths();
+      const t = paPlanTotals();
+      const tbl = 'border-collapse:collapse;width:100%;margin:8px 0 16px';
+      const th = 'border:1px solid #444;padding:6px;background:#e8e8e8;text-align:left';
+      const td = 'border:1px solid #444;padding:6px;vertical-align:top';
+      const rpeRows = rpe.map(mo => '<tr><td style="' + td + '">' + escapeHtml(mo.label) + '</td>' +
+        '<td style="' + td + ';text-align:center">' + (mo.unknown ? '?' : mo.effDays) + '</td>' +
+        '<td style="' + td + ';text-align:center">' + (mo.unknown ? '?' : mo.weeks.toFixed(2).replace('.', ',')) + '</td>' +
+        '<td style="' + td + ';text-align:center">' + (mo.jp === null ? '?' : mo.jp) + '</td>' +
+        '<td style="' + td + '">' + escapeHtml(mo.note) + '</td></tr>').join('');
+      const protaRows = plan.prota.map((r, i) => '<tr><td style="' + td + ';text-align:center">' + (i + 1) + '</td>' +
+        '<td style="' + td + '">' + escapeHtml(r.label || '-') + '</td>' +
+        '<td style="' + td + ';text-align:center">' + (Number(r.jp) || 0) + '</td>' +
+        '<td style="' + td + '">' + escapeHtml(r.note || '') + '</td></tr>').join('');
+      const prosemRows = plan.prosem.map(mo => {
+        const rows = (mo.rows || []).filter(r => String(r.label || '').trim() || Number(r.jp) > 0);
+        if (!rows.length) return '<tr><td style="' + td + '">' + escapeHtml(mo.label) + '</td>' +
+          '<td style="' + td + '">-</td><td style="' + td + ';text-align:center">0</td>' +
+          '<td style="' + td + '"></td></tr>';
+        return rows.map((r, i) => '<tr>' +
+          (i === 0 ? '<td style="' + td + '" rowspan="' + rows.length + '">' + escapeHtml(mo.label) + '</td>' : '') +
+          '<td style="' + td + '">' + escapeHtml(r.label || '-') + '</td>' +
+          '<td style="' + td + ';text-align:center">' + (Number(r.jp) || 0) + '</td>' +
+          '<td style="' + td + '">' + escapeHtml(r.note || '') + '</td></tr>').join('');
+      }).join('');
+      return '<h2 style="text-align:center;margin:4px 0">RINCIAN PEKAN EFEKTIF, PROGRAM TAHUNAN, DAN PROGRAM SEMESTER</h2>' +
+        '<p style="text-align:center;margin:2px 0"><strong>DRAF</strong> — menunggu tanggal kalender madrasah final</p>' +
+        '<p>Mata Pelajaran: ' + escapeHtml(p.SubjectName) + '<br>Kelas: ' + escapeHtml(p.ClassName) +
+        ' · Tahun Pelajaran: ' + escapeHtml(p.AcademicYear) + ' · Semester: ' + escapeHtml(p.Semester) +
+        '<br>Alokasi: ' + (Number(p.JPPerWeek) || 4) + ' JP/minggu · JP efektif dipakai: ' + t.used.jp + ' JP' +
+        (plan.rpeNote ? '<br>Catatan: ' + escapeHtml(plan.rpeNote) : '') + '</p>' +
+        '<h3>Rincian Pekan Efektif (RPE)</h3>' +
+        '<table style="' + tbl + '"><tr><th style="' + th + ';width:26%">Bulan</th><th style="' + th + ';width:14%">Hari Efektif</th>' +
+        '<th style="' + th + ';width:14%">Pekan Efektif</th><th style="' + th + ';width:14%">JP Efektif</th><th style="' + th + ';width:32%">Keterangan</th></tr>' +
+        rpeRows + '</table>' +
+        '<h3>Program Tahunan (Prota) Semester ' + escapeHtml(p.Semester) + '</h3>' +
+        '<table style="' + tbl + '"><tr><th style="' + th + ';width:8%">No</th><th style="' + th + ';width:42%">Program / Materi</th>' +
+        '<th style="' + th + ';width:12%">JP</th><th style="' + th + ';width:38%">Keterangan</th></tr>' + protaRows +
+        '<tr><td style="' + td + '" colspan="2"><strong>Jumlah</strong></td>' +
+        '<td style="' + td + ';text-align:center"><strong>' + t.prota + '</strong></td><td style="' + td + '"></td></tr></table>' +
+        '<h3>Program Semester (Prosem)</h3>' +
+        '<table style="' + tbl + '"><tr><th style="' + th + ';width:24%">Bulan</th><th style="' + th + ';width:38%">Materi / Kegiatan</th>' +
+        '<th style="' + th + ';width:12%">JP</th><th style="' + th + ';width:26%">Keterangan</th></tr>' + prosemRows +
+        '<tr><td style="' + td + '" colspan="2"><strong>Jumlah</strong></td>' +
+        '<td style="' + td + ';text-align:center"><strong>' + t.prosem + '</strong></td><td style="' + td + '"></td></tr></table>';
+    }
+    function paPlanFileBase() {
+      return paFileBase().replace('Perangkat_Ajar_', 'RPE_Prota_Prosem_');
+    }
+    async function paConfirmPlanDownload() {
+      const plan = paEnsurePlan();
+      if (plan.savedAt) return true;
+      return confirmAppAction('Unduh sebelum disimpan?',
+        'RPE/Prota/Prosem di layar belum tersimpan di server. Dokumen tetap berlabel DRAF. Tetap unduh?',
+        'Tetap Unduh', 'warning');
+    }
+    async function paDownloadPlanWord() {
+      if (!paState.project) return;
+      if (!(await paConfirmPlanDownload())) return;
+      const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+        'xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8">' +
+        '<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;line-height:1.5}' +
+        'table{font-size:11pt}</style></head><body>' + paKopHtml() + paPlanTablesHtml() + '</body></html>';
+      const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = paPlanFileBase() + '.doc';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showToast('Word RPE/Prota/Prosem diunduh. Buka di HP untuk memeriksa.', 'success');
+    }
+    async function paDownloadPlanPdf() {
+      if (!paState.project) return;
+      if (!(await paConfirmPlanDownload())) return;
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('PDF belum siap, gunakan Unduh Word.', 'warning'); return;
+      }
+      const p = paState.project;
+      const plan = paEnsurePlan();
+      const rpe = paRpeMonths();
+      const t = paPlanTotals();
+      const s = STATE.settings || {};
+      const school = String(s.SCHOOL_NAME || "MI MA'ARIF KEDUNGBOTO").toUpperCase();
+      const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      let y = 14;
+      const line = (txt, size, bold, align) => {
+        doc.setFont('helvetica', bold ? 'bold' : 'normal');
+        doc.setFontSize(size || 11);
+        const safe = String(txt || ' ').replace(/[\u2014\u2013]/g, '-').replace(/\u00b7/g, '|');
+        doc.splitTextToSize(safe, 180).forEach(w => {
+          if (y > 282) { doc.addPage(); y = 14; }
+          if (align === 'center') doc.text(w, 105, y, { align: 'center' });
+          else doc.text(w, 15, y);
+          y += (size || 11) * 0.52;
+        });
+      };
+      const rule = () => { doc.setLineWidth(0.6); doc.line(15, y, 195, y); y += 5; };
+      line(school, 15, true, 'center');
+      if (s.SCHOOL_ADDRESS) line(s.SCHOOL_ADDRESS, 10, false, 'center');
+      rule();
+      line('RINCIAN PEKAN EFEKTIF, PROGRAM TAHUNAN, DAN PROGRAM SEMESTER', 12, true, 'center');
+      line('DRAF - menunggu tanggal kalender madrasah final', 11, true, 'center');
+      y += 2;
+      line('Mata Pelajaran: ' + p.SubjectName + ' | Kelas: ' + p.ClassName +
+        ' | Tahun Pelajaran: ' + p.AcademicYear + ' | Semester: ' + p.Semester);
+      line('Alokasi: ' + (Number(p.JPPerWeek) || 4) + ' JP/minggu | JP efektif dipakai: ' + t.used.jp + ' JP');
+      if (plan.rpeNote) line('Catatan: ' + plan.rpeNote);
+      y += 3;
+      line('Rincian Pekan Efektif (RPE)', 12, true);
+      rpe.forEach(mo => line('- ' + mo.label + ': ' +
+        (mo.unknown ? 'hari efektif belum bisa dihitung, JP ?'
+          : mo.effDays + ' hari efektif, ' + mo.weeks.toFixed(2).replace('.', ',') +
+            ' pekan, ' + mo.jp + ' JP') + ' (' + mo.note + ')'));
+      y += 3;
+      line('Program Tahunan (Prota) Semester ' + p.Semester, 12, true);
+      plan.prota.forEach((r, i) => line((i + 1) + '. ' + (r.label || '-') + ' - ' +
+        (Number(r.jp) || 0) + ' JP' + (r.note ? ' (' + r.note + ')' : '')));
+      line('Jumlah Prota: ' + t.prota + ' JP', 11, true);
+      y += 3;
+      line('Program Semester (Prosem)', 12, true);
+      plan.prosem.forEach(mo => {
+        line(mo.label, 11, true);
+        const rows = (mo.rows || []).filter(r => String(r.label || '').trim() || Number(r.jp) > 0);
+        if (!rows.length) line('  -');
+        rows.forEach(r => line('  - ' + (r.label || '-') + ' - ' + (Number(r.jp) || 0) +
+          ' JP' + (r.note ? ' (' + r.note + ')' : '')));
+      });
+      line('Jumlah Prosem: ' + t.prosem + ' JP', 11, true);
+      doc.save(paPlanFileBase() + '.pdf');
+      showToast('PDF RPE/Prota/Prosem diunduh. Buka di HP untuk memeriksa.', 'success');
+    }
     /* ----- Unduh ringkasan Tahap 1 ----- */
     function paSummaryLines() {
       const p = paState.project;
@@ -31995,6 +32591,15 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           lines.push('  ' + (g + 1) + '. ' + label + ': ' + (k['G' + (g + 1) + 'Text'] || '-'));
         });
       });
+      if (paState.plan && paState.plan.savedAt) {
+        const t = paPlanTotals();
+        lines.push('', 'TAHAP 4 — RPE · PROTA · PROSEM (DRAF)');
+        paRpeMonths().forEach(mo => lines.push(mo.label + ': ' +
+          (mo.jp === null ? 'JP belum diketahui' : mo.effDays + ' hari efektif, ' + mo.jp + ' JP')));
+        lines.push('Prota total ' + t.prota + ' JP; Prosem total ' + t.prosem +
+          ' JP; JP efektif dipakai ' + t.used.jp + ' JP.');
+        paState.plan.prota.forEach(r => lines.push('- ' + r.label + ': ' + (Number(r.jp) || 0) + ' JP'));
+      }
       return lines;
     }
     function paFileBase() {
@@ -32005,9 +32610,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     }
     async function paConfirmDownload() {
       const done = paStageStatus().st.filter(x => x === 'done').length;
-      if (done >= 3) return true;
+      if (done >= 4) return true;
       return confirmAppAction('Unduh ringkasan DRAF?',
-        'Baru ' + done + ' dari 3 tahap Tahap 1 yang selesai. Ringkasan tetap berlabel DRAF. Tetap unduh?',
+        'Baru ' + done + ' dari 4 tahap yang selesai. Ringkasan tetap berlabel DRAF. Tetap unduh?',
         'Tetap Unduh', 'warning');
     }
     async function paDownloadWord() {
