@@ -2468,6 +2468,20 @@
     html[data-theme="dark"] .pa-fold-status.filled{background:#052e16;color:#86efac}
     .pa-fold-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
     .pa-fold-tools .btn{min-height:48px;width:100%}
+    /* v22.6 transparansi kartu halaman awal (tersimpan di perangkat) */
+    :root{--login-card-alpha:.84}
+    html[data-theme="light"] .login-card{background:rgba(255,255,255,var(--login-card-alpha))!important}
+    html[data-theme="dark"] .login-card{background:rgba(15,23,42,var(--login-card-alpha))!important}
+    html[data-theme="light"] .login-title,html[data-theme="light"] .login-subtitle,html[data-theme="light"] .login-card label{text-shadow:0 1px 8px rgba(255,255,255,.95),0 0 2px #fff}
+    html[data-theme="dark"] .login-title,html[data-theme="dark"] .login-subtitle,html[data-theme="dark"] .login-card label{text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px #000}
+    .login-opacity-panel{margin-top:14px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.92);color:#0f172a;text-align:left;overflow:hidden}
+    html[data-theme="dark"] .login-opacity-panel{background:rgba(2,6,23,.92);color:#f8fafc}
+    .login-opacity-panel>summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 14px;cursor:pointer;font-weight:800;list-style:none}
+    .login-opacity-panel>summary::-webkit-details-marker{display:none}
+    .login-opacity-panel>summary .login-opacity-val{margin-left:auto;font-weight:900}
+    .login-opacity-body{padding:4px 14px 14px;border-top:1px solid var(--border)}
+    .login-opacity-body input[type="range"]{width:100%;min-height:44px;accent-color:var(--primary)}
+    .login-opacity-body .btn{min-height:48px;width:100%}
   </style>
 </head>
 <body>
@@ -2532,6 +2546,17 @@
         </button>
       </div>
 
+      <details class="login-opacity-panel" id="loginOpacityPanel">
+        <summary><span>🎚️ Transparansi kartu</span><span class="login-opacity-val" data-login-opacity-val>84%</span></summary>
+        <div class="login-opacity-body">
+          <label for="loginOpacityRange">Kepekatan kartu halaman awal: <strong data-login-opacity-val>84%</strong></label>
+          <input type="range" id="loginOpacityRange" data-login-opacity min="40" max="100" step="1" value="84"
+            aria-label="Kepekatan kartu halaman awal" oninput="loginOpacityApply(this.value,true)">
+          <p style="font-size:12.5px;margin:4px 0 10px">Geser untuk pratinjau langsung. 40% paling transparan, 100% pekat penuh. Tersimpan di perangkat ini saja, bukan di server/backup.</p>
+          <button type="button" class="btn btn-outline" onclick="loginOpacityReset()">Kembali ke Bawaan (84%)</button>
+        </div>
+      </details>
+
       <section aria-labelledby="gtkaDemoTitle" style="margin-top:18px; padding:16px; border:1px solid #f59e0b; border-radius:14px; background:#fffbeb; text-align:left;">
         <h2 id="gtkaDemoTitle" style="font-size:16px; margin:0 0 6px;"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Pratinjau Demo Game TKA</h2>
         <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px;"><strong>Demo lokal tanpa login.</strong> Hanya contoh di perangkat ini; tidak tersinkron, tidak mengakses data/backend, dan tidak masuk nilai atau ujian resmi.</p>
@@ -2544,7 +2569,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.5</div>
+      <div class="v201-login-version">Versi aplikasi v22.6</div>
     </div>
     </div>
   </div>
@@ -2561,7 +2586,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.5</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.6</span>
         </div>
       </div>
 
@@ -2652,7 +2677,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.5</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.6</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2935,7 +2960,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.5</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.6</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4627,7 +4652,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.5</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.6</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -5870,6 +5895,32 @@
       document.querySelectorAll('[data-theme-color]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-theme-color')===color));
     }
     function setCbtTheme(mode,color){const p=cbtThemePrefs();if(mode)p.mode=mode;if(color)p.color=color;try{localStorage.setItem('CBT_THEME_PREFS',JSON.stringify(p))}catch(e){}applyCbtTheme();}
+    /* v22.6 transparansi kartu login: localStorage perangkat ini saja */
+    const LOGIN_OPACITY_KEY='CBT_LOGIN_CARD_OPACITY';
+    const LOGIN_OPACITY_DEFAULT=84;
+    function loginOpacityClamp(v){const n=Math.round(Number(v));return isNaN(n)?LOGIN_OPACITY_DEFAULT:Math.min(100,Math.max(40,n));}
+    function loginOpacityGet(){try{const raw=localStorage.getItem(LOGIN_OPACITY_KEY);return raw===null?LOGIN_OPACITY_DEFAULT:loginOpacityClamp(raw);}catch(e){return LOGIN_OPACITY_DEFAULT;}}
+    function loginOpacityApply(v,save){
+      const val=loginOpacityClamp(v);
+      document.documentElement.style.setProperty('--login-card-alpha',(val/100).toFixed(2));
+      document.querySelectorAll('[data-login-opacity]').forEach(el=>{el.value=val;});
+      document.querySelectorAll('[data-login-opacity-val]').forEach(el=>{el.textContent=val+'%';});
+      if(save){try{localStorage.setItem(LOGIN_OPACITY_KEY,String(val));}catch(e){}}
+      return val;
+    }
+    function loginOpacityReset(){
+      try{localStorage.removeItem(LOGIN_OPACITY_KEY);}catch(e){}
+      return loginOpacityApply(LOGIN_OPACITY_DEFAULT,false);
+    }
+    function loginOpacityPanelHtml(prefix){
+      const val=loginOpacityGet();
+      return '<details class="login-opacity-panel"><summary><span>🎚️ Transparansi kartu halaman awal</span>'
+        +'<span class="login-opacity-val" data-login-opacity-val>'+val+'%</span></summary>'
+        +'<div class="login-opacity-body"><label for="'+prefix+'OpacityRange">Kepekatan kartu halaman awal: <strong data-login-opacity-val>'+val+'%</strong></label>'
+        +'<input type="range" id="'+prefix+'OpacityRange" data-login-opacity min="40" max="100" step="1" value="'+val+'" aria-label="Kepekatan kartu halaman awal" oninput="loginOpacityApply(this.value,true)">'
+        +'<p style="font-size:12.5px;margin:4px 0 10px">Nilai sama dengan panel di halaman login. Tersimpan di perangkat ini saja, bukan di server/backup.</p>'
+        +'<button type="button" class="btn btn-outline" onclick="loginOpacityReset()">Kembali ke Bawaan (84%)</button></div></details>';
+    }
     function toggleThemePanel(){
       let panel=document.getElementById('cbtThemePanel');
       if(panel){panel.remove();return;}
@@ -5885,6 +5936,7 @@
     }
     if(window.matchMedia){try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyCbtTheme);}catch(e){}}
     applyCbtTheme();
+    loginOpacityApply(loginOpacityGet(),false);
     /* v19.11 perbaiki tanggal dokumen Excel: cegah "Invalid Date" di docProps */
     (function(){function patch(){if(!window.XLSX||window.__cbtXlsxPatched)return;window.__cbtXlsxPatched=true;const origWrite=XLSX.writeFile;XLSX.writeFile=function(wb,filename,opts){try{wb.Props=wb.Props||{};const now=new Date();wb.Props.CreatedDate=now;wb.Props.ModifiedDate=now;}catch(e){}return origWrite.call(XLSX,wb,filename,opts);};}patch();document.addEventListener('DOMContentLoaded',patch);window.addEventListener('load',patch);})();
 
@@ -6825,6 +6877,7 @@
               : 'NIP, mata pelajaran, dan username hanya dapat diubah admin lewat Data Guru.'}</div>
           </div>
           <div class="profile-hint">Alamat, tanggal lahir, nomor HP, dan email hanya terlihat oleh ${isSelf ? 'Anda' : 'pemilik profil'} dan admin.</div>
+          ${isSelf ? loginOpacityPanelHtml('profile') : ''}
         </div>`;
       const footer = `<button type="button" class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>
         <button type="button" class="btn btn-primary" onclick="saveProfileModal(${isSelf ? 'true' : 'false'}, ${jsStringArg(p.Role)}, ${jsStringArg(p.RefID)})"><i class="fa-solid fa-floppy-disk"></i> Simpan Profil</button>`;
@@ -31016,6 +31069,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       rpmList: [], materialList: [], rpmDrafts: {}, matDraft: null,
       assessment: null, assessDraft: null,
       remedial: null, remedialDraft: null,
+      planner: null, plannerDraft: null, pkgSel: null,
       access: null, assignTeachers: null, foldOpen: {}
     };
     const PA_STAGES = [
@@ -31072,7 +31126,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || data.success === false) {
         throw new Error((data && (data.message || data.hint)) ||
-          ('HTTP ' + resp.status + ': jalankan upgrade_v22_5.sql di Supabase proyek ini (DUMMY).'));
+          ('HTTP ' + resp.status + ': jalankan upgrade_v22_6.sql di Supabase proyek ini (DUMMY).'));
       }
       return data;
     }
@@ -31111,6 +31165,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         paState.rpmDrafts = {}; paState.matDraft = null;
         paState.assessment = data.assessment || null; paState.assessDraft = null;
         paState.remedial = data.remedial || null; paState.remedialDraft = null;
+        paState.planner = data.planner || null; paState.plannerDraft = null; paState.pkgSel = null;
         paState.foldOpen = {};
         paState.openStage = 0;
         paRender();
@@ -31239,13 +31294,15 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         assessDone ? 'done' : (assessItems.length || assessKisi.length ? 'partial' : 'todo'),
         remedialDone ? 'done' : (remedialAny ? 'partial' : 'todo'), 'todo'
       ];
+      st[8] = (paState.planner && st.slice(0, 8).every(x => x === 'done')) ? 'done'
+        : (paState.planner ? 'partial' : 'todo');
       return { st, calc, cpDone, tpDone, kktpDone };
     }
     /* ----- Render daftar proyek & halaman proyek ----- */
     function paRender() {
       const root = document.getElementById('paRoot');
       if (!root) return;
-      // v22.5: render ulang tidak boleh menutup panel lipat yang sedang
+      // v22.6: render ulang tidak boleh menutup panel lipat yang sedang
       // diedit (mis. kartu soal sesudah memilih TP/bentuk soal) dan tidak
       // boleh menghilangkan fokus pilihan yang baru diganti.
       if (!paState.foldOpen) paState.foldOpen = {};
@@ -31407,9 +31464,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const current = info.st.findIndex(s => s !== 'done');
       const stages = PA_STAGES.map((name, i) => {
         const s = info.st[i];
-        const icon = s === 'done' ? '✅' : (i === current && i < 8 ? '🟡' : '⬜');
-        const label = s === 'done' ? '✅ Selesai' : (i === current && i < 8 ? '🟡 Lanjut ›' : (i < 8 ? '⬜ Belum' : '🔒 Belum dibangun'));
-        return `<button type="button" class="pa-stage${i === current && i < 8 ? ' current' : ''}"
+        const icon = s === 'done' ? '✅' : (i === current ? '🟡' : '⬜');
+        const label = s === 'done' ? '✅ Selesai' : (i === current ? '🟡 Lanjut ›' : (s === 'partial' ? '🟡 Lanjut' : '⬜ Belum'));
+        return `<button type="button" class="pa-stage${i === current ? ' current' : ''}"
           onclick="paToggleStage(${i + 1})" aria-expanded="${paState.openStage === i + 1}">
           <span>${icon} ${i + 1}. ${escapeHtml(name)}</span>
           <span class="pa-stage-state">${label}</span></button>` +
@@ -31457,9 +31514,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (n === 6) return paMaterialHtml();
       if (n === 7) return paAssessHtml();
       if (n === 8) return paRemedialHtml();
-      return `<div class="rapor-status info" style="margin:4px 0 8px">
-        Tahap ${n} (${escapeHtml(PA_STAGES[n - 1])}) belum dibangun — menyusul tahap berikutnya.
-        Selesaikan dan simpan tahap 1–8 dulu, datanya nanti dipakai otomatis di tahap ini.</div>`;
+      if (n === 9) return paPlannerHtml();
+      return '';
     }
     /* ----- Kalender madrasah & JP efektif ----- */
     function paCalendarHtml(info) {
@@ -32656,7 +32712,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
        Perangkat Ajar dibuat sebagai .docx sungguhan memakai JSZip yang
        sudah dimuat aplikasi (pola sama dengan Ekspor Soal ke Word). */
     function paDocxEsc(s) {
-      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
     function paDocxRun(text, o) {
@@ -32670,6 +32727,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         '<w:r>' + rPr + '<w:t xml:space="preserve">' + paDocxEsc(part) + '</w:t></w:r>').join('');
     }
     function paDocxP(text, o) {
+      if (text === '\f') return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
       o = o || {};
       const jc = o.align ? '<w:jc w:val="' + o.align + '"/>' : '';
       const spacing = '<w:spacing w:after="' + (o.after == null ? 120 : o.after) + '" w:line="360" w:lineRule="auto"/>';
@@ -32747,7 +32805,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         (address ? paDocxP(address, { align: 'center', after: 80, bottomBorder: true })
                  : paDocxP('', { after: 80, bottomBorder: true }));
     }
-    function paPlanDocxXml() {
+    function paPlanDocxXml(withKop) {
       const p = paState.project;
       const plan = paEnsurePlan();
       const rpe = paRpeMonths();
@@ -32770,7 +32828,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           ctr(Number(r.jp) || 0), r.note || '']));
       });
       prosemRows.push([{ t: 'Jumlah', bold: true, span: 2 }, ctrB(t.prosem), '']);
-      return paKopDocx() +
+      return (withKop === false ? '' : paKopDocx()) +
         paDocxP('RINCIAN PEKAN EFEKTIF, PROGRAM TAHUNAN, DAN PROGRAM SEMESTER',
           { bold: true, size: 14, align: 'center', after: 40 }) +
         paDocxP('DRAF — menunggu tanggal kalender madrasah final', { bold: true, align: 'center', after: 160 }) +
@@ -33336,12 +33394,17 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         'Guru mata pelajaran: ' + paTeacherName());
       return lines;
     }
-    function paLinesDocxXml(lines) {
-      return paKopDocx() + lines.map((l, i) => {
+    function paLinesDocxXml(lines, withKop, plain) {
+      return (withKop === false ? '' : paKopDocx()) + lines.map((l, i) => {
+        if (l === '\f') return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
         if (l === '') return paDocxP('', { after: 60 });
-        if (i === 0) return paDocxP(l, { bold: true, size: 14, align: 'center', after: 40 });
-        if (i === 1) return paDocxP(l, { bold: true, size: 13, align: 'center', after: 40 });
-        if (/^[A-S]\. /.test(l) || /^Pertemuan \d+/.test(l))
+        if (String(l).indexOf('# ') === 0)
+          return paDocxP(String(l).slice(2), { bold: true, size: 16, align: 'center', after: 60 });
+        if (String(l).indexOf('## ') === 0)
+          return paDocxP(String(l).slice(3), { bold: true, size: 14, after: 100 });
+        if (!plain && i === 0) return paDocxP(l, { bold: true, size: 14, align: 'center', after: 40 });
+        if (!plain && i === 1) return paDocxP(l, { bold: true, size: 13, align: 'center', after: 40 });
+        if (/^[A-S]\. /.test(l) || /^Pertemuan \d+/.test(l) || /^BELUM LENGKAP/.test(l))
           return paDocxP(l, { bold: true, size: 13, after: 80 });
         return paDocxP(l);
       }).join('');
@@ -33371,10 +33434,16 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (s.SCHOOL_ADDRESS) line(s.SCHOOL_ADDRESS, 10, false, 'center');
       doc.setLineWidth(0.6); doc.line(15, y, 195, y); y += 6;
       lines.forEach((l, i) => {
+        if (l === '\f') { doc.addPage(); y = 14; return; }
         if (l === '') { y += 3; return; }
-        line(l, i === 0 ? 13 : (/^[A-S]\. /.test(l) || /^Pertemuan \d+/.test(l) ? 12 : 11),
-          i <= 1 || /^[A-S]\. /.test(l) || /^Pertemuan \d+/.test(l),
-          i <= 2 ? 'center' : '');
+        const big = String(l).indexOf('# ') === 0;
+        const head = String(l).indexOf('## ') === 0;
+        const txt = (big || head) ? String(l).slice(big ? 2 : 3) : l;
+        const isHead = head || /^[A-S]\. /.test(l) || /^Pertemuan \d+/.test(l) ||
+          /^BELUM LENGKAP/.test(l);
+        line(txt, big ? 15 : (i === 0 ? 13 : (isHead ? 12 : 11)),
+          big || i <= 1 || isHead,
+          (big || i <= 2) ? 'center' : '');
       });
       doc.save(fileBase + '.pdf');
       showToast(okMessage, 'success');
@@ -33955,8 +34024,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         'Mata Pelajaran: '+p.SubjectName,
         'Kelas: '+p.ClassName+' · Tahun Pelajaran: '+p.AcademicYear+' · Semester: '+p.Semester,''];
     }
-    function paKisiLines(){
-      const d=paAssessDraft(); const chk=paAssessCheck(d);
+    function paKisiLines(dArg){
+      const d=dArg||paAssessDraft(); const chk=paAssessCheck(d);
       const lines=paAssessHeadLines('KISI-KISI SOAL — '+String(d.title||'').toUpperCase());
       d.kisi.forEach((k,i)=>{ const tp=paAssessTp(k.tpId);
         const tpIdx=paState.tpList.findIndex(t=>t.TPID===k.tpId);
@@ -33969,8 +34038,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         (chk.uncovered.length?' · TP belum tercakup: '+chk.uncovered.map(x=>'TP '+(x.idx+1)).join(', '):' · Semua TP tercakup.'));
       return lines;
     }
-    function paKartuLines(){
-      const d=paAssessDraft();
+    function paKartuLines(dArg){
+      const d=dArg||paAssessDraft();
       const lines=paAssessHeadLines('KARTU SOAL GURU — '+String(d.title||'').toUpperCase());
       lines.push('Dokumen guru: memuat kunci dan pedoman penskoran. Jangan dibagikan ke siswa.','');
       d.items.forEach((it,i)=>{ const tp=paAssessTp(it.tpId);
@@ -33987,8 +34056,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       });
       return lines;
     }
-    function paSiswaLines(){
-      const d=paAssessDraft(); const p=paState.project;
+    function paSiswaLines(dArg){
+      const d=dArg||paAssessDraft(); const p=paState.project;
       const lines=['SOAL '+String(p.SubjectName||'').toUpperCase()+' KELAS '+String(p.ClassName||'').toUpperCase(),
         'DRAF menunggu persetujuan guru','',
         'Nama: ______________________   Kelas: '+p.ClassName,'',
@@ -34023,7 +34092,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       paSaveDocx(blob,paAssessFileBase(kind),'Word '+label+' (.docx) diunduh. Buka di HP untuk memeriksa.');
     }
 
-    /* ----- Tahap 8: Remedial & Pengayaan per TP (v22.5) ----- */
+    /* ----- Tahap 8: Remedial & Pengayaan per TP (v22.6) ----- */
     function paRemedialMode(tp) {
       const el = String((tp && tp.ElementName) || '');
       const draft = (paState.rpmDrafts || {})[el];
@@ -34271,8 +34340,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       } catch (err) { showToast(err.message || 'Remedial & pengayaan gagal disimpan.', 'error'); }
       btn.disabled = false;
     }
-    function paRemedialLines() {
-      const d = paRemedialDraft(); const p = paState.project;
+    function paRemedialLines(dArg) {
+      const d = dArg || paRemedialDraft(); const p = paState.project;
       const lines = ['REMEDIAL & PENGAYAAN PER TP — ' + String(d.title || '').toUpperCase(),
         'DRAF menunggu persetujuan guru', '',
         'Mata Pelajaran: ' + p.SubjectName,
@@ -34317,6 +34386,645 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       paSaveDocx(blob, paRemedialFileBase(),
         'Word remedial & pengayaan (.docx) diunduh. Buka di HP untuk memeriksa.');
     }
+    /* ----- Tahap 9: Teacher Planner & Cetak Paket (v22.6) ----- */
+    function paPlannerDraft() {
+      if (!paState.plannerDraft) {
+        const pl = paState.planner || null;
+        const doc = (pl && pl.DocJSON) || {};
+        paState.plannerDraft = {
+          plannerId: pl ? pl.PlannerID : '',
+          title: (pl && pl.Title) || 'Teacher Planner',
+          savedAt: pl ? (pl.UpdatedAt || '') : '',
+          notes: typeof doc.notes === 'string' ? doc.notes : '',
+          checked: (doc.checked && typeof doc.checked === 'object') ? Object.assign({}, doc.checked) : {}
+        };
+      }
+      return paState.plannerDraft;
+    }
+    function paPlannerCheck(key, checked) {
+      const d = paPlannerDraft();
+      if (checked) d.checked[key] = true; else delete d.checked[key];
+    }
+    async function paSavePlanner(btn) {
+      const d = paPlannerDraft();
+      btn.disabled = true;
+      try {
+        const data = await paRpc('savePlanner', { projectId: paState.project.ProjectID,
+          plannerId: d.plannerId || '', title: d.title,
+          doc: { notes: d.notes, checked: d.checked } });
+        d.plannerId = data.plannerId;
+        d.savedAt = data.updatedAt || new Date().toISOString();
+        paState.planner = { PlannerID: d.plannerId, Title: d.title,
+          DocJSON: { notes: d.notes, checked: d.checked }, UpdatedAt: d.savedAt };
+        paRender();
+        showToast('Catatan Teacher Planner tersimpan di server (DRAF).', 'success');
+      } catch (err) { showToast(err.message || 'Planner gagal disimpan.', 'error'); }
+      btn.disabled = false;
+    }
+    function paStageGap(n) {
+      const info = paStageStatus();
+      if (info.st[n - 1] === 'done') return '';
+      if (n === 1) return 'CP/analisis CP belum lengkap untuk semua elemen.';
+      if (n === 2) return 'TP belum lengkap (elemen, teks TP, atau JP) atau total JP TP melebihi JP efektif.';
+      if (n === 3) {
+        const bad = paState.tpList.map((t, i) => {
+          const k = paState.kktpMap[t.TPID] || {};
+          const gs = ['G1Text', 'G2Text', 'G3Text', 'G4Text'].map(g => String(k[g] || '').trim());
+          return (gs.every(x => x !== '') && new Set(gs).size === 4) ? null : 'TP ' + (i + 1);
+        }).filter(Boolean);
+        return 'KKTP belum lengkap pada ' + (bad.join(', ') || 'TP yang ada') + '.';
+      }
+      if (n === 4) {
+        if (!paState.plan || !paState.plan.savedAt) return 'RPE/Prota/Prosem belum tersimpan di server.';
+        const t = paPlanTotals();
+        return 'Jumlah RPE/Prota/Prosem belum cocok (Prota ' + t.prota + ' JP, Prosem ' +
+          t.prosem + ' JP, JP efektif dipakai ' + t.used.jp + ' JP).';
+      }
+      if (n === 5) {
+        const miss = paModuleGroups().filter(g => !paRpmOf(g.element)).map(g => g.element);
+        return 'Modul RPM belum tersimpan: ' + (miss.join(', ') || '-') + '.';
+      }
+      if (n === 6) {
+        const miss = paState.cpList.filter(c => !(paState.materialList || []).some(m =>
+          String(m.ElementName || '').trim().toLowerCase() ===
+          String(c.ElementName || '').trim().toLowerCase())).map(c => c.ElementName);
+        return 'Bahan ajar/LKPD tersimpan belum ada untuk elemen: ' + (miss.join(', ') || '-') + '.';
+      }
+      if (n === 7) {
+        if (!paState.assessment) return 'Kisi-kisi & kartu soal belum tersimpan di server.';
+        const chk = paAssessCheck(paSavedAssessDraft());
+        const parts = [];
+        if (chk.uncovered.length) parts.push('TP belum tercakup kisi-kisi: ' +
+          chk.uncovered.map(x => 'TP ' + (x.idx + 1)).join(', '));
+        if (chk.diff !== 0) parts.push('kartu soal dibuat ' + chk.madeTotal +
+          ' dari rencana ' + chk.plannedTotal);
+        return parts.join('; ') || 'Kisi-kisi/kartu soal belum lengkap.';
+      }
+      if (n === 8) {
+        if (!paState.remedial) return 'Remedial & pengayaan belum tersimpan di server.';
+        const d = paSavedRemedialDraft();
+        const bad = paState.tpList.map((t, i) => {
+          const it = d.items[i] || {};
+          return ['reteach', 'guided', 'equivalent', 'enrichment']
+            .every(k => String(it[k] || '').trim() !== '') ? null : 'TP ' + (i + 1);
+        }).filter(Boolean);
+        return 'Remedial & pengayaan belum lengkap pada ' + (bad.join(', ') || 'TP yang ada') + '.';
+      }
+      return 'Tahap ini belum selesai.';
+    }
+    function paSavedAssessDraft() {
+      const a = paState.assessment || null;
+      const doc = (a && a.DocJSON) || {};
+      return { assessmentId: a ? a.AssessmentID : '',
+        title: (a && a.Title) || 'Kisi-kisi dan Kartu Soal',
+        savedAt: a ? (a.UpdatedAt || '') : '',
+        kisi: Array.isArray(doc.kisi) ? doc.kisi : [],
+        items: Array.isArray(doc.items) ? doc.items : [], aiProposals: [], aiTpId: '' };
+    }
+    function paSavedRemedialDraft() {
+      const r = paState.remedial || null;
+      const doc = (r && r.DocJSON) || {};
+      const savedItems = Array.isArray(doc.items) ? doc.items : [];
+      return { remedialId: r ? r.RemedialID : '',
+        title: (r && r.Title) || 'Remedial & Pengayaan per TP',
+        savedAt: r ? (r.UpdatedAt || '') : '',
+        items: paState.tpList.map(t => {
+          const old = savedItems.find(x => x.tpId === t.TPID) || {};
+          return { tpId: t.TPID, reteach: old.reteach || '', guided: old.guided || '',
+            equivalent: old.equivalent || '', enrichment: old.enrichment || '',
+            cinta: old.cinta || '' };
+        }), ai: null };
+    }
+    function paSavedRpm(g) {
+      const saved = paRpmOf(g.element);
+      if (!saved) return null;
+      const doc = saved.DocJSON || {};
+      return { rpmId: saved.RpmID, title: saved.Title || g.title,
+        jp: Number(saved.JP) || 0,
+        mode: doc.mode === 'deep' ? 'deep' : 'cinta',
+        cinta: Array.isArray(doc.cinta) ? doc.cinta : [],
+        cintaText: doc.cintaText || '',
+        sections: doc.sections || {},
+        meetings: Array.isArray(doc.meetings) ? doc.meetings : [],
+        savedAt: saved.UpdatedAt || '' };
+    }
+    function paAudit() {
+      const info = paStageStatus();
+      const rows = [];
+      const add = (label, ok, detail) => rows.push({ label, ok: !!ok, detail });
+      const t = paPlanTotals();
+      const planSaved = !!(paState.plan && paState.plan.savedAt);
+      const reserve = planSaved ? paState.plan.prota
+        .filter(r => r.kind && r.kind !== 'bab')
+        .reduce((s, r) => s + (Number(r.jp) > 0 ? Number(r.jp) : 0), 0) : 0;
+      const babJp = t.prota - reserve;
+      const tpJp = paTpJpTotal();
+      add('JP Prota vs JP efektif', planSaved && t.prota === t.used.jp,
+        planSaved ? 'Prota ' + t.prota + ' JP, JP efektif dipakai ' + t.used.jp +
+          ' JP (termasuk cadangan STS/SAT/remedial ' + reserve + ' JP).'
+          : 'RPE/Prota/Prosem belum tersimpan; angka di layar belum bisa diaudit sebagai dokumen final.');
+      add('JP TP vs JP bab Prota', planSaved && tpJp === babJp,
+        'Total JP ' + paState.tpList.length + ' TP = ' + tpJp + ' JP; JP bab/materi Prota = ' +
+        babJp + ' JP (Prota ' + t.prota + ' dikurangi cadangan ' + reserve + ' JP).');
+      const groups = paModuleGroups();
+      const rpmSaved = groups.map(g => paSavedRpm(g)).filter(Boolean);
+      const rpmJp = rpmSaved.reduce((s, d) => s + (Number(d.jp) || 0), 0);
+      const meetCount = rpmSaved.reduce((s, d) => s + d.meetings.length, 0);
+      add('JP & pertemuan RPM tersimpan', rpmSaved.length === groups.length && groups.length > 0 &&
+          rpmJp === tpJp && meetCount * 2 >= rpmJp,
+        rpmSaved.length + ' dari ' + groups.length + ' modul tersimpan, total ' + rpmJp +
+        ' JP dalam ' + meetCount + ' pertemuan (2 JP/pertemuan = ' + (meetCount * 2) +
+        ' JP), dibandingkan total JP TP ' + tpJp + ' JP.');
+      const kktpBad = paState.tpList.filter(t2 => {
+        const k = paState.kktpMap[t2.TPID] || {};
+        const gs = ['G1Text', 'G2Text', 'G3Text', 'G4Text'].map(g => String(k[g] || '').trim());
+        return !(gs.every(x => x !== '') && new Set(gs).size === 4);
+      }).length;
+      add('KKTP lengkap per TP', paState.tpList.length > 0 && kktpBad === 0,
+        (paState.tpList.length - kktpBad) + ' dari ' + paState.tpList.length +
+        ' TP punya 4 gradasi KKTP berbeda.');
+      const chk = paAssessCheck(paSavedAssessDraft());
+      add('TP tercakup kisi-kisi', !!paState.assessment && chk.uncovered.length === 0 && chk.diff === 0,
+        paState.assessment
+          ? (paState.tpList.length - chk.uncovered.length) + ' dari ' + paState.tpList.length +
+            ' TP tercakup; rencana ' + chk.plannedTotal + ' soal, kartu dibuat ' + chk.madeTotal + ' soal.'
+          : 'Kisi-kisi & kartu soal belum tersimpan.');
+      const rem = paSavedRemedialDraft();
+      const remBad = paState.tpList.filter((t2, i) => {
+        const it = rem.items[i] || {};
+        return !['reteach', 'guided', 'equivalent', 'enrichment']
+          .every(k => String(it[k] || '').trim() !== '');
+      }).length;
+      add('TP tercakup remedial & pengayaan', !!paState.remedial && remBad === 0 && paState.tpList.length > 0,
+        paState.remedial
+          ? (paState.tpList.length - remBad) + ' dari ' + paState.tpList.length + ' TP lengkap.'
+          : 'Remedial & pengayaan belum tersimpan.');
+      const modes = rpmSaved.map(d => d.mode);
+      const mixed = modes.includes('cinta') && modes.includes('deep');
+      const cintaIncomplete = groups.filter(g => {
+        const d = paSavedRpm(g);
+        return d && d.mode === 'cinta' && !(d.cinta.length && String(d.cintaText || '').trim());
+      }).map(g => g.element);
+      add('Mode Berbasis Cinta konsisten', rpmSaved.length > 0 && !mixed && cintaIncomplete.length === 0,
+        rpmSaved.length
+          ? 'Mode modul tersimpan: ' + groups.map(g => {
+              const d = paSavedRpm(g);
+              return g.element + ' = ' + (d ? paRpmModeLabel(d.mode) : 'belum tersimpan');
+            }).join('; ') + '.' +
+            (mixed ? ' Mode campuran antar modul — periksa apakah memang disengaja.' : '') +
+            (cintaIncomplete.length ? ' Kaitan cinta belum lengkap: ' + cintaIncomplete.join(', ') + '.' : '')
+          : 'Belum ada modul RPM tersimpan untuk diperiksa modenya.');
+      const incomplete = [];
+      for (let n = 1; n <= 8; n++) if (info.st[n - 1] !== 'done') incomplete.push(n);
+      add('Tahap 1–8 selesai', incomplete.length === 0,
+        incomplete.length
+          ? 'Belum selesai: ' + incomplete.map(n => 'Tahap ' + n + ' ' + PA_STAGES[n - 1]).join(', ') + '.'
+          : 'Semua tahap 1–8 berstatus Selesai.');
+      const cal = paState.project.CalendarJSON || {};
+      const calMissing = [['startDate', 'masuk semester'], ['stsStart', 'STS mulai'],
+        ['stsEnd', 'STS selesai'], ['examDate', 'TKA/ujian madrasah'], ['satDate', 'SAT']]
+        .filter(([k]) => !String(cal[k] || '').trim()).map(([, label]) => label);
+      add('Tanggal kalender madrasah (DRAF)', calMissing.length === 0,
+        calMissing.length
+          ? 'Tanggal belum diisi: ' + calMissing.join(', ') +
+            '. Semua dokumen tetap berlabel DRAF sampai tanggal final dari kepala sekolah/wakil.'
+          : 'Tanggal kalender terisi, tetap DRAF sampai disahkan kepala sekolah/wakil.');
+      return { rows, incomplete, warns: rows.filter(r => !r.ok), info };
+    }
+    function paPlannerTasks(audit) {
+      const tasks = [];
+      audit.incomplete.forEach(n => tasks.push({
+        key: 'stage-' + n,
+        label: 'Selesaikan Tahap ' + n + ' · ' + PA_STAGES[n - 1],
+        detail: paStageGap(n) }));
+      const cal = paState.project.CalendarJSON || {};
+      [['startDate', 'Masuk semester'], ['stsStart', 'STS mulai'], ['stsEnd', 'STS selesai'],
+       ['examDate', 'TKA/ujian madrasah mulai'], ['satDate', 'SAT mulai'],
+       ['endDate', 'Hari KBM terakhir']].forEach(([k, label]) => {
+        tasks.push({ key: 'cal-' + k,
+          label: 'Konfirmasi tanggal DRAF: ' + label,
+          detail: String(cal[k] || '').trim()
+            ? 'Terisi ' + cal[k] + ' (DRAF, menunggu pengesahan kepala sekolah/wakil).'
+            : 'Belum diisi di Kalender Madrasah.' });
+      });
+      (Array.isArray(cal.holidays) ? cal.holidays : []).forEach((h, i) => {
+        tasks.push({ key: 'cal-holiday-' + i,
+          label: 'Konfirmasi libur DRAF: ' + (h.label || 'libur/non-KBM'),
+          detail: (h.start || '?') + ' s.d. ' + (h.end || '?') + ' (DRAF).' });
+      });
+      if (!paPlannerDraft().savedAt) tasks.push({ key: 'planner-save',
+        label: 'Simpan catatan Teacher Planner',
+        detail: 'Catatan dan centang tugas di bawah tersimpan di server per proyek.' });
+      return tasks;
+    }
+    function paPackageSel() {
+      if (!paState.pkgSel) paState.pkgSel = { cpAtp: true, kktp: true, plan: true,
+        rpm: true, material: true, assess: true, remedial: true,
+        pengesahan: true, siswa: false };
+      return paState.pkgSel;
+    }
+    function paPkgToggle(key, checked) { paPackageSel()[key] = !!checked; }
+    function paIncompleteMark(n) {
+      const info = paStageStatus();
+      if (info.st[n - 1] === 'done') return [];
+      return ['BELUM LENGKAP — Tahap ' + n + ' ' + PA_STAGES[n - 1] + ': ' + paStageGap(n),
+        'Bagian ini dicetak apa adanya dari data tersimpan, tanpa mengarang isi.'];
+    }
+    function paCpAtpLines() {
+      const lines = ['## TAHAP 1 — CAPAIAN PEMBELAJARAN & ANALISIS CP']
+        .concat(paIncompleteMark(1));
+      if (!paState.cpList.length) lines.push('BELUM LENGKAP — belum ada elemen CP tersimpan.');
+      paState.cpList.forEach(c => {
+        lines.push('', 'Elemen: ' + c.ElementName, 'CP: ' + (c.CPText || '-'),
+          'Sumber: ' + (c.SourceText || '-'), 'Analisis: ' + (c.AnalysisText || '-'));
+      });
+      lines.push('', '## TAHAP 2 — ATP & TUJUAN PEMBELAJARAN');
+      lines.push.apply(lines, paIncompleteMark(2));
+      if (!paState.tpList.length) lines.push('BELUM LENGKAP — belum ada TP tersimpan.');
+      paState.tpList.forEach((t, i) => {
+        lines.push((i + 1) + '. [' + t.ElementName + ' · ' + (t.MaterialName || '-') +
+          (t.JP ? ' · ' + t.JP + ' JP' : ' · JP belum diisi') + '] ' + t.TPText);
+      });
+      lines.push('Total JP TP: ' + paTpJpTotal() + ' JP.');
+      return lines;
+    }
+    function paKktpLines() {
+      const lines = ['## TAHAP 3 — KKTP DESKRIPTIF'].concat(paIncompleteMark(3));
+      if (!paState.tpList.length) lines.push('BELUM LENGKAP — belum ada TP untuk KKTP.');
+      paState.tpList.forEach((t, i) => {
+        const k = paState.kktpMap[t.TPID] || {};
+        lines.push('', 'TP ' + (i + 1) + ' [' + t.ElementName + ']: ' + t.TPText);
+        PA_KKTP_LABELS.forEach((label, g) => {
+          lines.push('  ' + (g + 1) + '. ' + label + ': ' + (k['G' + (g + 1) + 'Text'] || '-'));
+        });
+      });
+      return lines;
+    }
+    function paPlanLines() {
+      const lines = ['## TAHAP 4 — RPE · PROTA · PROSEM'].concat(paIncompleteMark(4));
+      if (!paState.plan || !paState.plan.savedAt) {
+        lines.push('BELUM LENGKAP — RPE/Prota/Prosem belum tersimpan di server; ' +
+          'angka usulan di layar tidak dicetak sebagai isi paket.');
+        return lines;
+      }
+      const p = paState.project;
+      const plan = paEnsurePlan();
+      const t = paPlanTotals();
+      lines.push('Mata Pelajaran: ' + p.SubjectName + ' · Kelas: ' + p.ClassName +
+        ' · Tahun Pelajaran: ' + p.AcademicYear + ' · Semester: ' + p.Semester,
+        'Alokasi: ' + (Number(p.JPPerWeek) || 4) + ' JP/minggu · JP efektif dipakai: ' + t.used.jp + ' JP',
+        '', 'Rincian Pekan Efektif (RPE)');
+      paRpeMonths().forEach(mo => lines.push('- ' + mo.label + ': ' +
+        (mo.jp === null ? 'JP belum diketahui (menunggu tanggal akhir)'
+          : mo.effDays + ' hari efektif, ' + mo.weeks.toFixed(2).replace('.', ',') +
+            ' pekan, ' + mo.jp + ' JP') + ' (' + mo.note + ')'));
+      lines.push('', 'Program Tahunan (Prota) Semester ' + p.Semester);
+      plan.prota.forEach((r, i) => lines.push((i + 1) + '. ' + (r.label || '-') + ' — ' +
+        (Number(r.jp) || 0) + ' JP' + (r.note ? ' (' + r.note + ')' : '')));
+      lines.push('Jumlah Prota: ' + t.prota + ' JP', '', 'Program Semester (Prosem)');
+      plan.prosem.forEach(mo => {
+        lines.push(mo.label);
+        const rows = (mo.rows || []).filter(r => String(r.label || '').trim() || Number(r.jp) > 0);
+        if (!rows.length) lines.push('  -');
+        rows.forEach(r => lines.push('  - ' + (r.label || '-') + ' — ' +
+          (Number(r.jp) || 0) + ' JP' + (r.note ? ' (' + r.note + ')' : '')));
+      });
+      lines.push('Jumlah Prosem: ' + t.prosem + ' JP');
+      return lines;
+    }
+    function paRpmPackageLines() {
+      const lines = ['## TAHAP 5 — RPM PER MODUL'].concat(paIncompleteMark(5));
+      const groups = paModuleGroups();
+      if (!groups.length) lines.push('BELUM LENGKAP — belum ada elemen CP untuk modul RPM.');
+      groups.forEach(g => {
+        const d = paSavedRpm(g);
+        lines.push('');
+        if (!d) {
+          lines.push('BELUM LENGKAP — Modul elemen ' + g.element + ' (' + g.title +
+            ') belum tersimpan di server; isi draf di layar tidak dicetak.');
+          return;
+        }
+        lines.push.apply(lines, paRpmLines(g, d));
+      });
+      return lines;
+    }
+    function paMaterialPackageLines() {
+      const lines = ['## TAHAP 6 — BAHAN AJAR & LKPD TERSIMPAN'].concat(paIncompleteMark(6));
+      const list = paState.materialList || [];
+      if (!list.length) lines.push('BELUM LENGKAP — belum ada bahan ajar/LKPD tersimpan.');
+      list.forEach(m => { lines.push(''); lines.push.apply(lines, paMaterialLines(m)); });
+      return lines;
+    }
+    function paAssessPackageLines() {
+      const lines = ['## TAHAP 7 — KISI-KISI & KARTU SOAL GURU (KUNCI + PEDOMAN)']
+        .concat(paIncompleteMark(7));
+      if (!paState.assessment) {
+        lines.push('BELUM LENGKAP — kisi-kisi & kartu soal belum tersimpan di server.');
+        return lines;
+      }
+      const d = paSavedAssessDraft();
+      lines.push('', 'Dokumen guru: memuat kunci dan pedoman penskoran. Jangan dibagikan ke siswa.');
+      lines.push.apply(lines, paKisiLines(d));
+      lines.push('');
+      lines.push.apply(lines, paKartuLines(d));
+      return lines;
+    }
+    function paRemedialPackageLines() {
+      const lines = ['## TAHAP 8 — REMEDIAL & PENGAYAAN'].concat(paIncompleteMark(8));
+      if (!paState.remedial) {
+        lines.push('BELUM LENGKAP — remedial & pengayaan belum tersimpan di server.');
+        return lines;
+      }
+      lines.push.apply(lines, paRemedialLines(paSavedRemedialDraft()));
+      return lines;
+    }
+    function paApprovalLines() {
+      const p = paState.project;
+      return ['## LEMBAR PENGESAHAN', '',
+        'Perangkat Ajar ' + p.SubjectName + ' Kelas ' + p.ClassName +
+        ' Tahun Pelajaran ' + p.AcademicYear + ' Semester ' + p.Semester +
+        ' ini berstatus DRAF sampai tanggal kalender madrasah final dan disahkan.',
+        '', 'Mengetahui,', 'Kepala Madrasah', '', '', '',
+        paPrincipalName(), 'NIP. ............................',
+        '', 'Guru Mata Pelajaran', '', '', '',
+        paTeacherName(), 'NIP. ............................',
+        '', 'Tempat/Tanggal: ............................'];
+    }
+    function paPackageSections(sel) {
+      const info = paStageStatus();
+      const stLabel = n => info.st[n - 1] === 'done' ? 'Selesai' : 'BELUM LENGKAP';
+      const all = [
+        { key: 'cpAtp', title: 'Tahap 1–2 · CP-ATP-TP', status: stLabel(1) + ' / ' + stLabel(2),
+          lines: () => paCpAtpLines() },
+        { key: 'kktp', title: 'Tahap 3 · KKTP', status: stLabel(3),
+          lines: () => paKktpLines() },
+        { key: 'plan', title: 'Tahap 4 · RPE/Prota/Prosem', status: stLabel(4),
+          lines: () => paPlanLines(), planDocx: true },
+        { key: 'rpm', title: 'Tahap 5 · RPM per Modul', status: stLabel(5),
+          lines: () => paRpmPackageLines() },
+        { key: 'material', title: 'Tahap 6 · Bahan Ajar & LKPD', status: stLabel(6),
+          lines: () => paMaterialPackageLines() },
+        { key: 'assess', title: 'Tahap 7 · Kisi-kisi & Kartu Soal Guru (kunci + pedoman)',
+          status: stLabel(7), lines: () => paAssessPackageLines() },
+        { key: 'remedial', title: 'Tahap 8 · Remedial & Pengayaan', status: stLabel(8),
+          lines: () => paRemedialPackageLines() },
+        { key: 'pengesahan', title: 'Lembar Pengesahan Kepala Madrasah & Guru',
+          status: 'DRAF', lines: () => paApprovalLines() }
+      ];
+      return all.filter(s => sel[s.key]);
+    }
+    function paPackageCoverTocLines(sel) {
+      const p = paState.project;
+      const audit = paAudit();
+      const done8 = 8 - audit.incomplete.length;
+      const lines = ['# PERANGKAT AJAR',
+        '# ' + String(p.SubjectName || '').toUpperCase() + ' KELAS ' + String(p.ClassName || '').toUpperCase(),
+        'DRAF — menunggu tanggal kalender madrasah final dan pengesahan', '',
+        'Satuan pendidikan: ' + ((STATE.settings || {}).SCHOOL_NAME || "MI MA'ARIF KEDUNGBOTO"),
+        'Mata pelajaran: ' + p.SubjectName + ' · Kelas: ' + p.ClassName,
+        'Tahun pelajaran: ' + p.AcademicYear + ' · Semester: ' + p.Semester,
+        'Format: ' + p.FormatName + ' · ' + (Number(p.JPPerWeek) || 4) + ' JP/minggu',
+        'Guru: ' + paTeacherName() + ' · Kepala madrasah: ' + paPrincipalName(),
+        'Kemajuan: ' + done8 + ' dari 8 tahap selesai' +
+          (audit.incomplete.length
+            ? '; BELUM LENGKAP: ' + audit.incomplete.map(n => 'Tahap ' + n).join(', ')
+            : ''),
+        '', '\f', '## DAFTAR ISI',
+        'Nomor halaman mengikuti hasil cetak/jilid; status tiap bagian dicantumkan apa adanya.'];
+      paPackageSections(sel).forEach((s, i) => {
+        lines.push((i + 1) + '. ' + s.title + ' — ' + s.status);
+      });
+      if (sel.siswa) lines.push((paPackageSections(sel).length + 1) +
+        '. Lampiran · Soal Siswa (tanpa kunci) — terpisah di akhir paket');
+      return lines;
+    }
+    function paPackageLines(sel) {
+      const lines = paPackageCoverTocLines(sel);
+      paPackageSections(sel).forEach(s => {
+        lines.push('', '\f');
+        lines.push.apply(lines, s.lines());
+      });
+      if (sel.siswa) {
+        lines.push('', '\f', '## LAMPIRAN — SOAL SISWA (TANPA KUNCI)',
+          'Lampiran terpisah untuk siswa: tidak memuat kunci dan pedoman penskoran.');
+        if (!paState.assessment) lines.push('BELUM LENGKAP — soal belum tersimpan di server.');
+        else lines.push.apply(lines, paSiswaLines(paSavedAssessDraft()));
+      }
+      return lines;
+    }
+    function paPackageDocxXml(sel) {
+      let xml = paKopDocx() + paLinesDocxXml(paPackageCoverTocLines(sel), false);
+      paPackageSections(sel).forEach(s => {
+        xml += paDocxP('\f');
+        if (s.planDocx && paState.plan && paState.plan.savedAt) {
+          xml += paLinesDocxXml(['## TAHAP 4 — RPE · PROTA · PROSEM']
+            .concat(paIncompleteMark(4)), false, true);
+          xml += paPlanDocxXml(false);
+        } else {
+          xml += paLinesDocxXml(s.lines(), false, true);
+        }
+      });
+      if (sel.siswa) {
+        const lines = ['## LAMPIRAN — SOAL SISWA (TANPA KUNCI)',
+          'Lampiran terpisah untuk siswa: tidak memuat kunci dan pedoman penskoran.'];
+        if (!paState.assessment) lines.push('BELUM LENGKAP — soal belum tersimpan di server.');
+        else lines.push.apply(lines, paSiswaLines(paSavedAssessDraft()));
+        xml += paDocxP('\f') + paLinesDocxXml(lines, false, true);
+      }
+      return xml;
+    }
+    function paPackageFileBase() {
+      return paFileBase().replace('Perangkat_Ajar_', 'Paket_Perangkat_Ajar_');
+    }
+    async function paDownloadPackage(format) {
+      if (!paState.project) return;
+      const sel = paPackageSel();
+      if (!Object.keys(sel).some(k => sel[k])) {
+        showToast('Centang minimal satu isi paket dulu.', 'warning'); return;
+      }
+      const audit = paAudit();
+      if (audit.incomplete.length) {
+        const ok = await confirmAppAction('Unduh paket DRAF belum lengkap?',
+          'Tahap belum selesai: ' + audit.incomplete.map(n => 'Tahap ' + n).join(', ') +
+          '. Bagian itu ditandai BELUM LENGKAP di dalam paket dan isinya tidak dikarang. Tetap unduh DRAF?',
+          'Tetap Unduh DRAF', 'warning');
+        if (!ok) return;
+      }
+      if (format === 'pdf') {
+        paDownloadLinesPdf(paPackageLines(sel), paPackageFileBase(),
+          'PDF paket Perangkat Ajar (DRAF) diunduh. Buka di HP untuk memeriksa.');
+        return;
+      }
+      const blob = await paMakeDocxBlob(paPackageDocxXml(sel));
+      if (!blob) return;
+      paSaveDocx(blob, paPackageFileBase(),
+        'Word paket Perangkat Ajar (.docx, DRAF) diunduh. Buka di HP untuk memeriksa.');
+    }
+    function paStageDownloadsHtml() {
+      const groups = paModuleGroups();
+      const btn = (label, onclick) => '<button type="button" class="btn btn-outline" onclick="' +
+        onclick + '">' + escapeHtml(label) + '</button>';
+      let html = '<p class="rapor-note">Memakai unduhan tiap tahap yang sudah ada. ' +
+        'Simpan tahapnya dulu agar isi unduhan sama dengan server.</p>' +
+        '<h4>Tahap 1–3 · Ringkasan CP-ATP-KKTP</h4><div class="pa-saved-actions">' +
+        btn('Word Ringkasan', 'paDownloadWord()') + btn('PDF Ringkasan', 'paDownloadPdf()') + '</div>' +
+        '<h4>Tahap 4 · RPE/Prota/Prosem</h4><div class="pa-saved-actions">' +
+        btn('Word RPE/Prota/Prosem', 'paDownloadPlanWord()') +
+        btn('PDF RPE/Prota/Prosem', 'paDownloadPlanPdf()') + '</div>' +
+        '<h4>Tahap 5 · RPM per Modul</h4>';
+      html += groups.length ? groups.map((g, gi) =>
+        '<p class="rapor-note"><strong>Modul ' + escapeHtml(g.element) + '</strong> · ' +
+        escapeHtml(g.title) + (paRpmOf(g.element) ? ' · tersimpan' : ' · belum disimpan') + '</p>' +
+        '<div class="pa-saved-actions">' +
+        btn('Word Modul ' + g.element, 'paDownloadRpmWord(' + gi + ')') +
+        btn('PDF Modul ' + g.element, 'paDownloadRpmPdf(' + gi + ')') + '</div>').join('')
+        : '<p class="rapor-note">Belum ada modul (isi CP Tahap 1 dulu).</p>';
+      html += '<h4>Tahap 6 · Bahan Ajar & LKPD Tersimpan</h4>';
+      html += (paState.materialList || []).length
+        ? (paState.materialList || []).map((m, i) =>
+          '<p class="rapor-note"><strong>' + escapeHtml((m.Kind === 'bahan' ? 'Bahan Ajar' : 'LKPD') +
+            ' · ' + m.ElementName + ' · Pertemuan ' + m.MeetingNo) + '</strong> · ' +
+          escapeHtml(m.Title || '') + '</p><div class="pa-saved-actions">' +
+          btn('Word', "paMaterialDownload(" + i + ",'word')") +
+          btn('PDF', "paMaterialDownload(" + i + ",'pdf')") + '</div>').join('')
+        : '<p class="rapor-note">Belum ada bahan ajar/LKPD tersimpan.</p>';
+      html += '<h4>Tahap 7 · Kisi-kisi, Kartu Guru, Soal Siswa</h4><div class="pa-saved-actions">' +
+        btn('Word Kisi-kisi', "paAssessDownload('kisi','word')") +
+        btn('PDF Kisi-kisi', "paAssessDownload('kisi','pdf')") +
+        btn('Word Kartu Guru', "paAssessDownload('guru','word')") +
+        btn('PDF Kartu Guru', "paAssessDownload('guru','pdf')") +
+        btn('Word Soal Siswa', "paAssessDownload('siswa','word')") +
+        btn('PDF Soal Siswa', "paAssessDownload('siswa','pdf')") + '</div>' +
+        '<h4>Tahap 8 · Remedial & Pengayaan</h4><div class="pa-saved-actions">' +
+        btn('Word Remedial & Pengayaan', "paRemedialDownload('word')") +
+        btn('PDF Remedial & Pengayaan', "paRemedialDownload('pdf')") + '</div>';
+      return html;
+    }
+    function paPlannerHtml() {
+      const p = paState.project;
+      const audit = paAudit();
+      const info = audit.info;
+      const d = paPlannerDraft();
+      const sel = paPackageSel();
+      const done8 = 8 - audit.incomplete.length;
+      const summary = '<p class="rapor-note"><strong>' + escapeHtml(p.SubjectName) +
+        ' · Kelas ' + escapeHtml(p.ClassName) + '</strong> · ' + escapeHtml(p.AcademicYear) +
+        ' · Semester ' + escapeHtml(p.Semester) + ' · ' + escapeHtml(p.FormatName) + '</p>' +
+        '<p class="rapor-note">Pemilik: <b>' + escapeHtml(p.OwnerName || p.OwnerUsername || '-') +
+        '</b> · Guru: ' + escapeHtml(paTeacherName()) + ' · Kepala madrasah: ' +
+        escapeHtml(paPrincipalName()) + '</p>' +
+        '<p class="rapor-note">Kemajuan ' + done8 + ' dari 8 tahap selesai · ' +
+        paState.cpList.length + ' elemen CP · ' + paState.tpList.length + ' TP (' +
+        paTpJpTotal() + ' JP) · ' + (paState.rpmList || []).length + ' modul RPM tersimpan · ' +
+        (paState.materialList || []).length + ' bahan ajar/LKPD tersimpan · ' +
+        (info.calc.ok ? info.calc.jpEff + ' JP efektif dari kalender DRAF'
+          : 'JP efektif kalender belum terhitung') + '.</p>' +
+        PA_STAGES.slice(0, 8).map((name, i) =>
+          '<div class="pa-plan-row"><div>' + (i + 1) + '. ' + escapeHtml(name) + '</div>' +
+          '<div class="pa-plan-jp">' + (info.st[i] === 'done' ? '✅ Selesai'
+            : info.st[i] === 'partial' ? '🟡 Lanjut' : '⬜ Belum') + '</div></div>').join('');
+      const plan = paState.plan;
+      let schedule = '<h4>Dari Prosem tersimpan</h4>';
+      if (plan && plan.savedAt && Array.isArray(plan.prosem)) {
+        schedule += plan.prosem.map(mo => {
+          const rows = (mo.rows || []).filter(r => String(r.label || '').trim() || Number(r.jp) > 0);
+          return '<div class="pa-plan-row"><div><strong>' + escapeHtml(mo.label) + '</strong><br>' +
+            '<span class="rapor-note">' + (rows.length
+              ? rows.map(r => escapeHtml(r.label || '-') + ' (' + (Number(r.jp) || 0) + ' JP)').join(' · ')
+              : 'Belum ada baris.') + '</span></div></div>';
+        }).join('');
+      } else {
+        schedule += '<p class="rapor-note">⚠️ BELUM LENGKAP — Prosem belum tersimpan di server (Tahap 4).</p>';
+      }
+      schedule += '<h4>Pertemuan RPM tersimpan</h4>';
+      const groups = paModuleGroups();
+      schedule += groups.length ? groups.map(g => {
+        const rd = paSavedRpm(g);
+        if (!rd) return '<p class="rapor-note">⚠️ Modul ' + escapeHtml(g.element) +
+          ' belum tersimpan; pertemuan belum bisa dijadwalkan dari server.</p>';
+        return '<p class="rapor-note"><strong>Modul ' + escapeHtml(g.element) + ' · ' +
+          escapeHtml(rd.title) + '</strong> (' + rd.jp + ' JP, ' + rd.meetings.length +
+          ' pertemuan, ' + escapeHtml(paRpmModeLabel(rd.mode)) + ')</p>' +
+          rd.meetings.map((m, mi) => '<div class="pa-plan-row"><div>Pertemuan ' + (mi + 1) +
+            ' (2 JP)<br><span class="rapor-note">' +
+            escapeHtml(String(m.fokus || '').slice(0, 140) || 'Fokus belum diisi') +
+            '</span></div></div>').join('');
+      }).join('') : '<p class="rapor-note">Belum ada modul RPM.</p>';
+      const tasks = paPlannerTasks(audit);
+      const tasksHtml = '<p class="rapor-note">Dibuat otomatis dari tahap belum selesai dan ' +
+        'tanggal DRAF kalender. Centang lalu tekan Simpan Planner agar centang tersimpan di server.</p>' +
+        tasks.map(tk => '<label style="display:flex;gap:10px;align-items:flex-start;min-height:48px;padding:6px 0">' +
+          '<input type="checkbox" style="width:22px;height:22px;flex:0 0 auto;margin-top:2px" ' +
+          (d.checked[tk.key] ? 'checked ' : '') +
+          'onchange="paPlannerCheck(\'' + tk.key + '\',this.checked)">' +
+          '<span><strong>' + escapeHtml(tk.label) + '</strong><br>' +
+          '<span class="rapor-note">' + escapeHtml(tk.detail) + '</span></span></label>').join('');
+      const auditHtml = (audit.warns.length
+        ? '<div class="rapor-status warning" style="margin:8px 0">⚠️ Audit menemukan ' +
+          audit.warns.length + ' hal belum selaras/lengkap. Unduh paket DRAF tetap bisa; ' +
+          'bagian belum lengkap ditandai BELUM LENGKAP di dalam paket.</div>'
+        : '<div class="rapor-status success" style="margin:8px 0">✅ Audit keselarasan bersih ' +
+          '(dokumen tetap DRAF sampai kalender final dan pengesahan).</div>') +
+        audit.rows.map(r => '<div class="pa-plan-row"><div><strong>' +
+          (r.ok ? '✅ ' : '⚠️ ') + escapeHtml(r.label) + '</strong><br>' +
+          '<span class="rapor-note">' + escapeHtml(r.detail) + '</span></div></div>').join('');
+      const notesHtml = '<div class="form-group"><label for="paPlannerNotes">Catatan planner guru</label>' +
+        '<textarea id="paPlannerNotes" class="form-control" rows="7" ' +
+        'placeholder="mis. minggu ini fokus Bab 3 pertemuan 2; menunggu tanggal STS dari wakil" ' +
+        'oninput="paPlannerDraft().notes=this.value">' + escapeHtml(d.notes) + '</textarea></div>' +
+        '<p class="rapor-note">' + (d.savedAt
+          ? 'Planner tersimpan di server (satu per proyek, ikut backup penuh).'
+          : 'Planner belum tersimpan di server.') + '</p>' +
+        '<div class="pa-row-btns"><button type="button" class="btn btn-primary" ' +
+        'onclick="paSavePlanner(this)"><i class="fa-solid fa-floppy-disk"></i> Simpan Planner</button></div>';
+      const pkgCheck = (key, label) =>
+        '<label style="display:flex;gap:10px;align-items:flex-start;min-height:48px;padding:6px 0">' +
+        '<input type="checkbox" style="width:22px;height:22px;flex:0 0 auto;margin-top:2px" ' +
+        (sel[key] ? 'checked ' : '') + 'onchange="paPkgToggle(\'' + key + '\',this.checked)">' +
+        '<span>' + escapeHtml(label) + '</span></label>';
+      const pkgHtml = '<p class="rapor-note">Paket gabungan urut tahap 1–8: sampul, daftar isi, ' +
+        'isi tahap tercentang, lalu lembar pengesahan. Berkop madrasah dan berlabel DRAF. ' +
+        'Bagian belum lengkap ditandai <strong>BELUM LENGKAP</strong> per tahap, isinya tidak dikarang. ' +
+        'Simpan tiap tahap dulu; paket memakai data tersimpan di server.</p>' +
+        pkgCheck('cpAtp', 'Tahap 1–2 · CP-ATP-TP') +
+        pkgCheck('kktp', 'Tahap 3 · KKTP') +
+        pkgCheck('plan', 'Tahap 4 · RPE/Prota/Prosem') +
+        pkgCheck('rpm', 'Tahap 5 · RPM per modul tersimpan') +
+        pkgCheck('material', 'Tahap 6 · Bahan Ajar & LKPD tersimpan') +
+        pkgCheck('assess', 'Tahap 7 · Kisi-kisi & Kartu Soal Guru (memuat kunci + pedoman)') +
+        pkgCheck('remedial', 'Tahap 8 · Remedial & Pengayaan') +
+        pkgCheck('pengesahan', 'Lembar pengesahan kepala madrasah & guru') +
+        pkgCheck('siswa', 'Lampiran Soal Siswa TANPA kunci (terpisah di akhir paket; bawaan tidak ikut)') +
+        (audit.incomplete.length
+          ? '<div class="rapor-status warning" style="margin:8px 0">⚠️ Tahap belum selesai: ' +
+            audit.incomplete.map(n => 'Tahap ' + n).join(', ') +
+            '. Paket tetap bisa diunduh sebagai DRAF dengan penanda BELUM LENGKAP.</div>' : '') +
+        '<div class="pa-row-btns">' +
+        '<button type="button" class="btn btn-primary" onclick="paDownloadPackage(\'word\')">' +
+        '<i class="fa-solid fa-file-word"></i> Unduh Word Paket (.docx)</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paDownloadPackage(\'pdf\')">' +
+        '<i class="fa-solid fa-file-pdf"></i> Unduh PDF Paket</button></div>';
+      return '<div style="margin:4px 0 8px" data-pa-fold-root>' +
+        '<p class="rapor-note">Teacher Planner merangkum proyek, jadwal Prosem/RPM tersimpan, ' +
+        'tugas guru otomatis, audit keselarasan, dan cetak paket gabungan. Semua berlabel DRAF.</p>' +
+        paFoldToolsHtml() +
+        paFoldHtml('📋 Ringkasan Proyek', done8 === 8, summary, true,
+          'planner:summary', done8 + '/8 tahap selesai') +
+        paFoldHtml('🗓️ Jadwal & Pertemuan', !!(plan && plan.savedAt), schedule, false,
+          'planner:schedule', plan && plan.savedAt ? 'Dari Prosem/RPM tersimpan' : 'BELUM LENGKAP') +
+        paFoldHtml('✅ Daftar Tugas Guru', tasks.length === 0, tasksHtml, false,
+          'planner:tasks', tasks.length + ' tugas') +
+        paFoldHtml('🔎 Audit Keselarasan', audit.warns.length === 0, auditHtml, false,
+          'planner:audit', audit.warns.length ? audit.warns.length + ' peringatan' : 'Bersih') +
+        paFoldHtml('📝 Catatan Planner', !!d.savedAt, notesHtml, false,
+          'planner:notes', d.savedAt ? 'Tersimpan' : 'Belum disimpan') +
+        paFoldHtml('📦 Cetak Paket Gabungan', audit.incomplete.length === 0, pkgHtml, false,
+          'planner:package', audit.incomplete.length ? 'DRAF · BELUM LENGKAP' : 'DRAF · lengkap') +
+        paFoldHtml('⬇️ Unduh per Tahap', true, paStageDownloadsHtml(), false,
+          'planner:downloads', 'Word & PDF') +
+        '</div>';
+    }
+
     /* ----- Unduh ringkasan Tahap 1 ----- */
     function paSummaryLines() {
       const p = paState.project;
@@ -34373,7 +35081,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const done = paStageStatus().st.filter(x => x === 'done').length;
       if (done >= 4) return true;
       return confirmAppAction('Unduh ringkasan DRAF?',
-        'Baru ' + done + ' dari 4 tahap yang selesai. Ringkasan tetap berlabel DRAF. Tetap unduh?',
+        'Baru ' + done + ' dari 9 tahap yang selesai. Ringkasan tetap berlabel DRAF. Tetap unduh?',
         'Tetap Unduh', 'warning');
     }
     async function paDownloadWord() {
