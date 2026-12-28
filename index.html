@@ -2427,7 +2427,7 @@
     .v213-submit-strip.show{display:flex}
     html[data-theme="dark"] .v213-submit-strip{background:#052e16;color:#86efac}
     @media(max-width:420px){.exam-doubt-btn{font-size:11px;padding:6px 7px}.gtka-actions.v213-practice-actions .btn{font-size:12px}}
-    /* v22.1.2 Perangkat Ajar */
+    /* v22.2 Perangkat Ajar */
     .pa-stage{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 14px;min-height:52px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:650;cursor:pointer}
     .pa-stage.current{border:2px solid var(--warning);background:var(--warning-light)}
     html[data-theme="dark"] .pa-stage.current{background:#3a2c07;color:#fde68a}
@@ -2526,7 +2526,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.1.2</div>
+      <div class="v201-login-version">Versi aplikasi v22.2</div>
     </div>
     </div>
   </div>
@@ -2543,7 +2543,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.1.2</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.2</span>
         </div>
       </div>
 
@@ -2634,7 +2634,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.1.2</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.2</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2917,7 +2917,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.1.2</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.2</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4581,7 +4581,7 @@
           </div>
         </section>
 
-        <!-- ==================== PERANGKAT AJAR v22.1.2 ==================== -->
+        <!-- ==================== PERANGKAT AJAR v22.2 ==================== -->
         <section id="tabPerangkatAjar" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
@@ -4609,7 +4609,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.1.2</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.2</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -11470,7 +11470,7 @@
       document.querySelectorAll('.admin-only-action').forEach(el => {
         el.classList.toggle('hidden', !role.isAdmin);
       });
-      // v22.1.2 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
+      // v22.2 Perangkat Ajar khusus Bang Imam (admin AsyariChie): menu dan
       // labelnya tidak muncul sama sekali untuk guru/wali/proktor lain.
       const paOwner = role.isAdmin &&
         String(STATE.session.Username || '').toLowerCase() === 'asyarichie';
@@ -12307,7 +12307,7 @@
         showToast(backupUpgradeHint(res && res.message), 'error');
         return;
       }
-      const fullTables = ['tka_topics', 'tka_packages', 'game_sessions', 'points_ledger', 'remedial_assignments', 'rooms', 'supervisors', 'pa_projects', 'pa_cp', 'pa_tp', 'pa_kktp', 'pa_plan', 'pa_meta'];
+      const fullTables = ['tka_topics', 'tka_packages', 'game_sessions', 'points_ledger', 'remedial_assignments', 'rooms', 'supervisors', 'pa_projects', 'pa_cp', 'pa_tp', 'pa_kktp', 'pa_plan', 'pa_rpm', 'pa_material', 'pa_meta'];
       if (!res.tables || res.backupScope !== 'FULL_CBT_GAME_TKA_ROOMS'
           || fullTables.some(function (t) { return !Array.isArray(res.tables[t]); })) {
         showToast('Server masih memakai SQL lama, jadi backup yang dihasilkan belum backup penuh. Jalankan file upgrade_v22_1.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.', 'error');
@@ -12348,7 +12348,7 @@
         'tka_blueprints', 'daily_challenges', 'game_sessions', 'game_session_questions',
         'game_answers', 'points_ledger', 'student_game_profiles', 'badges',
         'student_badges', 'student_topic_mastery', 'remedial_assignments',
-        'pa_projects', 'pa_cp', 'pa_tp', 'pa_kktp', 'pa_plan', 'pa_meta'
+        'pa_projects', 'pa_cp', 'pa_tp', 'pa_kktp', 'pa_plan', 'pa_rpm', 'pa_material', 'pa_meta'
       ];
       let tableOrder = coreTables.slice();
       let restoreStarted = false;
@@ -24626,7 +24626,7 @@
        Blok tambahan di akhir: fungsi baru berprefix v20, fungsi lama dibungkus
        (wrap) seperlunya agar merge mudah dan perilaku lama tetap jadi fondasi.
        Backend baru: RPC Supabase v20_api (p_action, p_args) seperti *_api lain. */
-    const V20_APP_VERSION = 'v22.1.2';
+    const V20_APP_VERSION = 'v22.2';
     let v20MustChangePasswordActive = false;
     let v20AssignSearch = '';
     let v20AssignGroupMode = 'kelas';
@@ -30986,7 +30986,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
 
 
 
-    /* ================= v22.1.2: Perangkat Ajar Tahap 1 + RPE/Prota/Prosem =================
+    /* ================= v22.2: Perangkat Ajar Tahap 1 + RPE/Prota/Prosem =================
        Khusus akun Bang Imam (admin AsyariChie). Menu disembunyikan dari
        peran lain dan server (pa_api) menolak akun selain tersebut.
        Data di tabel pa_* terpisah. AI memakai kunci Gemini yang sama di
@@ -30994,7 +30994,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     const paState = {
       loaded: false, projects: [], project: null,
       cpList: [], tpList: [], kktpMap: {}, kktpTpId: '',
-      aiTpProposals: [], openStage: 0, savedNote: '', plan: null
+      aiTpProposals: [], openStage: 0, savedNote: '', plan: null,
+      rpmList: [], materialList: [], rpmDrafts: {}, matDraft: null
     };
     const PA_STAGES = [
       'CP & Analisis CP', 'ATP & TP', 'KKTP', 'RPE · Prota · Prosem',
@@ -31021,7 +31022,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || data.success === false) {
         throw new Error((data && (data.message || data.hint)) ||
-          ('HTTP ' + resp.status + ': jalankan upgrade_v22_1.sql di Supabase proyek ini (DUMMY).'));
+          ('HTTP ' + resp.status + ': jalankan upgrade_v22_2.sql di Supabase proyek ini (DUMMY).'));
       }
       return data;
     }
@@ -31054,6 +31055,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         paState.kktpTpId = paState.tpList.length ? paState.tpList[0].TPID : '';
         paState.aiTpProposals = [];
         paState.plan = data.plan || null;
+        paState.rpmList = data.rpmList || [];
+        paState.materialList = data.materialList || [];
+        paState.rpmDrafts = {}; paState.matDraft = null;
         paState.openStage = 0;
         paRender();
         paSetStatus('Proyek dibuka. Semua tahap berstatus DRAF sampai Bang Imam periksa dan simpan.', 'success');
@@ -31148,11 +31152,22 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         return gs.every(x => x !== '') && new Set(gs).size === 4;
       });
       const planState = (typeof paPlanStageState === 'function') ? paPlanStageState() : 'todo';
+      const rpmDone = paState.cpList.length > 0 && paState.cpList.every(c =>
+        (paState.rpmList || []).some(r =>
+          String(r.ElementName || '').trim().toLowerCase() ===
+          String(c.ElementName || '').trim().toLowerCase()));
+      const matDone = (paState.materialList || []).length > 0 &&
+        paState.cpList.every(c => (paState.materialList || []).some(m =>
+          String(m.ElementName || '').trim().toLowerCase() ===
+          String(c.ElementName || '').trim().toLowerCase()));
       const st = [
         cpDone ? 'done' : (cpAny ? 'partial' : 'todo'),
         tpDone ? 'done' : (paState.tpList.length ? 'partial' : 'todo'),
         kktpDone ? 'done' : (kktpAny ? 'partial' : 'todo'),
-        planState, 'todo', 'todo', 'todo', 'todo', 'todo'
+        planState,
+        rpmDone ? 'done' : ((paState.rpmList || []).length ? 'partial' : 'todo'),
+        matDone ? 'done' : ((paState.materialList || []).length ? 'partial' : 'todo'),
+        'todo', 'todo', 'todo'
       ];
       return { st, calc, cpDone, tpDone, kktpDone };
     }
@@ -31241,9 +31256,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const current = info.st.findIndex(s => s !== 'done');
       const stages = PA_STAGES.map((name, i) => {
         const s = info.st[i];
-        const icon = s === 'done' ? '✅' : (i === current && i < 4 ? '🟡' : '⬜');
-        const label = s === 'done' ? '✅ Selesai' : (i === current && i < 4 ? '🟡 Lanjut ›' : (i < 4 ? '⬜ Belum' : '🔒 Belum dibangun'));
-        return `<button type="button" class="pa-stage${i === current && i < 4 ? ' current' : ''}"
+        const icon = s === 'done' ? '✅' : (i === current && i < 6 ? '🟡' : '⬜');
+        const label = s === 'done' ? '✅ Selesai' : (i === current && i < 6 ? '🟡 Lanjut ›' : (i < 6 ? '⬜ Belum' : '🔒 Belum dibangun'));
+        return `<button type="button" class="pa-stage${i === current && i < 6 ? ' current' : ''}"
           onclick="paToggleStage(${i + 1})" aria-expanded="${paState.openStage === i + 1}">
           <span>${icon} ${i + 1}. ${escapeHtml(name)}</span>
           <span class="pa-stage-state">${label}</span></button>` +
@@ -31287,9 +31302,11 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (n === 2) return paTpHtml(info);
       if (n === 3) return paKktpHtml();
       if (n === 4) return paPlanHtml();
+      if (n === 5) return paRpmHtml();
+      if (n === 6) return paMaterialHtml();
       return `<div class="rapor-status info" style="margin:4px 0 8px">
         Tahap ${n} (${escapeHtml(PA_STAGES[n - 1])}) belum dibangun — menyusul tahap berikutnya.
-        Selesaikan dan simpan tahap 1–4 dulu, datanya nanti dipakai otomatis di tahap ini.</div>`;
+        Selesaikan dan simpan tahap 1–6 dulu, datanya nanti dipakai otomatis di tahap ini.</div>`;
     }
     /* ----- Kalender madrasah & JP efektif ----- */
     function paCalendarHtml(info) {
@@ -31970,7 +31987,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       document.getElementById('paKktpAiBox').innerHTML = '';
       showToast('Usulan KKTP dipakai. Periksa lalu tekan Simpan KKTP.', 'success');
     }
-    /* ----- Tahap 4: RPE, Prota, Prosem (v22.1.2, deterministik) -----
+    /* ----- Tahap 4: RPE, Prota, Prosem (v22.2, deterministik) -----
        Pembagian JP dihitung rumus tetap, bukan AI: jumlah RPE-Prota-Prosem
        harus persis sama dan bisa dites. AI tidak dipakai di tahap ini agar
        tidak mengarang tanggal STS/TKA/SAT dan jumlah JP tidak meleset.
@@ -32483,7 +32500,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         'RPE/Prota/Prosem di layar belum tersimpan di server. Dokumen tetap berlabel DRAF. Tetap unduh?',
         'Tetap Unduh', 'warning');
     }
-    /* ----- Unduh Word .docx asli (OOXML) v22.1.2 -----
+    /* ----- Unduh Word .docx asli (OOXML) v22.2 -----
        HTML berlabel .doc tidak dibuka aplikasi Word di HP, jadi dokumen
        Perangkat Ajar dibuat sebagai .docx sungguhan memakai JSZip yang
        sudah dimuat aplikasi (pola sama dengan Ekspor Soal ke Word). */
@@ -32683,6 +32700,767 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       line('Jumlah Prosem: ' + t.prosem + ' JP', 11, true);
       doc.save(paPlanFileBase() + '.pdf');
       showToast('PDF RPE/Prota/Prosem diunduh. Buka di HP untuk memeriksa.', 'success');
+    }
+    /* ----- Tahap 5: RPM Deep Learning (Berbasis Cinta opsional) ----- */
+    const PA_PANCA_CINTA = [
+      'Cinta kepada Allah SWT dan Rasul-Nya', 'Cinta ilmu', 'Cinta lingkungan',
+      'Cinta diri dan sesama manusia', 'Cinta tanah air'];
+    const PA_RPM_SECTIONS = [
+      ['profil', 'B. Dimensi Profil Kelulusan'],
+      ['kaih', 'C. 7 Kebiasaan Anak Indonesia Hebat'],
+      ['sarana', 'F. Sarana dan Prasarana'],
+      ['target', 'G. Target Peserta Didik'],
+      ['model', 'H. Model Pembelajaran'],
+      ['pemantik', 'I. Pertanyaan Pemantik'],
+      ['asesmen', 'K. Asesmen'],
+      ['bermakna', 'L. Pemahaman Bermakna'],
+      ['materi', 'M. Materi Pembelajaran'],
+      ['refleksi', 'N. Refleksi'],
+      ['lkpdRubrik', 'O. LKPD dan Rubrik Penilaian'],
+      ['remedial', 'P. Pengayaan dan Remedial'],
+      ['glosarium', 'Q. Glosarium'],
+      ['pustaka', 'R. Daftar Pustaka']];
+    function paTeacherName() {
+      const s = STATE.session || {};
+      return s.FullName || "Imam Asy'ari, S.Pd";
+    }
+    function paPrincipalName() {
+      const s = STATE.settings || {};
+      return s.PRINCIPAL_NAME || 'Purwatin, M.Pd.I';
+    }
+    function paModuleGroups() {
+      // Satu modul per elemen CP; judul/JP dari Prota tersimpan bila cocok,
+      // kalau tidak dari kelompok materi TP dan jumlah JP TP elemen itu.
+      const plan = paState.plan || {};
+      return paState.cpList.map(c => {
+        const tps = paState.tpList.filter(t =>
+          String(t.ElementName || '').trim().toLowerCase() ===
+          String(c.ElementName || '').trim().toLowerCase());
+        const bab = paBabGroups().find(g =>
+          String(g.element || '').trim().toLowerCase() ===
+          String(c.ElementName || '').trim().toLowerCase());
+        const title = bab ? bab.label : c.ElementName;
+        const protaRow = (plan.prota || []).find(r =>
+          String(r.label || '').trim().toLowerCase() === title.trim().toLowerCase());
+        const jpTp = tps.reduce((s, t) => s + (Number(t.JP) > 0 ? Number(t.JP) : 0), 0);
+        return { element: c.ElementName, cp: c, tps, title,
+          jp: protaRow && Number(protaRow.jp) > 0 ? Number(protaRow.jp) : jpTp };
+      });
+    }
+    function paRpmOf(element) {
+      return (paState.rpmList || []).find(r =>
+        String(r.ElementName || '').trim().toLowerCase() ===
+        String(element || '').trim().toLowerCase()) || null;
+    }
+    function paRpmDraft(g) {
+      if (!paState.rpmDrafts) paState.rpmDrafts = {};
+      if (paState.rpmDrafts[g.element]) return paState.rpmDrafts[g.element];
+      const saved = paRpmOf(g.element);
+      const doc = (saved && saved.DocJSON) || {};
+      const meetings = Math.max(1, Math.ceil((Number(saved && saved.JP) || g.jp || 2) / 2));
+      const d = {
+        rpmId: saved ? saved.RpmID : '',
+        title: (saved && saved.Title) || g.title,
+        jp: Number(saved && saved.JP) || g.jp || 0,
+        mode: doc.mode === 'deep' ? 'deep' : 'cinta',
+        cinta: Array.isArray(doc.cinta) ? doc.cinta.slice() : [],
+        cintaText: doc.cintaText || '',
+        sections: Object.assign({}, doc.sections || {}),
+        meetings: Array.isArray(doc.meetings) && doc.meetings.length
+          ? doc.meetings.map(m => Object.assign({}, m))
+          : Array.from({ length: meetings }, () => ({ fokus: '', kegiatan: '' })),
+        savedAt: saved ? saved.UpdatedAt : ''
+      };
+      paState.rpmDrafts[g.element] = d;
+      return d;
+    }
+    function paRpmModeLabel(mode) {
+      return mode === 'deep' ? 'Deep Learning' : 'Deep Learning Berbasis Cinta';
+    }
+    function paRpmDefaults(g, d) {
+      const tpText = g.tps.map((t, i) => (i + 1) + '. ' + t.TPText).join('\n');
+      const cintaNames = d.cinta.map(i => PA_PANCA_CINTA[i]).filter(Boolean).join(', ');
+      const def = {
+        profil: 'Beriman dan bertakwa kepada Tuhan YME; berkebinekaan global; bergotong royong; mandiri; bernalar kritis; kreatif. (Centang/sesuaikan dengan format madrasah.)',
+        kaih: 'Bangun pagi, beribadah, berolahraga, makan sehat dan bergizi, gemar belajar, bermasyarakat, dan tidur cepat — dikaitkan dengan kegiatan belajar ' + g.title + '.',
+        sarana: 'Buku pegangan guru dan siswa Matematika kelas ' + paState.project.ClassName +
+          ', papan tulis, alat peraga/media sesuai materi ' + g.title + ', LKPD, dan alat tulis.',
+        target: 'Peserta didik kelas ' + paState.project.ClassName +
+          ' dengan kemampuan beragam; peserta didik yang kesulitan mendapat pendampingan dan contoh bertahap, yang cepat mendapat tantangan pengayaan.',
+        model: 'Deep Learning: berkesadaran (mindful), bermakna (meaningful), menggembirakan (joyful), dengan memahami → mengaplikasi → merefleksi.' +
+          (d.mode === 'cinta' ? ' Nilai berbasis cinta dianyamkan ke kegiatan dan refleksi.' : ''),
+        pemantik: 'Mindful: Apa yang kamu perhatikan dari ' + g.title + ' di sekitarmu?\n' +
+          'Meaningful: Mengapa ' + g.title + ' berguna dalam kehidupan sehari-hari?\n' +
+          'Joyful: Permainan atau kegiatan apa yang membuatmu semangat belajar ' + g.title + '?',
+        asesmen: 'Sikap: observasi (percaya diri, peduli, tanggung jawab, disiplin).\n' +
+          'Pengetahuan: tes lisan/tertulis sesuai TP.\nKeterampilan: praktik, portofolio, dan unjuk kerja.\n' +
+          'KKTP deskriptif tahap 3 menjadi acuan ketercapaian TP.',
+        bermakna: 'Peserta didik memahami bahwa ' + g.title +
+          ' membantu memecahkan masalah nyata di rumah, madrasah, dan lingkungan.',
+        materi: 'Materi pokok: ' + g.title + ' (elemen ' + g.element + ').\nTujuan pembelajaran:\n' + tpText,
+        refleksi: 'Peserta didik menyampaikan hal yang dipelajari, hal yang masih sulit, dan rencana perbaikan.' +
+          (d.mode === 'cinta' && cintaNames
+            ? ' Refleksi dikaitkan dengan ' + cintaNames + ': apa yang sudah dilakukan dan apa yang akan diperbaiki.'
+            : ''),
+        lkpdRubrik: 'LKPD per pertemuan disusun di Tahap 6 Bahan Ajar & LKPD. Rubrik contoh: ketepatan konsep 30%, proses/strategi 25%, ketelitian 25%, kerja sama dan presentasi 20%.',
+        remedial: 'Remedial: pendampingan dan latihan bertahap bagi peserta didik yang belum mencapai KKTP.\n' +
+          'Pengayaan: tantangan/soal pengembangan bagi peserta didik yang sudah melampaui KKTP.',
+        glosarium: 'Istilah penting materi ' + g.title + ' ditulis guru sesuai buku pegangan.',
+        pustaka: 'Buku pegangan guru dan buku siswa Matematika kelas ' + paState.project.ClassName +
+          '; Capaian Pembelajaran Fase C elemen ' + g.element + '.'
+      };
+      PA_RPM_SECTIONS.forEach(([key]) => {
+        if (!String(d.sections[key] || '').trim()) d.sections[key] = def[key] || '';
+      });
+      if (d.mode === 'cinta' && !String(d.cintaText || '').trim()) {
+        d.cintaText = cintaNames
+          ? 'Nilai yang dianyamkan: ' + cintaNames + '. Guru mengaitkan nilai ini dengan kegiatan ' +
+            g.title + ' dan refleksi akhir, bukan hanya sebagai judul.'
+          : 'Pilih nilai Panca Cinta di atas, lalu tulis kaitan nilai itu dengan kegiatan dan refleksi.';
+      }
+      d.meetings.forEach((m, i) => {
+        if (!String(m.fokus || '').trim()) {
+          const tp = g.tps[Math.min(i, Math.max(0, g.tps.length - 1))];
+          m.fokus = tp ? tp.TPText : g.title;
+        }
+        if (!String(m.kegiatan || '').trim()) {
+          m.kegiatan = 'Pendahuluan: salam, doa, apersepsi, tujuan belajar (mindful).\n' +
+            'Inti: memahami konsep lewat contoh nyata, mengaplikasi dalam kegiatan/kelompok, ' +
+            'presentasi dan tanggapan (meaningful dan joyful).\n' +
+            'Penutup: simpulan, refleksi, tindak lanjut dan doa.';
+        }
+      });
+      return d;
+    }
+    function paRpmHtml() {
+      const groups = paModuleGroups();
+      if (!groups.length) {
+        return '<div class="rapor-status warning" style="margin:4px 0 8px">' +
+          'Isi CP per elemen di Tahap 1 dulu; modul dibuat per elemen CP.</div>';
+      }
+      return '<div style="margin:4px 0 8px">' +
+        '<p class="rapor-note">Satu modul per elemen, struktur A–R contoh tahun kemarin. ' +
+        'Mode tiap modul bisa dipilih: <strong>Deep Learning saja</strong> atau ' +
+        '<strong>Deep Learning Berbasis Cinta</strong>, dan bisa diganti kapan pun sebelum cetak. ' +
+        'Beralih mode tidak menghapus isian cinta yang sudah tersimpan. ' +
+        'Hasil AI hanya usulan per bagian: periksa/edit, pakai, lalu simpan modul.</p>' +
+        groups.map((g, gi) => paRpmCardHtml(g, gi)).join('') + '</div>';
+    }
+    function paRpmCardHtml(g, gi) {
+      const d = paRpmDraft(g);
+      const cinta = d.mode === 'cinta';
+      const cintaChecks = PA_PANCA_CINTA.map((name, ci) =>
+        '<label style="display:flex;gap:8px;align-items:flex-start;min-height:44px;padding:6px 0">' +
+        '<input type="checkbox" style="width:22px;height:22px;margin-top:2px" ' +
+        (d.cinta.includes(ci) ? 'checked ' : '') +
+        'onchange="paRpmCintaToggle(' + gi + ',' + ci + ',this.checked)">' +
+        '<span>' + escapeHtml(name) + '</span></label>').join('');
+      const sectionHtml = PA_RPM_SECTIONS.map(([key, label]) =>
+        '<div class="form-group"><label for="paRpmSec' + gi + key + '">' + escapeHtml(label) + '</label>' +
+        '<textarea id="paRpmSec' + gi + key + '" class="form-control" rows="4" ' +
+        'oninput="paRpmField(' + gi + ',\'sections\',\'' + key + '\',this.value)">' +
+        escapeHtml(d.sections[key] || '') + '</textarea>' +
+        '<div class="pa-row-btns" style="margin-top:6px">' +
+        '<button type="button" class="btn btn-outline" onclick="paAiRpmSection(' + gi + ',\'' + key + '\',this)">' +
+        '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Bagian Ini</button></div>' +
+        '<div id="paRpmAi' + gi + key + '"></div></div>').join('');
+      const meetingHtml = d.meetings.map((m, mi) =>
+        '<div class="pa-tp-card"><h3 style="margin-bottom:4px">Pertemuan ' + (mi + 1) +
+        ' (2 JP · 70 menit)</h3>' +
+        '<div class="form-group"><label>Fokus / TP pertemuan ini</label>' +
+        '<textarea class="form-control" rows="2" oninput="paRpmMeeting(' + gi + ',' + mi + ',\'fokus\',this.value)">' +
+        escapeHtml(m.fokus || '') + '</textarea></div>' +
+        '<div class="form-group"><label>J. Kegiatan: Pendahuluan · Inti · Penutup</label>' +
+        '<textarea class="form-control" rows="6" oninput="paRpmMeeting(' + gi + ',' + mi + ',\'kegiatan\',this.value)">' +
+        escapeHtml(m.kegiatan || '') + '</textarea></div>' +
+        '<div class="pa-row-btns">' +
+        '<button type="button" class="btn btn-outline" onclick="paAiRpmMeeting(' + gi + ',' + mi + ',this)">' +
+        '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Kegiatan</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paRpmMeetingRemove(' + gi + ',' + mi + ')">' +
+        '<i class="fa-solid fa-trash"></i> Hapus Pertemuan</button></div>' +
+        '<div id="paRpmAiMeet' + gi + '_' + mi + '"></div></div>').join('');
+      return '<div class="pa-tp-card"><h3 style="margin-bottom:4px">Modul Elemen ' +
+        escapeHtml(g.element) + (d.savedAt ? ' · tersimpan' : ' · belum disimpan') + '</h3>' +
+        '<div class="form-grid">' +
+        '<div class="form-group"><label>Judul modul / bab</label>' +
+        '<input class="form-control" value="' + escapeHtml(d.title) + '" ' +
+        'oninput="paRpmField(' + gi + ',\'title\',\'\',this.value)"></div>' +
+        '<div class="form-group"><label>Alokasi JP modul</label>' +
+        '<input type="number" class="form-control" min="0" max="400" value="' + (Number(d.jp) || 0) + '" ' +
+        'oninput="paRpmField(' + gi + ',\'jp\',\'\',this.value)"></div>' +
+        '<div class="form-group"><label>Mode modul</label>' +
+        '<select class="form-control" onchange="paRpmMode(' + gi + ',this.value)">' +
+        '<option value="cinta"' + (cinta ? ' selected' : '') + '>Deep Learning Berbasis Cinta</option>' +
+        '<option value="deep"' + (!cinta ? ' selected' : '') + '>Deep Learning saja</option>' +
+        '</select></div></div>' +
+        '<p class="rapor-note">A. Identitas otomatis: ' + escapeHtml(paState.project.SubjectName) +
+        ' kelas ' + escapeHtml(paState.project.ClassName) + ', ' + escapeHtml(paState.project.AcademicYear) +
+        ' semester ' + escapeHtml(paState.project.Semester) + ', guru ' + escapeHtml(paTeacherName()) +
+        ', kepala ' + escapeHtml(paPrincipalName()) + '.</p>' +
+        '<p class="rapor-note">D. CP &amp; TP diambil dari Tahap 1–2 (' + g.tps.length + ' TP elemen ini).</p>' +
+        (cinta
+          ? '<div class="form-group"><label>E. Nilai Berbasis Cinta — pilih Panca Cinta modul ini</label>' +
+            cintaChecks +
+            '<textarea class="form-control" rows="4" placeholder="Kaitan nilai cinta dengan kegiatan dan refleksi" ' +
+            'oninput="paRpmField(' + gi + ',\'cintaText\',\'\',this.value)">' +
+            escapeHtml(d.cintaText || '') + '</textarea>' +
+            '<div class="pa-row-btns" style="margin-top:6px">' +
+            '<button type="button" class="btn btn-outline" onclick="paAiRpmSection(' + gi + ',\'cintaText\',this)">' +
+            '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Kaitan Cinta</button></div>' +
+            '<div id="paRpmAi' + gi + 'cintaText"></div></div>'
+          : '<p class="rapor-note">Mode Deep Learning saja: bagian Nilai Berbasis Cinta tidak tampil ' +
+            'di dokumen. Isian cinta lama tetap tersimpan dan muncul lagi bila mode diganti.</p>') +
+        sectionHtml + meetingHtml +
+        '<div class="pa-row-btns">' +
+        '<button type="button" class="btn btn-outline" onclick="paRpmFillDefaults(' + gi + ')">' +
+        '<i class="fa-solid fa-list-check"></i> Isi Draf Awal Bagian Kosong</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paRpmMeetingAdd(' + gi + ')">' +
+        '<i class="fa-solid fa-plus"></i> Tambah Pertemuan</button>' +
+        '<button type="button" class="btn btn-primary" onclick="paSaveRpm(' + gi + ',this)">' +
+        '<i class="fa-solid fa-floppy-disk"></i> Simpan Modul ' + escapeHtml(g.element) + '</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paDownloadRpmWord(' + gi + ')">' +
+        '<i class="fa-solid fa-file-word"></i> Unduh Word Modul</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paDownloadRpmPdf(' + gi + ')">' +
+        '<i class="fa-solid fa-file-pdf"></i> Unduh PDF Modul</button>' +
+        '</div><p class="rapor-note">Dokumen berlabel DRAF. Simpan modul dulu agar isi unduhan sama dengan server.</p></div>';
+    }
+    function paRpmField(gi, field, key, value) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const d = paRpmDraft(g);
+      if (field === 'sections') d.sections[key] = value;
+      else if (field === 'jp') d.jp = value === '' ? 0 : Number(value);
+      else d[field] = value;
+    }
+    function paRpmMode(gi, mode) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      paRpmDraft(g).mode = mode === 'deep' ? 'deep' : 'cinta';
+      paRender();
+      showToast('Mode modul ' + g.element + ': ' + paRpmModeLabel(paRpmDraft(g).mode) +
+        '. Tekan Simpan Modul agar tersimpan.', 'success');
+    }
+    function paRpmCintaToggle(gi, ci, checked) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const d = paRpmDraft(g);
+      d.cinta = checked ? Array.from(new Set(d.cinta.concat([ci]))).sort()
+        : d.cinta.filter(x => x !== ci);
+    }
+    function paRpmMeeting(gi, mi, field, value) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const d = paRpmDraft(g);
+      if (d.meetings[mi]) d.meetings[mi][field] = value;
+    }
+    function paRpmMeetingAdd(gi) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      paRpmDraft(g).meetings.push({ fokus: '', kegiatan: '' });
+      paRender();
+    }
+    async function paRpmMeetingRemove(gi, mi) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const ok = await confirmAppAction('Hapus pertemuan?',
+        'Pertemuan ' + (mi + 1) + ' modul ' + g.element + ' dihapus dari draf. Simpan modul untuk menerapkan.',
+        'Hapus', 'warning');
+      if (!ok) return;
+      paRpmDraft(g).meetings.splice(mi, 1);
+      paRender();
+    }
+    function paRpmFillDefaults(gi) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      paRpmDefaults(g, paRpmDraft(g));
+      paRender();
+      showToast('Draf awal bagian kosong terisi. Periksa/edit, lalu Simpan Modul.', 'success');
+    }
+    async function paSaveRpm(gi, btn) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const d = paRpmDraft(g);
+      if (!String(d.title || '').trim()) { showToast('Judul modul wajib diisi.', 'warning'); return; }
+      btn.disabled = true;
+      try {
+        const data = await paRpc('saveRpm', {
+          projectId: paState.project.ProjectID, rpmId: d.rpmId || '',
+          elementName: g.element, title: d.title, jp: Number(d.jp) || 0,
+          doc: { mode: d.mode, cinta: d.cinta, cintaText: d.cintaText,
+            sections: d.sections, meetings: d.meetings }
+        });
+        d.rpmId = data.rpmId; d.savedAt = data.updatedAt || new Date().toISOString();
+        const idx = (paState.rpmList || []).findIndex(r => r.RpmID === d.rpmId);
+        const row = { RpmID: d.rpmId, ElementName: g.element, Title: d.title,
+          JP: Number(d.jp) || 0, DocJSON: { mode: d.mode, cinta: d.cinta,
+            cintaText: d.cintaText, sections: d.sections, meetings: d.meetings },
+          UpdatedAt: d.savedAt };
+        if (idx >= 0) paState.rpmList[idx] = row; else paState.rpmList.push(row);
+        paRender();
+        showToast('Modul ' + g.element + ' (' + paRpmModeLabel(d.mode) + ') tersimpan.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Modul gagal disimpan.', 'error');
+      }
+      btn.disabled = false;
+    }
+    function paRpmAiContext(g, d) {
+      const cintaNames = d.cinta.map(i => PA_PANCA_CINTA[i]).filter(Boolean).join(', ');
+      return 'Kamu guru senior MI. Mata pelajaran ' + paState.project.SubjectName +
+        ' kelas ' + paState.project.ClassName + ', elemen ' + g.element +
+        ', modul ' + d.title + ', alokasi ' + (Number(d.jp) || 0) + ' JP.\n' +
+        'CP: """' + (g.cp.CPText || '') + '"""\nTP:\n' +
+        g.tps.map((t, i) => (i + 1) + '. ' + t.TPText).join('\n') + '\n' +
+        'Mode: ' + paRpmModeLabel(d.mode) + '. ' +
+        (d.mode === 'cinta'
+          ? 'Anyamkan nilai ' + (cintaNames || 'Panca Cinta yang relevan') +
+            ' ke kegiatan dan refleksi, bukan hanya judul. '
+          : 'Jangan memaksakan unsur berbasis cinta/Panca Cinta. ') +
+        'Deep Learning: berkesadaran, bermakna, menggembirakan; memahami, mengaplikasi, merefleksi. ' +
+        'Jangan mengarang CP/TP baru. Bahasa Indonesia sederhana untuk guru MI.';
+    }
+    async function paAiRpmSection(gi, key, btn) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const d = paRpmDraft(g);
+      const label = key === 'cintaText' ? 'E. Nilai Berbasis Cinta'
+        : (PA_RPM_SECTIONS.find(s => s[0] === key) || [])[1] || key;
+      const box = document.getElementById('paRpmAi' + gi + key);
+      btn.disabled = true;
+      box.innerHTML = '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+        '<p class="rapor-note" id="paRpmAiStatus' + gi + key + '">Gemini menyusun usulan…</p></div>';
+      try {
+        const prompt = paRpmAiContext(g, d) + '\nSusun bagian "' + label + '" modul ini. ' +
+          'Balas HANYA JSON: {"teks":"..."} dengan baris baru \\n bila perlu.';
+        const res = await paAiCall(prompt,
+          document.getElementById('paRpmAiStatus' + gi + key), 'RPM ' + label);
+        const text = String(paAiPick(res, ['teks', 'text', 'isi']) || res.__paPlainText || '').trim();
+        if (!text) throw paAiUnreadable('RPM ' + label);
+        box.innerHTML = '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+          '<textarea class="form-control" rows="6" id="paRpmAiText' + gi + key + '" style="margin-top:8px">' +
+          escapeHtml(text) + '</textarea><div class="pa-row-btns" style="margin-top:8px">' +
+          '<button type="button" class="btn btn-primary" onclick="paUseRpmAi(' + gi + ',\'' + key + '\')">' +
+          '<i class="fa-solid fa-check"></i> Pakai Usulan Ini</button>' +
+          '<button type="button" class="btn btn-outline" onclick="document.getElementById(\'paRpmAi' +
+          gi + key + '\').innerHTML=\'\'">Abaikan</button></div>' +
+          '<p class="rapor-note">Memakai usulan hanya mengisi kolom bagian ini; tetap tekan Simpan Modul.</p></div>';
+      } catch (err) {
+        box.innerHTML = '';
+        showToast(err.message || 'Usulan AI gagal. Data lama utuh.', 'error');
+      }
+      btn.disabled = false;
+    }
+    async function paUseRpmAi(gi, key) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const d = paRpmDraft(g);
+      const text = document.getElementById('paRpmAiText' + gi + key).value;
+      const current = key === 'cintaText' ? d.cintaText : d.sections[key];
+      if (String(current || '').trim() && String(current).trim() !== text.trim()) {
+        const ok = await confirmAppAction('Timpa isi bagian ini?',
+          'Kolom bagian ini sudah ada isinya. Usulan AI akan menimpanya di draf; data tersimpan baru berubah setelah Simpan Modul.',
+          'Timpa', 'warning');
+        if (!ok) return;
+      }
+      if (key === 'cintaText') d.cintaText = text; else d.sections[key] = text;
+      paRender();
+      showToast('Usulan AI dipakai di draf. Periksa lalu Simpan Modul.', 'success');
+    }
+    async function paAiRpmMeeting(gi, mi, btn) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const d = paRpmDraft(g);
+      const box = document.getElementById('paRpmAiMeet' + gi + '_' + mi);
+      btn.disabled = true;
+      box.innerHTML = '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+        '<p class="rapor-note" id="paRpmAiMeetStatus' + gi + '_' + mi + '">Gemini menyusun kegiatan…</p></div>';
+      try {
+        const prompt = paRpmAiContext(g, d) + '\nSusun kegiatan pertemuan ' + (mi + 1) +
+          ' (2 JP, 70 menit), fokus: ' + (d.meetings[mi].fokus || g.title) + '. ' +
+          'Tulis Pendahuluan, Inti (memahami, mengaplikasi, merefleksi), dan Penutup dengan menit tiap tahap. ' +
+          'Balas HANYA JSON: {"teks":"..."}.';
+        const res = await paAiCall(prompt,
+          document.getElementById('paRpmAiMeetStatus' + gi + '_' + mi), 'Kegiatan RPM');
+        const text = String(paAiPick(res, ['teks', 'text', 'isi']) || res.__paPlainText || '').trim();
+        if (!text) throw paAiUnreadable('Kegiatan RPM');
+        box.innerHTML = '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+          '<textarea class="form-control" rows="8" id="paRpmAiMeetText' + gi + '_' + mi + '" style="margin-top:8px">' +
+          escapeHtml(text) + '</textarea><div class="pa-row-btns" style="margin-top:8px">' +
+          '<button type="button" class="btn btn-primary" onclick="paUseRpmMeetingAi(' + gi + ',' + mi + ')">' +
+          '<i class="fa-solid fa-check"></i> Pakai Usulan Ini</button>' +
+          '<button type="button" class="btn btn-outline" onclick="document.getElementById(\'paRpmAiMeet' +
+          gi + '_' + mi + '\').innerHTML=\'\'">Abaikan</button></div></div>';
+      } catch (err) {
+        box.innerHTML = '';
+        showToast(err.message || 'Usulan AI gagal. Data lama utuh.', 'error');
+      }
+      btn.disabled = false;
+    }
+    async function paUseRpmMeetingAi(gi, mi) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const d = paRpmDraft(g);
+      const text = document.getElementById('paRpmAiMeetText' + gi + '_' + mi).value;
+      if (String(d.meetings[mi].kegiatan || '').trim()) {
+        const ok = await confirmAppAction('Timpa kegiatan pertemuan ini?',
+          'Kegiatan pertemuan ' + (mi + 1) + ' sudah ada isinya dan akan ditimpa di draf.',
+          'Timpa', 'warning');
+        if (!ok) return;
+      }
+      d.meetings[mi].kegiatan = text;
+      paRender();
+      showToast('Usulan kegiatan dipakai di draf. Periksa lalu Simpan Modul.', 'success');
+    }
+    function paRpmLines(g, d) {
+      const p = paState.project;
+      const cinta = d.mode === 'cinta';
+      const lines = [
+        'RENCANA PEMBELAJARAN MENDALAM (RPM) ' + paRpmModeLabel(d.mode).toUpperCase(),
+        d.title + ' — Elemen ' + g.element,
+        'DRAF menunggu persetujuan guru', '',
+        'A. Identitas',
+        'Satuan pendidikan: ' + ((STATE.settings || {}).SCHOOL_NAME || "MI MA'ARIF KEDUNGBOTO"),
+        'Mata pelajaran: ' + p.SubjectName + ' · Kelas: ' + p.ClassName,
+        'Tahun pelajaran: ' + p.AcademicYear + ' · Semester: ' + p.Semester,
+        'Alokasi waktu: ' + (Number(d.jp) || 0) + ' JP (' + d.meetings.length + ' pertemuan × 2 JP)',
+        'Guru: ' + paTeacherName() + ' · Kepala madrasah: ' + paPrincipalName(), ''];
+      const sec = key => String(d.sections[key] || '').trim() || '-';
+      lines.push('B. Dimensi Profil Kelulusan', sec('profil'), '',
+        'C. 7 Kebiasaan Anak Indonesia Hebat', sec('kaih'), '',
+        'D. Capaian Pembelajaran dan Tujuan Pembelajaran',
+        'CP elemen ' + g.element + ': ' + (g.cp.CPText || '-'),
+        'TP:', ...g.tps.map((t, i) => (i + 1) + '. ' + t.TPText), '');
+      if (cinta) {
+        const names = d.cinta.map(i => PA_PANCA_CINTA[i]).filter(Boolean);
+        lines.push('E. Nilai Berbasis Cinta',
+          'Panca Cinta terpilih: ' + (names.length ? names.join('; ') : '-'),
+          String(d.cintaText || '').trim() || '-', '');
+      }
+      lines.push('F. Sarana dan Prasarana', sec('sarana'), '',
+        'G. Target Peserta Didik', sec('target'), '',
+        'H. Model Pembelajaran', sec('model'), '',
+        'I. Pertanyaan Pemantik', sec('pemantik'), '',
+        'J. Kegiatan Pembelajaran');
+      d.meetings.forEach((m, i) => {
+        lines.push('', 'Pertemuan ' + (i + 1) + ' (2 JP · 70 menit)',
+          'Fokus/TP: ' + (m.fokus || '-'), m.kegiatan || '-');
+      });
+      lines.push('', 'K. Asesmen', sec('asesmen'), '',
+        'L. Pemahaman Bermakna', sec('bermakna'), '',
+        'M. Materi Pembelajaran', sec('materi'), '',
+        'N. Refleksi', sec('refleksi'), '',
+        'O. LKPD dan Rubrik Penilaian', sec('lkpdRubrik'), '',
+        'P. Pengayaan dan Remedial', sec('remedial'), '',
+        'Q. Glosarium', sec('glosarium'), '',
+        'R. Daftar Pustaka', sec('pustaka'), '',
+        'S. Pengesahan',
+        'Mengetahui, Kepala Madrasah: ' + paPrincipalName(),
+        'Guru mata pelajaran: ' + paTeacherName());
+      return lines;
+    }
+    function paLinesDocxXml(lines) {
+      return paKopDocx() + lines.map((l, i) => {
+        if (l === '') return paDocxP('', { after: 60 });
+        if (i === 0) return paDocxP(l, { bold: true, size: 14, align: 'center', after: 40 });
+        if (i === 1) return paDocxP(l, { bold: true, size: 13, align: 'center', after: 40 });
+        if (/^[A-S]\. /.test(l) || /^Pertemuan \d+/.test(l))
+          return paDocxP(l, { bold: true, size: 13, after: 80 });
+        return paDocxP(l);
+      }).join('');
+    }
+    function paDownloadLinesPdf(lines, fileBase, okMessage) {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('PDF belum siap, gunakan Unduh Word.', 'warning'); return;
+      }
+      const s = STATE.settings || {};
+      const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      let y = 14;
+      const line = (txt, size, bold, align) => {
+        doc.setFont('helvetica', bold ? 'bold' : 'normal');
+        doc.setFontSize(size || 11);
+        const safe = String(txt || ' ').replace(/[—–]/g, '-').replace(/·/g, '|')
+          .replace(/[^\x20-\x7E\n]/g, '');
+        String(safe).split('\n').forEach(part => {
+          doc.splitTextToSize(part || ' ', 180).forEach(w => {
+            if (y > 282) { doc.addPage(); y = 14; }
+            if (align === 'center') doc.text(w, 105, y, { align: 'center' });
+            else doc.text(w, 15, y);
+            y += (size || 11) * 0.52;
+          });
+        });
+      };
+      line(String(s.SCHOOL_NAME || "MI MA'ARIF KEDUNGBOTO").toUpperCase(), 15, true, 'center');
+      if (s.SCHOOL_ADDRESS) line(s.SCHOOL_ADDRESS, 10, false, 'center');
+      doc.setLineWidth(0.6); doc.line(15, y, 195, y); y += 6;
+      lines.forEach((l, i) => {
+        if (l === '') { y += 3; return; }
+        line(l, i === 0 ? 13 : (/^[A-S]\. /.test(l) || /^Pertemuan \d+/.test(l) ? 12 : 11),
+          i <= 1 || /^[A-S]\. /.test(l) || /^Pertemuan \d+/.test(l),
+          i <= 2 ? 'center' : '');
+      });
+      doc.save(fileBase + '.pdf');
+      showToast(okMessage, 'success');
+    }
+    function paRpmFileBase(g, d) {
+      return ('RPM_' + paState.project.SubjectName + '_Kelas_' + paState.project.ClassName +
+        '_' + g.element + '_' + d.title + '_' + paState.project.Semester + '_' +
+        String(paState.project.AcademicYear).replace('/', '-'))
+        .replace(/[^A-Za-z0-9_-]+/g, '_');
+    }
+    async function paConfirmRpmDownload(g, d) {
+      if (d.savedAt) return true;
+      return confirmAppAction('Unduh sebelum disimpan?',
+        'Modul ' + g.element + ' belum tersimpan di server. Dokumen tetap berlabel DRAF. Tetap unduh?',
+        'Tetap Unduh', 'warning');
+    }
+    async function paDownloadRpmWord(gi) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const d = paRpmDraft(g);
+      if (!(await paConfirmRpmDownload(g, d))) return;
+      const blob = await paMakeDocxBlob(paLinesDocxXml(paRpmLines(g, d)));
+      if (!blob) return;
+      paSaveDocx(blob, paRpmFileBase(g, d),
+        'Word modul ' + g.element + ' (.docx) diunduh. Buka di HP untuk memeriksa.');
+    }
+    async function paDownloadRpmPdf(gi) {
+      const g = paModuleGroups()[gi]; if (!g) return;
+      const d = paRpmDraft(g);
+      if (!(await paConfirmRpmDownload(g, d))) return;
+      paDownloadLinesPdf(paRpmLines(g, d), paRpmFileBase(g, d),
+        'PDF modul ' + g.element + ' diunduh. Buka di HP untuk memeriksa.');
+    }
+    /* ----- Tahap 6: Bahan Ajar & LKPD ----- */
+    function paMaterialDraft() {
+      if (!paState.matDraft) {
+        paState.matDraft = { materialId: '', element: '', kind: 'lkpd',
+          meeting: 1, title: '', tujuan: '', isi: '', tugas: '', penilaian: '' };
+      }
+      return paState.matDraft;
+    }
+    function paMaterialHtml() {
+      const groups = paModuleGroups();
+      const d = paMaterialDraft();
+      if (!d.element && groups.length) d.element = groups[0].element;
+      const g = groups.find(x => x.element === d.element) || groups[0];
+      const rpm = g ? paRpmDraft(g) : null;
+      const meetCount = rpm ? Math.max(1, rpm.meetings.length) : 1;
+      const list = (paState.materialList || []).map((m, i) =>
+        '<div class="pa-plan-row"><div><strong>' +
+        escapeHtml((m.Kind === 'bahan' ? 'Bahan Ajar' : 'LKPD') + ' · ' + m.ElementName +
+          ' · Pertemuan ' + m.MeetingNo) + '</strong><br><span class="rapor-note">' +
+        escapeHtml(m.Title || '') + '</span></div>' +
+        '<div class="pa-row-btns">' +
+        '<button type="button" class="btn btn-outline" onclick="paMaterialOpen(' + i + ')">Buka/Edit</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paMaterialDownload(' + i + ',\'word\')">Word</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paMaterialDownload(' + i + ',\'pdf\')">PDF</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paMaterialDelete(' + i + ')">Hapus</button>' +
+        '</div></div>').join('');
+      return '<div style="margin:4px 0 8px">' +
+        '<p class="rapor-note">Bahan ajar ringkas dan LKPD siap cetak per modul/pertemuan, ' +
+        'dari TP dan RPM tersimpan. Hasil AI hanya usulan: periksa/edit, pakai, lalu simpan.</p>' +
+        '<div class="form-grid">' +
+        '<div class="form-group"><label>Modul / elemen</label>' +
+        '<select class="form-control" onchange="paMaterialField(\'element\',this.value)">' +
+        groups.map(x => '<option value="' + escapeHtml(x.element) + '"' +
+          (x.element === d.element ? ' selected' : '') + '>' +
+          escapeHtml(x.element + ' — ' + x.title) + '</option>').join('') + '</select></div>' +
+        '<div class="form-group"><label>Jenis dokumen</label>' +
+        '<select class="form-control" onchange="paMaterialField(\'kind\',this.value)">' +
+        '<option value="lkpd"' + (d.kind === 'lkpd' ? ' selected' : '') + '>LKPD</option>' +
+        '<option value="bahan"' + (d.kind === 'bahan' ? ' selected' : '') + '>Bahan Ajar</option>' +
+        '</select></div>' +
+        '<div class="form-group"><label>Pertemuan ke</label>' +
+        '<input type="number" class="form-control" min="1" max="60" value="' + (Number(d.meeting) || 1) + '" ' +
+        'oninput="paMaterialField(\'meeting\',this.value)"></div>' +
+        '<div class="form-group"><label>Judul</label>' +
+        '<input class="form-control" value="' + escapeHtml(d.title) + '" ' +
+        'placeholder="mis. ' + escapeHtml(g ? g.title : '') + ' pertemuan ' + (Number(d.meeting) || 1) + '" ' +
+        'oninput="paMaterialField(\'title\',this.value)"></div></div>' +
+        '<p class="rapor-note">Modul ini punya ' + meetCount + ' pertemuan di Tahap 5' +
+        (rpm && rpm.savedAt ? ' (tersimpan).' : ' (belum disimpan; simpan RPM dulu agar acuan sama).') + '</p>' +
+        [['tujuan', 'Tujuan belajar pertemuan ini'], ['isi', d.kind === 'bahan' ? 'Materi ringkas' : 'Petunjuk dan kegiatan LKPD'],
+         ['tugas', d.kind === 'bahan' ? 'Contoh dan latihan' : 'Tugas / soal LKPD'],
+         ['penilaian', 'Penilaian / rubrik singkat']].map(([key, label]) =>
+          '<div class="form-group"><label>' + label + '</label>' +
+          '<textarea class="form-control" rows="6" oninput="paMaterialField(\'' + key + '\',this.value)">' +
+          escapeHtml(d[key] || '') + '</textarea></div>').join('') +
+        '<div id="paMatAi"></div>' +
+        '<div class="pa-row-btns">' +
+        '<button type="button" class="btn btn-outline" onclick="paMaterialFillDefaults()">' +
+        '<i class="fa-solid fa-list-check"></i> Isi Draf Awal dari TP/RPM</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paAiMaterial(this)">' +
+        '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Usulkan Isi</button>' +
+        '<button type="button" class="btn btn-primary" onclick="paSaveMaterial(this)">' +
+        '<i class="fa-solid fa-floppy-disk"></i> Simpan ' + (d.kind === 'bahan' ? 'Bahan Ajar' : 'LKPD') + '</button>' +
+        '<button type="button" class="btn btn-outline" onclick="paMaterialNew()">Dokumen Baru</button>' +
+        '</div>' +
+        '<h3 style="margin:18px 0 8px">Tersimpan (' + (paState.materialList || []).length + ')</h3>' +
+        (list || '<p class="rapor-note">Belum ada bahan ajar/LKPD tersimpan.</p>') + '</div>';
+    }
+    function paMaterialField(field, value) {
+      const d = paMaterialDraft();
+      d[field] = field === 'meeting' ? (value === '' ? 1 : Number(value)) : value;
+      if (field === 'element' || field === 'kind') paRender();
+    }
+    function paMaterialNew() {
+      paState.matDraft = null;
+      paRender();
+    }
+    function paMaterialGroup() {
+      const d = paMaterialDraft();
+      return paModuleGroups().find(x => x.element === d.element) || paModuleGroups()[0];
+    }
+    function paMaterialFillDefaults() {
+      const d = paMaterialDraft();
+      const g = paMaterialGroup(); if (!g) return;
+      const rpm = paRpmDraft(g);
+      const meet = rpm.meetings[(Number(d.meeting) || 1) - 1] || {};
+      if (!d.title) d.title = g.title + ' — Pertemuan ' + (Number(d.meeting) || 1);
+      if (!d.tujuan) d.tujuan = meet.fokus || g.tps.map(t => t.TPText).join('\n');
+      if (!d.isi) d.isi = d.kind === 'bahan'
+        ? 'Materi ringkas ' + g.title + ':\n' + (rpm.sections.materi || g.tps.map(t => '- ' + t.TPText).join('\n'))
+        : 'Petunjuk: kerjakan bersama kelompokmu, tulis hasil pengamatan dan jawabanmu.\nKegiatan:\n' +
+          (meet.kegiatan || 'Ikuti arahan guru pada pertemuan ini.');
+      if (!d.tugas) d.tugas = d.kind === 'bahan'
+        ? 'Contoh dikerjakan guru, lalu latihan mandiri sesuai TP pertemuan ini.'
+        : '1. Tuliskan hasil kegiatanmu.\n2. Jawab pertanyaan guru tentang ' + g.title +
+          '.\n3. Tuliskan kesimpulan kelompokmu.';
+      if (!d.penilaian) d.penilaian = rpm.sections.lkpdRubrik ||
+        'Ketepatan konsep 30%, proses 25%, ketelitian 25%, kerja sama 20%.';
+      paRender();
+      showToast('Draf awal terisi dari TP/RPM. Periksa/edit, lalu simpan.', 'success');
+    }
+    async function paAiMaterial(btn) {
+      const d = paMaterialDraft();
+      const g = paMaterialGroup(); if (!g) return;
+      const rpm = paRpmDraft(g);
+      const box = document.getElementById('paMatAi');
+      btn.disabled = true;
+      box.innerHTML = '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+        '<p class="rapor-note" id="paMatAiStatus">Gemini menyusun usulan…</p></div>';
+      try {
+        const prompt = paRpmAiContext(g, rpm) + '\nSusun ' +
+          (d.kind === 'bahan' ? 'bahan ajar ringkas' : 'LKPD siap cetak') +
+          ' pertemuan ' + (Number(d.meeting) || 1) + ', judul "' + (d.title || g.title) + '". ' +
+          'Balas HANYA JSON: {"tujuan":"...","isi":"...","tugas":"...","penilaian":"..."}.';
+        const res = await paAiCall(prompt, document.getElementById('paMatAiStatus'),
+          d.kind === 'bahan' ? 'Bahan Ajar' : 'LKPD');
+        const pick = k => String(paAiPick(res, [k]) || '').trim();
+        const proposal = { tujuan: pick('tujuan'), isi: pick('isi'),
+          tugas: pick('tugas'), penilaian: pick('penilaian') };
+        if (!proposal.isi && res.__paPlainText) proposal.isi = res.__paPlainText;
+        if (!proposal.tujuan && !proposal.isi && !proposal.tugas)
+          throw paAiUnreadable(d.kind === 'bahan' ? 'Bahan Ajar' : 'LKPD');
+        paState.matAiProposal = proposal;
+        box.innerHTML = '<div class="pa-ai-box"><strong>Usulan AI — draf, periksa dulu</strong>' +
+          ['tujuan', 'isi', 'tugas', 'penilaian'].map(k =>
+            '<div class="form-group"><label>' + k + '</label>' +
+            '<textarea class="form-control" rows="5" id="paMatAi_' + k + '">' +
+            escapeHtml(proposal[k]) + '</textarea></div>').join('') +
+          '<div class="pa-row-btns"><button type="button" class="btn btn-primary" onclick="paUseMaterialAi()">' +
+          '<i class="fa-solid fa-check"></i> Pakai Usulan Ini</button>' +
+          '<button type="button" class="btn btn-outline" onclick="document.getElementById(\'paMatAi\').innerHTML=\'\'">Abaikan</button></div>' +
+          '<p class="rapor-note">Memakai usulan hanya mengisi kolom; tetap tekan Simpan.</p></div>';
+      } catch (err) {
+        box.innerHTML = '';
+        showToast(err.message || 'Usulan AI gagal. Data lama utuh.', 'error');
+      }
+      btn.disabled = false;
+    }
+    async function paUseMaterialAi() {
+      const d = paMaterialDraft();
+      const has = ['tujuan', 'isi', 'tugas', 'penilaian'].some(k => String(d[k] || '').trim());
+      if (has) {
+        const ok = await confirmAppAction('Timpa isi dokumen ini?',
+          'Kolom dokumen ini sudah ada isinya dan akan ditimpa usulan AI di draf.',
+          'Timpa', 'warning');
+        if (!ok) return;
+      }
+      ['tujuan', 'isi', 'tugas', 'penilaian'].forEach(k => {
+        const el = document.getElementById('paMatAi_' + k);
+        if (el) d[k] = el.value;
+      });
+      paRender();
+      showToast('Usulan AI dipakai di draf. Periksa lalu simpan.', 'success');
+    }
+    async function paSaveMaterial(btn) {
+      const d = paMaterialDraft();
+      const g = paMaterialGroup(); if (!g) return;
+      if (!String(d.title || '').trim()) d.title = g.title + ' — Pertemuan ' + (Number(d.meeting) || 1);
+      if (!String(d.isi || '').trim() && !String(d.tugas || '').trim()) {
+        showToast('Isi dokumen masih kosong. Isi draf awal atau AI dulu.', 'warning'); return;
+      }
+      btn.disabled = true;
+      try {
+        const rpm = paRpmOf(g.element);
+        const data = await paRpc('saveMaterial', {
+          projectId: paState.project.ProjectID, materialId: d.materialId || '',
+          rpmId: rpm ? rpm.RpmID : '', elementName: g.element, kind: d.kind,
+          meetingNo: Number(d.meeting) || 1, title: d.title,
+          doc: { tujuan: d.tujuan, isi: d.isi, tugas: d.tugas, penilaian: d.penilaian }
+        });
+        d.materialId = data.materialId;
+        const row = { MaterialID: d.materialId, RpmID: rpm ? rpm.RpmID : null,
+          ElementName: g.element, Kind: d.kind, MeetingNo: Number(d.meeting) || 1,
+          Title: d.title, DocJSON: { tujuan: d.tujuan, isi: d.isi, tugas: d.tugas,
+            penilaian: d.penilaian }, UpdatedAt: data.updatedAt || '' };
+        const idx = (paState.materialList || []).findIndex(m => m.MaterialID === d.materialId);
+        if (idx >= 0) paState.materialList[idx] = row; else paState.materialList.push(row);
+        paRender();
+        showToast((d.kind === 'bahan' ? 'Bahan ajar' : 'LKPD') + ' tersimpan.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Dokumen gagal disimpan.', 'error');
+      }
+      btn.disabled = false;
+    }
+    function paMaterialOpen(i) {
+      const m = (paState.materialList || [])[i]; if (!m) return;
+      const doc = m.DocJSON || {};
+      paState.matDraft = { materialId: m.MaterialID, element: m.ElementName,
+        kind: m.Kind, meeting: m.MeetingNo, title: m.Title || '',
+        tujuan: doc.tujuan || '', isi: doc.isi || '', tugas: doc.tugas || '',
+        penilaian: doc.penilaian || '' };
+      paRender();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    async function paMaterialDelete(i) {
+      const m = (paState.materialList || [])[i]; if (!m) return;
+      const ok = await confirmAppAction('Hapus dokumen ini?',
+        (m.Kind === 'bahan' ? 'Bahan ajar' : 'LKPD') + ' "' + (m.Title || '') + '" dihapus dari server.',
+        'Hapus', 'warning');
+      if (!ok) return;
+      try {
+        await paRpc('deleteMaterial', { projectId: paState.project.ProjectID,
+          materialId: m.MaterialID });
+        paState.materialList.splice(i, 1);
+        if (paState.matDraft && paState.matDraft.materialId === m.MaterialID) paState.matDraft = null;
+        paRender();
+        showToast('Dokumen dihapus.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Dokumen gagal dihapus.', 'error');
+      }
+    }
+    function paMaterialLines(m) {
+      const p = paState.project;
+      const doc = m.DocJSON || {};
+      const kindLabel = m.Kind === 'bahan' ? 'BAHAN AJAR' : 'LEMBAR KERJA PESERTA DIDIK (LKPD)';
+      const lines = [kindLabel, m.Title || '-', 'DRAF menunggu persetujuan guru', '',
+        'Mata pelajaran: ' + p.SubjectName + ' · Kelas: ' + p.ClassName +
+        ' · Elemen: ' + m.ElementName + ' · Pertemuan: ' + m.MeetingNo,
+        'Tahun pelajaran: ' + p.AcademicYear + ' · Semester: ' + p.Semester +
+        ' · Guru: ' + paTeacherName(), ''];
+      if (m.Kind === 'lkpd') lines.push('Nama: ............................  Kelas: ........  Kelompok: ........', '');
+      lines.push('A. Tujuan Belajar', doc.tujuan || '-', '',
+        m.Kind === 'bahan' ? 'B. Materi Ringkas' : 'B. Petunjuk dan Kegiatan', doc.isi || '-', '',
+        m.Kind === 'bahan' ? 'C. Contoh dan Latihan' : 'C. Tugas', doc.tugas || '-', '',
+        'D. Penilaian', doc.penilaian || '-');
+      return lines;
+    }
+    function paMaterialFileBase(m) {
+      return ((m.Kind === 'bahan' ? 'Bahan_Ajar_' : 'LKPD_') + paState.project.SubjectName +
+        '_Kelas_' + paState.project.ClassName + '_' + m.ElementName +
+        '_Pertemuan_' + m.MeetingNo + '_' + (m.Title || ''))
+        .replace(/[^A-Za-z0-9_-]+/g, '_');
+    }
+    async function paMaterialDownload(i, format) {
+      const m = (paState.materialList || [])[i]; if (!m) return;
+      const lines = paMaterialLines(m);
+      if (format === 'pdf') {
+        paDownloadLinesPdf(lines, paMaterialFileBase(m),
+          'PDF ' + (m.Kind === 'bahan' ? 'bahan ajar' : 'LKPD') + ' diunduh. Buka di HP untuk memeriksa.');
+        return;
+      }
+      const blob = await paMakeDocxBlob(paLinesDocxXml(lines));
+      if (!blob) return;
+      paSaveDocx(blob, paMaterialFileBase(m),
+        'Word ' + (m.Kind === 'bahan' ? 'bahan ajar' : 'LKPD') + ' (.docx) diunduh. Buka di HP untuk memeriksa.');
     }
     /* ----- Unduh ringkasan Tahap 1 ----- */
     function paSummaryLines() {
