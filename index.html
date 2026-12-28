@@ -2569,7 +2569,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.6.1</div>
+      <div class="v201-login-version">Versi aplikasi v22.6.2</div>
     </div>
     </div>
   </div>
@@ -2586,7 +2586,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.6.1</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.6.2</span>
         </div>
       </div>
 
@@ -2677,7 +2677,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.6.1</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.6.2</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2960,7 +2960,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.6.1</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.6.2</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4652,7 +4652,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.6.1</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.6.2</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -31233,6 +31233,17 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         jpEff: Math.floor(effDays / 6 * jpWeek), jpWeek
       };
     }
+    function paCalSource() {
+      const cal = (paState.project && paState.project.CalendarJSON) || {};
+      return String(cal.source || '').trim();
+    }
+    function paDraftReason() {
+      const cal = (paState.project && paState.project.CalendarJSON) || {};
+      const sts = String(cal.stsStart || '').trim() && String(cal.stsEnd || '').trim();
+      if (paCalSource() && !sts) return 'DRAF — tanggal STS belum final (tidak disebut Kaldik, menunggu madrasah); tanggal lain mengikuti Kaldik resmi';
+      if (paCalSource()) return 'DRAF — menunggu pengesahan guru/kepala madrasah; tanggal mengikuti Kaldik resmi';
+      return 'DRAF — menunggu tanggal kalender madrasah final';
+    }
     function paTpJpTotal() {
       return paState.tpList.reduce((s, t) => s + (Number(t.JP) > 0 ? Number(t.JP) : 0), 0);
     }
@@ -31559,8 +31570,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           = <strong>${calc.jpEff} JP efektif</strong>.</div>${warn}`;
       }
       const calInner = `
-          <p class="rapor-note">Tanggal draf menunggu keterangan kepala sekolah/wakil.
-            Materi dihitung selesai sebelum TKA/ujian madrasah atau SAT (yang paling awal terisi).</p>
+          <p class="rapor-note">${paCalSource()
+            ? 'Sumber: ' + escapeHtml(paCalSource()) + '. Tanggal Kaldik resmi; tanggal STS tidak disebut Kaldik sehingga tetap DRAF menunggu madrasah/kepala sekolah/wakil.'
+            : 'Tanggal draf menunggu keterangan kepala sekolah/wakil.'}
+            Materi kelas VI dihitung selesai sebelum Ujian Madrasah (batas paling awal terisi).</p>
           <div class="form-grid">
             <div class="form-group"><label for="paCalStart">Masuk Semester</label>
               <input id="paCalStart" type="date" class="form-control" onchange="paCalField('startDate',this.value)" value="${escapeHtml(cal.startDate || '')}"></div>
@@ -31587,9 +31600,9 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
               <i class="fa-solid fa-floppy-disk"></i> Simpan Kalender</button>
           </div>
           ${calcHtml}`;
-      return paFoldHtml('🗓️ Kalender Madrasah · DRAF', calc.ok, calInner,
+      return paFoldHtml(paCalSource() ? '🗓️ Kalender Madrasah · Kaldik Resmi · STS DRAF' : '🗓️ Kalender Madrasah · DRAF', calc.ok, calInner,
         false, 'panel:calendar',
-        calc.ok ? calc.jpEff + ' JP efektif · DRAF' : 'DRAF · belum lengkap');
+        calc.ok ? calc.jpEff + ' JP efektif · ' + (paCalSource() ? 'STS DRAF' : 'DRAF') : 'DRAF · belum lengkap');
     }
     function paCalField(field, value) {
       if (!paState.project.CalendarJSON) paState.project.CalendarJSON = {};
@@ -32484,13 +32497,12 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         </div>`;
       }).join('');
       return `<div style="margin:4px 0 8px">
-        <p class="rapor-note">RPE, Prota, dan Prosem berlabel <strong>DRAF</strong> selama tanggal
-          kalender madrasah belum final dari kepala sekolah/wakil. Pembagian JP dihitung rumus tetap
+        <p class="rapor-note">RPE, Prota, dan Prosem berlabel <strong>DRAF</strong> (${escapeHtml(paDraftReason())}). Pembagian JP dihitung rumus tetap
           (bukan AI) agar jumlahnya persis; semua angka bisa diubah Bang Imam lalu disimpan.</p>
         <div id="paPlanWarnWrap">${paPlanWarnHtml()}</div>
         <h3 style="margin:16px 0 8px">Rincian Pekan Efektif (RPE)</h3>
         <p class="rapor-note">${calc.ok
-          ? 'Dari kalender draf: ' + calc.effDays + ' hari efektif = ' + calc.effWeeks.toFixed(2).replace('.', ',') +
+          ? (paCalSource() ? 'Dari Kaldik resmi: ' : 'Dari kalender draf: ') + + calc.effDays + ' hari efektif = ' + calc.effWeeks.toFixed(2).replace('.', ',') +
             ' pekan × ' + calc.jpWeek + ' JP/minggu = <strong>' + calc.jpEff + ' JP efektif</strong>.'
           : 'Kalender belum lengkap: ' + escapeHtml(calc.reason)}</p>
         ${rpeRows}
@@ -32680,7 +32692,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           '<td style="' + td + '">' + escapeHtml(r.note || '') + '</td></tr>').join('');
       }).join('');
       return '<h2 style="text-align:center;margin:4px 0">RINCIAN PEKAN EFEKTIF, PROGRAM TAHUNAN, DAN PROGRAM SEMESTER</h2>' +
-        '<p style="text-align:center;margin:2px 0"><strong>DRAF</strong> — menunggu tanggal kalender madrasah final</p>' +
+        '<p style="text-align:center;margin:2px 0"><strong>' + escapeHtml(paDraftReason()) + '</strong></p>' +
         '<p>Mata Pelajaran: ' + escapeHtml(p.SubjectName) + '<br>Kelas: ' + escapeHtml(p.ClassName) +
         ' · Tahun Pelajaran: ' + escapeHtml(p.AcademicYear) + ' · Semester: ' + escapeHtml(p.Semester) +
         '<br>Alokasi: ' + (Number(p.JPPerWeek) || 4) + ' JP/minggu · JP efektif dipakai: ' + t.used.jp + ' JP' +
@@ -32834,7 +32846,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       return (withKop === false ? '' : paKopDocx()) +
         paDocxP('RINCIAN PEKAN EFEKTIF, PROGRAM TAHUNAN, DAN PROGRAM SEMESTER',
           { bold: true, size: 14, align: 'center', after: 40 }) +
-        paDocxP('DRAF — menunggu tanggal kalender madrasah final', { bold: true, align: 'center', after: 160 }) +
+        paDocxP(paDraftReason(), { bold: true, align: 'center', after: 160 }) +
         paDocxP('Mata Pelajaran: ' + p.SubjectName + '\nKelas: ' + p.ClassName +
           ' · Tahun Pelajaran: ' + p.AcademicYear + ' · Semester: ' + p.Semester +
           '\nAlokasi: ' + (Number(p.JPPerWeek) || 4) + ' JP/minggu · JP efektif dipakai: ' + t.used.jp + ' JP' +
@@ -32883,7 +32895,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (s.SCHOOL_ADDRESS) line(s.SCHOOL_ADDRESS, 10, false, 'center');
       rule();
       line('RINCIAN PEKAN EFEKTIF, PROGRAM TAHUNAN, DAN PROGRAM SEMESTER', 12, true, 'center');
-      line('DRAF - menunggu tanggal kalender madrasah final', 11, true, 'center');
+      line(paDraftReason(), 11, true, 'center');
       y += 2;
       line('Mata Pelajaran: ' + p.SubjectName + ' | Kelas: ' + p.ClassName +
         ' | Tahun Pelajaran: ' + p.AcademicYear + ' | Semester: ' + p.Semester);
@@ -34587,11 +34599,12 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const calMissing = [['startDate', 'masuk semester'], ['stsStart', 'STS mulai'],
         ['stsEnd', 'STS selesai'], ['examDate', 'TKA/ujian madrasah'], ['satDate', 'SAT']]
         .filter(([k]) => !String(cal[k] || '').trim()).map(([, label]) => label);
-      add('Tanggal kalender madrasah (DRAF)', calMissing.length === 0,
-        calMissing.length
+      add(paCalSource() ? 'Tanggal Kaldik resmi · STS DRAF' : 'Tanggal kalender madrasah (DRAF)',
+        calMissing.length === 0,
+        (paCalSource() ? 'Sumber: ' + paCalSource() + '. ' : '') + (calMissing.length
           ? 'Tanggal belum diisi: ' + calMissing.join(', ') +
-            '. Semua dokumen tetap berlabel DRAF sampai tanggal final dari kepala sekolah/wakil.'
-          : 'Tanggal kalender terisi, tetap DRAF sampai disahkan kepala sekolah/wakil.');
+            '. Dokumen berlabel DRAF hanya karena tanggal STS belum final (tidak disebut Kaldik, menunggu madrasah).'
+          : 'Tanggal kalender terisi, tetap DRAF sampai disahkan kepala sekolah/wakil.'));
       return { rows, incomplete, warns: rows.filter(r => !r.ok), info };
     }
     function paPlannerTasks(audit) {
@@ -34604,16 +34617,17 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       [['startDate', 'Masuk semester'], ['stsStart', 'STS mulai'], ['stsEnd', 'STS selesai'],
        ['examDate', 'TKA/ujian madrasah mulai'], ['satDate', 'SAT mulai'],
        ['endDate', 'Hari KBM terakhir']].forEach(([k, label]) => {
+        const isSts = (k === 'stsStart' || k === 'stsEnd');
         tasks.push({ key: 'cal-' + k,
-          label: 'Konfirmasi tanggal DRAF: ' + label,
+          label: (paCalSource() && !isSts ? 'Tanggal Kaldik: ' : 'Konfirmasi tanggal DRAF: ') + label,
           detail: String(cal[k] || '').trim()
-            ? 'Terisi ' + cal[k] + ' (DRAF, menunggu pengesahan kepala sekolah/wakil).'
-            : 'Belum diisi di Kalender Madrasah.' });
+            ? 'Terisi ' + cal[k] + (paCalSource() && !isSts ? ' (Kaldik resmi).' : ' (DRAF, menunggu pengesahan kepala sekolah/wakil).')
+            : (isSts ? 'Belum diisi; STS tidak disebut Kaldik, menunggu madrasah.' : 'Belum diisi di Kalender Madrasah.') });
       });
       (Array.isArray(cal.holidays) ? cal.holidays : []).forEach((h, i) => {
         tasks.push({ key: 'cal-holiday-' + i,
-          label: 'Konfirmasi libur DRAF: ' + (h.label || 'libur/non-KBM'),
-          detail: (h.start || '?') + ' s.d. ' + (h.end || '?') + ' (DRAF).' });
+          label: (paCalSource() ? 'Libur Kaldik: ' : 'Konfirmasi libur DRAF: ') + (h.label || 'libur/non-KBM'),
+          detail: (h.start || '?') + ' s.d. ' + (h.end || '?') + (paCalSource() ? ' (Kaldik resmi).' : ' (DRAF).') });
       });
       if (!paPlannerDraft().savedAt) tasks.push({ key: 'planner-save',
         label: 'Simpan catatan Teacher Planner',
@@ -34782,7 +34796,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const done8 = 8 - audit.incomplete.length;
       const lines = ['# PERANGKAT AJAR',
         '# ' + String(p.SubjectName || '').toUpperCase() + ' KELAS ' + String(p.ClassName || '').toUpperCase(),
-        'DRAF — menunggu tanggal kalender madrasah final dan pengesahan', '',
+        paDraftReason() + ' dan pengesahan', '',
         'Satuan pendidikan: ' + ((STATE.settings || {}).SCHOOL_NAME || "MI MA'ARIF KEDUNGBOTO"),
         'Mata pelajaran: ' + p.SubjectName + ' · Kelas: ' + p.ClassName,
         'Tahun pelajaran: ' + p.AcademicYear + ' · Semester: ' + p.Semester,
