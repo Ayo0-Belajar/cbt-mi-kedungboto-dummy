@@ -2468,8 +2468,8 @@
     html[data-theme="dark"] .pa-fold-status.filled{background:#052e16;color:#86efac}
     .pa-fold-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
     .pa-fold-tools .btn{min-height:48px;width:100%}
-    /* v22.6 transparansi kartu halaman awal (tersimpan di perangkat) */
-    :root{--login-card-alpha:.84}
+    /* v22.6.1 transparansi kartu halaman awal (tersimpan di perangkat) */
+    :root{--login-card-alpha:.60}
     html[data-theme="light"] .login-card{background:rgba(255,255,255,var(--login-card-alpha))!important}
     html[data-theme="dark"] .login-card{background:rgba(15,23,42,var(--login-card-alpha))!important}
     html[data-theme="light"] .login-title,html[data-theme="light"] .login-subtitle,html[data-theme="light"] .login-card label{text-shadow:0 1px 8px rgba(255,255,255,.95),0 0 2px #fff}
@@ -2547,13 +2547,13 @@
       </div>
 
       <details class="login-opacity-panel" id="loginOpacityPanel">
-        <summary><span>🎚️ Transparansi kartu</span><span class="login-opacity-val" data-login-opacity-val>84%</span></summary>
+        <summary><span>🎚️ Transparansi kartu</span><span class="login-opacity-val" data-login-opacity-val>40%</span></summary>
         <div class="login-opacity-body">
-          <label for="loginOpacityRange">Kepekatan kartu halaman awal: <strong data-login-opacity-val>84%</strong></label>
-          <input type="range" id="loginOpacityRange" data-login-opacity min="40" max="100" step="1" value="84"
-            aria-label="Kepekatan kartu halaman awal" oninput="loginOpacityApply(this.value,true)">
-          <p style="font-size:12.5px;margin:4px 0 10px">Geser untuk pratinjau langsung. 40% paling transparan, 100% pekat penuh. Tersimpan di perangkat ini saja, bukan di server/backup.</p>
-          <button type="button" class="btn btn-outline" onclick="loginOpacityReset()">Kembali ke Bawaan (84%)</button>
+          <label for="loginOpacityRange">Transparansi kartu halaman awal: <strong data-login-opacity-val>40%</strong></label>
+          <input type="range" id="loginOpacityRange" data-login-opacity min="20" max="80" step="1" value="40"
+            aria-label="Transparansi kartu halaman awal" oninput="loginOpacityApply(this.value,true)">
+          <p style="font-size:12.5px;margin:4px 0 10px">Geser untuk pratinjau langsung. 20% paling pekat, 80% paling transparan. Tersimpan di perangkat ini saja, bukan di server/backup.</p>
+          <button type="button" class="btn btn-outline" onclick="loginOpacityReset()">Kembali ke Bawaan (40%)</button>
         </div>
       </details>
 
@@ -2569,7 +2569,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.6</div>
+      <div class="v201-login-version">Versi aplikasi v22.6.1</div>
     </div>
     </div>
   </div>
@@ -2586,7 +2586,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.6</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.6.1</span>
         </div>
       </div>
 
@@ -2677,7 +2677,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.6</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.6.1</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2960,7 +2960,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.6</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.6.1</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4652,7 +4652,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.6</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.6.1</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -5895,31 +5895,34 @@
       document.querySelectorAll('[data-theme-color]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-theme-color')===color));
     }
     function setCbtTheme(mode,color){const p=cbtThemePrefs();if(mode)p.mode=mode;if(color)p.color=color;try{localStorage.setItem('CBT_THEME_PREFS',JSON.stringify(p))}catch(e){}applyCbtTheme();}
-    /* v22.6 transparansi kartu login: localStorage perangkat ini saja */
-    const LOGIN_OPACITY_KEY='CBT_LOGIN_CARD_OPACITY';
-    const LOGIN_OPACITY_DEFAULT=84;
-    function loginOpacityClamp(v){const n=Math.round(Number(v));return isNaN(n)?LOGIN_OPACITY_DEFAULT:Math.min(100,Math.max(40,n));}
-    function loginOpacityGet(){try{const raw=localStorage.getItem(LOGIN_OPACITY_KEY);return raw===null?LOGIN_OPACITY_DEFAULT:loginOpacityClamp(raw);}catch(e){return LOGIN_OPACITY_DEFAULT;}}
+    /* v22.6.1 transparansi kartu login: slider Transparansi 20-80%,
+       bawaan 40% (alpha kartu 60%). Nilai lama berupa kepekatan
+       dimigrasi: transparansi = 100 - kepekatan lama. */
+    const LOGIN_OPACITY_KEY='CBT_LOGIN_CARD_TRANSPARENCY';
+    const LOGIN_OPACITY_OLD_KEY='CBT_LOGIN_CARD_OPACITY';
+    const LOGIN_OPACITY_DEFAULT=40;
+    function loginOpacityClamp(v){const n=Math.round(Number(v));return isNaN(n)?LOGIN_OPACITY_DEFAULT:Math.min(80,Math.max(20,n));}
+    function loginOpacityGet(){try{const raw=localStorage.getItem(LOGIN_OPACITY_KEY);if(raw!==null)return loginOpacityClamp(raw);const old=localStorage.getItem(LOGIN_OPACITY_OLD_KEY);if(old!==null&&!isNaN(Number(old)))return loginOpacityClamp(100-Number(old));return LOGIN_OPACITY_DEFAULT;}catch(e){return LOGIN_OPACITY_DEFAULT;}}
     function loginOpacityApply(v,save){
       const val=loginOpacityClamp(v);
-      document.documentElement.style.setProperty('--login-card-alpha',(val/100).toFixed(2));
+      document.documentElement.style.setProperty('--login-card-alpha',((100-val)/100).toFixed(2));
       document.querySelectorAll('[data-login-opacity]').forEach(el=>{el.value=val;});
       document.querySelectorAll('[data-login-opacity-val]').forEach(el=>{el.textContent=val+'%';});
       if(save){try{localStorage.setItem(LOGIN_OPACITY_KEY,String(val));}catch(e){}}
       return val;
     }
     function loginOpacityReset(){
-      try{localStorage.removeItem(LOGIN_OPACITY_KEY);}catch(e){}
+      try{localStorage.removeItem(LOGIN_OPACITY_KEY);localStorage.removeItem(LOGIN_OPACITY_OLD_KEY);}catch(e){}
       return loginOpacityApply(LOGIN_OPACITY_DEFAULT,false);
     }
     function loginOpacityPanelHtml(prefix){
       const val=loginOpacityGet();
       return '<details class="login-opacity-panel"><summary><span>🎚️ Transparansi kartu halaman awal</span>'
         +'<span class="login-opacity-val" data-login-opacity-val>'+val+'%</span></summary>'
-        +'<div class="login-opacity-body"><label for="'+prefix+'OpacityRange">Kepekatan kartu halaman awal: <strong data-login-opacity-val>'+val+'%</strong></label>'
-        +'<input type="range" id="'+prefix+'OpacityRange" data-login-opacity min="40" max="100" step="1" value="'+val+'" aria-label="Kepekatan kartu halaman awal" oninput="loginOpacityApply(this.value,true)">'
-        +'<p style="font-size:12.5px;margin:4px 0 10px">Nilai sama dengan panel di halaman login. Tersimpan di perangkat ini saja, bukan di server/backup.</p>'
-        +'<button type="button" class="btn btn-outline" onclick="loginOpacityReset()">Kembali ke Bawaan (84%)</button></div></details>';
+        +'<div class="login-opacity-body"><label for="'+prefix+'OpacityRange">Transparansi kartu halaman awal: <strong data-login-opacity-val>'+val+'%</strong></label>'
+        +'<input type="range" id="'+prefix+'OpacityRange" data-login-opacity min="20" max="80" step="1" value="'+val+'" aria-label="Transparansi kartu halaman awal" oninput="loginOpacityApply(this.value,true)">'
+        +'<p style="font-size:12.5px;margin:4px 0 10px">20% paling pekat, 80% paling transparan, bawaan 40%. Nilai sama dengan panel di halaman login. Tersimpan di perangkat ini saja, bukan di server/backup.</p>'
+        +'<button type="button" class="btn btn-outline" onclick="loginOpacityReset()">Kembali ke Bawaan (40%)</button></div></details>';
     }
     function toggleThemePanel(){
       let panel=document.getElementById('cbtThemePanel');
@@ -31302,7 +31305,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     function paRender() {
       const root = document.getElementById('paRoot');
       if (!root) return;
-      // v22.6: render ulang tidak boleh menutup panel lipat yang sedang
+      // v22.6.1: render ulang tidak boleh menutup panel lipat yang sedang
       // diedit (mis. kartu soal sesudah memilih TP/bentuk soal) dan tidak
       // boleh menghilangkan fokus pilihan yang baru diganti.
       if (!paState.foldOpen) paState.foldOpen = {};
@@ -34092,7 +34095,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       paSaveDocx(blob,paAssessFileBase(kind),'Word '+label+' (.docx) diunduh. Buka di HP untuk memeriksa.');
     }
 
-    /* ----- Tahap 8: Remedial & Pengayaan per TP (v22.6) ----- */
+    /* ----- Tahap 8: Remedial & Pengayaan per TP (v22.6.1) ----- */
     function paRemedialMode(tp) {
       const el = String((tp && tp.ElementName) || '');
       const draft = (paState.rpmDrafts || {})[el];
@@ -34386,7 +34389,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       paSaveDocx(blob, paRemedialFileBase(),
         'Word remedial & pengayaan (.docx) diunduh. Buka di HP untuk memeriksa.');
     }
-    /* ----- Tahap 9: Teacher Planner & Cetak Paket (v22.6) ----- */
+    /* ----- Tahap 9: Teacher Planner & Cetak Paket (v22.6.1) ----- */
     function paPlannerDraft() {
       if (!paState.plannerDraft) {
         const pl = paState.planner || null;
