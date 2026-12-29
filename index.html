@@ -2575,7 +2575,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.8.2</div>
+      <div class="v201-login-version">Versi aplikasi v22.8.3</div>
     </div>
     </div>
   </div>
@@ -2592,7 +2592,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.8.2</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.8.3</span>
         </div>
       </div>
 
@@ -2683,7 +2683,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.8.2</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.8.3</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2966,7 +2966,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.8.2</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.8.3</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -27103,7 +27103,7 @@ function fotoMonitoringPanelInnerHtml() {
     '</div>' +
     '<div id="fotoMonStats" style="font-size:12.5px;color:var(--text-muted);margin-top:8px;"></div>' +
     '<div id="fotoMonBody" style="font-size:13px;margin-top:6px;">' +
-      'Pilih satu ujian pada filter di atas, lalu tekan Muat Foto.</div>';
+      'Foto mengikuti satu pilihan Monitoring Progres Siswa di atas. Pilih ujian resmi/paket Simulasi, lalu tekan Muat Foto.</div>';
 }
 /* Potongan HTML siap sisip (opsional; panel juga dibuat otomatis
    oleh fotoEnsureMonitoringPanel bila potongan ini tidak disisipkan). */
@@ -27130,33 +27130,108 @@ function fotoIsDeniedEntry(photo) {
   return !fotoNormalizePhotoSrc(photo.ImageBase64) && photo.HasImage !== true &&
     /denied|ditolak|tidak|unavailable|gagal|terputus|dilewati/i.test(status + ' ' + (photo.Reason || ''));
 }
+
+/* v22.8.3: panel Foto Pengawasan mengikuti SATU pilihan atas
+   Monitoring Progres (jenis + ujian/paket). Jalur foto Simulasi
+   memakai listSimPhotos/deleteSimPhotos v21_api yang sama dengan
+   menu Game TKA; hak akses tetap ditegakkan server. */
+function fotoMonSelection() {
+  try {
+    if (typeof window !== 'undefined' && typeof window.v228MonSelection === 'function') {
+      const sel = window.v228MonSelection();
+      if (sel && (sel.kind === 'SIM' || sel.kind === 'EXAM'))
+        return { kind: sel.kind, refId: String(sel.refId || ''), label: String(sel.label || ''),
+                 students: Array.isArray(sel.students) ? sel.students : [] };
+    }
+  } catch (e) {}
+  const select = document.getElementById('monitoringExamSelect');
+  return { kind: 'EXAM', refId: String(select ? select.value : ''), label: '', students: [] };
+}
+async function fotoCallV21Backend(action, payload) {
+  const cfg = getSupabaseConfig();
+  let resp;
+  try {
+    resp = await fetch(cfg.url + '/rest/v1/rpc/v21_api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': cfg.key,
+        'Authorization': 'Bearer ' + cfg.key },
+      body: JSON.stringify({ p_action: action, p_args: [fotoToken(), payload || {}] })
+    });
+  } catch (err) {
+    throw new Error('Koneksi terputus saat menghubungi server foto Simulasi.');
+  }
+  const raw = await resp.text();
+  let data = null;
+  try { data = raw ? JSON.parse(raw) : null; } catch (e) { data = null; }
+  if (!resp.ok) {
+    const detail = data && (data.message || data.hint || data.details)
+      ? String(data.message || data.hint || data.details) : raw.slice(0, 200);
+    throw new Error(resp.status === 404 || /v21_api|function|schema cache/i.test(detail)
+      ? 'Backend foto Simulasi belum dipasang (RPC v21_api).'
+      : 'Server foto Simulasi gagal (HTTP ' + resp.status + ')' + (detail ? ': ' + detail : ''));
+  }
+  if (!data || typeof data !== 'object') throw new Error('Respons server foto Simulasi tidak dikenal.');
+  if (data.success === false) throw new Error(data.message || 'Permintaan foto Simulasi ditolak server.');
+  return data;
+}
+function fotoSyncSelection() {
+  const panel = fotoEnsureMonitoringPanel();
+  if (!panel) return;
+  const sel = fotoMonSelection();
+  const deleteBtn = panel.querySelector('#fotoMonDeleteBtn');
+  if (deleteBtn) deleteBtn.innerHTML = '<i class="fa-solid fa-trash"></i> ' +
+    (sel.kind === 'SIM' ? 'Hapus Foto Paket Ini' : 'Hapus Foto Ujian Ini');
+  const cur = fotoState.monitoring || {};
+  if (String(cur.kind || 'EXAM') === sel.kind && String(cur.examId || '') === sel.refId && cur.loadedAt) return;
+  fotoState.monitoring = { kind: sel.kind, examId: '', photos: [], groups: [], loadedAt: 0, enabled: null };
+  const body = panel.querySelector('#fotoMonBody');
+  const stats = panel.querySelector('#fotoMonStats');
+  if (stats) stats.textContent = '';
+  if (body) body.innerHTML = sel.kind === 'SIM'
+    ? (sel.refId
+      ? 'Foto mengikuti pilihan di atas: <strong>' + fotoEsc(sel.label || 'Paket Simulasi terpilih') +
+        '</strong>. Tekan <strong>Muat Foto</strong> untuk melihat foto pengawasan/awal Simulasi paket ini.'
+      : 'Pilih <strong>satu paket Simulasi</strong> pada Monitoring Progres Siswa di atas, lalu tekan Muat Foto.')
+    : (sel.refId
+      ? 'Foto mengikuti pilihan di atas: <strong>' + fotoEsc(sel.label || 'Ujian resmi terpilih') +
+        '</strong>. Tekan <strong>Muat Foto</strong> untuk melihat foto pengawasannya.'
+      : 'Pilih <strong>satu ujian resmi</strong> pada Monitoring Progres Siswa di atas untuk melihat foto ' +
+        'pengawasannya. Foto tidak dimuat untuk pilihan “Semua Ujian Resmi”.');
+}
 async function fotoLoadMonitoringPhotos(examId, opts) {
   const options = opts || {};
   const panel = fotoEnsureMonitoringPanel();
   if (!panel) return null;
-  const select = document.getElementById('monitoringExamSelect');
-  const id = String(examId || (select ? select.value : '') || '');
+  const sel = fotoMonSelection();
+  const kind = examId ? 'EXAM' : sel.kind;
+  const id = String(examId || sel.refId || '');
   const body = panel.querySelector('#fotoMonBody');
   const stats = panel.querySelector('#fotoMonStats');
   if (!id) {
-    fotoState.monitoring = { examId: '', photos: [], groups: [], loadedAt: 0, enabled: null };
+    fotoState.monitoring = { kind: kind, examId: '', photos: [], groups: [], loadedAt: 0, enabled: null };
     if (stats) stats.textContent = '';
-    if (body) body.innerHTML = 'Pilih <strong>satu ujian</strong> pada filter Monitoring di atas ' +
-      'untuk melihat foto pengawasannya. Foto tidak dimuat untuk pilihan “Semua Ujian Resmi”.';
-    if (options.manual) fotoToast('Pilih satu ujian terlebih dahulu untuk melihat foto pengawasan.', 'warning');
+    if (body) body.innerHTML = kind === 'SIM'
+      ? 'Pilih <strong>satu paket Simulasi</strong> pada Monitoring Progres Siswa di atas, lalu tekan Muat Foto.'
+      : 'Pilih <strong>satu ujian resmi</strong> pada Monitoring Progres Siswa di atas ' +
+        'untuk melihat foto pengawasannya. Foto tidak dimuat untuk pilihan “Semua Ujian Resmi”.';
+    if (options.manual) fotoToast(kind === 'SIM'
+      ? 'Pilih satu paket Simulasi terlebih dahulu pada Monitoring Progres Siswa di atas untuk melihat foto pengawasan.'
+      : 'Pilih satu ujian resmi terlebih dahulu pada Monitoring Progres Siswa di atas untuk melihat foto pengawasan. Foto tidak dimuat untuk pilihan “Semua Ujian Resmi”.', 'warning');
     return null;
   }
-  if (!options.force && fotoState.monitoring.examId === id &&
+  if (!options.force && fotoState.monitoring.kind === kind && fotoState.monitoring.examId === id &&
       Date.now() - fotoState.monitoring.loadedAt < 20000) {
     fotoRenderMonitoringPhotos();
     return fotoState.monitoring;
   }
   if (body) body.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memuat foto pengawasan...';
   try {
-    const [res, statsRes] = await Promise.all([
-      callFotoBackend('listExamPhotos', { ExamID: id }),
-      callFotoBackend('photoStorageStats', { ExamID: id }).catch(() => null)
-    ]);
+    const [res, statsRes] = kind === 'SIM'
+      ? [await fotoCallV21Backend('listSimPhotos', { PackageID: id }), null]
+      : await Promise.all([
+          callFotoBackend('listExamPhotos', { ExamID: id }),
+          callFotoBackend('photoStorageStats', { ExamID: id }).catch(() => null)
+        ]);
     const photos = Array.isArray(res.photos) ? res.photos
       : (Array.isArray(res.Photos) ? res.Photos
       : (Array.isArray(res.data) ? res.data : []));
@@ -27164,25 +27239,28 @@ async function fotoLoadMonitoringPhotos(examId, opts) {
       : (res.Enabled !== undefined ? fotoTruthy(res.Enabled)
       : (res.PhotoEnabled !== undefined ? fotoTruthy(res.PhotoEnabled) : null));
     fotoState.monitoring = {
-      examId: id, photos: photos, groups: fotoGroupMonitoringPhotos(id, photos),
+      kind: kind, examId: id, label: sel.label || '', photos: photos,
+      groups: fotoGroupMonitoringPhotos(id, photos, kind, sel.students),
       loadedAt: Date.now(), enabled: enabled, stats: statsRes
     };
     fotoRenderMonitoringPhotos();
     fotoUpdateMonitoringRowBadges();
     return fotoState.monitoring;
   } catch (err) {
-    fotoState.monitoring = { examId: id, photos: [], groups: [], loadedAt: Date.now(), enabled: null };
+    fotoState.monitoring = { kind: kind, examId: id, photos: [], groups: [], loadedAt: Date.now(), enabled: null };
     if (stats) stats.textContent = '';
     if (body) {
       body.innerHTML = '<div class="foto-status warn">' + fotoEsc(err && err.message ? err.message : err) +
-        ' Periksa apakah backend v20 sudah dipasang dan akun Anda berhak melihat foto ujian ini ' +
-        '(admin, pengawas ruang tugasnya, atau guru mapel ujian ini).</div>';
+        (kind === 'SIM'
+          ? ' Periksa apakah akun Anda berhak melihat foto Simulasi paket ini (admin atau guru terkait paket ini).'
+          : ' Periksa apakah backend v20 sudah dipasang dan akun Anda berhak melihat foto ujian ini ' +
+            '(admin, pengawas ruang tugasnya, atau guru mapel ujian ini).') + '</div>';
     }
     if (options.manual) fotoToast('Foto pengawasan gagal dimuat: ' + (err && err.message ? err.message : err), 'error');
     return null;
   }
 }
-function fotoGroupMonitoringPhotos(examId, photos) {
+function fotoGroupMonitoringPhotos(examId, photos, kind, rosterStudents) {
   const groups = {};
   (photos || []).forEach(photo => {
     const sid = String(photo.StudentID || photo.StudentId || '');
@@ -27202,19 +27280,28 @@ function fotoGroupMonitoringPhotos(examId, photos) {
   });
   // Siswa di tabel Monitoring yang belum punya catatan foto sama sekali
   // tetap ditampilkan sebagai "Tanpa foto" (kuning), bukan dianggap curang.
-  const roster = (typeof window !== 'undefined' && Array.isArray(window._monitoringCache))
-    ? window._monitoringCache : [];
+  const roster = kind === 'SIM'
+    ? (Array.isArray(rosterStudents) ? rosterStudents : []).map(st => ({
+        StudentID: st.studentId, DisplayName: st.name, ClassName: st.className,
+        FaceMethod: st.faceMethod || '', FaceStatus: st.faceStatus || '' }))
+    : ((typeof window !== 'undefined' && Array.isArray(window._monitoringCache))
+      ? window._monitoringCache : []);
   roster.forEach(row => {
-    if (row.ExamID && String(row.ExamID) !== String(examId)) return;
+    if (kind !== 'SIM' && row.ExamID && String(row.ExamID) !== String(examId)) return;
     const sid = String(row.StudentID || '');
     if (!sid || groups[sid]) {
-      if (sid && groups[sid] && !groups[sid].className) groups[sid].className = row.ClassName || '';
+      if (sid && groups[sid]) {
+        if (!groups[sid].className) groups[sid].className = row.ClassName || '';
+        if (row.FaceMethod) groups[sid].faceMethod = row.FaceMethod;
+        if (row.FaceStatus) groups[sid].faceStatus = row.FaceStatus;
+      }
       return;
     }
     groups[sid] = {
       studentId: sid,
       name: row.DisplayName || row.StudentName || sid,
       className: row.ClassName || '',
+      faceMethod: row.FaceMethod || '', faceStatus: row.FaceStatus || '',
       photos: [], denied: []
     };
   });
@@ -27235,8 +27322,11 @@ function fotoRenderMonitoringPhotos() {
   if (!mon.examId) return;
   if (mon.enabled === false) {
     if (stats) stats.textContent = '';
-    if (body) body.innerHTML = 'Foto pengawasan <strong>tidak aktif</strong> untuk ujian ini. ' +
-      'Aktifkan lewat Edit Ujian → centang Foto Pengawasan.';
+    if (body) body.innerHTML = mon.kind === 'SIM'
+      ? 'Foto pengawasan <strong>tidak aktif</strong> untuk paket Simulasi ini. ' +
+        'Aktifkan lewat menu Game TKA → paket ini → centang Kamera Simulasi → Simpan Kamera.'
+      : 'Foto pengawasan <strong>tidak aktif</strong> untuk ujian ini. ' +
+        'Aktifkan lewat Edit Ujian → centang Foto Pengawasan.';
     return;
   }
   const groups = mon.groups || [];
@@ -27248,7 +27338,8 @@ function fotoRenderMonitoringPhotos() {
     n + (Number(p.ByteSize) || Math.floor(String(p.ImageBase64 || '').replace(/^data:[^,]+,/, '').length * 3 / 4)), 0);
   let statsText = totalPhotos + ' foto dari ' + withPhoto + ' siswa • ' +
     denied + ' kamera ditolak/tidak tersedia • ' + noPhoto + ' tanpa foto • ' +
-    'perkiraan ukuran ujian ini ±' + fotoFormatBytes(approxBytes);
+    'perkiraan ukuran ' + (mon.kind === 'SIM' ? 'paket ini' : 'ujian ini') + ' ±' + fotoFormatBytes(approxBytes) +
+    (mon.label ? ' • ' + mon.label : '');
   const s = mon.stats && (mon.stats.stats || mon.stats);
   if (s && typeof s === 'object') {
     const totalBytes = s.totalBytes !== undefined ? s.totalBytes
@@ -27272,8 +27363,11 @@ function fotoRenderMonitoringPhotos() {
   if (!visible.length) {
     body.innerHTML = groups.length
       ? 'Tidak ada siswa yang cocok dengan pencarian.'
-      : 'Belum ada peserta/foto untuk ujian ini. Bila ujian sedang berjalan, ' +
-        'pastikan Foto pengawasan aktif dan siswa sudah menekan Mulai.';
+      : (mon.kind === 'SIM'
+        ? 'Belum ada peserta/foto untuk paket Simulasi ini. Bila Simulasi sedang berjalan, ' +
+          'pastikan Kamera Simulasi aktif dan siswa sudah menekan Mulai.'
+        : 'Belum ada peserta/foto untuk ujian ini. Bila ujian sedang berjalan, ' +
+          'pastikan Foto pengawasan aktif dan siswa sudah menekan Mulai.');
     return;
   }
   // Indeks global untuk lightbox (tanpa menaruh base64 di onclick).
@@ -27306,14 +27400,20 @@ function fotoRenderMonitoringPhotos() {
     return '<div class="foto-mon-student">' +
       '<div class="foto-mon-head"><div><strong>' + fotoEsc(g.name) + '</strong>' +
         (g.className ? ' <span class="badge badge-blue">' + fotoEsc(g.className) + '</span>' : '') +
-      '</div>' + badge + '</div>' + deniedText +
+      '</div>' + badge + '</div>' +
+      ((g.faceMethod || g.faceStatus)
+        ? '<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Wajah: <strong>' +
+          fotoEsc(g.faceMethod === 'MANUAL' ? 'lolos manual guru'
+            : g.faceMethod === 'FACE' ? 'terdeteksi jelas'
+            : g.faceMethod ? 'cahaya/posisi OK' : String(g.faceStatus)) + '</strong></div>'
+        : '') + deniedText +
       (thumbs ? '<div class="foto-thumbs">' + thumbs + '</div>' : '') +
     '</div>';
   }).join('') + '</div>';
   // Backend v20: listExamPhotos hanya metadata; gambar diambil satu per satu.
   body.querySelectorAll('img[data-foto-photo-id]').forEach(function(img) {
     const pid = img.getAttribute('data-foto-photo-id');
-    if (!pid || img.getAttribute('src')) return;
+    if (!pid || img.getAttribute('src') || mon.kind === 'SIM') return;
     callFotoBackend('getExamPhoto', { PhotoID: pid }).then(function(r) {
       const src = (r && (r.imageDataUrl || r.ImageDataUrl)) || '';
       if (src) { img.src = src; const fi = Number(img.getAttribute('data-foto-flat')); if (fotoState.monitoringFlat[fi]) fotoState.monitoringFlat[fi].src = src; }
@@ -27343,15 +27443,9 @@ function fotoUpdateMonitoringRowBadges() {
 function fotoOnMonitoringLoaded(examId) {
   const panel = fotoEnsureMonitoringPanel();
   if (!panel) return;
-  if (!examId) {
-    fotoState.monitoring = { examId: '', photos: [], groups: [], loadedAt: 0, enabled: null };
-    const body = panel.querySelector('#fotoMonBody');
-    const stats = panel.querySelector('#fotoMonStats');
-    if (stats) stats.textContent = '';
-    if (body) body.innerHTML = 'Pilih <strong>satu ujian</strong> pada filter Monitoring di atas ' +
-      'untuk melihat foto pengawasannya.';
-    return;
-  }
+  const sel = fotoMonSelection();
+  if (sel.kind === 'SIM') { fotoSyncSelection(); return; }
+  if (!examId) { fotoSyncSelection(); return; }
   fotoLoadMonitoringPhotos(examId, { manual: false });
 }
 async function fotoDeleteExamPhotos() {
@@ -27359,26 +27453,31 @@ async function fotoDeleteExamPhotos() {
     fotoToast('Hanya admin yang boleh menghapus foto pengawasan.', 'warning');
     return;
   }
-  const select = document.getElementById('monitoringExamSelect');
-  const examId = String(fotoState.monitoring.examId || (select ? select.value : '') || '');
+  const sel = fotoMonSelection();
+  const kind = sel.kind;
+  const examId = String(sel.refId || '');
   if (!examId) {
-    fotoToast('Pilih satu ujian terlebih dahulu.', 'warning');
+    fotoToast(kind === 'SIM'
+      ? 'Pilih satu paket Simulasi terlebih dahulu pada Monitoring Progres Siswa di atas.'
+      : 'Pilih satu ujian resmi terlebih dahulu pada Monitoring Progres Siswa di atas. Foto tidak dihapus untuk pilihan “Semua Ujian Resmi”.', 'warning');
     return;
   }
+  const targetName = sel.label || (kind === 'SIM' ? 'paket Simulasi terpilih' : 'ujian resmi terpilih');
   let confirmed = false;
   if (typeof confirmAppAction === 'function') {
     confirmed = await confirmAppAction(
-      'Hapus Semua Foto Ujian Ini?',
-      'Seluruh foto pengawasan ujian terpilih akan dihapus permanen dari server ' +
-      'dan tidak bisa dikembalikan. Nilai dan jawaban siswa tidak ikut terhapus.',
+      kind === 'SIM' ? 'Hapus Semua Foto Paket Ini?' : 'Hapus Semua Foto Ujian Ini?',
+      'Seluruh foto pengawasan ' + targetName + ' akan dihapus permanen dari server ' +
+      'dan tidak bisa dikembalikan. Foto paket/ujian lain, nilai, dan jawaban siswa tidak ikut terhapus.',
       'Ya, Hapus Foto', 'danger', 'fa-trash');
   }
   if (!confirmed) return;
   try {
-    await callFotoBackend('deleteExamPhotos', { ExamID: examId });
-    fotoToast('Foto pengawasan ujian ini sudah dihapus.', 'success');
+    if (kind === 'SIM') await fotoCallV21Backend('deleteSimPhotos', { PackageID: examId });
+    else await callFotoBackend('deleteExamPhotos', { ExamID: examId });
+    fotoToast('Foto pengawasan ' + targetName + ' sudah dihapus.', 'success');
     fotoState.monitoring.loadedAt = 0;
-    await fotoLoadMonitoringPhotos(examId, { manual: false, force: true });
+    await fotoLoadMonitoringPhotos(null, { manual: false, force: true });
   } catch (err) {
     fotoToast('Gagal menghapus foto: ' + (err && err.message ? err.message : err), 'error');
   }
@@ -35461,6 +35560,7 @@ css.textContent=
 document.head.appendChild(css);
 
 /* ---------------- panel monitoring progres ---------------- */
+window.v228MonSelection=function(){return{kind:mon.kind,refId:mon.refId,label:(typeof bottomTitle==='function'?bottomTitle():''),students:(mon.data&&Array.isArray(mon.data.students))?mon.data.students:[]};};
 var mon={kind:'EXAM',refId:'',timer:null,auto:true,search:'',filter:'',data:null,loading:false,simLoading:false,simLoaded:false,simError:'',simPromise:null,tabWasVisible:false};
 function isProctorOnly(){try{var r=getCurrentRoleInfo();return !!(r&&r.isProctorOnly);}catch(e){return false;}}
 function examOptions(){
@@ -35506,7 +35606,7 @@ function fillTargets(){
   else if(mon.kind==='SIM'&&opts.length===1){sel.value=opts[0].id;mon.refId=opts[0].id;}
   renderSimStatus();
 }
-/* v22.8.2: Monitoring memuat daftar paket Simulasi sendiri dari server
+/* v22.8.3: Monitoring memuat daftar paket Simulasi sendiri dari server
    (listTeacherTkaPackages), tidak lagi bergantung mampir menu Game TKA
    yang sebelumnya satu-satunya pengisi gtkaBackendState.teacherPackages. */
 function ensureSimPackages(force){
@@ -35545,7 +35645,7 @@ function injectPanel(){
   panel.className='card';panel.id='v228Panel';panel.style.marginBottom='18px';
   panel.innerHTML=
    '<div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary);"></i> Monitoring Progres Siswa '+
-   '<span class="v20-version-badge">v22.8.2</span></div>'+
+   '<span class="v20-version-badge">v22.8.3</span></div>'+
    '<p style="font-size:12.5px;color:var(--text-muted);margin:6px 0;">Ujian resmi dan Simulasi TKA sama tampilannya. Urutan: bermasalah, sedang mengerjakan, belum masuk, selesai paling bawah. Diperbarui otomatis tiap 5 detik.</p>'+
    '<div class="v228-controls">'+
    '<select id="v228Kind" class="form-control" aria-label="Jenis monitoring">'+
@@ -36037,11 +36137,12 @@ if(typeof v214EnqueueCheat==='function'){
   };
 }
 
-/* ---- v22.8.2 satu pilihan: Monitoring Progres mengendalikan tabel bawah.
+/* ---- v22.8.3 satu pilihan: Monitoring Progres mengendalikan tabel bawah.
    Dropdown bawah lama disembunyikan dan disinkronkan; tidak ada pilihan kedua.
    Ujian resmi: tabel sesi resmi lama. Simulasi: baris peserta paket terpilih
    dari data simProgress yang sama; reset login siswa sah, sedangkan henti
-   paksa/hapus histori/foto khusus ujian resmi dan dijaga. ---- */
+   paksa/hapus histori khusus ujian resmi dan dijaga; panel foto
+   mengikuti pilihan atas yang sama (v22.8.3). ---- */
 function bottomTitle(){
   if(mon.kind==='SIM'){
     var o=simOptions().filter(function(x){return String(x.id)===String(mon.refId);})[0];
@@ -36062,8 +36163,8 @@ function syncBottomSelection(){
   }
   var lab=document.getElementById('monitoringFollowLabel');
   if(lab)lab.textContent='Mengikuti pilihan di atas: '+bottomTitle();
+  try{if(typeof fotoSyncSelection==='function')fotoSyncSelection();}catch(e){}
   if(mon.kind==='SIM'){
-    try{if(typeof fotoOnMonitoringLoaded==='function')fotoOnMonitoringLoaded('');}catch(e){}
     renderSimBottomTable();
   }
 }
