@@ -2427,6 +2427,7 @@
     .v213-submit-strip.show{display:flex}
     html[data-theme="dark"] .v213-submit-strip{background:#052e16;color:#86efac}
     @media(max-width:420px){.exam-doubt-btn{font-size:11px;padding:6px 7px}.gtka-actions.v213-practice-actions .btn{font-size:12px}}
+    html,body{overscroll-behavior-y:contain} /* v22.7.1: geser dari atas tidak reload ke dashboard */
     /* v22.2 Perangkat Ajar */
     .pa-stage{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 14px;min-height:52px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--text-main);font-size:15px;font-weight:650;cursor:pointer}
     .pa-stage.current{border:2px solid var(--warning);background:var(--warning-light)}
@@ -2574,7 +2575,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.7</div>
+      <div class="v201-login-version">Versi aplikasi v22.7.1</div>
     </div>
     </div>
   </div>
@@ -2591,7 +2592,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.7</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.7.1</span>
         </div>
       </div>
 
@@ -2682,7 +2683,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.7</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.7.1</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2965,7 +2966,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.7</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.7.1</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -5110,11 +5111,19 @@
     }
 
     const _activeToasts = new Map();
+    // v22.7.1: pesan jaringan mentah browser diterjemahkan ramah.
+    function friendlyErrorMessage(message) {
+      const text = String(message === null || message === undefined ? '' : message).trim();
+      if (/failed to fetch|networkerror|load failed|network request failed|err_internet|err_network|err_connection/i.test(text)) {
+        return 'Koneksi ke server terputus. Periksa internet, lalu ketuk Muat Ulang. Data yang sudah tersimpan di server tidak hilang.';
+      }
+      return text;
+    }
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       if (!container) return;
       const safeType = ['success', 'error', 'warning', 'info'].includes(type) ? type : 'info';
-      const text = String(message === null || message === undefined ? '' : message).trim();
+      const text = friendlyErrorMessage(message);
       const key = safeType + '\u0000' + text.replace(/\s+/g, ' ');
       const existing = _activeToasts.get(key);
       if (existing && existing.isConnected) {
@@ -5963,6 +5972,11 @@
             return;
           }
         } catch (e) {}
+        try {
+          const lk = lastTabKey(); if (lk) localStorage.removeItem(lk);
+          const u = STATE.session && STATE.session.Username;
+          if (u) localStorage.removeItem('CBT_PA_PROJECT_' + String(u).toLowerCase());
+        } catch (e) {}
         localStorage.removeItem('CBT_PRO_SESSION_TOKEN');
         STATE.token = '';
       }
@@ -6314,6 +6328,20 @@
       }
     }
 
+    // v22.7.1: posisi menu terakhir per pengguna dipulihkan sesudah
+    // reload/pull-to-refresh. Hanya nama menu + ID proyek (bukan data/
+    // token); server tetap memeriksa sesi dan hak akses seperti biasa.
+    function lastTabKey() {
+      const u = STATE.session && STATE.session.Username;
+      return u ? 'CBT_LAST_TAB_' + String(u).toLowerCase() : '';
+    }
+    function saveLastTeacherTab(tabId) {
+      try { const k = lastTabKey(); if (k) localStorage.setItem(k, tabId); } catch (e) {}
+    }
+    function savedLastTeacherTab() {
+      try { const k = lastTabKey(); return k ? (localStorage.getItem(k) || '') : ''; }
+      catch (e) { return ''; }
+    }
     function routeByRole() {
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('gtkaView').classList.add('hidden');
@@ -6322,7 +6350,22 @@
         document.getElementById('examRunnerView').classList.add('hidden');
         document.getElementById('teacherAppView').classList.remove('hidden');
         const role = applyTeacherRoleUI();
-        switchTeacherTab(role.isRestricted ? 'tabMonitoring' : 'tabDashboard');
+        const savedTab = savedLastTeacherTab();
+        if (role.isRestricted) {
+          switchTeacherTab('tabMonitoring');
+        } else if (savedTab === 'tabPerangkatAjar' && !role.isAdmin &&
+                   typeof paCheckAccess === 'function') {
+          // Guru pelaksana: hak dicek server dulu sebelum menu dibuka.
+          switchTeacherTab('tabDashboard');
+          paCheckAccess().then(ok => {
+            if (ok) { paApplyNavVisibility(); switchTeacherTab('tabPerangkatAjar'); }
+          }).catch(() => {});
+        } else if (savedTab && document.getElementById(savedTab) &&
+                   document.getElementById(savedTab).classList.contains('teacher-tab')) {
+          switchTeacherTab(savedTab);
+        } else {
+          switchTeacherTab('tabDashboard');
+        }
         refreshTeacherData();
       } else {
         document.getElementById('teacherAppView').classList.add('hidden');
@@ -6351,6 +6394,7 @@
         else if (tabId === 'tabPerangkatAjar' && !(typeof paIsOwner === 'function' && paIsOwner())) tabId = 'tabDashboard';
         else if (!role.isAdmin && adminOnlyTabs.includes(tabId)) tabId = 'tabDashboard';
       }
+      saveLastTeacherTab(tabId);
       document.querySelectorAll('.teacher-tab').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(tabId);
       if (target) target.classList.remove('hidden');
@@ -6374,7 +6418,11 @@
       } else if (tabId === 'tabJadwal' && typeof jadwalLoad === 'function') {
         jadwalLoad();
       } else if (tabId === 'tabPerangkatAjar' && typeof paLoadProjects === 'function') {
-        if (!paState.project) paLoadProjects(false);
+        if (!paState.project) {
+          paLoadProjects(false).then(() => {
+            if (typeof paRestoreSavedProject === 'function') paRestoreSavedProject();
+          }).catch(() => {});
+        }
       }
     }
 
@@ -12768,11 +12816,14 @@
     /* --- v21.10: TTD kepsek + stempel, toggle per dokumen (default mati) --- */
     async function v2110Rpc(action, payload) {
       const cfg = getSupabaseConfig();
-      const resp = await fetch(cfg.url + '/rest/v1/rpc/v21_10_api', {
+      let resp;
+      try {
+        resp = await fetch(cfg.url + '/rest/v1/rpc/v21_10_api', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key },
         body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
-      });
+        });
+      } catch (e) { throw new Error(friendlyErrorMessage(e && e.message)); }
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || data.success === false) {
         throw new Error((data && (data.message || data.hint)) || ('HTTP ' + resp.status + ': jalankan upgrade_v21_10.sql di Supabase proyek ini.'));
@@ -31123,19 +31174,40 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
     }
     function paSetStatus(msg, type) {
       const el = document.getElementById('paStatus');
-      if (el) { el.textContent = msg; el.className = 'rapor-status ' + (type || 'info'); }
+      if (el) { el.textContent = friendlyErrorMessage(msg); el.className = 'rapor-status ' + (type || 'info'); }
     }
-    async function paRpc(action, payload) {
+    function paSavedProjectKey() {
+      const u = STATE.session && STATE.session.Username;
+      return u ? 'CBT_PA_PROJECT_' + String(u).toLowerCase() : '';
+    }
+    function paRestoreSavedProject() {
+      if (paState.project) return;
+      let id = '';
+      try { const k = paSavedProjectKey(); id = k ? (localStorage.getItem(k) || '') : ''; } catch (e) {}
+      if (id && paState.projects.some(p => p.ProjectID === id)) paOpenProject(id);
+    }
+    async function paRpc(action, payload, _retried) {
       const cfg = getSupabaseConfig();
-      const resp = await fetch(cfg.url + '/rest/v1/rpc/pa_api', {
+      let resp;
+      try {
+        resp = await fetch(cfg.url + '/rest/v1/rpc/pa_api', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key },
         body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
-      });
+        });
+      } catch (e) {
+        // Muat Ulang/aksi baca: coba sekali lagi, jaringan sesaat pulih.
+        const readOnly = ['listProjects','getProject','access','listAssignments','exportProject'].includes(action);
+        if (readOnly && !_retried) {
+          await new Promise(r => setTimeout(r, 900));
+          return paRpc(action, payload, true);
+        }
+        throw new Error(friendlyErrorMessage(e && e.message));
+      }
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || data.success === false) {
         throw new Error((data && (data.message || data.hint)) ||
-          ('HTTP ' + resp.status + ': jalankan upgrade_v22_7.sql di Supabase proyek ini.'));
+          ('HTTP ' + resp.status + ': jalankan upgrade_v22_7_1.sql di Supabase proyek ini.'));
       }
       return data;
     }
@@ -31154,7 +31226,6 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           : 'Belum ada proyek. Buat proyek pertama di bawah ini.', 'success');
       } catch (err) {
         paSetStatus(err.message || 'Perangkat Ajar gagal dimuat.', 'error');
-        showToast(err.message || 'Perangkat Ajar gagal dimuat.', 'error');
       }
     }
     async function paOpenProject(projectId) {
@@ -31178,15 +31249,16 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         paState.foldOpen = {};
         paState.openStage = 0;
         paRender();
+        try { const k = paSavedProjectKey(); if (k) localStorage.setItem(k, projectId); } catch (e) {}
         paSetStatus('Proyek dibuka. Semua tahap berstatus DRAF sampai Bang Imam periksa dan simpan.', 'success');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
         paSetStatus(err.message || 'Proyek gagal dibuka.', 'error');
-        showToast(err.message || 'Proyek gagal dibuka.', 'error');
       }
     }
     function paBackToList() {
       paState.project = null; paState.openStage = 0;
+      try { const k = paSavedProjectKey(); if (k) localStorage.removeItem(k); } catch (e) {}
       paLoadProjects(true);
     }
     /* ----- Hitungan pekan efektif & JP (aturan divisi logika) ----- */
@@ -31434,7 +31506,6 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         paSetStatus('File ekspor proyek terunduh: ' + a.download +
           '. Simpan file ini; impor di menu Perangkat Ajar proyek tujuan.', 'success');
       } catch (err) {
-        showToast(err.message || 'Ekspor proyek gagal.', 'error');
         paSetStatus(err.message || 'Ekspor proyek gagal.', 'error');
       }
       if (btn) btn.disabled = false;
@@ -31488,7 +31559,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         '<p class="rapor-note">Impor hanya menerima file Ekspor Proyek itu. ' +
         'File backup penuh CBT ditolak di sini; pakai menu Backup/Restore.</p>' +
         '<label class="pa-xfer-file"><i class="fa-solid fa-file-import"></i> ' +
-        'Pilih File Ekspor Proyek (.json)' +
+        'Pilih File untuk Diimpor (.json)' +
         '<input type="file" accept=".json,application/json" ' +
         'onchange="paImportFileChosen(this)"></label>' + previewHtml;
       return paFoldHtml('⇄ Ekspor / Impor Proyek Perangkat Ajar',
@@ -31521,7 +31592,10 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           throw new Error('Versi file ekspor ' + (data.version || '(kosong)') +
             ' tidak didukung aplikasi ini (didukung versi 1).');
         }
-        paState.importPreview = { fileName: file.name, data };
+        paState.importPreview = { fileName: file.name, data,
+          importKey: (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : 'imp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 14) };
         const s = paImportSummary(data);
         showToast('Pratinjau impor siap: ' + s.name + ' · ' + s.tp +
           ' TP · ' + s.items + ' soal · sumber ' + s.source + '.', 'warning');
@@ -31551,16 +31625,17 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       if (!ok) return;
       if (btn) btn.disabled = true;
       try {
-        const data = await paRpc('importProject', { file: prev.data });
+        const data = await paRpc('importProject', { file: prev.data, importKey: prev.importKey || '' });
         paState.importPreview = null;
-        showToast('Impor selesai: proyek baru ' + (data.subjectName || s.subject) +
+        showToast((data.alreadyImported
+          ? 'Impor ini sudah tercatat di server (jaringan sempat terputus), proyek yang sama dibuka, tidak dibuat duplikat: '
+          : 'Impor selesai: proyek baru ') + (data.subjectName || s.subject) +
           ' Kelas ' + (data.className || s.className) + ' (' +
           (data.tpCount || s.tp) + ' TP).', 'success');
         paState.project = null;
         await paLoadProjects(true);
         if (data.projectId) await paOpenProject(data.projectId);
       } catch (err) {
-        showToast(err.message || 'Impor proyek gagal.', 'error');
         paSetStatus(err.message || 'Impor proyek gagal.', 'error');
         paRender();
       }
