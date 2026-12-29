@@ -36299,7 +36299,7 @@ function el(id){return document.getElementById(id)}
 function num(id,d){var e=el(id);var v=e?parseInt(e.value,10):NaN;return isNaN(v)?d:v}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function isSimMode(){try{return gtkaCreateModeValue()==='SIMULASI'||gtkaCreateModeValue()==='CAMPURAN'}catch(e){return false}}
-function bankSubject(){try{var b=gtkaSelectedCreateBank();return b?String(b.SubjectID||''):''}catch(e){return ''}}
+function bankSubject(){try{var b=gtkaSelectedCreateBank();var n=String((b&&b.SubjectName)||'').toLowerCase();return n.indexOf('bahasa indonesia')>=0?'BI':n.indexOf('matematika')>=0?'MTK':''}catch(e){return ''}}
 
 /* ---------- panel komposisi di form Buat Paket ---------- */
 function injectPanel(){
