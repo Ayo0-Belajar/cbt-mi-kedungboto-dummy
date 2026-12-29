@@ -2575,7 +2575,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.8.1</div>
+      <div class="v201-login-version">Versi aplikasi v22.8.2</div>
     </div>
     </div>
   </div>
@@ -2592,7 +2592,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.8.1</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.8.2</span>
         </div>
       </div>
 
@@ -2683,7 +2683,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.8.1</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.8.2</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2966,7 +2966,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.8.1</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.8.2</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -3927,8 +3927,8 @@
 
           <div class="card">
             <div class="toolbar-filter">
-              <select id="monitoringExamSelect" class="form-control" style="min-width:240px;" onchange="loadMonitoringData()">
-                <option value="">-- Semua Ujian --</option>
+              <span id="monitoringFollowLabel" style="font-size:13px;font-weight:700;align-self:center;">Mengikuti pilihan Monitoring Progres di atas</span><select id="monitoringExamSelect" class="form-control" style="display:none;" aria-hidden="true" tabindex="-1" onchange="loadMonitoringData()">
+                <option value="">-- Semua Ujian Resmi --</option>
               </select>
               <select id="monitoringClassSelect" class="form-control" style="min-width:190px;" onchange="renderMonitoringTableFiltered()">
                 <option value="">-- Semua Kelas --</option>
@@ -3937,6 +3937,7 @@
                 <option value="">-- Semua Ruang --</option>
               </select>
             </div>
+            <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0;">Tabel di bawah <strong>mengikuti satu pilihan Monitoring Progres Siswa di atas</strong> — tidak ada pilihan ujian kedua. Aksi henti paksa, hapus histori, dan foto pengawasan khusus ujian resmi; pada Simulasi TKA tabel menampilkan peserta paket terpilih dan reset login siswa tetap dapat dipakai.</p>
             <div class="table-responsive">
               <table class="data-table">
                 <thead>
@@ -6560,8 +6561,10 @@
       }
 
       const monEx = document.getElementById('monitoringExamSelect');
-      if (monEx) monEx.innerHTML = '<option value="">-- Semua Ujian --</option>' +
+      if (monEx) { const curMonEx = monEx.value;
+        monEx.innerHTML = '<option value="">-- Semua Ujian Resmi --</option>' +
         STATE.master.exams.map(ex => `<option value="${escapeHtml(ex.ExamID)}">${escapeHtml(ex.ExamTitle)} (${escapeHtml(ex.SubjectName)} - ${escapeHtml(ex.ExamDate)})</option>`).join('');
+        if (curMonEx && Array.from(monEx.options).some(o => o.value === curMonEx)) monEx.value = curMonEx; }
       const monCls = document.getElementById('monitoringClassSelect');
       if (monCls) {
         const curMc = monCls.value;
@@ -27139,7 +27142,7 @@ async function fotoLoadMonitoringPhotos(examId, opts) {
     fotoState.monitoring = { examId: '', photos: [], groups: [], loadedAt: 0, enabled: null };
     if (stats) stats.textContent = '';
     if (body) body.innerHTML = 'Pilih <strong>satu ujian</strong> pada filter Monitoring di atas ' +
-      'untuk melihat foto pengawasannya. Foto tidak dimuat untuk pilihan “Semua Ujian”.';
+      'untuk melihat foto pengawasannya. Foto tidak dimuat untuk pilihan “Semua Ujian Resmi”.';
     if (options.manual) fotoToast('Pilih satu ujian terlebih dahulu untuk melihat foto pengawasan.', 'warning');
     return null;
   }
@@ -35458,7 +35461,7 @@ css.textContent=
 document.head.appendChild(css);
 
 /* ---------------- panel monitoring progres ---------------- */
-var mon={kind:'EXAM',refId:'',timer:null,auto:true,search:'',filter:'',data:null,loading:false};
+var mon={kind:'EXAM',refId:'',timer:null,auto:true,search:'',filter:'',data:null,loading:false,simLoading:false,simLoaded:false,simError:'',simPromise:null,tabWasVisible:false};
 function isProctorOnly(){try{var r=getCurrentRoleInfo();return !!(r&&r.isProctorOnly);}catch(e){return false;}}
 function examOptions(){
   var exams=(STATE.master&&STATE.master.exams)||[];
@@ -35469,15 +35472,72 @@ function simOptions(){
   try{pkgs=(gtkaBackendState.teacherPackages||[]).filter(function(p){return p.Mode==='SIMULASI'||p.Mode==='CAMPURAN';});}catch(e){}
   return pkgs.map(function(p){return{id:p.PackageID,label:(p.Title||p.PackageID)+' · '+(p.SubjectName||'')};});
 }
+function simStatusText(){
+  if(mon.kind!=='SIM')return '';
+  if(mon.simLoading)return 'Memuat daftar paket Simulasi dari server…';
+  if(mon.simError)return 'Gagal memuat daftar paket Simulasi: '+mon.simError+' Tekan Segarkan untuk mencoba lagi.';
+  if(mon.simLoaded){
+    var n=simOptions().length;
+    return n?('Daftar paket Simulasi termuat: '+n+' paket. Pilih paket untuk melihat progres siswa.')
+            :'Belum ada paket Simulasi yang dapat dipantau untuk akun ini.';
+  }
+  return '';
+}
+function renderSimStatus(){
+  var el=document.getElementById('v228TargetStatus');if(!el)return;
+  var t=simStatusText();
+  el.textContent=t;
+  el.style.display=t?'block':'none';
+  el.style.color=mon.simError?'var(--danger)':'var(--text-muted)';
+}
 function fillTargets(){
   var sel=document.getElementById('v228Target');if(!sel)return;
   var opts=mon.kind==='EXAM'?examOptions():simOptions();
   var cur=mon.refId;
-  sel.innerHTML='<option value="">-- Pilih '+(mon.kind==='EXAM'?'Ujian Resmi':'Paket Simulasi')+' --</option>'+
+  var placeholder=mon.kind==='EXAM'?'-- Semua Ujian Resmi --'
+    :(mon.simLoading?'-- Memuat paket Simulasi… --':'-- Pilih Paket Simulasi --');
+  var html='<option value="">'+placeholder+'</option>'+
     opts.map(function(o){return '<option value="'+esc(o.id)+'">'+esc(o.label)+'</option>';}).join('');
-  if(cur&&opts.some(function(o){return String(o.id)===String(cur);}))sel.value=cur;
-  else if(opts.length===1){sel.value=opts[0].id;mon.refId=opts[0].id;}
+  /* Pilihan terpilih dipertahankan walau daftar belum/gagal termuat. */
+  if(cur&&!opts.some(function(o){return String(o.id)===String(cur);}))
+    html+='<option value="'+esc(cur)+'">(paket terpilih)</option>';
+  sel.innerHTML=html;
+  if(cur)sel.value=cur;
+  else if(mon.kind==='SIM'&&opts.length===1){sel.value=opts[0].id;mon.refId=opts[0].id;}
+  renderSimStatus();
 }
+/* v22.8.2: Monitoring memuat daftar paket Simulasi sendiri dari server
+   (listTeacherTkaPackages), tidak lagi bergantung mampir menu Game TKA
+   yang sebelumnya satu-satunya pengisi gtkaBackendState.teacherPackages. */
+function ensureSimPackages(force){
+  if(isProctorOnly())return Promise.resolve(false);
+  try{
+    if(!STATE.session||!STATE.token||STATE.session.Role!=='GURU')return Promise.resolve(false);
+  }catch(e){return Promise.resolve(false);}
+  if(mon.simLoading&&mon.simPromise)return mon.simPromise;
+  if(mon.simLoaded&&!force){fillTargets();return Promise.resolve(true);}
+  mon.simLoading=true;mon.simError='';
+  fillTargets();
+  mon.simPromise=(async function(){
+    try{
+      if(typeof callGameBackend!=='function')throw new Error('Backend Game TKA belum siap di halaman ini.');
+      var res=await callGameBackend('listTeacherTkaPackages',{});
+      var pkgs=(typeof gtkaArray==='function')?gtkaArray(res&&res.packages)
+        :(res&&Array.isArray(res.packages)?res.packages:[]);
+      try{gtkaBackendState.teacherPackages=pkgs;}catch(e){}
+      mon.simLoaded=true;mon.simError='';
+      return true;
+    }catch(e){
+      mon.simError=(e&&e.message)?e.message:'koneksi ke server gagal.';
+      return false;
+    }finally{
+      mon.simLoading=false;mon.simPromise=null;
+      fillTargets();
+    }
+  })();
+  return mon.simPromise;
+}
+window.v228EnsureSimPackages=ensureSimPackages;
 function injectPanel(){
   var tab=document.getElementById('tabMonitoring');
   if(!tab||document.getElementById('v228Panel'))return;
@@ -35485,7 +35545,7 @@ function injectPanel(){
   panel.className='card';panel.id='v228Panel';panel.style.marginBottom='18px';
   panel.innerHTML=
    '<div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary);"></i> Monitoring Progres Siswa '+
-   '<span class="v20-version-badge">v22.8.1</span></div>'+
+   '<span class="v20-version-badge">v22.8.2</span></div>'+
    '<p style="font-size:12.5px;color:var(--text-muted);margin:6px 0;">Ujian resmi dan Simulasi TKA sama tampilannya. Urutan: bermasalah, sedang mengerjakan, belum masuk, selesai paling bawah. Diperbarui otomatis tiap 5 detik.</p>'+
    '<div class="v228-controls">'+
    '<select id="v228Kind" class="form-control" aria-label="Jenis monitoring">'+
@@ -35499,15 +35559,18 @@ function injectPanel(){
    '<label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;"><input type="checkbox" id="v228Auto" checked> Otomatis 5 detik</label>'+
    '<button type="button" class="btn btn-primary btn-sm" id="v228Refresh"><i class="fa-solid fa-arrows-rotate"></i> Segarkan</button>'+
    '<button type="button" class="btn btn-outline btn-sm" id="v228ManualCode"><i class="fa-solid fa-key"></i> Kode Lolos Wajah</button>'+
-   '</div><div id="v228Body"><p style="color:var(--text-muted);font-size:13px;">Pilih ujian/paket untuk melihat progres seluruh siswa, termasuk yang belum masuk.</p></div>';
+   '</div><div id="v228TargetStatus" role="status" style="display:none;font-size:12.5px;margin:4px 0;"></div><div id="v228Body"><p style="color:var(--text-muted);font-size:13px;">Pilih ujian/paket untuk melihat progres seluruh siswa, termasuk yang belum masuk.</p></div>';
   var anchor=document.getElementById('proctorSummaryCard');
   if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(panel,anchor.nextSibling);
   else tab.appendChild(panel);
   document.getElementById('v228Kind').addEventListener('change',function(){
-    mon.kind=this.value;mon.refId='';fillTargets();loadProgress();
+    mon.kind=this.value;mon.refId='';mon.data=null;fillTargets();syncBottomSelection();
+    if(mon.kind==='SIM')ensureSimPackages(false).then(function(){syncBottomSelection();if(mon.refId)loadProgress();});
+    else{loadProgress();if(typeof loadMonitoringData==='function')loadMonitoringData();}
   });
   document.getElementById('v228Target').addEventListener('change',function(){
-    mon.refId=this.value;loadProgress();
+    mon.refId=this.value;mon.data=null;syncBottomSelection();loadProgress();
+    if(mon.kind==='EXAM'&&typeof loadMonitoringData==='function')loadMonitoringData();
   });
   document.getElementById('v228Search').addEventListener('input',function(){
     mon.search=this.value.toLowerCase();renderProgress();
@@ -35516,9 +35579,14 @@ function injectPanel(){
     mon.filter=this.value;renderProgress();
   });
   document.getElementById('v228Auto').addEventListener('change',function(){mon.auto=this.checked;});
-  document.getElementById('v228Refresh').addEventListener('click',function(){fillTargets();loadProgress();});
+  document.getElementById('v228Refresh').addEventListener('click',function(){
+    if(mon.kind==='SIM')ensureSimPackages(true).then(function(){if(mon.refId)loadProgress();});
+    else{fillTargets();syncBottomSelection();loadProgress();if(typeof loadMonitoringData==='function')loadMonitoringData();ensureSimPackages(false);}
+  });
   document.getElementById('v228ManualCode').addEventListener('click',manualCode);
   fillTargets();
+  syncBottomSelection();
+  ensureSimPackages(false);
   if(mon.timer)clearInterval(mon.timer);
   mon.timer=setInterval(function(){
     var t=document.getElementById('tabMonitoring');
@@ -35610,6 +35678,7 @@ function renderProgress(){
   '<p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:8px;">Diperbarui '+new Date().toLocaleTimeString('id-ID')+(mon.auto?' · otomatis tiap 5 detik':'')+'</p>';
   body.innerHTML=html;
   window.scrollTo(0,scrollY);
+  if(mon.kind==='SIM')renderSimBottomTable();
 }
 async function loadProgress(silent){
   if(!mon.refId||mon.loading)return;
@@ -35631,7 +35700,9 @@ window.v228OpenProgress=function(kind,refId){
   fillTargets();
   var t=document.getElementById('v228Target');if(t)t.value=refId;
   if(typeof switchTeacherTab==='function')switchTeacherTab('tabMonitoring');
-  loadProgress();
+  syncBottomSelection();
+  if(kind==='SIM')ensureSimPackages(false).then(function(){fillTargets();syncBottomSelection();loadProgress();});
+  else loadProgress();
   var p=document.getElementById('v228Panel');
   if(p)setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'start'});},150);
 };
@@ -35966,9 +36037,141 @@ if(typeof v214EnqueueCheat==='function'){
   };
 }
 
+/* ---- v22.8.2 satu pilihan: Monitoring Progres mengendalikan tabel bawah.
+   Dropdown bawah lama disembunyikan dan disinkronkan; tidak ada pilihan kedua.
+   Ujian resmi: tabel sesi resmi lama. Simulasi: baris peserta paket terpilih
+   dari data simProgress yang sama; reset login siswa sah, sedangkan henti
+   paksa/hapus histori/foto khusus ujian resmi dan dijaga. ---- */
+function bottomTitle(){
+  if(mon.kind==='SIM'){
+    var o=simOptions().filter(function(x){return String(x.id)===String(mon.refId);})[0];
+    return o?('[Simulasi] '+o.label):'Simulasi TKA';
+  }
+  var e=examOptions().filter(function(x){return String(x.id)===String(mon.refId);})[0];
+  return e?e.label:'Semua Ujian Resmi';
+}
+function syncBottomSelection(){
+  var sel=document.getElementById('monitoringExamSelect');
+  if(sel){
+    if(mon.kind==='EXAM'){
+      if(mon.refId&&!Array.from(sel.options).some(function(o){return o.value===String(mon.refId);})){
+        var opt=document.createElement('option');opt.value=mon.refId;opt.textContent=bottomTitle();sel.appendChild(opt);
+      }
+      sel.value=mon.refId||'';
+    }else sel.value='';
+  }
+  var lab=document.getElementById('monitoringFollowLabel');
+  if(lab)lab.textContent='Mengikuti pilihan di atas: '+bottomTitle();
+  if(mon.kind==='SIM'){
+    try{if(typeof fotoOnMonitoringLoaded==='function')fotoOnMonitoringLoaded('');}catch(e){}
+    renderSimBottomTable();
+  }
+}
+function renderSimBottomTable(){
+  var tbody=document.getElementById('monitoringTableBody');if(!tbody)return;
+  var lab=document.getElementById('monitoringFollowLabel');
+  if(lab)lab.textContent='Mengikuti pilihan di atas: '+bottomTitle();
+  if(!mon.refId){
+    window._monitoringFilteredCache=[];
+    tbody.innerHTML='<tr><td colspan="7" style="text-align:center; padding:20px;">Pilih paket Simulasi pada Monitoring Progres Siswa di atas untuk melihat peserta di tabel ini.</td></tr>';
+    return;
+  }
+  if(!mon.data||!Array.isArray(mon.data.students)){
+    tbody.innerHTML='<tr><td colspan="7" style="text-align:center; padding:20px;">Memuat peserta Simulasi…</td></tr>';
+    return;
+  }
+  var clsFilter=document.getElementById('monitoringClassSelect')?document.getElementById('monitoringClassSelect').value:'';
+  var role=null;try{role=getCurrentRoleInfo();}catch(e){}
+  var rmFilter=(role&&role.isProctorOnly)?role.roomId
+    :(document.getElementById('monitoringRoomSelect')?document.getElementById('monitoringRoomSelect').value:'');
+  var roomClasses=null,roomExcluded=[];
+  if(rmFilter){
+    try{
+      var cfg=parseV51Config();var rm=(cfg.rooms||[]).filter(function(r){return String(r.RoomID)===String(rmFilter);})[0];
+      if(rm){
+        if(rm.ClassIDs)roomClasses=String(rm.ClassIDs).split(',').map(function(x){return x.trim();}).filter(Boolean);
+        if(rm.ExcludedStudentIDs)roomExcluded=String(rm.ExcludedStudentIDs).split(',').map(function(x){return x.trim();}).filter(Boolean);
+      }
+    }catch(e){}
+  }
+  var list=mon.data.students.filter(function(st){
+    if(clsFilter&&String(st.classId||'')!==String(clsFilter))return false;
+    if(roomClasses&&roomClasses.length&&roomClasses.indexOf(String(st.classId||''))<0)return false;
+    if(roomExcluded.indexOf(String(st.studentId||''))>=0)return false;
+    return true;
+  });
+  window._monitoringFilteredCache=list.map(function(st){return{StudentID:st.studentId,Status:st.status};});
+  if(!list.length){
+    tbody.innerHTML='<tr><td colspan="7" style="text-align:center; padding:20px;">Belum ada peserta Simulasi yang sesuai filter kelas/ruang.</td></tr>';
+    return;
+  }
+  var title='[Simulasi] '+((mon.data.title||'')+(mon.data.subjectName?' · '+mon.data.subjectName:''));
+  tbody.innerHTML=list.map(function(st){
+    var online=st.lastSeenAt&&(Date.now()-new Date(st.lastSeenAt).getTime())<=90000;
+    var statusBadge=st.status==='SELESAI'?'<span class="badge badge-blue">SELESAI</span>'
+      :(st.status==='MENGERJAKAN'?'<span class="badge badge-green">MENGERJAKAN '+(st.answered||0)+'/'+(st.total||0)+'</span>'
+      :'<span class="badge badge-gray">BELUM MASUK</span>');
+    var loginBadge=st.status==='BELUM_MASUK'?'<span class="badge badge-gray">Belum masuk</span>'
+      :(online?'<span class="badge badge-green">Online</span>':'<span class="badge badge-gray">Offline</span>');
+    var cheat=((st.hardCheat||0)>0||(st.softCheat||0)>0)
+      ?'<span class="badge badge-red">'+(st.hardCheat||0)+'x keras • lunak '+(st.softCheat||0)+'</span>'
+      :'<span class="badge badge-green">Aman (0)</span>';
+    return '<tr><td><strong>'+esc(st.name)+'</strong><div style="font-size:11.5px;color:var(--text-muted);">NIS: '+esc(st.nis||'-')+'</div></td>'+
+      '<td><span class="badge badge-blue">'+esc(st.className||'')+'</span></td>'+
+      '<td style="font-size:12.5px;">'+esc(title)+'</td><td>'+statusBadge+'</td><td>'+loginBadge+'</td><td>'+cheat+'</td>'+
+      '<td><button class="btn btn-warning btn-sm" data-v228-reset-login="'+esc(st.studentId)+'" data-v228-reset-name="'+esc(st.name)+'"><i class="fa-solid fa-unlock-keyhole"></i> Reset Login</button></td></tr>';
+  }).join('');
+  tbody.querySelectorAll('[data-v228-reset-login]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(typeof handleResetStudentLogin==='function')
+        handleResetStudentLogin(btn.getAttribute('data-v228-reset-login'),btn.getAttribute('data-v228-reset-name'));
+    });
+  });
+}
+var origLoadMonitoringData=(typeof loadMonitoringData==='function')?loadMonitoringData:null;
+if(origLoadMonitoringData){
+  window.loadMonitoringData=function(){
+    syncBottomSelection();
+    if(mon.kind==='SIM'){
+      return ensureSimPackages(false).then(function(){
+        syncBottomSelection();
+        if(mon.refId)return loadProgress();
+      });
+    }
+    return origLoadMonitoringData();
+  };
+}
+var origRenderMonitoringTableFiltered=(typeof renderMonitoringTableFiltered==='function')?renderMonitoringTableFiltered:null;
+if(origRenderMonitoringTableFiltered){
+  window.renderMonitoringTableFiltered=function(){
+    if(mon.kind==='SIM'){renderSimBottomTable();return;}
+    return origRenderMonitoringTableFiltered();
+  };
+}
+['clearAllLoginHistory','confirmDeleteMonitoringExamHistory','handleForceStopBulk'].forEach(function(name){
+  var orig=window[name];
+  if(typeof orig!=='function')return;
+  window[name]=function(){
+    if(mon.kind==='SIM'){
+      toast('Tindakan ini khusus ujian resmi. Untuk Simulasi TKA gunakan Monitoring Progres dan Reset Login siswa; pilih jenis Ujian Resmi di atas bila memang ingin mengelola ujian resmi.','warning');
+      return;
+    }
+    syncBottomSelection();
+    return orig.apply(this,arguments);
+  };
+});
+
 /* ---------------- suntik panel & tombol ---------------- */
 function boot(){
   injectPanel();injectPackageButtons();
+  /* Buka Monitoring langsung (tanpa mampir Game TKA) harus memuat paket. */
+  var tab=document.getElementById('tabMonitoring');
+  var visible=!!(tab&&!tab.classList.contains('hidden'));
+  if(visible&&!mon.tabWasVisible){
+    var ready=false;
+    try{ready=!!(STATE.session&&STATE.token&&STATE.session.Role==='GURU');}catch(e){}
+    if(ready){mon.tabWasVisible=true;ensureSimPackages(false);}
+  }else if(!visible){mon.tabWasVisible=false;}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
 else boot();
