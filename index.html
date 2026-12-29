@@ -2575,7 +2575,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.8</div>
+      <div class="v201-login-version">Versi aplikasi v22.8.1</div>
     </div>
     </div>
   </div>
@@ -2592,7 +2592,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.8</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.8.1</span>
         </div>
       </div>
 
@@ -2683,7 +2683,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.8</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.8.1</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2966,7 +2966,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.8</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.8.1</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4408,7 +4408,7 @@
             </div>
             <div id="gtkaCreateAntiCheatBox" class="gtka-anticheat-box hidden">
               <strong>Anti-curang Simulasi TKA</strong>
-              <div class="gtka-muted">Default nonaktif. Bila aktif, pindah tab/minimize/blur/keluar layar penuh = 1 pelanggaran keras. Copy/cut/paste/menu konteks/resize/kursor keluar/drag = lunak 1/3, 2/3; lunak ketiga menjadi 1 keras lalu hitungan lunak reset. Spam lunak dalam 3 detik tidak dihitung lagi.</div>
+              <div class="gtka-muted">Default nonaktif. Bila aktif, pindah tab/minimize/blur/keluar layar penuh = 1 pelanggaran keras. Copy/cut/paste/menu konteks/kursor keluar/drag = lunak (resize/orientasi/scroll bukan pelanggaran) 1/3, 2/3; lunak ketiga menjadi 1 keras lalu hitungan lunak reset. Spam lunak dalam 3 detik tidak dihitung lagi.</div>
               <div class="gtka-anticheat-controls">
                 <label class="gtka-check"><input id="gtkaCreateAntiCheatEnabled" type="checkbox" onchange="gtkaCreateAntiCheatChanged()"><span><strong>Aktifkan anti-curang untuk Simulasi</strong><br><span class="gtka-muted">Hanya berlaku saat paket dikerjakan sebagai Simulasi TKA; Latihan dan Kuis Harian tidak berubah.</span></span></label>
                 <div class="gtka-field"><label for="gtkaCreateMaxCheatViolations">Batas pelanggaran keras</label><input id="gtkaCreateMaxCheatViolations" type="number" min="0" max="50" value="3" disabled><span class="gtka-muted">Default 3. Isi 0 bila hanya dicatat tanpa selesai otomatis.</span></div>
@@ -11435,26 +11435,19 @@
       }
     });
 
+    /* v22.8.1: resize/orientasi/scroll geser (bar browser tablet/HP
+       muncul-hilang, layar tidak penuh) BUKAN pelanggaran. Hanya
+       perbarui ukuran dasar. Pindah tab/minimize/blur/keluar
+       fullscreen tetap pelanggaran keras seperti semula. */
     window.addEventListener('resize', () => {
-      if (!_cheatListenerActive) return;
-      if (Date.now() < _appFullscreenSuppressUntil) return;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const activeTag = document.activeElement ? document.activeElement.tagName : '';
-      const isTypingMobile = _isMobileDevice && (activeTag === 'TEXTAREA' || activeTag === 'INPUT');
-      if (!_isMobileDevice) {
-        if (w < screen.availWidth * 0.85 || h < screen.availHeight * 0.85) {
-          handleExamCheatEvent('RESIZE_ATAU_SPLIT_SCREEN');
-        }
-      } else {
-        const orientationSwapped = Math.abs(w - _examBaseHeight) < 120 && Math.abs(h - _examBaseWidth) < 120;
-        if (orientationSwapped) { _examBaseWidth = w; _examBaseHeight = h; return; }
-        if ((w / Math.max(_examBaseWidth, 1)) < 0.82) {
-          handleExamCheatEvent('SPLIT_SCREEN_ATAU_FLOATING_APP');
-        } else if ((h / Math.max(_examBaseHeight, 1)) < 0.72 && !isTypingMobile) {
-          handleExamCheatEvent('SPLIT_SCREEN_ANDROID');
-        }
-      }
+      _examBaseWidth = window.innerWidth;
+      _examBaseHeight = window.innerHeight;
+    });
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        _examBaseWidth = window.innerWidth;
+        _examBaseHeight = window.innerHeight;
+      }, 300);
     });
 
     document.addEventListener('mouseleave', () => {
@@ -14644,7 +14637,7 @@
           if (!gate.ok) {
             body.replaceChildren(gtkaEl('div', 'gtka-status warn', gate.message));
             const gateActions = gtkaEl('div', 'gtka-actions');
-            gateActions.appendChild(gtkaButton('Coba Lagi Kamera', 'btn btn-primary', function(){ gtkaStartRemoteSimulation(packageId, true, antiCheatEnabled); }));
+            gateActions.appendChild(gtkaButton('Coba Lagi Kamera', 'btn btn-primary', function(){ gtkaStartRemoteSimulation(packageId, true, antiCheatEnabled, allowResume); }));
             gateActions.appendChild(gtkaButton('Kembali ke Daftar Simulasi', 'btn btn-outline', gtkaOpenRemoteSimulationChooser));
             body.appendChild(gateActions);
             return;
@@ -14654,16 +14647,27 @@
           PackageID:packageId,
           clientRequestId:gtkaRequestId('simulasi-start')
         });
-        gtkaAdoptRemotePracticeState(state);
+        /* v22.8.1: klaim gerbang kamera server DULU, soal baru
+           ditampilkan (adopt) setelah klaim lolos. */
         if (typeof v21AfterSimSessionStart === 'function') {
-          const camOk = await v21AfterSimSessionStart(packageId);
-          if (!camOk) return;
+          const camOk = await v21AfterSimSessionStart(packageId, state);
+          if (!camOk) {
+            body.replaceChildren(gtkaEl('div', 'gtka-status warn',
+              'Kamera wajib untuk Simulasi ini dan belum terverifikasi di server. Soal belum dibuka. Tekan Coba Lagi Kamera.'));
+            const camActions = gtkaEl('div', 'gtka-actions');
+            camActions.appendChild(gtkaButton('Coba Lagi Kamera', 'btn btn-primary', function(){ gtkaStartRemoteSimulation(packageId, true, antiCheatEnabled, true); }));
+            camActions.appendChild(gtkaButton('Kembali ke Daftar Simulasi', 'btn btn-outline', gtkaOpenRemoteSimulationChooser));
+            body.appendChild(camActions);
+            return;
+          }
         }
+        gtkaAdoptRemotePracticeState(state);
+        if (typeof v21RenderSimCameraBar === 'function') v21RenderSimCameraBar();
       } catch (err) {
         gtkaStopPracticeTimer();
         body.replaceChildren(gtkaEl('div', 'gtka-status error', 'Simulasi gagal dimulai: ' + err.message));
         const actions = gtkaEl('div', 'gtka-actions');
-        actions.appendChild(gtkaButton('Coba Lagi', 'btn btn-primary', function(){ gtkaStartRemoteSimulation(packageId, true); }));
+        actions.appendChild(gtkaButton('Coba Lagi', 'btn btn-primary', function(){ gtkaStartRemoteSimulation(packageId, true, antiCheatEnabled, allowResume); }));
         actions.appendChild(gtkaButton('Kembali ke Daftar Simulasi', 'btn btn-outline', gtkaOpenRemoteSimulationChooser));
         body.appendChild(actions);
       }
@@ -14905,25 +14909,18 @@
         }
       });
     });
+    /* v22.8.1: resize/orientasi/scroll geser bukan pelanggaran
+       (tablet/HP, bar browser, tidak layar penuh). Perbarui dasar saja;
+       tab/minimize/blur/fullscreen-exit tetap keras. */
     window.addEventListener('resize', function() {
-      if (!gtkaSimAntiCheatActive() || Date.now() < _appFullscreenSuppressUntil ||
-          Date.now() < gtkaSimCheatResizeSuppressUntil) return;
-      const w = window.innerWidth, h = window.innerHeight;
-      const baseW = Math.max(gtkaSimCheatBaseWidth || w, 1);
-      const baseH = Math.max(gtkaSimCheatBaseHeight || h, 1);
-      const orientationSwapped = Math.abs(w - baseH) < 120 && Math.abs(h - baseW) < 120;
-      if (orientationSwapped) {
-        gtkaSimCheatBaseWidth = w; gtkaSimCheatBaseHeight = h; return;
-      }
-      const activeTag = document.activeElement ? document.activeElement.tagName : '';
-      const isTypingMobile = _isMobileDevice && (activeTag === 'TEXTAREA' || activeTag === 'INPUT');
-      if (_isMobileDevice) {
-        if ((w / baseW) < 0.82 || ((h / baseH) < 0.72 && !isTypingMobile)) {
-          gtkaHandleSimCheatEvent('RESIZE_ATAU_SPLIT_SCREEN', true);
-        }
-      } else if (Math.abs(w - baseW) > 80 || Math.abs(h - baseH) > 80) {
-        gtkaHandleSimCheatEvent('RESIZE_ATAU_SPLIT_SCREEN', true);
-      }
+      gtkaSimCheatBaseWidth = window.innerWidth;
+      gtkaSimCheatBaseHeight = window.innerHeight;
+    });
+    window.addEventListener('orientationchange', function() {
+      setTimeout(function() {
+        gtkaSimCheatBaseWidth = window.innerWidth;
+        gtkaSimCheatBaseHeight = window.innerHeight;
+      }, 300);
     });
     document.addEventListener('mouseleave', function() {
       if (gtkaSimAntiCheatActive() && !_isMobileDevice) {
@@ -26300,7 +26297,7 @@ function fotoInjectStyles() {
     'transform:scaleX(-1);background:#0f172a;flex:0 0 auto}',
     '.foto-overlay{position:fixed;inset:0;z-index:12000;background:rgba(2,6,23,.62);',
     'display:flex;align-items:center;justify-content:center;padding:16px}',
-    '.foto-box{background:var(--bg-card,#fff);color:var(--text-main,#0f172a);',
+    '.foto-box{background:var(--bg-soft,#f8fafc);color:var(--text-main,#0f172a);',
     'border-radius:16px;max-width:440px;width:100%;max-height:92dvh;overflow-y:auto;',
     'padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}',
     '.foto-box h3{margin:0 0 10px;font-size:17px}',
@@ -26515,9 +26512,25 @@ async function fotoCaptureFrameBase64() {
    Tanpa izin: tercatat ke server, siswa hanya bisa coba lagi/batal. */
 async function fotoEnsureBeforeStart(examId, examObj, opts) {
   const options = opts || {};
-  const exam = examObj || fotoFindExam(examId);
-  const known = fotoExamPhotoEnabledKnown(exam);
-  if (known !== true) return { proceed: true, enabled: false, unknown: known === null };
+  let exam = examObj || fotoFindExam(examId);
+  let known = fotoExamPhotoEnabledKnown(exam);
+  if (known === null && typeof v20FotoEnsureConfig === 'function') {
+    /* v22.8.1: tanya server segar; tidak diketahui bukan berarti mati. */
+    try { await v20FotoEnsureConfig(examId, true); } catch (e) {}
+    exam = fotoFindExam(examId) || exam;
+    known = fotoExamPhotoEnabledKnown(exam);
+    const kc = (typeof v20FotoKnownConfig === 'function') ? v20FotoKnownConfig(examId) : null;
+    if (known === null && kc && kc.PhotoEnabled !== undefined && kc.PhotoEnabled !== null) {
+      known = fotoTruthy(kc.PhotoEnabled);
+    }
+  }
+  if (known === null) {
+    if (typeof fotoToast === 'function') {
+      fotoToast('Pengaturan kamera ujian belum dapat dipastikan dari server, jadi soal belum dibuka. Periksa koneksi internet, lalu coba lagi.', 'warning');
+    }
+    return { proceed: false, enabled: true, unknown: true };
+  }
+  if (known !== true) return { proceed: true, enabled: false };
   const session = fotoSession();
   if (session && session.Role && session.Role !== 'SISWA') {
     return { proceed: true, enabled: false, preview: true };
@@ -27435,9 +27448,9 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     /* ===== v20 glue: konfigurasi foto per ujian dari backend ===== */
     window._v20FotoConfigCache = window._v20FotoConfigCache || {};
     function v20FotoKnownConfig(examId) { return window._v20FotoConfigCache[String(examId||'')] || null; }
-    async function v20FotoEnsureConfig(examId) {
+    async function v20FotoEnsureConfig(examId, forceFresh) {
       const id = String(examId || ''); if (!id || !STATE.token) return null;
-      if (window._v20FotoConfigCache[id]) return window._v20FotoConfigCache[id];
+      if (!forceFresh && window._v20FotoConfigCache[id]) return window._v20FotoConfigCache[id];
       try {
         const r = await callFotoBackend('getExamPhotoConfig', { ExamID: id });
         if (r && r.success) {
@@ -27519,34 +27532,49 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     /* ---------- kamera Simulasi (mekanisme sama ujian resmi) ---------- */
     const v21SimCam = { packageId: '', sessionId: '', enabled: false, active: false,
       count: 0, timerId: null, configCache: {} };
-    async function v21PackagePhotoEnabled(packageId) {
+    /* v22.8.1 fail-closed: true/false hanya dari server; null = belum
+       dapat dipastikan (JANGAN dianggap mati). Saat mulai/resume selalu
+       tanya server segar, cache/daftar lama tidak dipercaya, karena guru
+       bisa mengaktifkan kamera setelah daftar siswa termuat. */
+    async function v21PackagePhotoEnabled(packageId, forceFresh) {
       const id = String(packageId || '');
-      if (v21SimCam.configCache[id] !== undefined) return v21SimCam.configCache[id];
-      const pkg = ((gtkaBackendState.simulationPackages || [])
-        .concat(gtkaBackendState.packages || [], gtkaBackendState.teacherPackages || []))
-        .find(function(p){ return String(p.PackageID) === id; });
-      if (pkg && pkg.PhotoEnabled !== undefined) {
-        v21SimCam.configCache[id] = Boolean(pkg.PhotoEnabled);
+      if (!forceFresh && v21SimCam.configCache[id] !== undefined) {
         return v21SimCam.configCache[id];
+      }
+      if (!forceFresh) {
+        const pkg = ((gtkaBackendState.simulationPackages || [])
+          .concat(gtkaBackendState.packages || [], gtkaBackendState.teacherPackages || []))
+          .find(function(p){ return String(p.PackageID) === id; });
+        if (pkg && pkg.PhotoEnabled !== undefined && pkg.PhotoEnabled !== null) {
+          v21SimCam.configCache[id] = Boolean(pkg.PhotoEnabled);
+          return v21SimCam.configCache[id];
+        }
       }
       try {
         const r = await callV21Backend('getPackagePhotoConfig', { PackageID: id });
+        if (!r || r.PhotoEnabled === undefined || r.PhotoEnabled === null) {
+          delete v21SimCam.configCache[id];
+          return null;
+        }
         v21SimCam.configCache[id] = Boolean(r.PhotoEnabled);
+        return v21SimCam.configCache[id];
       } catch (e) {
-        // Backend v21 belum dipasang: kamera Simulasi dianggap mati agar
-        // Simulasi lama tetap jalan; guru diberi tahu saat mengatur kamera.
-        v21SimCam.configCache[id] = false;
+        delete v21SimCam.configCache[id];
+        return null;
       }
-      return v21SimCam.configCache[id];
     }
     async function v21EnsureSimCameraBeforeStart(packageId) {
-      const enabled = await v21PackagePhotoEnabled(packageId);
-      v21SimCam.enabled = enabled;
-      v21SimCam.packageId = String(packageId || '');
-      if (!enabled) return { ok: true, enabled: false };
       if (STATE.session && STATE.session.Role && STATE.session.Role !== 'SISWA') {
         return { ok: true, enabled: false, preview: true };
       }
+      const enabled = await v21PackagePhotoEnabled(packageId, true);
+      v21SimCam.enabled = enabled === true;
+      v21SimCam.packageId = String(packageId || '');
+      if (enabled === null) {
+        return { ok: false, enabled: true, unknown: true,
+          message: 'Pengaturan kamera Simulasi belum dapat dipastikan dari server, jadi soal belum dibuka. Periksa koneksi internet, lalu tekan Coba Lagi Kamera.' };
+      }
+      if (!enabled) return { ok: true, enabled: false };
       if (typeof fotoInjectStyles === 'function') fotoInjectStyles();
       return new Promise(function(resolve) {
         const overlay = document.createElement('div');
@@ -27666,8 +27694,10 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       }
       v21ScheduleSimPhoto();
     }
-    async function v21AfterSimSessionStart(packageId) {
-      const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
+    async function v21AfterSimSessionStart(packageId, pendingState) {
+      const state = pendingState
+        ? { session: pendingState.session || {} }
+        : ((typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null);
       if (typeof v21OverlaySimPending === 'function') v21OverlaySimPending();
       if (!v21SimCam.enabled || !state || state.session.Status !== 'IN_PROGRESS') {
         v21SimCam.active = false; v21RenderSimCameraBar();
@@ -27901,6 +27931,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         const actions = row.querySelector('.gtka-inline-actions');
         if (actions) row.insertBefore(box, actions); else row.appendChild(box);
         v21PackagePhotoEnabled(pkg.PackageID).then(function(enabled) {
+          if (enabled === null) return;
           check.checked = enabled; pkg.PhotoEnabled = enabled;
         });
       });
@@ -35407,17 +35438,17 @@ window.rpc228=rpc228;
 var css=document.createElement('style');
 css.textContent=
 '.v228-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}'+
-'.v228-summary div{border:1px solid var(--border);border-radius:12px;padding:8px 4px;text-align:center;background:var(--card-bg,#fff)}'+
-'.v228-summary b{display:block;font-size:18px}.v228-summary span{font-size:10px;color:var(--text-muted)}'+
+'.v228-summary div{border:1px solid var(--border);border-radius:12px;padding:8px 4px;text-align:center;background:var(--bg-soft,#f8fafc);color:var(--text-main,#0f172a)}'+
+'.v228-summary b{display:block;font-size:18px;color:var(--text-main,#0f172a)}.v228-summary span{font-size:10px;color:var(--text-muted)}'+
 '.v228-grid{display:grid;grid-template-columns:1fr;gap:9px}'+
 '@media(min-width:900px){.v228-grid{grid-template-columns:1fr 1fr}}'+
 '@media(min-width:1400px){.v228-grid{grid-template-columns:1fr 1fr 1fr}}'+
-'.v228-card{border:1px solid var(--border);border-radius:16px;padding:12px;background:var(--card-bg,#fff)}'+
+'.v228-card{border:1px solid var(--border);border-radius:16px;padding:12px;background:var(--bg-soft,#f8fafc);color:var(--text-main,#0f172a)}'+
 '.v228-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}'+
-'.v228-name{font-weight:700}.v228-cls{font-size:12px;color:var(--text-muted)}'+
+'.v228-name{font-weight:700;color:var(--text-main,#0f172a)}.v228-cls{font-size:12px;color:var(--text-muted)}'+
 '.v228-bar{height:9px;border-radius:99px;background:rgba(127,127,127,.25);margin:10px 0 6px;overflow:hidden}'+
 '.v228-fill{height:100%;background:#22c55e;border-radius:99px;transition:width .4s}'+
-'.v228-meta{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:12px;color:var(--text-muted)}'+
+'.v228-meta{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:12px;color:var(--text-muted)}'+'.v228-meta b{color:var(--text-main,#0f172a)}'+
 '.v228-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}'+
 '.v228-controls select,.v228-controls input{min-height:44px}'+
 '.v228-face-guide{position:relative;max-width:340px;margin:10px auto;border-radius:16px;overflow:hidden;background:#000}'+
@@ -35454,7 +35485,7 @@ function injectPanel(){
   panel.className='card';panel.id='v228Panel';panel.style.marginBottom='18px';
   panel.innerHTML=
    '<div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary);"></i> Monitoring Progres Siswa '+
-   '<span class="v20-version-badge">v22.8</span></div>'+
+   '<span class="v20-version-badge">v22.8.1</span></div>'+
    '<p style="font-size:12.5px;color:var(--text-muted);margin:6px 0;">Ujian resmi dan Simulasi TKA sama tampilannya. Urutan: bermasalah, sedang mengerjakan, belum masuk, selesai paling bawah. Diperbarui otomatis tiap 5 detik.</p>'+
    '<div class="v228-controls">'+
    '<select id="v228Kind" class="form-control" aria-label="Jenis monitoring">'+
@@ -35876,9 +35907,17 @@ function faceGuide(kind,refId){
 if(typeof fotoEnsureBeforeStart==='function'){
   var origFotoEnsure=fotoEnsureBeforeStart;
   window.fotoEnsureBeforeStart=async function(examId,examObj,opts){
-    var exam=examObj||(typeof fotoFindExam==='function'?fotoFindExam(examId):null);
-    var known=(typeof fotoExamPhotoEnabledKnown==='function')?fotoExamPhotoEnabledKnown(exam):null;
     var sess=(typeof fotoSession==='function')?fotoSession():null;
+    if(sess&&sess.Role&&sess.Role!=='SISWA')return origFotoEnsure(examId,examObj,opts);
+    if(typeof v20FotoEnsureConfig==='function'){
+      try{await v20FotoEnsureConfig(examId,true);}catch(e){}
+    }
+    var exam=(typeof fotoFindExam==='function'?fotoFindExam(examId):null)||examObj;
+    var known=(typeof fotoExamPhotoEnabledKnown==='function')?fotoExamPhotoEnabledKnown(exam):null;
+    if(known===null&&typeof v20FotoKnownConfig==='function'){
+      var kc=v20FotoKnownConfig(examId);
+      if(kc&&kc.PhotoEnabled!==undefined&&kc.PhotoEnabled!==null)known=!!kc.PhotoEnabled;
+    }
     if(known===true&&(!sess||!sess.Role||sess.Role==='SISWA')){
       var fg=await faceGuide('EXAM',examId);
       if(!fg)return{proceed:false,enabled:true};
@@ -35890,10 +35929,11 @@ if(typeof fotoEnsureBeforeStart==='function'){
 if(typeof v21EnsureSimCameraBeforeStart==='function'){
   var origSimEnsure=v21EnsureSimCameraBeforeStart;
   window.v21EnsureSimCameraBeforeStart=async function(packageId){
-    var enabled=false;
-    try{enabled=await v21PackagePhotoEnabled(packageId);}catch(e){}
     var sess=STATE.session;
-    if(enabled&&(!sess||!sess.Role||sess.Role==='SISWA')){
+    if(sess&&sess.Role&&sess.Role!=='SISWA')return origSimEnsure(packageId);
+    var enabled=null;
+    try{enabled=await v21PackagePhotoEnabled(packageId,true);}catch(e){enabled=null;}
+    if(enabled===true&&(!sess||!sess.Role||sess.Role==='SISWA')){
       var fg=await faceGuide('SIM',packageId);
       if(!fg)return{ok:false,enabled:true,message:'Simulasi dibatalkan. Wajah harus nampak jelas untuk memulai.'};
     }
