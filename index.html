@@ -2468,6 +2468,11 @@
     html[data-theme="dark"] .pa-fold-status.filled{background:#052e16;color:#86efac}
     .pa-fold-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
     .pa-fold-tools .btn{min-height:48px;width:100%}
+    /* v22.7 ekspor/impor khusus proyek Perangkat Ajar */
+    .pa-xfer-preview{border:2px solid var(--warning);background:var(--warning-light);border-radius:12px;padding:12px;margin-top:12px;color:var(--text-main);line-height:1.55;overflow-wrap:anywhere}
+    html[data-theme="dark"] .pa-xfer-preview{background:#3a2c07;color:#fde68a}
+    .pa-xfer-file{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;padding:10px 14px;border:2px dashed var(--primary);border-radius:12px;background:var(--bg-card);color:var(--text-main);font-weight:750;cursor:pointer;text-align:center}
+    .pa-xfer-file input{position:absolute;opacity:0;width:1px;height:1px}
     /* v22.6.1 transparansi kartu halaman awal (tersimpan di perangkat) */
     :root{--login-card-alpha:.60}
     html[data-theme="light"] .login-card{background:rgba(255,255,255,var(--login-card-alpha))!important}
@@ -2569,7 +2574,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.6.2</div>
+      <div class="v201-login-version">Versi aplikasi v22.7</div>
     </div>
     </div>
   </div>
@@ -2586,7 +2591,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.6.2</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.7</span>
         </div>
       </div>
 
@@ -2677,7 +2682,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.6.2</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.7</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2960,7 +2965,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.6.2</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.7</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4652,7 +4657,7 @@
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
-          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.6.2</div>
+          <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian • v22.7</div>
         </div>
       </div>
       <div class="student-top-actions">
@@ -5367,7 +5372,8 @@
     const SUPABASE_CONFIG = {
       url: 'https://ppiaekejfylxtttdeqxl.supabase.co',      // Ganti dengan Project URL Supabase Anda
       anonKey: 'sb_publishable_1eqydemInXHK_36avGfGUg_Io__yMbK',       // Ganti dengan anon public key Supabase Anda
-      bucket: 'cbt-assets'
+      bucket: 'cbt-assets',
+      environment: 'DUMMY' // v22.7: label sumber file Ekspor Proyek (DUMMY/ASLI)
     };
 
     function getSupabaseConfig() {
@@ -31073,7 +31079,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       assessment: null, assessDraft: null,
       remedial: null, remedialDraft: null,
       planner: null, plannerDraft: null, pkgSel: null,
-      access: null, assignTeachers: null, foldOpen: {}
+      access: null, assignTeachers: null, foldOpen: {}, importPreview: null
     };
     const PA_STAGES = [
       'CP & Analisis CP', 'ATP & TP', 'KKTP', 'RPE · Prota · Prosem',
@@ -31129,7 +31135,7 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || data.success === false) {
         throw new Error((data && (data.message || data.hint)) ||
-          ('HTTP ' + resp.status + ': jalankan upgrade_v22_6.sql di Supabase proyek ini (DUMMY).'));
+          ('HTTP ' + resp.status + ': jalankan upgrade_v22_7.sql di Supabase proyek ini.'));
       }
       return data;
     }
@@ -31398,6 +31404,168 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
         await paLoadAssignments();
       } catch (err) { showToast(err.message || 'Penunjukan gagal disimpan.', 'error'); }
     }
+    /* ----- v22.7 Ekspor/Impor khusus satu proyek Perangkat Ajar ----- */
+    function paExportFileName(project) {
+      const part = v => String(v || '').trim().replace(/\//g, '-')
+        .replace(/[^A-Za-z0-9-]+/g, '_').replace(/^_+|_+$/g, '');
+      const bits = ['Ekspor_Perangkat_Ajar', part(project.SubjectName),
+        'Kelas_' + part(project.ClassName), part(project.Semester),
+        part(project.AcademicYear)].filter(Boolean);
+      return bits.join('_') + '.json';
+    }
+    async function paExportProject(projectId, btn) {
+      if (btn) btn.disabled = true;
+      try {
+        const data = await paRpc('exportProject', {
+          projectId,
+          sourceEnvironment: SUPABASE_CONFIG.environment || 'DUMMY'
+        });
+        const file = data.file || {};
+        const blob = new Blob([JSON.stringify(file, null, 2)],
+          { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = paExportFileName(file.project || {});
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        showToast('Ekspor proyek selesai: ' + a.download +
+          ' (sumber ' + (file.sourceEnvironment || '-') +
+          ', tanpa data siswa/guru/rahasia).', 'success');
+        paSetStatus('File ekspor proyek terunduh: ' + a.download +
+          '. Simpan file ini; impor di menu Perangkat Ajar proyek tujuan.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Ekspor proyek gagal.', 'error');
+        paSetStatus(err.message || 'Ekspor proyek gagal.', 'error');
+      }
+      if (btn) btn.disabled = false;
+    }
+    function paImportSummary(data) {
+      const proj = (data && data.project) || {};
+      const assess = Array.isArray(data && data.assessment) && data.assessment[0];
+      const items = assess && assess.DocJSON && Array.isArray(assess.DocJSON.items)
+        ? assess.DocJSON.items.length : 0;
+      return {
+        name: [proj.SubjectName, proj.ClassName ? 'Kelas ' + proj.ClassName : '']
+          .filter(Boolean).join(' · '),
+        subject: proj.SubjectName || '-', className: proj.ClassName || '-',
+        semester: proj.Semester || '-', year: proj.AcademicYear || '-',
+        tp: Array.isArray(data && data.tp) ? data.tp.length : 0,
+        items, source: data && data.sourceEnvironment || '-',
+        exportedAt: data && data.exportedAt || '-'
+      };
+    }
+    function paExportImportPanelHtml() {
+      const prev = paState.importPreview;
+      let previewHtml = '';
+      if (prev && prev.error) {
+        previewHtml = '<div class="rapor-status error" style="margin-top:12px">' +
+          escapeHtml(prev.error) + '</div>';
+      } else if (prev && prev.data) {
+        const s = paImportSummary(prev.data);
+        previewHtml = '<div class="pa-xfer-preview" role="status">' +
+          '<b>Pratinjau file:</b> ' + escapeHtml(prev.fileName) + '<br>' +
+          'Proyek: <b>' + escapeHtml(s.name) + '</b><br>' +
+          'Mapel/Kelas/Semester: ' + escapeHtml(s.subject) + ' · Kelas ' +
+          escapeHtml(s.className) + ' · Semester ' + escapeHtml(s.semester) +
+          ' · ' + escapeHtml(s.year) + '<br>' +
+          'Isi: ' + s.tp + ' TP · ' + s.items + ' soal kartu soal<br>' +
+          'Sumber: <b>' + escapeHtml(s.source) + '</b> · Diekspor: ' +
+          escapeHtml(s.exportedAt) + '<br>' +
+          'Impor masuk sebagai proyek <b>baru</b> milik akun ini dan tidak ' +
+          'menimpa proyek lama. Nama yang sama diberi akhiran (Impor).</div>' +
+          '<div class="rapor-actions" style="margin-top:10px">' +
+          '<button type="button" class="btn btn-primary" style="min-height:52px" ' +
+          'onclick="paConfirmImportProject(this)">' +
+          '<i class="fa-solid fa-file-import"></i> Impor sebagai Proyek Baru</button>' +
+          '<button type="button" class="btn btn-outline" style="min-height:52px" ' +
+          'onclick="paCancelImportPreview()">Batal</button></div>';
+      }
+      const inner = '<p class="rapor-note">Ekspor mengunduh <b>satu proyek</b> ' +
+        'Perangkat Ajar (CP, TP, KKTP, RPE/Prota/Prosem, RPM, bahan ajar/LKPD, ' +
+        'kisi-kisi/kartu soal, remedial, planner, kalender) ke satu file JSON, ' +
+        'tanpa data siswa/guru/nilai/password/token/kunci AI. Tombol ' +
+        '<b>Ekspor Proyek</b> ada di kartu proyek dan halaman proyek.</p>' +
+        '<p class="rapor-note">Impor hanya menerima file Ekspor Proyek itu. ' +
+        'File backup penuh CBT ditolak di sini; pakai menu Backup/Restore.</p>' +
+        '<label class="pa-xfer-file"><i class="fa-solid fa-file-import"></i> ' +
+        'Pilih File Ekspor Proyek (.json)' +
+        '<input type="file" accept=".json,application/json" ' +
+        'onchange="paImportFileChosen(this)"></label>' + previewHtml;
+      return paFoldHtml('⇄ Ekspor / Impor Proyek Perangkat Ajar',
+        !!(prev && prev.data), inner, false, 'panel:export-import',
+        prev && prev.data ? 'Pratinjau siap' :
+          paState.projects.length + ' proyek · 1 proyek = 1 file JSON');
+    }
+    async function paImportFileChosen(input) {
+      const file = input && input.files ? input.files[0] : null;
+      if (input) input.value = '';
+      if (!file) return;
+      if (!paState.foldOpen) paState.foldOpen = {};
+      paState.foldOpen['panel:export-import'] = true;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          throw new Error('File impor tidak valid: isi file bukan objek JSON proyek Perangkat Ajar.');
+        }
+        if (data.tables || /BACKUP/i.test(String(data.format || '')) ||
+            ['students','teachers','users','settings','exams','questions',
+             'pa_projects','pa_cp','pa_tp'].some(k => k in data)) {
+          throw new Error('File ini backup penuh CBT, pakai menu Backup/Restore untuk memulihkannya. Menu ini khusus file Ekspor Proyek Perangkat Ajar.');
+        }
+        if (data.format !== 'cbt-perangkat-ajar-project') {
+          throw new Error('Format file tidak dikenal: ' +
+            (data.format || '(kosong)') +
+            '. File harus hasil Ekspor Proyek Perangkat Ajar.');
+        }
+        if (Number(data.version) !== 1) {
+          throw new Error('Versi file ekspor ' + (data.version || '(kosong)') +
+            ' tidak didukung aplikasi ini (didukung versi 1).');
+        }
+        paState.importPreview = { fileName: file.name, data };
+        const s = paImportSummary(data);
+        showToast('Pratinjau impor siap: ' + s.name + ' · ' + s.tp +
+          ' TP · ' + s.items + ' soal · sumber ' + s.source + '.', 'warning');
+      } catch (err) {
+        paState.importPreview = { fileName: file.name,
+          error: (err && err.message && !/JSON|Unexpected/i.test(err.message))
+            ? err.message
+            : 'File rusak: bukan JSON yang valid. Pilih file hasil Ekspor Proyek Perangkat Ajar.' };
+        showToast(paState.importPreview.error, 'error');
+      }
+      paRender();
+    }
+    function paCancelImportPreview() {
+      paState.importPreview = null;
+      paRender();
+    }
+    async function paConfirmImportProject(btn) {
+      const prev = paState.importPreview;
+      if (!prev || !prev.data) return;
+      const s = paImportSummary(prev.data);
+      const ok = await confirmAppAction('Impor proyek Perangkat Ajar?',
+        'Proyek ' + s.name + ' (Semester ' + s.semester + ' ' + s.year +
+        ', ' + s.tp + ' TP, ' + s.items + ' soal, sumber ' + s.source +
+        ') akan masuk sebagai proyek BARU milik akun ini. Proyek lama ' +
+        'tidak ditimpa; nama yang sama diberi akhiran (Impor).',
+        'Ya, Impor', 'warning', 'fa-file-import');
+      if (!ok) return;
+      if (btn) btn.disabled = true;
+      try {
+        const data = await paRpc('importProject', { file: prev.data });
+        paState.importPreview = null;
+        showToast('Impor selesai: proyek baru ' + (data.subjectName || s.subject) +
+          ' Kelas ' + (data.className || s.className) + ' (' +
+          (data.tpCount || s.tp) + ' TP).', 'success');
+        paState.project = null;
+        await paLoadProjects(true);
+        if (data.projectId) await paOpenProject(data.projectId);
+      } catch (err) {
+        showToast(err.message || 'Impor proyek gagal.', 'error');
+        paSetStatus(err.message || 'Impor proyek gagal.', 'error');
+        paRender();
+      }
+      if (btn) btn.disabled = false;
+    }
     function paListHtml() {
       const cards = paState.projects.map((p, i) => `
         <div class="card rapor-card">
@@ -31413,11 +31581,13 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
           <div class="rapor-actions">
             <button type="button" class="btn btn-primary" onclick="paOpenProject(paState.projects[${i}].ProjectID)">
               <i class="fa-solid fa-folder-open"></i> Buka Proyek</button>
+            <button type="button" class="btn btn-outline" style="min-height:48px" onclick="paExportProject(paState.projects[${i}].ProjectID,this)">
+              <i class="fa-solid fa-file-export"></i> Ekspor Proyek</button>
             <button type="button" class="btn btn-outline" onclick="paDeleteProject(${i})">
               <i class="fa-solid fa-trash"></i> Hapus</button>
           </div>
         </div>`).join('');
-      return paAssignPanelHtml() + cards + `
+      return paAssignPanelHtml() + paExportImportPanelHtml() + cards + `
         <div class="card rapor-card">
           <div class="card-header"><div class="card-title">
             <i class="fa-solid fa-plus" style="color:var(--primary);"></i> Buat Proyek Baru</div></div>
@@ -31504,6 +31674,8 @@ setTimeout(async function(){try{var d=await rpc('getStore',{key:'rocketSettings'
               <i class="fa-solid fa-file-word"></i> Unduh Word</button>
             <button type="button" class="btn btn-outline" onclick="paDownloadPdf()">
               <i class="fa-solid fa-file-pdf"></i> Unduh PDF</button>
+            <button type="button" class="btn btn-outline" style="min-height:48px" onclick="paExportProject(paState.project.ProjectID,this)">
+              <i class="fa-solid fa-file-export"></i> Ekspor Proyek</button>
           </div>
           <p class="rapor-note">Hasil AI hanya usulan · periksa dulu, baru simpan.
             Data Perangkat Ajar ikut backup penuh CBT (tabel pa_*).</p>
