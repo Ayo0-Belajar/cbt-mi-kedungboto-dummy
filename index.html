@@ -2575,7 +2575,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.9</div>
+      <div class="v201-login-version">Versi aplikasi v22.9.1</div>
     </div>
     </div>
   </div>
@@ -2592,7 +2592,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.9</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.9.1</span>
         </div>
       </div>
 
@@ -2683,7 +2683,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.9</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.9.1</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2966,7 +2966,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.9</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.9.1</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -35593,21 +35593,41 @@ function renderSimStatus(){
   el.style.display=t?'block':'none';
   el.style.color=mon.simError?'var(--danger)':'var(--text-muted)';
 }
-function fillTargets(){
+function fillTargets(forceApply){
   var sel=document.getElementById('v228Target');if(!sel)return;
+  if(!sel.dataset.v2291Bound){
+    sel.dataset.v2291Bound='1';
+    sel.addEventListener('blur',function(){if(mon._targetPending)fillTargets(true);});
+    sel.addEventListener('change',function(){if(mon._targetPending)fillTargets(true);});
+  }
   var opts=mon.kind==='EXAM'?examOptions():simOptions();
   var cur=mon.refId;
   var placeholder=mon.kind==='EXAM'?'-- Semua Ujian Resmi --'
-    :(mon.simLoading?'-- Memuat paket Simulasi… --':'-- Pilih Paket Simulasi --');
+    :((mon.simLoading&&!opts.length)?'-- Memuat paket Simulasi… --':'-- Pilih Paket Simulasi --');
+  /* v22.9.1: render ulang hanya bila isi opsi/pilihan benar-benar berubah;
+     jangan menimpa select saat fokus/dropdown dibuka (penyebab dropdown
+     kadang kosong) — tunda sampai blur/change. */
+  var sig=JSON.stringify([mon.kind,placeholder,String(cur||''),
+    opts.map(function(o){return [String(o.id),String(o.label)];})]);
+  if(sig===mon._targetSig&&sel.options.length&&sel.dataset.v2291Sig){
+    renderSimStatus();return;
+  }
+  if(!forceApply&&document.activeElement===sel){
+    mon._targetPending=true;renderSimStatus();return;
+  }
+  mon._targetPending=false;
   var html='<option value="">'+placeholder+'</option>'+
     opts.map(function(o){return '<option value="'+esc(o.id)+'">'+esc(o.label)+'</option>';}).join('');
   /* Pilihan terpilih dipertahankan walau daftar belum/gagal termuat. */
   if(cur&&!opts.some(function(o){return String(o.id)===String(cur);}))
     html+='<option value="'+esc(cur)+'">(paket terpilih)</option>';
   sel.innerHTML=html;
+  mon._targetSig=sig;sel.dataset.v2291Sig='1';
+  var autoPicked=false;
   if(cur)sel.value=cur;
-  else if(mon.kind==='SIM'&&opts.length===1){sel.value=opts[0].id;mon.refId=opts[0].id;}
+  else if(mon.kind==='SIM'&&opts.length===1){sel.value=opts[0].id;mon.refId=opts[0].id;autoPicked=true;}
   renderSimStatus();
+  if(autoPicked&&forceApply)loadProgress();
 }
 /* v22.8.3: Monitoring memuat daftar paket Simulasi sendiri dari server
    (listTeacherTkaPackages), tidak lagi bergantung mampir menu Game TKA
@@ -35618,7 +35638,7 @@ function ensureSimPackages(force){
     if(!STATE.session||!STATE.token||STATE.session.Role!=='GURU')return Promise.resolve(false);
   }catch(e){return Promise.resolve(false);}
   if(mon.simLoading&&mon.simPromise)return mon.simPromise;
-  if(mon.simLoaded&&!force){fillTargets();return Promise.resolve(true);}
+  if(mon.simLoaded&&!force){return Promise.resolve(true);}
   mon.simLoading=true;mon.simError='';
   fillTargets();
   mon.simPromise=(async function(){
@@ -35648,7 +35668,7 @@ function injectPanel(){
   panel.className='card';panel.id='v228Panel';panel.style.marginBottom='18px';
   panel.innerHTML=
    '<div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary);"></i> Monitoring Progres Siswa '+
-   '<span class="v20-version-badge">v22.9</span></div>'+
+   '<span class="v20-version-badge">v22.9.1</span></div>'+
    '<p style="font-size:12.5px;color:var(--text-muted);margin:6px 0;">Ujian resmi dan Simulasi TKA sama tampilannya. Urutan: bermasalah, sedang mengerjakan, belum masuk, selesai paling bawah. Diperbarui otomatis tiap 5 detik.</p>'+
    '<div class="v228-controls">'+
    '<select id="v228Kind" class="form-control" aria-label="Jenis monitoring">'+
@@ -35683,8 +35703,8 @@ function injectPanel(){
   });
   document.getElementById('v228Auto').addEventListener('change',function(){mon.auto=this.checked;});
   document.getElementById('v228Refresh').addEventListener('click',function(){
-    if(mon.kind==='SIM')ensureSimPackages(true).then(function(){if(mon.refId)loadProgress();});
-    else{fillTargets();syncBottomSelection();loadProgress();if(typeof loadMonitoringData==='function')loadMonitoringData();ensureSimPackages(false);}
+    if(mon.kind==='SIM')ensureSimPackages(true).then(function(){fillTargets();syncBottomSelection();if(mon.refId)loadProgress(false,true);});
+    else{fillTargets();syncBottomSelection();loadProgress(false,true);if(typeof loadMonitoringData==='function')loadMonitoringData();ensureSimPackages(false);}
   });
   document.getElementById('v228ManualCode').addEventListener('click',manualCode);
   fillTargets();
@@ -35739,7 +35759,6 @@ function badgeFor(s){
 }
 function renderProgress(){
   var body=document.getElementById('v228Body');if(!body||!mon.data)return;
-  var scrollY=window.scrollY;
   var all=mon.data.students||[];
   var counts={total:all.length,run:0,done:0,none:0,problem:0};
   all.forEach(function(s){
@@ -35778,23 +35797,35 @@ function renderProgress(){
       (s.faceMethod?'<span>Wajah: <b>'+(s.faceMethod==='MANUAL'?'lolos manual guru':s.faceMethod==='FACE'?'terdeteksi jelas':'cahaya/posisi OK')+'</b></span>':'')+
       '</div></div>';
   }).join('')+'</div>'+
-  '<p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:8px;">Diperbarui '+new Date().toLocaleTimeString('id-ID')+(mon.auto?' · otomatis tiap 5 detik':'')+'</p>';
+  '<p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:8px;">Diperbarui '+(mon.auto?'otomatis tiap 5 detik':'manual — tekan Segarkan')+'</p>';
+  /* v22.9.1: jangan render ulang / scroll paksa bila isi sama. */
+  if(html===mon._lastProgressHtml&&body.innerHTML)return;
+  mon._lastProgressHtml=html;
   body.innerHTML=html;
-  window.scrollTo(0,scrollY);
   if(mon.kind==='SIM')renderSimBottomTable();
 }
-async function loadProgress(silent){
-  if(!mon.refId||mon.loading)return;
-  mon.loading=true;
+async function loadProgress(silent,force){
+  if(!mon.refId)return;
+  var key=mon.kind+':'+mon.refId;
+  /* v22.9.1: satu permintaan berjalan per target; Segarkan (force) boleh
+     menyusul, respons basi diabaikan lewat token urutan. */
+  if(mon.loading&&mon._progressKey===key&&!force)return;
+  var seq=(mon._progressSeq||0)+1;mon._progressSeq=seq;
+  mon.loading=true;mon._progressKey=key;
   try{
-    mon.data=await rpc228(mon.kind==='EXAM'?'examProgress':'simProgress',
+    var data=await rpc228(mon.kind==='EXAM'?'examProgress':'simProgress',
       mon.kind==='EXAM'?{examId:mon.refId}:{packageId:mon.refId});
+    if(seq!==mon._progressSeq)return;
+    mon.data=data;
     renderProgress();
   }catch(e){
+    if(seq!==mon._progressSeq)return;
     if(!silent)toast(e.message,'error');
     var body=document.getElementById('v228Body');
     if(body&&!mon.data)body.innerHTML='<p style="color:var(--danger);">'+esc(e.message)+'</p>';
-  }finally{mon.loading=false;}
+  }finally{
+    if(seq===mon._progressSeq){mon.loading=false;mon._progressKey='';}
+  }
 }
 window.v228OpenProgress=function(kind,refId){
   mon.kind=kind;mon.refId=refId;
@@ -36171,17 +36202,21 @@ function syncBottomSelection(){
     renderSimBottomTable();
   }
 }
+function setBottomHtml(tbody,html,marker){
+  if(html===mon._lastBottomHtml&&tbody.innerHTML&&(!marker||tbody.textContent.indexOf(marker)>=0))return false;
+  mon._lastBottomHtml=html;tbody.innerHTML=html;return true;
+}
 function renderSimBottomTable(){
   var tbody=document.getElementById('monitoringTableBody');if(!tbody)return;
   var lab=document.getElementById('monitoringFollowLabel');
   if(lab)lab.textContent='Mengikuti pilihan di atas: '+bottomTitle();
   if(!mon.refId){
     window._monitoringFilteredCache=[];
-    tbody.innerHTML='<tr><td colspan="7" style="text-align:center; padding:20px;">Pilih paket Simulasi pada Monitoring Progres Siswa di atas untuk melihat peserta di tabel ini.</td></tr>';
+    setBottomHtml(tbody,'<tr><td colspan="7" style="text-align:center; padding:20px;">Pilih paket Simulasi pada Monitoring Progres Siswa di atas untuk melihat peserta di tabel ini.</td></tr>','Pilih paket Simulasi pad');
     return;
   }
   if(!mon.data||!Array.isArray(mon.data.students)){
-    tbody.innerHTML='<tr><td colspan="7" style="text-align:center; padding:20px;">Memuat peserta Simulasi…</td></tr>';
+    setBottomHtml(tbody,'<tr><td colspan="7" style="text-align:center; padding:20px;">Memuat peserta Simulasi…</td></tr>','Memuat peserta Simulasi…');
     return;
   }
   var clsFilter=document.getElementById('monitoringClassSelect')?document.getElementById('monitoringClassSelect').value:'';
@@ -36206,11 +36241,11 @@ function renderSimBottomTable(){
   });
   window._monitoringFilteredCache=list.map(function(st){return{StudentID:st.studentId,Status:st.status};});
   if(!list.length){
-    tbody.innerHTML='<tr><td colspan="7" style="text-align:center; padding:20px;">Belum ada peserta Simulasi yang sesuai filter kelas/ruang.</td></tr>';
+    setBottomHtml(tbody,'<tr><td colspan="7" style="text-align:center; padding:20px;">Belum ada peserta Simulasi yang sesuai filter kelas/ruang.</td></tr>','Belum ada peserta Simula');
     return;
   }
   var title='[Simulasi] '+((mon.data.title||'')+(mon.data.subjectName?' · '+mon.data.subjectName:''));
-  tbody.innerHTML=list.map(function(st){
+  var bottomChanged=setBottomHtml(tbody,list.map(function(st){
     var online=st.lastSeenAt&&(Date.now()-new Date(st.lastSeenAt).getTime())<=90000;
     var statusBadge=st.status==='SELESAI'?'<span class="badge badge-blue">SELESAI</span>'
       :(st.status==='MENGERJAKAN'?'<span class="badge badge-green">MENGERJAKAN '+(st.answered||0)+'/'+(st.total||0)+'</span>'
@@ -36224,8 +36259,8 @@ function renderSimBottomTable(){
       '<td><span class="badge badge-blue">'+esc(st.className||'')+'</span></td>'+
       '<td style="font-size:12.5px;">'+esc(title)+'</td><td>'+statusBadge+'</td><td>'+loginBadge+'</td><td>'+cheat+'</td>'+
       '<td><button class="btn btn-warning btn-sm" data-v228-reset-login="'+esc(st.studentId)+'" data-v228-reset-name="'+esc(st.name)+'"><i class="fa-solid fa-unlock-keyhole"></i> Reset Login</button></td></tr>';
-  }).join('');
-  tbody.querySelectorAll('[data-v228-reset-login]').forEach(function(btn){
+  }).join(''),list.length?String(list[0].name||''):'' );
+  if(bottomChanged)tbody.querySelectorAll('[data-v228-reset-login]').forEach(function(btn){
     btn.addEventListener('click',function(){
       if(typeof handleResetStudentLogin==='function')
         handleResetStudentLogin(btn.getAttribute('data-v228-reset-login'),btn.getAttribute('data-v228-reset-name'));
@@ -36237,10 +36272,14 @@ if(origLoadMonitoringData){
   window.loadMonitoringData=function(){
     syncBottomSelection();
     if(mon.kind==='SIM'){
-      return ensureSimPackages(false).then(function(){
+      /* v22.9.1: dedupe — panggilan berulang saat masih memuat memakai
+         promise yang sama, tidak memicu ensure+sync berkali-kali. */
+      if(mon._loadMonPromise)return mon._loadMonPromise;
+      mon._loadMonPromise=ensureSimPackages(false).then(function(){
         syncBottomSelection();
         if(mon.refId)return loadProgress();
-      });
+      }).finally(function(){mon._loadMonPromise=null;});
+      return mon._loadMonPromise;
     }
     return origLoadMonitoringData();
   };
@@ -36286,7 +36325,7 @@ mo.observe(document.body,{childList:true,subtree:true});
 
 
 /* =====================================================================
-   v22.9 Simulasi TKA Resmi (antrean 12 poin, 2026-12-29)
+   v22.9.1 Simulasi TKA Resmi (antrean 12 poin, 2026-12-29)
    1 kunci selesai + guru buka ulang | 2 login langsung ke ujian aktif
    3 rilis skor/pembahasan 3 mode | 4 acak soal/opsi (server, sudah ada)
    5-8 komposisi stimulus/level/topik + peringatan kekurangan bank
@@ -36308,7 +36347,7 @@ function injectPanel(){
   var box=document.createElement('div');
   box.id='v229Panel';box.className='gtka-anticheat-box';
   box.innerHTML=
-   '<strong>🎯 Komposisi Simulasi TKA (v22.9)</strong>'+
+   '<strong>🎯 Komposisi Simulasi TKA (v22.9.1)</strong>'+
    '<div class="gtka-muted">Atur stimulus, soal tunggal, level, dan keseimbangan topik. '+
    'Soal dan opsi diacak per siswa oleh server (grup stimulus tetap utuh berurutan).</div>'+
    '<div id="v229PresetRow" style="margin:10px 0">'+
@@ -36499,7 +36538,7 @@ function compositionPayload(){
     framework:'Pusmendik TKA SD/MI (047/H/AN/2025)'};
 }
 
-/* ---------- sisipkan field v22.9 ke payload simpan paket ---------- */
+/* ---------- sisipkan field v22.9.1 ke payload simpan paket ---------- */
 if(typeof callGameBackend==='function'&&!callGameBackend._v229){
   var origCall=callGameBackend;
   callGameBackend=async function(action,payload,options){
@@ -36577,7 +36616,7 @@ function injectTeacherButtons(){
     if(pkg.Mode!=='SIMULASI'&&pkg.Mode!=='CAMPURAN')return;
     var box=document.createElement('div');
     box.className='gtka-package-anticheat v229-teacher-box';
-    box.innerHTML='<strong>🔐 Kunci Selesai &amp; Rilis Hasil (v22.9)</strong>'+
+    box.innerHTML='<strong>🔐 Kunci Selesai &amp; Rilis Hasil (v22.9.1)</strong>'+
       '<div class="gtka-muted">Siswa yang sudah selesai tidak bisa masuk lagi. '+
       'Buka ulang per siswa memakai ID siswa (lihat Monitoring/Data Siswa); percobaan lama tetap tersimpan.</div>'+
       '<div class="gtka-form"><div class="gtka-field"><label>ID Siswa</label>'+
@@ -36694,6 +36733,239 @@ var mo=new MutationObserver(function(){injectPanel();injectAiStimulus();injectTe
 mo.observe(document.body,{childList:true,subtree:true});
 window.v229AutoSelect=autoSelect;
 window.v229ApplyPreset=applyPreset;
+})();
+
+
+/* =====================================================================
+   v22.9.1 perbaikan (2026-12-29)
+   1 Lihat Hasil & Pembahasan dari daftar Simulasi (LastSubmittedSessionID)
+   2 Buka Ulang: dropdown siswa selesai (server resolve+validasi)
+   Monitoring stabil ada di modul v22.8 (fillTargets/loadProgress).
+   ===================================================================== */
+(function(){
+'use strict';
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(msg,kind){if(typeof showToast==='function')showToast(msg,kind||'success')}
+
+/* ---------- 1) Lihat Hasil dari kartu paket siswa ---------- */
+function backToListButton(){
+  var b=document.createElement('button');
+  b.type='button';b.className='btn btn-primary';b.style.minHeight='48px';
+  b.textContent='Kembali ke Daftar Simulasi';
+  b.addEventListener('click',function(){
+    if(typeof gtkaOpenRemoteSimulationChooser==='function')gtkaOpenRemoteSimulationChooser();
+  });
+  return b;
+}
+function heldResultScreen(message){
+  var body=el('gtkaPracticeBody');if(!body)return;
+  try{gtkaStopPracticeTimer()}catch(e){}
+  body.innerHTML='<div class="gtka-card" style="padding:20px;text-align:center">'+
+    '<div style="font-size:44px">🔒</div><h3>Simulasi Selesai</h3>'+
+    '<p>'+esc(message||'Skor dan pembahasan belum ditampilkan.')+'</p>'+
+    '<p class="gtka-muted">Jawaban sudah terkirim ke server. Kamu tidak bisa mengerjakan lagi kecuali guru membuka ulang.</p></div>';
+  body.querySelector('.gtka-card').appendChild(backToListButton());
+  var meta=el('gtkaPracticeMeta');if(meta)meta.textContent='Simulasi selesai — hasil menunggu rilis.';
+}
+async function openSubmittedResult(pkg){
+  var sessionId=pkg&&pkg.LastSubmittedSessionID;
+  if(!sessionId){toast('Hasil sesi terakhir belum ditemukan. Muat ulang daftar Simulasi.','warning');return}
+  /* Masuk konteks Game TKA bila tombol ditekan dari dashboard siswa. */
+  var view=el('gtkaView');
+  if(view&&view.classList.contains('hidden')&&typeof gtkaOpen==='function'){
+    if(gtkaOpen('simulasi','student',{skipChooser:true})===false)return;
+  }else if(typeof gtkaShowPanel==='function'){gtkaShowPanel('Latihan')}
+  var body=el('gtkaPracticeBody');
+  if(body)body.innerHTML='<div class="gtka-status info">Memuat hasil &amp; pembahasan…</div>';
+  var meta=el('gtkaPracticeMeta');if(meta)meta.textContent='Memuat hasil Simulasi…';
+  try{
+    var summary=await callGameBackend('getGameSessionResult',{SessionID:sessionId});
+    if(summary&&summary.resultHeld){heldResultScreen(summary.message);return}
+    var questions=Array.isArray(summary.questions)?summary.questions:[];
+    var session=null;
+    if(!questions.length){
+      try{
+        var state=await callGameBackend('getGameSession',{SessionID:sessionId});
+        if(state&&state.resultHeld){heldResultScreen(state.message);return}
+        if(state&&Array.isArray(state.questions))questions=state.questions;
+        if(state&&state.session)session=state.session;
+        if(state&&state.summary&&summary.FinalPercent==null)
+          summary=Object.assign({},state.summary,summary);
+      }catch(e2){/* ringkasan tetap ditampilkan tanpa pembahasan per soal */}
+    }
+    if(!summary.Mode)summary.Mode='SIMULASI_TKA';
+    if(questions.length)summary.questions=questions;
+    try{
+      gtkaRemotePractice={
+        session:session||{SessionID:sessionId,PackageID:pkg.PackageID,
+          Mode:'SIMULASI_TKA',Status:'SUBMITTED'},
+        questions:questions,index:0,selectedSet:new Set(),selectedMap:{},
+        feedback:null,busy:false,locked:false,saving:false,saveChain:null,
+        saveState:'',finishing:false,cheatHardCount:0,cheatSoftCount:0,
+        cheatChain:null,timeoutFinishFailed:false,initializedFor:'',
+        questionStartedAt:Date.now()};
+    }catch(e3){}
+    gtkaRenderRemotePracticeSummary(summary,summary.profile);
+    var body2=el('gtkaPracticeBody');
+    if(body2&&!body2.querySelector('.v2291-back')){
+      var wrap=document.createElement('div');wrap.className='gtka-actions v2291-back';
+      wrap.appendChild(backToListButton());body2.appendChild(wrap);
+    }
+    window.scrollTo(0,0);
+  }catch(e){
+    if(body){
+      body.innerHTML='<div class="gtka-card" style="padding:20px;text-align:center">'+
+        '<h3>Hasil belum dapat dimuat</h3><p>'+esc(e.message)+'</p></div>';
+      body.querySelector('.gtka-card').appendChild(backToListButton());
+    }
+    toast('Gagal memuat hasil: '+e.message,'error');
+  }
+}
+if(typeof gtkaRenderStudentPackages==='function'&&!gtkaRenderStudentPackages._v2291){
+  var origRenderPkgs=gtkaRenderStudentPackages;
+  gtkaRenderStudentPackages=function(container,inGameView,listMode){
+    origRenderPkgs(container,inGameView,listMode);
+    if(listMode!=='SIMULASI'||!container)return;
+    var pkgs=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.simulationPackages)||[];
+    container.querySelectorAll('.gtka-row').forEach(function(row,idx){
+      var pkg=pkgs[idx];if(!pkg||!pkg.FinishedLocked)return;
+      if(row.querySelector('.v2291-result-btn'))return;
+      var actions=row.querySelector('.gtka-inline-actions')||row;
+      var btn=document.createElement('button');
+      btn.type='button';btn.className='v2291-result-btn';btn.style.minHeight='48px';
+      if(pkg.ResultHeld){
+        btn.className+=' btn btn-outline';btn.disabled=true;
+        btn.textContent='🔒 Lihat Hasil — Menunggu Guru Membuka';
+        btn.title='Skor dan pembahasan tampil setelah guru membuka hasil.';
+      }else if(pkg.LastSubmittedSessionID){
+        btn.className+=' btn btn-primary';
+        btn.textContent='Lihat Hasil & Pembahasan';
+        btn.addEventListener('click',function(){openSubmittedResult(pkg)});
+      }else{
+        btn.className+=' btn btn-outline';btn.disabled=true;
+        btn.textContent='Lihat Hasil & Pembahasan';
+        btn.title='Muat ulang daftar Simulasi untuk memuat hasil.';
+      }
+      actions.appendChild(btn);
+    });
+  };
+  gtkaRenderStudentPackages._v2291=true;
+}
+
+/* ---------- 2) Buka Ulang: dropdown siswa selesai ---------- */
+function fmtSubmitted(iso){
+  if(!iso)return '';
+  var d=new Date(iso);
+  if(isNaN(d.getTime()))return '';
+  return ' · selesai '+d.toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function enhanceTeacherBox(box,pkg){
+  if(box.dataset.v2291)return;box.dataset.v2291='1';
+  var input=box.querySelector('.v229-student-id');
+  var reopenBtn=box.querySelector('.v229-reopen');
+  if(!input||!reopenBtn)return;
+  var field=input.closest('.gtka-field')||input.parentNode;
+  var label=field.querySelector('label');
+  if(label)label.textContent='Siswa yang sudah selesai';
+  var sel=document.createElement('select');
+  sel.className='v2291-finished-select';sel.style.minHeight='44px';sel.style.width='100%';
+  sel.innerHTML='<option value="">— Muat daftar siswa selesai dulu —</option>';
+  field.insertBefore(sel,input);
+  input.placeholder='Cadangan: ketik NIS / username siswa';
+  input.setAttribute('aria-label','Cadangan NIS atau username siswa');
+  var hint=document.createElement('div');hint.className='gtka-muted v2291-finished-hint';
+  hint.textContent='Pilih nama siswa dari daftar agar tidak salah orang. Isian NIS/username hanya cadangan bila daftar kosong.';
+  field.appendChild(hint);
+  var loadBtn=document.createElement('button');
+  loadBtn.type='button';loadBtn.className='btn btn-outline v2291-load-finished';
+  loadBtn.style.minHeight='44px';loadBtn.textContent='Muat Daftar Siswa Selesai';
+  var actions=reopenBtn.parentNode;
+  actions.insertBefore(loadBtn,reopenBtn);
+  var loading=false,loaded=false;
+  async function loadFinished(manual){
+    if(loading)return;loading=true;
+    loadBtn.disabled=true;loadBtn.textContent='Memuat daftar…';
+    try{
+      var r=await callGameBackend('listSimulationFinishedStudents',{PackageID:pkg.PackageID});
+      var students=(r&&r.students)||[];
+      loaded=true;
+      if(!students.length){
+        sel.innerHTML='<option value="">— Belum ada siswa yang selesai —</option>';
+        hint.textContent='Belum ada siswa yang menyelesaikan paket ini. Buka ulang hanya untuk siswa yang sudah selesai.';
+      }else{
+        sel.innerHTML='<option value="">— Pilih siswa yang sudah selesai —</option>'+
+          students.map(function(st){
+            return '<option value="'+esc(st.StudentID)+'">'+
+              esc(st.FullName||st.StudentID)+
+              (st.ClassName?' · '+esc(st.ClassName):'')+
+              (st.NIS?' · NIS '+esc(st.NIS):'')+
+              esc(fmtSubmitted(st.SubmittedAt))+
+              (st.reopenGranted?' · sudah dibuka ulang':'')+'</option>';
+          }).join('');
+        hint.textContent=students.length+' siswa sudah selesai. Pilih nama, lalu tekan Buka Ulang untuk Siswa Ini.';
+      }
+      if(manual)toast(students.length
+        ?'Daftar siswa selesai termuat: '+students.length+' siswa.'
+        :'Belum ada siswa yang menyelesaikan paket ini.','success');
+    }catch(e){
+      sel.innerHTML='<option value="">— Daftar gagal dimuat, tekan Muat lagi —</option>';
+      hint.textContent='Daftar siswa selesai gagal dimuat: '+e.message;
+      if(manual)toast('Gagal memuat daftar siswa selesai: '+e.message,'error');
+    }finally{
+      loading=false;loadBtn.disabled=false;
+      loadBtn.textContent='Muat Daftar Siswa Selesai';
+    }
+  }
+  loadBtn.addEventListener('click',function(){loadFinished(true)});
+  sel.addEventListener('change',function(){if(sel.value)input.value=''});
+  /* Ganti perilaku tombol lama (yang membaca ID mentah) dengan pilihan
+     dropdown; server tetap memvalidasi identifier cadangan. */
+  var fresh=reopenBtn.cloneNode(true);
+  reopenBtn.parentNode.replaceChild(fresh,reopenBtn);
+  fresh.addEventListener('click',async function(){
+    var sid=sel.value||input.value.trim();
+    if(!sid){
+      toast(loaded?'Pilih nama siswa dari daftar siswa selesai dulu.'
+                  :'Muat daftar siswa selesai dulu, lalu pilih nama siswa.','warning');
+      if(!loaded)loadFinished(false);
+      return;
+    }
+    fresh.disabled=true;
+    try{
+      var r=await callGameBackend('reopenSimulationForStudent',
+        {PackageID:pkg.PackageID,StudentID:sid});
+      toast(r.message||'Simulasi dibuka ulang.','success');
+      input.value='';loadFinished(false);
+    }catch(e){toast('Gagal membuka ulang: '+e.message,'error')}
+    finally{fresh.disabled=false}
+  });
+  /* Auto-muat ringan: hanya saat kotak terlihat di layar (bukan semua
+     paket sekaligus); tombol Muat tetap tersedia kapan pun. */
+  if(typeof IntersectionObserver==='function'){
+    var io=new IntersectionObserver(function(entries){
+      if(entries.some(function(en){return en.isIntersecting})){
+        io.disconnect();if(!loaded)loadFinished(false);
+      }
+    },{rootMargin:'200px'});
+    io.observe(box);
+  }else{
+    sel.addEventListener('focus',function(){if(!loaded)loadFinished(false)},{once:true});
+  }
+}
+function enhanceTeacherBoxes(){
+  var wrap=el('gtkaTeacherPackages');if(!wrap)return;
+  var pkgs=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.teacherPackages)||[];
+  wrap.querySelectorAll('.gtka-row').forEach(function(row,idx){
+    var pkg=pkgs[idx];if(!pkg)return;
+    var box=row.querySelector('.v229-teacher-box');
+    if(box)enhanceTeacherBox(box,pkg);
+  });
+}
+enhanceTeacherBoxes();
+var mo=new MutationObserver(function(){enhanceTeacherBoxes()});
+mo.observe(document.body,{childList:true,subtree:true});
+window.v2291OpenSubmittedResult=openSubmittedResult;
 })();
 
 </script>
