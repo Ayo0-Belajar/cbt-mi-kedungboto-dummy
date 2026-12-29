@@ -2575,7 +2575,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.8.3</div>
+      <div class="v201-login-version">Versi aplikasi v22.9</div>
     </div>
     </div>
   </div>
@@ -2592,7 +2592,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.8.3</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.9</span>
         </div>
       </div>
 
@@ -2683,7 +2683,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.8.3</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.9</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2966,7 +2966,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.8.3</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.9</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -17731,10 +17731,13 @@
           const effectiveTopic = gtkaQuestionTopic(q) || topicName;
           const ownLevel = gtkaQuestionLevel(q);
           const effectiveLevel = ownLevel === 'UNSPECIFIED' ? level : ownLevel;
-          return !effectiveTopic || !['C4','C5','C6'].includes(effectiveLevel);
+          const presetOn = Boolean((document.getElementById('v229PresetOn') || {}).checked);
+          return !effectiveTopic || (presetOn
+            ? !['C1','C2','C3','C4','C5','C6'].includes(effectiveLevel)
+            : !['C4','C5','C6'].includes(effectiveLevel));
         });
         if (incomplete.length) {
-          showToast(incomplete.length + ' soal belum siap terbit: topik wajib terisi dan level wajib C4/C5/C6. Simpan sebagai draft atau lengkapi metadata.', 'warning');
+          showToast(incomplete.length + ' soal belum siap terbit: topik wajib terisi dan level wajib terisi (preset resmi C1–C6, paket biasa C4/C5/C6). Simpan sebagai draft atau lengkapi metadata.', 'warning');
           return;
         }
       }
@@ -35645,7 +35648,7 @@ function injectPanel(){
   panel.className='card';panel.id='v228Panel';panel.style.marginBottom='18px';
   panel.innerHTML=
    '<div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary);"></i> Monitoring Progres Siswa '+
-   '<span class="v20-version-badge">v22.8.3</span></div>'+
+   '<span class="v20-version-badge">v22.9</span></div>'+
    '<p style="font-size:12.5px;color:var(--text-muted);margin:6px 0;">Ujian resmi dan Simulasi TKA sama tampilannya. Urutan: bermasalah, sedang mengerjakan, belum masuk, selesai paling bawah. Diperbarui otomatis tiap 5 detik.</p>'+
    '<div class="v228-controls">'+
    '<select id="v228Kind" class="form-control" aria-label="Jenis monitoring">'+
@@ -36278,6 +36281,419 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else boot();
 var mo=new MutationObserver(function(){injectPanel();injectPackageButtons();});
 mo.observe(document.body,{childList:true,subtree:true});
+})();
+
+
+
+/* =====================================================================
+   v22.9 Simulasi TKA Resmi (antrean 12 poin, 2026-12-29)
+   1 kunci selesai + guru buka ulang | 2 login langsung ke ujian aktif
+   3 rilis skor/pembahasan 3 mode | 4 acak soal/opsi (server, sudah ada)
+   5-8 komposisi stimulus/level/topik + peringatan kekurangan bank
+   9-10 preset Pusmendik | 11 AI stimulus | 12 preset guru TKA kls 6
+   ===================================================================== */
+(function(){
+'use strict';
+var accessInfo=null, accessAt=0;
+function el(id){return document.getElementById(id)}
+function num(id,d){var e=el(id);var v=e?parseInt(e.value,10):NaN;return isNaN(v)?d:v}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function isSimMode(){try{return gtkaCreateModeValue()==='SIMULASI'||gtkaCreateModeValue()==='CAMPURAN'}catch(e){return false}}
+function bankSubject(){try{var b=gtkaSelectedCreateBank();return b?String(b.SubjectID||''):''}catch(e){return ''}}
+
+/* ---------- panel komposisi di form Buat Paket ---------- */
+function injectPanel(){
+  var anchor=el('gtkaCreateQuestionsStatus');
+  if(!anchor||el('v229Panel'))return;
+  var box=document.createElement('div');
+  box.id='v229Panel';box.className='gtka-anticheat-box';
+  box.innerHTML=
+   '<strong>🎯 Komposisi Simulasi TKA (v22.9)</strong>'+
+   '<div class="gtka-muted">Atur stimulus, soal tunggal, level, dan keseimbangan topik. '+
+   'Soal dan opsi diacak per siswa oleh server (grup stimulus tetap utuh berurutan).</div>'+
+   '<div id="v229PresetRow" style="margin:10px 0">'+
+     '<button type="button" class="btn btn-primary" id="v229PresetBtn" style="min-height:48px">⭐ Preset Simulasi TKA Resmi (30 soal • 75 menit)</button>'+
+     '<div class="gtka-muted" id="v229PresetNote">Sesuai kerangka Pusmendik: soal tunggal + grup stimulus, PG/PGK, '+
+     'Matematika Bilangan/Geometri-Pengukuran/Data, Bahasa Indonesia teks informasi/fiksi. '+
+     'Hanya tampil untuk admin dan guru Matematika/Bahasa Indonesia kelas 6.</div></div>'+
+   '<div class="gtka-form">'+
+     '<div class="gtka-field"><label for="v229Groups">Jumlah stimulus (grup)</label>'+
+       '<input id="v229Groups" type="number" min="0" max="15" value="5"></div>'+
+     '<div class="gtka-field"><label for="v229PerGroup">Soal per stimulus</label>'+
+       '<input id="v229PerGroup" type="number" min="1" max="6" value="3"></div>'+
+     '<div class="gtka-field"><label for="v229Singles">Soal tanpa stimulus</label>'+
+       '<input id="v229Singles" type="number" min="0" max="60" value="15"></div>'+
+     '<div class="gtka-field"><label for="v229LevelMix">Komposisi level</label>'+
+       '<select id="v229LevelMix">'+
+       '<option value="TKA">TKA: Knowing + Applying + Reasoning/HOTS seimbang</option>'+
+       '<option value="HOTS">HOTS semua (C4–C6)</option>'+
+       '<option value="C3">C3 saja (Applying)</option>'+
+       '<option value="BEBAS">Bebas</option></select></div>'+
+     '<div class="gtka-field"><label for="v229Release">Skor &amp; pembahasan tampil</label>'+
+       '<select id="v229Release">'+
+       '<option value="IMMEDIATE">Langsung setelah siswa selesai</option>'+
+       '<option value="SCHEDULE_CLOSE">Saat jam selesai ujian (jadwal tutup)</option>'+
+       '<option value="TEACHER_RELEASE">Menunggu guru membuka hasil</option></select></div>'+
+   '</div>'+
+   '<label class="gtka-check"><input id="v229TopicBalance" type="checkbox" checked>'+
+     '<span><strong>Kisi-kisi seimbang per topik/materi</strong><br>'+
+     '<span class="gtka-muted">Pemilihan otomatis membagi soal merata antar topik agar tidak menumpuk di satu materi.</span></span></label>'+
+   '<label class="gtka-check"><input id="v229PresetOn" type="checkbox">'+
+     '<span><strong>Paket ini Preset Simulasi TKA Resmi</strong><br>'+
+     '<span class="gtka-muted">Server memeriksa: 30 soal, kelas 6 MTK/Bahasa Indonesia, grup stimulus utuh. '+
+     'Bila bank kurang, tambah soal stimulus dulu atau matikan centang ini (Simulasi Bebas).</span></span></label>'+
+   '<div class="gtka-inline-actions">'+
+     '<button type="button" class="btn btn-primary" id="v229AutoBtn" style="min-height:48px">Pilih Soal Otomatis Sesuai Komposisi</button>'+
+   '</div>'+
+   '<div id="v229CompStatus" class="gtka-status info" aria-live="polite">Muat soal dari bank, lalu tekan Pilih Soal Otomatis. Kekurangan bank akan ditampilkan di sini.</div>';
+  anchor.parentNode.insertBefore(box,anchor);
+  el('v229PresetBtn').addEventListener('click',applyPreset);
+  el('v229AutoBtn').addEventListener('click',autoSelect);
+  ['v229Groups','v229PerGroup','v229Singles','v229LevelMix','v229Release','v229TopicBalance','v229PresetOn']
+    .forEach(function(id){el(id).addEventListener('change',function(){try{gtkaCreateRequestId=''}catch(e){}paintPanel()})});
+  paintPanel();loadAccess();
+}
+function paintPanel(){
+  var box=el('v229Panel');if(!box)return;
+  box.classList.toggle('hidden',!isSimMode());
+  var row=el('v229PresetRow');
+  if(row&&accessInfo)row.classList.toggle('hidden',!accessInfo.isTkaTeacher);
+  var chk=el('v229PresetOn');
+  if(chk&&accessInfo&&!accessInfo.isTkaTeacher){chk.checked=false;chk.disabled=true}
+}
+async function loadAccess(){
+  if(accessInfo&&Date.now()-accessAt<60000)return;
+  try{
+    if(typeof callGameBackend!=='function'||!STATE.token||!STATE.session||STATE.session.Role!=='GURU')return;
+    accessInfo=await callGameBackend('getTkaAccessInfo',{});
+    accessAt=Date.now();paintPanel();
+  }catch(e){/* server lama: preset disembunyikan fail-closed untuk guru biasa */
+    accessInfo={isAdmin:false,isTkaTeacher:false};paintPanel();}
+}
+function applyPreset(){
+  var subj=bankSubject();
+  var mode=el('gtkaCreateMode');if(mode){mode.value='SIMULASI';try{gtkaCreateModeChanged()}catch(e){}}
+  var dur=el('gtkaCreateDuration');if(dur)dur.value='75';
+  var cnt=el('gtkaCreateCount');if(cnt)cnt.value='30';
+  var lvl=el('gtkaCreateClassLevel');if(lvl)lvl.value='6';
+  if(subj==='BI'){el('v229Groups').value='7';el('v229PerGroup').value='4';el('v229Singles').value='2'}
+  else{el('v229Groups').value='5';el('v229PerGroup').value='2';el('v229Singles').value='20'}
+  el('v229LevelMix').value='TKA';
+  el('v229TopicBalance').checked=true;
+  el('v229PresetOn').checked=true;
+  var title=el('gtkaCreateTitle');
+  if(title&&!/Resmi/.test(title.value))
+    title.value='Simulasi TKA Resmi '+(subj==='BI'?'Bahasa Indonesia':'Matematika')+' Kelas 6';
+  paintPanel();
+  setStatus('Preset Simulasi TKA Resmi aktif: '+(subj==='BI'
+    ?'7 teks stimulus (informasi + fiksi), target 30 soal berbasis teks.'
+    :'5 stimulus × 2 soal + 20 soal tunggal = 30 soal, elemen Bilangan/Geometri-Pengukuran/Data seimbang.')
+    +' Muat soal bank lalu tekan Pilih Soal Otomatis.','ok');
+}
+function setStatus(msg,kind){
+  var s=el('v229CompStatus');if(!s)return;
+  s.className='gtka-status '+(kind||'info');s.textContent=msg;
+}
+function qGroup(q){return String((q&&q.StimulusGroupID)||'').trim()}
+function qLevel(q){try{return gtkaQuestionLevel(q)}catch(e){return String(q.CognitiveLevel||'UNSPECIFIED').toUpperCase()}}
+function qTopic(q){try{return gtkaQuestionTopic(q)||'Tanpa topik'}catch(e){return q.TopicName||'Tanpa topik'}}
+function levelBucket(q){
+  var l=qLevel(q);
+  if(l==='C1'||l==='C2')return 'Knowing';
+  if(l==='C3')return 'Applying';
+  if(l==='C4'||l==='C5'||l==='C6')return 'Reasoning';
+  return 'Belum diisi';
+}
+function levelOk(q){
+  var mix=el('v229LevelMix')?el('v229LevelMix').value:'TKA';
+  var l=qLevel(q);
+  if(mix==='HOTS')return ['C4','C5','C6'].includes(l);
+  if(mix==='C3')return l==='C3';
+  return true;
+}
+/* Pilih grup utuh + tunggal, seimbang topik & bucket level (greedy skor). */
+function pickBalanced(pool,want,chosen,topicCount,bucketCount){
+  var picked=[];
+  var rest=pool.slice();
+  while(picked.length<want&&rest.length){
+    var best=null,bestScore=1e9;
+    rest.forEach(function(q){
+      var score=(topicCount[qTopic(q)]||0)*10+(bucketCount[levelBucket(q)]||0)*6
+        +(q.QuestionType==='PGK'?0:1);
+      if(score<bestScore){bestScore=score;best=q}
+    });
+    rest=rest.filter(function(q){return q!==best});
+    picked.push(best);chosen.add(String(best.QuestionID));
+    topicCount[qTopic(best)]=(topicCount[qTopic(best)]||0)+1;
+    bucketCount[levelBucket(best)]=(bucketCount[levelBucket(best)]||0)+1;
+  }
+  return picked;
+}
+function autoSelect(){
+  var all=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.createQuestions)||[];
+  if(!all.length){setStatus('Soal belum dimuat. Tekan “Muat Soal dari Bank Terpilih” dulu.','warn');return}
+  var supported=all.filter(function(q){
+    return ['PG','PGK','BENAR_SALAH','MENJODOHKAN'].includes(q.QuestionType)
+      &&q.RevisionStatus!=='ARSIP_REVISI'&&levelOk(q)});
+  var wantGroups=Math.max(0,num('v229Groups',5));
+  var perGroup=Math.max(1,num('v229PerGroup',3));
+  var wantSingles=Math.max(0,num('v229Singles',15));
+  var balance=!el('v229TopicBalance')||el('v229TopicBalance').checked;
+  var groups={};
+  supported.forEach(function(q){var g=qGroup(q);if(g){(groups[g]=groups[g]||[]).push(q)}});
+  var groupList=Object.keys(groups).map(function(g){return{id:g,qs:groups[g]}})
+    .filter(function(g){return g.qs.length>=Math.min(perGroup,2)});
+  var singles=supported.filter(function(q){return !qGroup(q)});
+  var chosen=new Set(),topicCount={},bucketCount={},short=[];
+  /* grup: utamakan grup yang topiknya belum terwakili */
+  groupList.sort(function(a,b){return b.qs.length-a.qs.length});
+  var takenGroups=0;
+  for(var i=0;i<groupList.length&&takenGroups<wantGroups;i++){
+    var g=groupList[i];
+    var take=g.qs.slice(0,perGroup);
+    if(take.length<perGroup&&g.qs.length<perGroup)continue;
+    take.forEach(function(q){chosen.add(String(q.QuestionID));
+      topicCount[qTopic(q)]=(topicCount[qTopic(q)]||0)+1;
+      bucketCount[levelBucket(q)]=(bucketCount[levelBucket(q)]||0)+1});
+    takenGroups++;
+  }
+  if(takenGroups<wantGroups)
+    short.push('stimulus kurang '+(wantGroups-takenGroups)+' grup (tersedia '+groupList.length+
+      ' grup layak, target '+wantGroups+') — tambah soal stimulus di bank soal');
+  var groupQuestions=chosen.size;
+  var wantSingleNow=wantSingles;
+  if(el('v229PresetOn')&&el('v229PresetOn').checked)
+    wantSingleNow=Math.max(0,30-groupQuestions);
+  var singlePool=singles.filter(function(q){return !chosen.has(String(q.QuestionID))});
+  var pickedSingles=balance
+    ?pickBalanced(singlePool,wantSingleNow,chosen,topicCount,bucketCount)
+    :singlePool.slice(0,wantSingleNow);
+  pickedSingles.forEach(function(q){chosen.add(String(q.QuestionID))});
+  if(pickedSingles.length<wantSingleNow)
+    short.push('soal tanpa stimulus kurang '+(wantSingleNow-pickedSingles.length)+
+      ' (tersedia '+singlePool.length+', target '+wantSingleNow+')');
+  /* terapkan centang */
+  try{gtkaBackendState.createSelectedIds=Array.from(chosen)}catch(e){}
+  document.querySelectorAll('[data-gtka-create-question]').forEach(function(input){
+    input.checked=chosen.has(String(input.value))&&!input.disabled});
+  try{gtkaSyncCreateSelection()}catch(e){}
+  try{gtkaRenderCreateMetadataSummary()}catch(e){}
+  var topics=Object.keys(topicCount).sort().map(function(t){return t+' ('+topicCount[t]+')'}).join(', ');
+  var buckets=['Knowing','Applying','Reasoning','Belum diisi']
+    .filter(function(b){return bucketCount[b]}).map(function(b){return b+' '+bucketCount[b]}).join(', ');
+  var msg='Terpilih '+chosen.size+' soal: '+takenGroups+' stimulus ('+groupQuestions+
+    ' soal) + '+pickedSingles.length+' tanpa stimulus. Topik: '+(topics||'-')+
+    '. Level: '+(buckets||'-')+'.';
+  if(short.length)msg+=' ⚠ Kekurangan bank: '+short.join('; ')+
+    '. Paket tetap bisa disimpan sebagai Simulasi Bebas, tetapi jangan diberi label Resmi sebelum bank dilengkapi.';
+  setStatus(msg,short.length?'warn':'ok');
+  if(typeof showToast==='function')
+    showToast(short.length?'Komposisi belum penuh: '+short[0]:chosen.size+' soal terpilih sesuai komposisi.',
+      short.length?'warning':'success');
+}
+function compositionPayload(){
+  return {groups:num('v229Groups',5),perGroup:num('v229PerGroup',3),
+    singles:num('v229Singles',15),
+    levelMix:el('v229LevelMix')?el('v229LevelMix').value:'TKA',
+    topicBalance:!el('v229TopicBalance')||el('v229TopicBalance').checked,
+    framework:'Pusmendik TKA SD/MI (047/H/AN/2025)'};
+}
+
+/* ---------- sisipkan field v22.9 ke payload simpan paket ---------- */
+if(typeof callGameBackend==='function'&&!callGameBackend._v229){
+  var origCall=callGameBackend;
+  callGameBackend=async function(action,payload,options){
+    if((action==='saveTkaPackage'||action==='createTkaPackage')&&payload&&el('v229Panel')){
+      payload=Object.assign({},payload,{
+        ResultReleaseMode:el('v229Release')?el('v229Release').value:'IMMEDIATE',
+        PresetCode:(el('v229PresetOn')&&el('v229PresetOn').checked)?'TKA_RESMI':'',
+        CompositionJSON:compositionPayload()});
+    }
+    return origCall(action,payload,options);
+  };
+  callGameBackend._v229=true;
+}
+
+/* ---------- hasil ditahan: layar khusus, bukan skor kosong ---------- */
+function heldScreen(message){
+  var body=el('gtkaPracticeBody');if(!body)return;
+  try{gtkaStopPracticeTimer()}catch(e){}
+  body.innerHTML='<div class="gtka-card" style="padding:20px;text-align:center">'+
+    '<div style="font-size:44px">🔒</div><h3>Simulasi Selesai</h3>'+
+    '<p>'+esc(message||'Skor dan pembahasan belum ditampilkan.')+'</p>'+
+    '<p class="gtka-muted">Jawaban sudah terkirim ke server. Kamu tidak bisa mengerjakan lagi kecuali guru membuka ulang.</p>'+
+    '<button type="button" class="btn btn-primary" style="min-height:48px" onclick="gtkaOpenRemoteSimulationChooser()">Kembali ke Daftar Simulasi</button></div>';
+  var meta=el('gtkaPracticeMeta');if(meta)meta.textContent='Simulasi selesai — hasil menunggu rilis.';
+}
+if(typeof gtkaRenderRemotePracticeSummary==='function'&&!gtkaRenderRemotePracticeSummary._v229){
+  var origSummary=gtkaRenderRemotePracticeSummary;
+  gtkaRenderRemotePracticeSummary=function(summary,profile){
+    if(summary&&summary.resultHeld){heldScreen(summary.message);return}
+    return origSummary(summary,profile);
+  };
+  gtkaRenderRemotePracticeSummary._v229=true;
+}
+if(typeof gtkaAdoptRemotePracticeState==='function'&&!gtkaAdoptRemotePracticeState._v229){
+  var origAdopt=gtkaAdoptRemotePracticeState;
+  gtkaAdoptRemotePracticeState=function(state){
+    if(state&&state.resultHeld){heldScreen(state.message);return}
+    return origAdopt(state);
+  };
+  gtkaAdoptRemotePracticeState._v229=true;
+}
+
+/* ---------- kartu paket siswa: terkunci selesai ---------- */
+if(typeof gtkaRenderStudentPackages==='function'&&!gtkaRenderStudentPackages._v229){
+  var origRenderPkgs=gtkaRenderStudentPackages;
+  gtkaRenderStudentPackages=function(container,inGameView,listMode){
+    origRenderPkgs(container,inGameView,listMode);
+    if(listMode!=='SIMULASI'||!container)return;
+    var pkgs=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.simulationPackages)||[];
+    container.querySelectorAll('.gtka-row').forEach(function(row,idx){
+      var pkg=pkgs[idx];if(!pkg)return;
+      if(pkg.ResultHeld){
+        var note=document.createElement('div');note.className='gtka-muted';
+        note.textContent='🔒 Skor & pembahasan '+(pkg.ResultReleaseMode==='SCHEDULE_CLOSE'
+          ?'tampil setelah jam selesai ujian.':'menunggu guru membuka hasil.');
+        row.appendChild(note);
+      }
+      if(pkg.FinishedLocked){
+        row.querySelectorAll('button').forEach(function(b){
+          if(/Simulasi/.test(b.textContent)){b.disabled=true;
+            b.textContent='🔒 Sudah Selesai — Minta Guru Membuka Ulang'}});
+      }
+    });
+  };
+  gtkaRenderStudentPackages._v229=true;
+}
+
+/* ---------- kartu paket guru: buka ulang + rilis hasil ---------- */
+function injectTeacherButtons(){
+  var wrap=el('gtkaTeacherPackages');if(!wrap)return;
+  var pkgs=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.teacherPackages)||[];
+  wrap.querySelectorAll('.gtka-row').forEach(function(row,idx){
+    var pkg=pkgs[idx];
+    if(!pkg||row.querySelector('.v229-teacher-box'))return;
+    if(pkg.Mode!=='SIMULASI'&&pkg.Mode!=='CAMPURAN')return;
+    var box=document.createElement('div');
+    box.className='gtka-package-anticheat v229-teacher-box';
+    box.innerHTML='<strong>🔐 Kunci Selesai &amp; Rilis Hasil (v22.9)</strong>'+
+      '<div class="gtka-muted">Siswa yang sudah selesai tidak bisa masuk lagi. '+
+      'Buka ulang per siswa memakai ID siswa (lihat Monitoring/Data Siswa); percobaan lama tetap tersimpan.</div>'+
+      '<div class="gtka-form"><div class="gtka-field"><label>ID Siswa</label>'+
+      '<input type="text" class="v229-student-id" placeholder="Contoh: STD-..." style="min-height:44px"></div>'+
+      '<div class="gtka-field"><label>Mode rilis hasil</label><select class="v229-release-mode" style="min-height:44px">'+
+      '<option value="IMMEDIATE">Langsung tampil</option>'+
+      '<option value="SCHEDULE_CLOSE">Saat jadwal tutup</option>'+
+      '<option value="TEACHER_RELEASE">Menunggu guru membuka</option></select></div></div>'+
+      '<div class="gtka-inline-actions">'+
+      '<button type="button" class="btn btn-outline v229-reopen" style="min-height:44px">Buka Ulang untuk Siswa Ini</button>'+
+      '<button type="button" class="btn btn-outline v229-save-release" style="min-height:44px">Simpan Mode Rilis</button>'+
+      '<button type="button" class="btn btn-primary v229-release-now" style="min-height:44px">Buka Hasil Sekarang</button></div>';
+    row.appendChild(box);
+    box.querySelector('.v229-reopen').addEventListener('click',async function(){
+      var sid=box.querySelector('.v229-student-id').value.trim();
+      if(!sid){showToast('Isi ID siswa dulu (lihat Monitoring/Data Siswa).','warning');return}
+      try{var r=await callGameBackend('reopenSimulationForStudent',{PackageID:pkg.PackageID,StudentID:sid});
+        showToast(r.message||'Simulasi dibuka ulang untuk siswa tersebut.','success')}
+      catch(e){showToast('Gagal membuka ulang: '+e.message,'error')}
+    });
+    box.querySelector('.v229-save-release').addEventListener('click',async function(){
+      try{var r=await callGameBackend('setSimResultReleaseMode',
+        {PackageID:pkg.PackageID,ResultReleaseMode:box.querySelector('.v229-release-mode').value});
+        showToast(r.message||'Mode rilis tersimpan.','success')}
+      catch(e){showToast('Gagal menyimpan mode rilis: '+e.message,'error')}
+    });
+    box.querySelector('.v229-release-now').addEventListener('click',async function(){
+      try{var r=await callGameBackend('releaseSimulationResults',{PackageID:pkg.PackageID});
+        showToast(r.message||'Hasil dibuka.','success')}
+      catch(e){showToast('Gagal membuka hasil: '+e.message,'error')}
+    });
+  });
+}
+
+/* ---------- (11) AI: setting jumlah stimulus & soal per stimulus ---------- */
+function injectAiStimulus(){
+  var anchor=el('aiCountSummary');
+  if(!anchor||el('v229AiStimulus'))return;
+  var box=document.createElement('div');
+  box.id='v229AiStimulus';box.className='ai-grid';
+  box.innerHTML=
+   '<div class="form-group"><label for="aiStimulusGroups">Jumlah Stimulus (grup teks)</label>'+
+   '<input type="number" id="aiStimulusGroups" class="form-control" min="0" max="15" value="0"></div>'+
+   '<div class="form-group"><label for="aiStimulusPerGroup">Soal per Stimulus</label>'+
+   '<input type="number" id="aiStimulusPerGroup" class="form-control" min="1" max="6" value="3"></div>'+
+   '<div class="ai-note" style="grid-column:1/-1">Isi 0 bila tanpa stimulus. Contoh TKA: 5 stimulus × 3 soal = 15 soal berkelompok, sisanya soal tunggal. '+
+   'Tipe soal dalam satu stimulus dibuat berbeda (PG, PGK, Benar/Salah) dan level mengikuti pilihan Level Kognitif di atas.</div>';
+  anchor.parentNode.insertBefore(box,anchor);
+}
+if(typeof aiPromptSpec==='function'&&!aiPromptSpec._v229){
+  var origAiPrompt=aiPromptSpec;
+  aiPromptSpec=function(counts,singleType,languageCode,opts){
+    var base=origAiPrompt(counts,singleType,languageCode,opts);
+    var g=num('aiStimulusGroups',0),per=num('aiStimulusPerGroup',3);
+    if(singleType||g<=0)return base;
+    return base+'\nSTIMULUS WAJIB: buat tepat '+g+' stimulus berkelompok, masing-masing tepat '+per+
+      ' soal berurutan dengan StimulusGroupID sama (format STIM-'+g+'-1 dst, unik per grup) dan StimulusText sama persis dalam satu grup. '+
+      'Dalam satu stimulus tipe soal harus berbeda-beda. Soal selebihnya adalah soal tunggal tanpa stimulus (StimulusGroupID dan StimulusText kosong). '+
+      'Untuk Bahasa Indonesia stimulus berupa teks informasi/fiksi 150-200 kata; untuk Matematika stimulus berupa konteks/diagram/tabel.';
+  };
+  aiPromptSpec._v229=true;
+}
+
+/* ---------- (2) login siswa: satu ujian/simulasi aktif -> langsung panduan ---------- */
+var directCheckedFor='';
+async function directToActiveExam(){
+  try{
+    if(!STATE.session||STATE.session.Role!=='Student'||!STATE.token)return;
+    var key=String(STATE.session.Username||STATE.session.RefID||'');
+    if(directCheckedFor===key)return;
+    directCheckedFor=key;
+    /* ujian resmi aktif lebih dulu */
+    try{
+      var dash=await callBackend('getStudentDashboardBundle',[STATE.token],null);
+      var exams=(dash&&dash.availableExams)||[];
+      var active=exams.filter(function(x){
+        return x.HasActiveAttempt||(x.IsScheduleOpen&&x.AttemptsUsed<x.MaxAttempts)});
+      if(active.length===1&&typeof promptStartExam==='function'){
+        showToast('Ada satu ujian aktif. Langsung ke panduan pengerjaan.','success');
+        promptStartExam(active[0].ExamID,active[0].HasToken,Boolean(active[0].HasActiveAttempt));
+        return;
+      }
+      if(active.length!==1&&exams.length)return; /* ada pilihan: beranda seperti biasa */
+    }catch(e){}
+    /* simulasi aktif terjadwal/terbit tunggal */
+    if(typeof gtkaLoadStudentGame==='function'){
+      await gtkaLoadStudentGame(true);
+      var pkgs=(gtkaBackendState&&gtkaBackendState.simulationPackages)||[];
+      var open=pkgs.filter(function(p){return !p.FinishedLocked});
+      if(open.length===1&&typeof gtkaOpen==='function'){
+        showToast('Ada satu Simulasi aktif. Langsung ke panduan, tes kamera, lalu soal.','success');
+        gtkaOpen('simulasi','student');
+      }
+    }
+  }catch(e){/* gagal: beranda biasa, tidak mengunci siswa */}
+}
+if(typeof routeByRole==='function'&&!routeByRole._v229){
+  var origRoute=routeByRole;
+  routeByRole=function(){
+    var r=origRoute.apply(this,arguments);
+    if(STATE.session&&STATE.session.Role==='Student')
+      setTimeout(directToActiveExam,600);
+    return r;
+  };
+  routeByRole._v229=true;
+}
+
+/* ---------- boot ---------- */
+function boot(){injectPanel();injectAiStimulus();injectTeacherButtons();paintPanel();
+  if(STATE.session&&STATE.session.Role==='GURU')loadAccess()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
+else boot();
+var mo=new MutationObserver(function(){injectPanel();injectAiStimulus();injectTeacherButtons();paintPanel()});
+mo.observe(document.body,{childList:true,subtree:true});
+window.v229AutoSelect=autoSelect;
+window.v229ApplyPreset=applyPreset;
 })();
 
 </script>
