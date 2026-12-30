@@ -1387,7 +1387,14 @@
     .gtka-status.ok{background:#dcfce7;border-color:#86efac}.gtka-status.warn{background:#fef3c7;border-color:#fcd34d}.gtka-status.error{background:#fee2e2;border-color:#fca5a5}.gtka-status.info{background:#dbeafe;border-color:#93c5fd}
     .gtka-subnav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}.gtka-subnav button{flex:0 0 auto;min-height:48px}
     .gtka-subnav button[aria-pressed="true"],.gtka-subnav button[aria-pressed="true"]:hover,.gtka-subnav button[aria-pressed="true"]:focus{background:#1d4ed8!important;color:#fff!important;border-color:#1d4ed8!important;font-weight:900}
-    .gtka-list{display:grid;gap:12px;margin:14px 0}.gtka-row{border:1px solid var(--border);border-radius:14px;padding:15px;background:#fff;min-width:0;overflow-wrap:anywhere}
+    .gtka-list{display:grid;gap:12px;margin:14px 0}.gtka-row{border:1px solid var(--border);border-radius:14px;padding:15px;background:var(--bg-card,#fff);color:var(--text-main);min-width:0;overflow-wrap:anywhere}
+    /* v22.9.4: kartu paket Simulasi/CAMPURAN guru minimize default tertutup */
+    .gtka-pkg-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+    .gtka-pkg-head-main{flex:1 1 220px;min-width:0}
+    .gtka-pkg-toggle{flex:0 0 auto;min-width:48px;min-height:48px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card,#fff);color:var(--text-main);font:inherit;font-weight:900;cursor:pointer}
+    .gtka-pkg-toggle:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+    .gtka-row.pkg-collapsed>:not(.gtka-pkg-head){display:none!important}
+    .v2294-strip-btn{min-height:44px;flex:0 0 auto}
     .gtka-row h3,.gtka-row h4{margin:0 0 6px}.gtka-muted{color:var(--text-muted);font-size:14px}.gtka-inline-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.gtka-inline-actions .btn{min-height:48px;flex:1 1 150px}
     .gtka-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:14px 0}.gtka-field{display:grid;gap:6px;align-content:start}.gtka-field label{font-weight:800}
     .gtka-field input,.gtka-field select,.gtka-field textarea{width:100%;min-height:50px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;color:var(--text);font:inherit}
@@ -2577,7 +2584,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.9.3</div>
+      <div class="v201-login-version">Versi aplikasi v22.9.4</div>
     </div>
     </div>
   </div>
@@ -2594,7 +2601,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.9.3</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.9.4</span>
         </div>
       </div>
 
@@ -2685,7 +2692,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.9.3</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.9.4</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2968,7 +2975,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.9.3</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.9.4</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4793,7 +4800,7 @@
           <span class="v21-cam-thumb" id="v21SimCamThumb"></span>
         </div>
         <span id="v211SimCheatBadgeStandalone" class="v211-cheat-standalone hidden" role="status"></span>
-        <div id="v21SimOfflineStrip" class="v21-offline-strip" role="status"><span>📶 Offline • jawaban aman di HP</span><span id="v21SimOfflineCount"></span></div>
+        <div id="v21SimOfflineStrip" class="v21-offline-strip" role="status"><span id="v21SimOfflineText">📶 Offline • jawaban aman di HP</span><span id="v21SimOfflineCount"></span><button type="button" id="v21SimRetryBtn" class="btn btn-warning v2294-strip-btn" style="display:none" onclick="v21RetrySimPending()">Kirim Sekarang</button></div>
         <h2 id="gtkaLatihanHeading">Latihan TKA</h2>
         <div id="gtkaPracticeMeta" aria-live="polite"></div>
         <div class="gtka-progress" role="progressbar" aria-label="Progres latihan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gtkaProgressWrap"><div id="gtkaProgressBar" style="width:0%"></div></div>
@@ -5397,9 +5404,14 @@
       return { url, key, bucket: SUPABASE_CONFIG.bucket || 'cbt-assets' };
     }
 
-    async function callSupabaseRpc(action, args = []) {
+    async function callSupabaseRpc(action, args = [], options) {
       const cfg = getSupabaseConfig();
-      const resp = await fetch(`${cfg.url}/rest/v1/rpc/cbt_api`, {
+      /* v22.9.4: timeout AbortController opt-in (save/submit ujian),
+         pemanggil lain tidak berubah perilakunya. */
+      const timeoutMs = options && Number(options.timeoutMs) > 0
+        ? Math.max(1000, Math.min(60000, Number(options.timeoutMs))) : 0;
+      let controller = null, timer = null;
+      const fetchOptions = {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -5407,7 +5419,26 @@
           'Authorization': `Bearer ${cfg.key}`
         },
         body: JSON.stringify({ p_action: action, p_args: args || [] })
-      });
+      };
+      if (timeoutMs && typeof AbortController !== 'undefined') {
+        controller = new AbortController();
+        fetchOptions.signal = controller.signal;
+        timer = setTimeout(function() { controller.abort(); }, timeoutMs);
+      }
+      let resp;
+      try {
+        resp = await fetch(`${cfg.url}/rest/v1/rpc/cbt_api`, fetchOptions);
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          const timeoutErr = new Error('Server tidak menjawab dalam ' +
+            Math.round(timeoutMs / 1000) + ' detik. Data aman di HP dan belum terkirim.');
+          timeoutErr.code = 'TIMEOUT';
+          throw timeoutErr;
+        }
+        throw err;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
       if (!resp.ok) {
         const errTxt = await resp.text();
         throw new Error(`HTTP ${resp.status}: ${errTxt.substring(0, 200)}`);
@@ -5852,7 +5883,7 @@
       return { success: true, totalRead: questions.length, validCount: questions.filter(q => q.isValid).length, invalidCount: questions.filter(q => !q.isValid).length, omittedImages, message: omittedImages ? (omittedImages + ' gambar Word dilewati karena formatnya bukan PNG/JPG/WebP atau terlalu besar; tambahkan gambar dari editor soal atau URL HTTPS.') : '', questions };
     }
 
-    async function callBackend(funcName, args = [], loadingMsg = 'Memuat data...') {
+    async function callBackend(funcName, args = [], loadingMsg = 'Memuat data...', options) {
       if (loadingMsg) showLoading(loadingMsg);
       try {
         if (funcName === 'generateOfficialWordTemplate') {
@@ -5870,16 +5901,21 @@
         // Logo/kop serta gambar soal/opsi dikirim sebagai data URL kecil
         // hasil kompres browser. RPC memeriksa sesi/otorisasi dan server
         // memvalidasi tipe, magic bytes, dan ukuran sebelum menyimpan.
-        const res = await callSupabaseRpc(funcName, args);
+        const res = await callSupabaseRpc(funcName, args, options);
         if (loadingMsg) hideLoading();
         return res;
       } catch (err) {
         if (loadingMsg) hideLoading();
         const msg = (err && err.message) ? err.message : String(err);
+        if (err && err.code === 'TIMEOUT') throw err;
         if (/failed to fetch|networkerror|load failed|network request failed/i.test(msg) || navigator.onLine === false) {
-          // Offline: cukup strip/popup offline yang sudah tampil; jangan
-          // toast teknis dobel. Pesan dilempar dalam bahasa sederhana.
-          throw new Error('Koneksi terputus. Data aman di HP dan dikirim otomatis saat internet kembali.');
+          // v22.9.4: jujur soal keadaan: offline hanya bila browser
+          // memang offline; online tetapi gagal = belum terkirim.
+          const netErr = new Error(navigator.onLine === false
+            ? 'Koneksi terputus. Data aman di HP dan dikirim otomatis saat internet kembali.'
+            : 'Belum terkirim ke server. Data aman di HP, coba Kirim Sekarang.');
+          netErr.code = navigator.onLine === false ? 'OFFLINE' : 'NETWORK';
+          throw netErr;
         }
         showToast(msg, 'error');
         throw err;
@@ -10155,6 +10191,13 @@
         const ka=String(a.ExamDate||'')+' '+String(a.StartTime||''), kb=String(b.ExamDate||'')+' '+String(b.StartTime||'');
         return kb.localeCompare(ka);
       });
+      /* v22.9.4: ujian selesai di HP yang antre submit tampil
+         selesai-menunggu, bukan Lanjutkan/Mulai. */
+      const _queuedExamIds = new Set((typeof v213SubmitQueueLoad === 'function'
+        ? v213SubmitQueueLoad() : [])
+        .filter(e => !e.username || String(e.username) ===
+          String((STATE.session && STATE.session.Username) || ''))
+        .map(e => String(e.examId)));
       if (typeof fotoRegisterStudentExams === 'function') fotoRegisterStudentExams(exams);
       if (typeof v20FotoFetchConfigs === 'function') v20FotoFetchConfigs(exams);
       if (exams.length === 0) {
@@ -10163,7 +10206,14 @@
         container.innerHTML = exams.map(ex => {
           const canStart = ex.HasActiveAttempt || (ex.IsScheduleOpen && ex.AttemptsUsed < ex.MaxAttempts);
           let actionBtn = '';
-          if (ex.HasActiveAttempt) {
+          if (_queuedExamIds.has(String(ex.ExamID))) {
+            actionBtn = `<button class="btn btn-outline btn-block" disabled>
+              <i class="fa-solid fa-circle-check"></i> Selesai — Menunggu Terkirim
+            </button>
+            <button class="btn btn-success btn-block" style="min-height:48px;margin-top:8px" onclick="v2294RetrySubmitQueue(this)">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Sekarang
+            </button>`;
+          } else if (ex.HasActiveAttempt) {
             actionBtn = `<button class="btn btn-warning btn-block" onclick="promptStartExam(${jsStringArg(ex.ExamID)}, false, true)">
               <i class="fa-solid fa-play"></i> Lanjutkan Ujian yang Sedang Berjalan
             </button>`;
@@ -10223,6 +10273,10 @@
     }
 
     async function promptStartExam(examId, hasToken, isResume) {
+      /* v22.9.4: antrean submit = ujian sudah selesai di HP; guard
+         sebelum kamera/modal untuk resume maupun mulai baru. */
+      if (typeof v2294GuardQueuedSubmit === 'function' &&
+          await v2294GuardQueuedSubmit(examId)) return;
       if (isResume) {
         if (typeof v20FotoEnsureConfig === 'function') await v20FotoEnsureConfig(examId);
         const fotoCheck = await fotoEnsureBeforeStart(examId, fotoFindExam(examId), { isResume: true });
@@ -10267,14 +10321,9 @@
         }
       }
       closeUniversalModal();
+      if (typeof v2294GuardQueuedSubmit === 'function' &&
+          await v2294GuardQueuedSubmit(examId)) return;
       if (typeof v20FotoEnsureConfig === 'function') await v20FotoEnsureConfig(examId);
-      const queuedSubmit = v213SubmitQueueLoad().find(e => String(e.examId) === String(examId) &&
-        (!e.username || String(e.username) === v213CurrentUsername()));
-      if (queuedSubmit) {
-        showToast('Ujian ini sudah selesai di HP dan menunggu terkirim. Jawaban tidak dapat diubah lagi.', 'success');
-        v213ProcessSubmitQueue();
-        return;
-      }
       const fotoCheck = await fotoEnsureBeforeStart(examId, fotoFindExam(examId), { examToken: tokenVal });
       if (!fotoCheck.proceed) return;
       requestAppFullscreen({ silent: true });
@@ -10282,6 +10331,10 @@
     }
 
     async function launchExamSession(examId, examToken) {
+      /* v22.9.4 pengaman terakhir: antrean submit masih ada = kunci
+         ulang, soal tidak dibuka untuk diubah. */
+      if (typeof v2294GuardQueuedSubmit === 'function' &&
+          await v2294GuardQueuedSubmit(examId, { relock: true })) return;
       const res = await callBackend('startOrResumeExam', [STATE.token, examId, examToken], 'Menyiapkan lembar soal ujian terenkripsi...');
       if (!res.success) {
         if (typeof fotoStopSupervision === 'function') fotoStopSupervision('gagal-mulai');
@@ -10294,6 +10347,11 @@
         return;
       }
 
+      const _queuedForParticipant = (typeof v213SubmitQueueLoad === 'function')
+        ? v213SubmitQueueLoad().some(e =>
+            String(e.participantId) === String(res.participantId) &&
+            (!e.username || String(e.username) === v213CurrentUsername()))
+        : false;
       _v213LocalFinished = false;
       _v213CheatFreezeReasons.clear();
       STATE.examRunner.isPreview = false;
@@ -10342,9 +10400,17 @@
         deactivateExamSecurityV5();
       }
 
-      startExamCountdownTimer();
       renderCurrentExamQuestion();
       renderExamNavGrid();
+      if (_queuedForParticipant) {
+        /* Antrean muncul selama start: kunci ulang, jangan jalankan
+           timer/anti-curang seolah ujian masih dikerjakan. */
+        if (typeof v213LockExamAfterLocalFinish === 'function') v213LockExamAfterLocalFinish();
+        showToast('Ujian ini sudah selesai di HP dan menunggu terkirim. Jawaban tidak dapat diubah lagi.', 'success');
+        if (navigator.onLine !== false && typeof v213ProcessSubmitQueue === 'function') v213ProcessSubmitQueue();
+        return;
+      }
+      startExamCountdownTimer();
       if (res.exam && typeof v20FotoKnownConfig === 'function') { const kc = v20FotoKnownConfig(examId); if (kc) res.exam.PhotoEnabled = kc.PhotoEnabled; }
       if (typeof fotoStartSupervision === 'function') fotoStartSupervision(res.exam);
     }
@@ -10765,6 +10831,78 @@
       v213SubmitQueueSave(v213SubmitQueueLoad().filter(e =>
         String(e.participantId) !== String(participantId)));
     }
+    /* ================= v22.9.4 hasil flush/submit beralasan ================= */
+    function v2294Result(ok, code, message, retryable, extra) {
+      return Object.assign({ ok: Boolean(ok), code: code || (ok ? 'OK' : 'FAILED'),
+        message: message || '', retryable: Boolean(retryable) }, extra || {});
+    }
+    function v2294QueuedSubmitForExam(examId) {
+      const username = v213CurrentUsername();
+      return v213SubmitQueueLoad().find(e =>
+        String(e.examId) === String(examId) &&
+        (!e.username || !username || String(e.username) === String(username))) || null;
+    }
+    function v2294RelockQueuedExam(entry) {
+      if (!entry) return;
+      STATE.examRunner.participantId = entry.participantId;
+      STATE.examRunner.exam = { ExamID: entry.examId,
+        ExamTitle: entry.examTitle || 'Ujian', SubjectName: '' };
+      STATE.examRunner.isPreview = false;
+      const dash = document.getElementById('studentDashboardView');
+      const runner = document.getElementById('examRunnerView');
+      if (dash) dash.classList.add('hidden');
+      if (runner) runner.classList.remove('hidden');
+      if (typeof fotoStopSupervision === 'function') fotoStopSupervision('selesai-lokal');
+      deactivateExamSecurityV5();
+      v213LockExamAfterLocalFinish();
+    }
+    /* true = terblokir (antrean masih ada). Antrean hanya hilang bila
+       server membuktikan terkumpul (submit sukses/alreadySubmitted/
+       EXAM_CLOSED terverifikasi di v213ProcessSubmitQueue). */
+    async function v2294GuardQueuedSubmit(examId, options) {
+      let entry = v2294QueuedSubmitForExam(examId);
+      if (!entry) return false;
+      if (navigator.onLine !== false && STATE.token) {
+        await v213ProcessSubmitQueue(entry.participantId);
+        entry = v2294QueuedSubmitForExam(examId);
+        if (!entry) return false; /* terbukti terkumpul di server */
+      }
+      showToast(navigator.onLine === false
+        ? 'Ujian ini sudah selesai di HP dan menunggu internet untuk terkirim. Jawaban tidak dapat diubah lagi.'
+        : 'Ujian ini sudah selesai di HP tetapi belum terkirim ke server. Jawaban tidak dapat diubah lagi; tekan Kirim Sekarang.', 'success');
+      if (options && options.relock) v2294RelockQueuedExam(entry);
+      else v213RenderSubmitStrip();
+      return true;
+    }
+    async function v2294RetrySubmitQueue(btn) {
+      if (btn) btn.disabled = true;
+      try {
+        const r = await v213ProcessSubmitQueue();
+        if (!r.ok) showToast(r.message || 'Belum terkirim ke server. Jawaban aman di HP.', 'warning');
+        else if (STATE.session && (STATE.session.Role === 'SISWA' || STATE.session.Role === 'Student') &&
+                 !document.getElementById('studentDashboardView').classList.contains('hidden')) {
+          loadStudentDashboard();
+        }
+        return r;
+      } finally { if (btn) btn.disabled = false; }
+    }
+    async function v2294RetryPendingAnswers(btn) {
+      if (btn) btn.disabled = true;
+      try {
+        const r = await v203FlushPendingAnswers();
+        if (r.ok) {
+          const q = await v213ProcessSubmitQueue();
+          if (!q.ok && v213SubmitQueueLoad().length) {
+            showToast(q.message || 'Jawaban terkirim, pengumpulan ujian belum terkirim.', 'warning');
+          } else showToast('Jawaban berhasil dikirim ke server.', 'success');
+        } else {
+          showToast(r.message || 'Belum terkirim ke server. Jawaban aman di HP.', 'warning');
+        }
+        v203RenderOfflineStrip();
+        return r;
+      } finally { if (btn) btn.disabled = false; }
+    }
+
     function v213EnsureSubmitStrip() {
       let strip = document.getElementById('v213SubmitStrip');
       if (strip) return strip;
@@ -10773,6 +10911,7 @@
       strip.className = 'v213-submit-strip';
       strip.setAttribute('role', 'status');
       strip.innerHTML = '<span id="v213SubmitStripText">✅ Ujian selesai di HP. Menunggu internet untuk mengirim ke server.</span>' +
+        '<button type="button" id="v213SubmitRetryBtn" class="btn btn-success v2294-strip-btn" style="display:none" onclick="v2294RetrySubmitQueue(this)">Kirim Sekarang</button>' +
         '<button type="button" class="btn btn-success" style="min-height:44px" onclick="v213BackToDashboardAfterLocalFinish()">Kembali</button>';
       const runner = document.getElementById('examRunnerView');
       const header = runner ? runner.querySelector('.exam-header') : null;
@@ -10788,7 +10927,9 @@
       const text = document.getElementById('v213SubmitStripText');
       if (text) text.textContent = navigator.onLine === false
         ? '✅ Ujian selesai di HP. Jawaban terkunci dan dikirim otomatis saat internet kembali.'
-        : '✅ Ujian selesai di HP. Sedang mengirim jawaban ke server…';
+        : '✅ Ujian selesai di HP, tetapi belum terkirim ke server. Jawaban terkunci; tekan Kirim Sekarang.';
+      const retryBtn = document.getElementById('v213SubmitRetryBtn');
+      if (retryBtn) retryBtn.style.display = navigator.onLine === false ? 'none' : '';
     }
     function v213LockExamAfterLocalFinish() {
       _v213LocalFinished = true;
@@ -10797,7 +10938,7 @@
       const runner = document.getElementById('examRunnerView');
       if (runner) {
         runner.querySelectorAll('button,input,select,textarea').forEach(function(el) {
-          if (!el.closest('#v213SubmitStrip')) el.disabled = true;
+          if (!el.closest('#v213SubmitStrip') && !el.closest('#v203OfflineStrip')) el.disabled = true;
         });
       }
       v213RenderSubmitStrip();
@@ -10812,41 +10953,88 @@
       showToast('Ujian sudah selesai di HP dan akan terkirim otomatis saat internet kembali.', 'success');
       loadStudentDashboard();
     }
-    async function v213ProcessSubmitQueue() {
-      if (_v213SubmitQueueProcessing || navigator.onLine === false || !STATE.token) return false;
+    let _v213SubmitQueuePromise = null;
+    /* v22.9.4: pemanggil bersama menunggu promise yang sama; hasil
+       selalu {ok,code,message,retryable}. Antrean hanya dibersihkan
+       dengan bukti server: submit sukses, alreadySubmitted, atau
+       EXAM_CLOSED (peserta sudah terkumpul). */
+    function v213ProcessSubmitQueue(participantId) {
+      if (_v213SubmitQueuePromise) {
+        return participantId
+          ? _v213SubmitQueuePromise.then(function() {
+              return v213SubmitQueueLoad().some(e =>
+                String(e.participantId) === String(participantId))
+                ? v213ProcessSubmitQueue(participantId)
+                : v2294Result(true, 'ALREADY_SUBMITTED',
+                    'Ujian sudah terkumpul di server.', false, { terminal: true });
+            })
+          : _v213SubmitQueuePromise;
+      }
+      if (navigator.onLine === false) {
+        return Promise.resolve(v2294Result(false, 'OFFLINE',
+          'Offline. Ujian selesai di HP dan dikirim otomatis saat internet kembali.', true));
+      }
+      if (!STATE.token) {
+        return Promise.resolve(v2294Result(false, 'NO_SESSION',
+          'Sesi login belum tersedia. Antrean pengumpulan tetap aman di HP.', true));
+      }
       const username = v213CurrentUsername();
       const entry = v213SubmitQueueLoad().find(e =>
-        !e.username || !username || String(e.username) === String(username));
-      if (!entry) return true;
+        (!participantId || String(e.participantId) === String(participantId)) &&
+        (!e.username || !username || String(e.username) === String(username)));
+      if (!entry) return Promise.resolve(v2294Result(true, 'EMPTY', '', false));
       _v213SubmitQueueProcessing = true;
-      try {
-        const answersOk = await v203FlushPendingAnswers(entry.participantId);
-        if (!answersOk) return false;
-        const res = await callBackend('submitStudentExam',
-          [STATE.token, entry.participantId, Boolean(entry.isAutoTimeout)], null);
-        if (res && res.success) {
-          v213RemoveQueuedSubmit(entry.participantId);
-          v203PendingSave(v203PendingLoad().filter(e =>
-            String(e.participantId) !== String(entry.participantId)));
-          if (String(STATE.examRunner.participantId) === String(entry.participantId)) {
-            _v213LocalFinished = false;
-            v213RenderSubmitStrip();
-            if (typeof fotoStopSupervision === 'function') fotoStopSupervision('selesai');
-            deactivateExamSecurityV5();
-            document.getElementById('examRunnerView').classList.add('hidden');
-            document.getElementById('studentDashboardView').classList.remove('hidden');
+      _v213SubmitQueuePromise = (async function() {
+        try {
+          const answers = await v203FlushPendingAnswers(entry.participantId);
+          if (!answers.ok) return answers;
+          /* Flush terminal terverifikasi mungkin sudah membersihkan
+             antrean ini (server sudah mengumpulkan). */
+          if (!v213SubmitQueueLoad().some(e =>
+              String(e.participantId) === String(entry.participantId))) {
+            return v2294Result(true, answers.code || 'ALREADY_SUBMITTED',
+              answers.message || 'Ujian sudah terkumpul di server.', false,
+              { terminal: true });
           }
-          showToast('Ujian yang menunggu internet berhasil terkirim ke server.', 'success');
-          if (STATE.session && (STATE.session.Role === 'SISWA' || STATE.session.Role === 'Student')) loadStudentDashboard();
-          return true;
+          const res = await callBackend('submitStudentExam',
+            [STATE.token, entry.participantId, Boolean(entry.isAutoTimeout)], null,
+            { timeoutMs: 15000 });
+          const alreadyCollected = Boolean(res && (res.alreadySubmitted ||
+            res.code === 'EXAM_CLOSED' ||
+            /sudah dikumpulkan|sudah terkumpul/i.test(String(res.message || ''))));
+          if (res && (res.success || alreadyCollected)) {
+            v213RemoveQueuedSubmit(entry.participantId);
+            v203PendingSave(v203PendingLoad().filter(e =>
+              String(e.participantId) !== String(entry.participantId)));
+            if (String(STATE.examRunner.participantId) === String(entry.participantId)) {
+              _v213LocalFinished = false;
+              v213RenderSubmitStrip();
+              if (typeof fotoStopSupervision === 'function') fotoStopSupervision('selesai');
+              deactivateExamSecurityV5();
+              document.getElementById('examRunnerView').classList.add('hidden');
+              document.getElementById('studentDashboardView').classList.remove('hidden');
+            }
+            showToast('Ujian yang menunggu berhasil terkirim ke server.', 'success');
+            if (STATE.session && (STATE.session.Role === 'SISWA' || STATE.session.Role === 'Student')) loadStudentDashboard();
+            return v2294Result(true, alreadyCollected && !res.success
+              ? 'EXAM_CLOSED' : 'OK',
+              'Ujian berhasil terkirim ke server.', false,
+              { terminal: alreadyCollected });
+          }
+          return v2294Result(false, (res && res.code) || 'SUBMIT_REJECTED',
+            'Belum terkirim ke server' + (res && res.message ? ': ' + res.message : '.') +
+            ' Jawaban tetap terkunci dan aman di HP.', true);
+        } catch (e) {
+          return v2294Result(false, (e && e.code) || 'NETWORK',
+            (e && e.message) || 'Belum terkirim ke server. Jawaban aman di HP.', true);
+        } finally {
+          _v213SubmitQueueProcessing = false;
+          _v213SubmitQueuePromise = null;
+          v213RenderSubmitStrip();
+          v203RenderOfflineStrip();
         }
-        return false;
-      } catch (e) {
-        return false;
-      } finally {
-        _v213SubmitQueueProcessing = false;
-        v213RenderSubmitStrip();
-      }
+      })();
+      return _v213SubmitQueuePromise;
     }
     function v213PlaceCheatBadge() {
       const badge = document.getElementById('cheatWarningBadge');
@@ -10920,8 +11108,9 @@
       strip.id = 'v203OfflineStrip';
       strip.className = 'v203-offline-strip';
       strip.setAttribute('role', 'status');
-      strip.innerHTML = '<span>📶 Offline • jawaban aman di HP</span>' +
-        '<span id="v203OfflineCount"></span>';
+      strip.innerHTML = '<span id="v203OfflineText">📶 Offline • jawaban aman di HP</span>' +
+        '<span id="v203OfflineCount"></span>' +
+        '<button type="button" id="v203RetryBtn" class="btn btn-warning v2294-strip-btn" style="display:none" onclick="v2294RetryPendingAnswers(this)">Kirim Sekarang</button>';
       const runner = document.getElementById('examRunnerView');
       const fotoBar = document.getElementById('fotoIndicatorBar');
       const header = runner ? runner.querySelector('.exam-header') : null;
@@ -10941,6 +11130,14 @@
       strip.classList.toggle('show', show);
       const count = document.getElementById('v203OfflineCount');
       if (count) count.textContent = pending > 0 ? pending + ' menunggu kirim' : '';
+      /* v22.9.4 strip jujur: online + pending bukan "Offline". */
+      const text = document.getElementById('v203OfflineText');
+      if (text) text.textContent = navigator.onLine === false
+        ? '📶 Offline • jawaban aman di HP'
+        : '⚠️ Belum terkirim • jawaban aman di HP';
+      const retryBtn = document.getElementById('v203RetryBtn');
+      if (retryBtn) retryBtn.style.display =
+        (navigator.onLine !== false && pending > 0) ? '' : 'none';
     }
     function v203ShowOfflinePopup() {
       if (navigator.onLine !== false) { v203RenderOfflineStrip(); return; }
@@ -10973,35 +11170,104 @@
       if (navigator.onLine === false) v203ShowOfflinePopup();
       v203RenderOfflineStrip();
     }
-    async function v203FlushPendingAnswers(participantId) {
-      if (navigator.onLine === false) return false;
-      if (_v203Flushing) {
-        await new Promise(resolve => setTimeout(resolve, 350));
-        if (_v203Flushing) return false;
+    let _v203FlushPromise = null;
+    let _v203FlushPid = null;
+    /* v22.9.4: flush bersama menunggu promise yang sama (bukan
+       menyerah 350ms); hasil {ok,code,message,retryable}. Terminal
+       EXAM_CLOSED = bukti sudah terkumpul. TIME_EXPIRED diverifikasi
+       lewat submitStudentExam (server mengumpulkan otomatis); antrean
+       hanya dibersihkan bila submit membuktikan terkumpul. */
+    function v203FlushPendingAnswers(participantId) {
+      const _targetPid0 = participantId || (STATE.examRunner && STATE.examRunner.participantId);
+      if (_v203FlushPromise) {
+        return String(_v203FlushPid) === String(_targetPid0)
+          ? _v203FlushPromise
+          : _v203FlushPromise.then(function() {
+              return v203FlushPendingAnswers(participantId);
+            });
+      }
+      if (navigator.onLine === false) {
+        v203RenderOfflineStrip();
+        return Promise.resolve(v2294Result(false, 'OFFLINE',
+          'Offline. Jawaban aman di HP dan dikirim otomatis saat internet kembali.', true));
       }
       const targetPid = participantId || (STATE.examRunner && STATE.examRunner.participantId);
       const pending = v203PendingLoad().filter(e => String(e.participantId) === String(targetPid));
-      if (!pending.length) { v203RenderOfflineStrip(); return true; }
-      _v203Flushing = true;
-      let allOk = true;
-      try {
-        for (const entry of pending) {
-          try {
-            const res = await callBackend('saveStudentAnswer', [STATE.token, {
-              participantId: entry.participantId,
-              questionId: entry.questionId,
-              answer: entry.answer,
-              isDoubt: entry.isDoubt
-            }], null);
-            if (res && res.success) v203RemovePending(entry.participantId, entry.questionId);
-            else { allOk = false; break; }
-          } catch (e) { allOk = false; break; }
-        }
-      } finally {
-        _v203Flushing = false;
+      if (!pending.length) {
         v203RenderOfflineStrip();
+        return Promise.resolve(v2294Result(true, 'EMPTY', '', false));
       }
-      return allOk && v203PendingLoad().filter(e => String(e.participantId) === String(targetPid)).length === 0;
+      _v203Flushing = true;
+      _v203FlushPid = targetPid;
+      _v203FlushPromise = (async function() {
+        try {
+          for (const entry of pending) {
+            let res;
+            try {
+              res = await callBackend('saveStudentAnswer', [STATE.token, {
+                participantId: entry.participantId,
+                questionId: entry.questionId,
+                answer: entry.answer,
+                isDoubt: entry.isDoubt
+              }], null, { timeoutMs: 15000 });
+            } catch (e) {
+              return v2294Result(false, (e && e.code) || 'NETWORK',
+                (e && e.message) || 'Belum terkirim ke server. Jawaban aman di HP.', true);
+            }
+            if (res && res.success) {
+              v203RemovePending(entry.participantId, entry.questionId);
+              continue;
+            }
+            const code = (res && res.code) || 'SAVE_REJECTED';
+            if (code === 'EXAM_CLOSED' ||
+                /sudah dikumpulkan|sudah terkumpul/i.test(String((res && res.message) || ''))) {
+              /* Bukti server: peserta sudah terkumpul. */
+              v203PendingSave(v203PendingLoad().filter(e =>
+                String(e.participantId) !== String(targetPid)));
+              v213RemoveQueuedSubmit(targetPid);
+              return v2294Result(true, 'EXAM_CLOSED',
+                'Ujian sudah terkumpul di server.', false, { terminal: true });
+            }
+            if (code === 'TIME_EXPIRED') {
+              try {
+                const submitRes = await callBackend('submitStudentExam',
+                  [STATE.token, targetPid, true], null, { timeoutMs: 15000 });
+                if (submitRes && (submitRes.success || submitRes.alreadySubmitted ||
+                    submitRes.code === 'EXAM_CLOSED')) {
+                  v203PendingSave(v203PendingLoad().filter(e =>
+                    String(e.participantId) !== String(targetPid)));
+                  v213RemoveQueuedSubmit(targetPid);
+                  return v2294Result(true, 'TIME_EXPIRED',
+                    'Waktu habis dan ujian sudah terkumpul di server.', false,
+                    { terminal: true });
+                }
+                return v2294Result(false, 'TIME_EXPIRED',
+                  'Waktu habis, tetapi pengumpulan belum terverifikasi di server' +
+                  (submitRes && submitRes.message ? ': ' + submitRes.message : '.') +
+                  ' Antrean tetap disimpan.', true);
+              } catch (e) {
+                return v2294Result(false, (e && e.code) || 'TIME_EXPIRED',
+                  'Waktu habis, tetapi pengumpulan belum terverifikasi di server. Antrean tetap disimpan.', true);
+              }
+            }
+            return v2294Result(false, code,
+              'Belum terkirim ke server' + (res && res.message ? ': ' + res.message : '.') +
+              ' Jawaban aman di HP.', true);
+          }
+          const left = v203PendingLoad().filter(e =>
+            String(e.participantId) === String(targetPid)).length;
+          return left === 0
+            ? v2294Result(true, 'OK', 'Jawaban berhasil dikirim ke server.', false)
+            : v2294Result(false, 'PENDING_LEFT',
+                'Belum terkirim: ' + left + ' jawaban masih menunggu. Jawaban aman di HP.', true);
+        } finally {
+          _v203Flushing = false;
+          _v203FlushPromise = null;
+          _v203FlushPid = null;
+          v203RenderOfflineStrip();
+        }
+      })();
+      return _v203FlushPromise;
     }
     function v203OverlayPendingAnswers() {
       // Jawaban lokal yang belum terkirim lebih baru daripada salinan server.
@@ -11023,7 +11289,8 @@
       // memunculkan notif yang sama berulang-ulang.
       _v203OfflineEpisode = false;
       _v203OnlineHandling = true;
-      v203FlushPendingAnswers().then(async ok => {
+      v203FlushPendingAnswers().then(async flushResult => {
+        const ok = Boolean(flushResult && flushResult.ok);
         if (ok) await v213ProcessSubmitQueue();
         if (ok && (hadPending || wasEpisode) &&
             STATE.examRunner && STATE.examRunner.participantId &&
@@ -11091,7 +11358,7 @@
             questionId: questionId,
             answer: entrySnapshot.answer,
             isDoubt: entrySnapshot.isDoubt
-          }], null);
+          }], null, { timeoutMs: 15000 });
           if (res && res.success) {
             if (typeof res.remainingSeconds === 'number' && seq === _examAutoSaveSequences[questionId]) {
               STATE.examRunner.remainingSeconds = res.remainingSeconds;
@@ -11116,7 +11383,9 @@
           return false;
         } catch (e) {
           v203EnqueueAnswer(participantId, questionId, entrySnapshot);
-          indicator.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Offline, jawaban aman di HP';
+          indicator.innerHTML = navigator.onLine === false
+            ? '<i class="fa-solid fa-cloud-arrow-up"></i> Offline, jawaban aman di HP'
+            : '<i class="fa-solid fa-cloud-arrow-up"></i> Belum terkirim, jawaban aman di HP';
           v203HandleConnectionLost();
           return false;
         }
@@ -11126,14 +11395,20 @@
     }
     async function flushExamAutoSaves() {
       const current = STATE.examRunner.questions && STATE.examRunner.questions[STATE.examRunner.currentIndex];
-      if (current && typeof flushEssayAutoSave === 'function') {
+      /* v22.9.4: flush essay hanya untuk soal ESSAY. */
+      if (current && current.QuestionType === 'ESSAY' &&
+          typeof flushEssayAutoSave === 'function') {
         await flushEssayAutoSave(current.QuestionID);
       }
       // Promise autosave lama yang pernah gagal tidak boleh menggagalkan
       // submit selamanya bila antre jawaban kini sudah kosong/terkirim.
       await Promise.allSettled(Object.values(_examAutoSaveQueues));
-      const pendingOk = await v203FlushPendingAnswers();
-      return pendingOk && v203PendingForCurrent().length === 0;
+      const flushResult = await v203FlushPendingAnswers();
+      if (!flushResult.ok) return flushResult;
+      return v203PendingForCurrent().length === 0
+        ? flushResult
+        : v2294Result(false, 'PENDING_LEFT',
+            'Belum terkirim: jawaban masih menunggu di HP.', true);
     }
 
     async function confirmFinishExam() {
@@ -11194,10 +11469,25 @@
       closeUniversalModal();
       try {
         const saved = await flushExamAutoSaves();
-        if (!saved || navigator.onLine === false) {
+        if (saved && saved.terminal) {
+          /* Server sudah mengumpulkan (terverifikasi saat flush). */
+          _v213LocalFinished = false;
+          v213RemoveQueuedSubmit(STATE.examRunner.participantId);
+          if (typeof fotoStopSupervision === 'function') fotoStopSupervision('selesai');
+          deactivateExamSecurityV5();
+          if (STATE.examRunner.timerInterval) clearInterval(STATE.examRunner.timerInterval);
+          document.getElementById('examRunnerView').classList.add('hidden');
+          document.getElementById('studentDashboardView').classList.remove('hidden');
+          showToast(saved.message || 'Ujian sudah terkumpul di server.', 'success');
+          loadStudentDashboard();
+          return;
+        }
+        if (!saved.ok || navigator.onLine === false) {
           v213QueueSubmit(isAutoTimeout);
           v213LockExamAfterLocalFinish();
-          showToast('Ujian selesai di HP. Jawaban terkunci dan dikirim otomatis saat internet kembali.', 'success');
+          showToast(navigator.onLine === false
+            ? 'Ujian selesai di HP. Jawaban terkunci dan dikirim otomatis saat internet kembali.'
+            : 'Ujian selesai di HP, tetapi belum terkirim ke server. Jawaban terkunci; tekan Kirim Sekarang.', 'success');
           if (navigator.onLine !== false) setTimeout(v213ProcessSubmitQueue, 600);
           return;
         }
@@ -11205,10 +11495,11 @@
         const res = await callBackend(
           'submitStudentExam',
           [STATE.token, STATE.examRunner.participantId, isAutoTimeout],
-          'Mengumpulkan ujian & menghitung penilaian otomatis...'
+          'Mengumpulkan ujian & menghitung penilaian otomatis...',
+          { timeoutMs: 15000 }
         );
 
-        if (res && res.success) {
+        if (res && (res.success || res.alreadySubmitted || res.code === 'EXAM_CLOSED')) {
           _v213LocalFinished = false;
           v213RemoveQueuedSubmit(STATE.examRunner.participantId);
           v213RenderSubmitStrip();
@@ -11240,7 +11531,10 @@
       } catch (e) {
         v213QueueSubmit(isAutoTimeout);
         v213LockExamAfterLocalFinish();
-        showToast('Ujian selesai di HP. Jawaban terkunci dan dikirim otomatis saat internet kembali.', 'success');
+        showToast(navigator.onLine === false
+          ? 'Ujian selesai di HP. Jawaban terkunci dan dikirim otomatis saat internet kembali.'
+          : 'Ujian selesai di HP, tetapi belum terkirim ke server. Jawaban terkunci; tekan Kirim Sekarang.', 'success');
+        if (navigator.onLine !== false) setTimeout(v213ProcessSubmitQueue, 600);
       } finally {
         _examSubmitInProgress = false;
       }
@@ -13414,6 +13708,11 @@
     }
 
     function flushEssayAutoSave(questionId) {
+      /* v22.9.4: hanya ESSAY; soal lain sudah tersimpan saat dipilih. */
+      const _q = (STATE.examRunner.questions || []).find(function(x) {
+        return String(x.QuestionID) === String(questionId);
+      });
+      if (_q && _q.QuestionType !== 'ESSAY') return Promise.resolve(true);
       if (_essaySaveTimer) {
         clearTimeout(_essaySaveTimer);
         _essaySaveTimer = null;
@@ -14327,7 +14626,9 @@
         if (err && err.name === 'AbortError') {
           throw new Error('Backend Game TKA tidak menjawab dalam ' + Math.round(timeoutMs / 1000) + ' detik. Periksa koneksi lalu coba lagi.');
         }
-        throw new Error('Koneksi terputus. Jawaban aman di HP dan dikirim otomatis saat internet kembali.');
+        throw new Error(navigator.onLine === false
+          ? 'Koneksi terputus. Jawaban aman di HP dan dikirim otomatis saat internet kembali.'
+          : 'Belum terkirim ke server. Jawaban aman di HP, coba Kirim Sekarang.');
       } finally {
         if (timer) clearTimeout(timer);
       }
@@ -14623,6 +14924,17 @@
         : 'Belum ada paket simulasi tersinkron yang dapat dimulai.';
     }
     async function gtkaStartRemoteSimulation(packageId, alreadyInGameView, antiCheatEnabled, allowResume) {
+      /* v22.9.4: arsip tidak bisa dimulai (server juga menolak);
+         sesi berjalan tetap boleh dilanjutkan. */
+      if (!allowResume && typeof window.v2294PkgArchived === 'function') {
+        const _pkg = (gtkaBackendState.simulationPackages || []).find(function(x) {
+          return String(x.PackageID) === String(packageId);
+        });
+        if (_pkg && !_pkg.ActiveSessionID && window.v2294PkgArchived(_pkg, Date.now())) {
+          showToast('🔒 Arsip — paket ini sudah lebih dari 7 hari dan tidak bisa dimulai lagi. Minta guru membuka lagi paketnya.', 'warning');
+          return;
+        }
+      }
       /* v21.8: jadwal Simulasi ditegakkan juga saat tombol ditekan,
          bukan hanya dari tombol nonaktif. Sesi aktif boleh dilanjutkan. */
       if (!allowResume && typeof window.v217ScheduleBlock === 'function') {
@@ -14696,6 +15008,16 @@
       return gtkaOpen('rocket', gtkaIsTeacherGameUser() ? 'teacher' : 'student');
     }
     async function gtkaStartRemotePractice(packageId, alreadyInGameView) {
+      if (typeof window.v2294PkgArchived === 'function') {
+        const _pkg = (gtkaBackendState.packages || []).find(function(x) {
+          return String(x.PackageID) === String(packageId);
+        });
+        if (_pkg && _pkg.Mode === 'CAMPURAN' && !_pkg.ActiveSessionID &&
+            window.v2294PkgArchived(_pkg, Date.now())) {
+          showToast('🔒 Arsip — paket ini sudah lebih dari 7 hari dan tidak bisa dimulai lagi. Minta guru membuka lagi paketnya.', 'warning');
+          return;
+        }
+      }
       gtkaSimAntiCheatArmed = false;
       if (!alreadyInGameView && !gtkaOpen('latihan', 'student', {skipChooser:true})) return;
       gtkaPracticeSource = 'remote';
@@ -15544,6 +15866,21 @@
     async function gtkaFinishRemotePracticeInternal() {
       const state = gtkaRemotePractice;
       if (!state || state.finishing) return false;
+      state.finishing = true; /* v22.9.4: kunci sejak await flush, cegah finish ganda */
+      /* v22.9.4 Simulasi: hormati hasil flush sebelum finish server.
+         Gagal = antre finish + kunci; finish server tidak dijalankan
+         agar jawaban pending tidak hilang. */
+      if (gtkaIsSimulation(state) && navigator.onLine !== false &&
+          typeof v21FlushSimPending === 'function') {
+        if (state.saveChain) { try { await state.saveChain; } catch (e) {} }
+        const flushResult = await v21FlushSimPending();
+        if (!flushResult.ok) {
+          if (typeof v214EnqueueGtkaFinish === 'function') v214EnqueueGtkaFinish(state);
+          if (typeof v214LockGtkaAfterLocalFinish === 'function') v214LockGtkaAfterLocalFinish(state);
+          showToast('Simulasi selesai di HP, tetapi belum terkirim ke server. Jawaban terkunci dan dikirim otomatis; tekan Kirim Sekarang bila tersedia.', 'success');
+          return true;
+        }
+      }
       if (navigator.onLine === false && typeof v214EnqueueGtkaFinish === 'function') {
         v214EnqueueGtkaFinish(state);
         v214LockGtkaAfterLocalFinish(state);
@@ -15648,12 +15985,14 @@
           if (state.busy || state.locked) return;
         }
       }
-      if (gtkaIsSimulation(state) && typeof v21FlushSimPending === 'function') {
-        await v21FlushSimPending();
-      }
+      let simFlushResult = null;
       if (gtkaIsSimulation(state) && state.saveChain) {
-        // Pastikan simpanan terakhir sampai ke server sebelum konfirmasi.
+        // Pastikan simpanan terakhir selesai dulu, baru flush antrean.
         try { await state.saveChain; } catch (e) {}
+        if (state.locked || state.finishing) return;
+      }
+      if (gtkaIsSimulation(state) && typeof v21FlushSimPending === 'function') {
+        simFlushResult = await v21FlushSimPending();
         if (state.locked || state.finishing) return;
       }
       const counts = gtkaQuestionCounts(state);
@@ -15672,6 +16011,9 @@
             ? 'Terjawab ' + counts.answered + ' • Belum dijawab ' + counts.unanswered +
               ' • Ragu-ragu ' + counts.doubt +
               (counts.incomplete ? ' • Belum lengkap ' + counts.incomplete : '') + '. '
+            : '') +
+          (simFlushResult && !simFlushResult.ok
+            ? 'Ada jawaban belum terkirim ke server. Jika tetap selesai, Simulasi dikunci di HP dan dikirim otomatis, tidak langsung diselesaikan di server. '
             : '') +
           (unanswered > 0
             ? 'Kamu masih bisa kembali menjawab. Jika tetap selesai sekarang, soal yang kosong mendapat skor 0.'
@@ -27902,8 +28244,10 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     function v21SimPendingForCurrent() {
       const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
       if (!state || !state.session.SessionID) return [];
+      const username = String((STATE.session && STATE.session.Username) || '');
       return v21SimPendingLoad().filter(function(e) {
-        return String(e.sessionId) === String(state.session.SessionID);
+        return String(e.sessionId) === String(state.session.SessionID) &&
+          (!e.username || !username || String(e.username) === String(username));
       });
     }
     function v21SimEnqueueAnswer(q) {
@@ -27915,6 +28259,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       });
       list.push({ sessionId: state.session.SessionID,
         sessionQuestionId: q.SessionQuestionID,
+        username: String((STATE.session && STATE.session.Username) || ''),
         answer: gtkaSimCurrentAnswer(q), isDoubt: Boolean(q.IsDoubt),
         savedAt: Date.now() });
       v21SimPendingSave(list);
@@ -27940,6 +28285,13 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       strip.classList.toggle('show', show);
       const count = document.getElementById('v21SimOfflineCount');
       if (count) count.textContent = pending > 0 ? pending + ' menunggu kirim' : '';
+      const text = document.getElementById('v21SimOfflineText');
+      if (text) text.textContent = navigator.onLine === false
+        ? '📶 Offline • jawaban aman di HP'
+        : '⚠️ Belum terkirim • jawaban aman di HP';
+      const retryBtn = document.getElementById('v21SimRetryBtn');
+      if (retryBtn) retryBtn.style.display =
+        (navigator.onLine !== false && pending > 0) ? '' : 'none';
     }
     function v21SimOfflineLost() {
       if (navigator.onLine !== false) { v21RenderSimOffline(); return; }
@@ -27964,31 +28316,96 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       }
       v21RenderSimOffline();
     }
-    async function v21FlushSimPending() {
-      if (_v21SimFlushing || navigator.onLine === false) return false;
-      const pending = v21SimPendingForCurrent();
-      if (!pending.length) { v21RenderSimOffline(); return true; }
-      _v21SimFlushing = true;
-      let allOk = true;
+    let _v21SimFlushPromise = null;
+    let _v21SimFlushSessionId = null;
+    async function v21RetrySimPending(btn) {
+      if (btn) btn.disabled = true;
       try {
-        for (const entry of pending) {
-          try {
-            await callGameBackend('saveGameAnswer', {
-              SessionID: entry.sessionId, SessionQuestionID: entry.sessionQuestionId,
-              answer: entry.answer, isDoubt: entry.isDoubt,
-              clientRequestId: gtkaRequestId('sim-offline')
-            });
-            v21SimPendingSave(v21SimPendingLoad().filter(function(e) {
-              return !(String(e.sessionId) === String(entry.sessionId) &&
-                String(e.sessionQuestionId) === String(entry.sessionQuestionId));
-            }));
-          } catch (e) { allOk = false; break; }
+        const r = await v21FlushSimPending();
+        if (r.ok) {
+          showToast('Jawaban Simulasi berhasil dikirim ke server.', 'success');
+          if (typeof v214FlushGtkaQueues === 'function') v214FlushGtkaQueues();
+        } else {
+          showToast(r.message || 'Belum terkirim ke server. Jawaban aman di HP.', 'warning');
         }
-      } finally {
-        _v21SimFlushing = false;
         v21RenderSimOffline();
+        return r;
+      } finally { if (btn) btn.disabled = false; }
+    }
+    /* v22.9.4: hasil {ok,code,message,retryable}, promise bersama,
+       pending disaring per username+sesi. Terminal "sudah selesai"
+       diverifikasi lewat getGameSession sebelum antrean dibersihkan. */
+    function v21FlushSimPending() {
+      const _sid0 = (typeof gtkaRemotePractice !== 'undefined' && gtkaRemotePractice)
+        ? gtkaRemotePractice.session.SessionID : null;
+      if (_v21SimFlushPromise) {
+        return String(_v21SimFlushSessionId) === String(_sid0)
+          ? _v21SimFlushPromise
+          : _v21SimFlushPromise.then(function() { return v21FlushSimPending(); });
       }
-      return allOk && v21SimPendingForCurrent().length === 0;
+      if (navigator.onLine === false) {
+        v21RenderSimOffline();
+        return Promise.resolve(v2294Result(false, 'OFFLINE',
+          'Offline. Jawaban aman di HP dan dikirim otomatis saat internet kembali.', true));
+      }
+      const pending = v21SimPendingForCurrent();
+      if (!pending.length) {
+        v21RenderSimOffline();
+        return Promise.resolve(v2294Result(true, 'EMPTY', '', false));
+      }
+      _v21SimFlushing = true;
+      _v21SimFlushSessionId = pending[0].sessionId;
+      _v21SimFlushPromise = (async function() {
+        try {
+          for (const entry of pending) {
+            try {
+              await callGameBackend('saveGameAnswer', {
+                SessionID: entry.sessionId, SessionQuestionID: entry.sessionQuestionId,
+                answer: entry.answer, isDoubt: entry.isDoubt,
+                clientRequestId: gtkaRequestId('sim-offline')
+              }, { timeoutMs: 15000 });
+              v21SimPendingSave(v21SimPendingLoad().filter(function(e) {
+                return !(String(e.sessionId) === String(entry.sessionId) &&
+                  String(e.sessionQuestionId) === String(entry.sessionQuestionId));
+              }));
+            } catch (err) {
+              const msg = String((err && err.message) || err || '');
+              if (/sudah selesai|tidak aktif|SUBMITTED/i.test(msg)) {
+                let verified = false;
+                try {
+                  const st = await callGameBackend('getGameSession',
+                    { SessionID: entry.sessionId }, { timeoutMs: 15000 });
+                  verified = Boolean(st && st.session &&
+                    st.session.Status === 'SUBMITTED');
+                } catch (verifyErr) { verified = false; }
+                if (verified) {
+                  v21SimPendingSave(v21SimPendingLoad().filter(function(e) {
+                    return String(e.sessionId) !== String(entry.sessionId);
+                  }));
+                  return v2294Result(true, 'ALREADY_SUBMITTED',
+                    'Simulasi sudah terkumpul di server.', false, { terminal: true });
+                }
+                return v2294Result(false, 'SESSION_CLOSED_UNVERIFIED',
+                  'Belum terkirim dan status sesi belum terverifikasi di server. Antrean tetap disimpan.', true);
+              }
+              return v2294Result(false,
+                /tidak menjawab/i.test(msg) ? 'TIMEOUT' : 'NETWORK',
+                'Belum terkirim ke server: ' + msg + ' Jawaban aman di HP.', true);
+            }
+          }
+          const left = v21SimPendingForCurrent().length;
+          return left === 0
+            ? v2294Result(true, 'OK', 'Jawaban Simulasi berhasil dikirim ke server.', false)
+            : v2294Result(false, 'PENDING_LEFT',
+                'Belum terkirim: ' + left + ' jawaban masih menunggu. Jawaban aman di HP.', true);
+        } finally {
+          _v21SimFlushing = false;
+          _v21SimFlushPromise = null;
+          _v21SimFlushSessionId = null;
+          v21RenderSimOffline();
+        }
+      })();
+      return _v21SimFlushPromise;
     }
     function v21OverlaySimPending() {
       const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
@@ -28017,7 +28434,8 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       const had = v21SimPendingForCurrent().length > 0 || _v21SimOfflineEpisode;
       if (!had) return;
       _v21SimOfflineEpisode = false;
-      v21FlushSimPending().then(function(ok) {
+      v21FlushSimPending().then(function(flushResult) {
+        const ok = Boolean(flushResult && flushResult.ok);
         if (ok && had && Date.now() - (window._v21LastOnlineToastAt || 0) > 30000) {
           window._v21LastOnlineToastAt = Date.now();
           showToast('Koneksi kembali. Jawaban berhasil dikirim.', 'success');
@@ -28875,7 +29293,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
     }
     function v214IsNetworkError(err) {
       return navigator.onLine === false ||
-        /koneksi terputus|failed to fetch|networkerror|load failed|tidak menjawab/i
+        /koneksi terputus|belum terkirim|failed to fetch|networkerror|load failed|tidak menjawab/i
           .test(String(err && err.message || err || ''));
     }
     function v214Username() {
@@ -29018,17 +29436,32 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         strip.className = 'v214-finish-strip';
         strip.setAttribute('role', 'status');
         strip.innerHTML = '<span id="v214GtkaFinishStripText"></span>' +
+          '<button type="button" id="v214GtkaFinishRetryBtn" class="btn btn-success v2294-strip-btn" ' +
+          'onclick="v2294RetryGtkaFinish(this)">Kirim Sekarang</button>' +
           '<button type="button" class="btn btn-success" style="min-height:44px" ' +
           'onclick="gtkaClose()">Kembali</button>';
         body.insertBefore(strip, body.firstChild);
       }
       const queued = v214GtkaFinishQueued(state.session.SessionID);
       strip.classList.toggle('show', queued);
+      const retryBtn = document.getElementById('v214GtkaFinishRetryBtn');
+      if (retryBtn) retryBtn.style.display = navigator.onLine === false ? 'none' : '';
       const text = document.getElementById('v214GtkaFinishStripText');
       const label = gtkaIsSimulation(state) ? 'Simulasi' : 'Latihan';
       if (text) text.textContent = navigator.onLine === false
         ? '✅ ' + label + ' selesai di HP. Jawaban terkunci dan dikirim otomatis saat internet kembali.'
-        : '✅ ' + label + ' selesai di HP. Sedang mengirim ke server…';
+        : '✅ ' + label + ' selesai di HP, tetapi belum terkirim ke server. Jawaban terkunci dan dikirim otomatis.';
+    }
+    async function v2294RetryGtkaFinish(btn) {
+      if (btn) btn.disabled = true;
+      try {
+        const ok = await v214FlushGtkaQueues();
+        if (!ok) showToast(navigator.onLine === false
+          ? 'Offline. Selesai di HP dan dikirim otomatis saat internet kembali.'
+          : 'Belum terkirim ke server. Jawaban tetap terkunci dan aman di HP.', 'warning');
+        v214RenderGtkaFinishStrip();
+        return ok;
+      } finally { if (btn) btn.disabled = false; }
     }
     function v214LockGtkaAfterLocalFinish(state) {
       state.locked = true;
@@ -29054,8 +29487,8 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       _v214GtkaFlushing = true;
       try {
         // 1) jawaban Simulasi yang menunggu (semua sesi, bukan hanya terbuka)
-        const simPending = (typeof v21SimPendingLoad === 'function')
-          ? v21SimPendingLoad() : [];
+        const simPending = ((typeof v21SimPendingLoad === 'function')
+          ? v21SimPendingLoad() : []).filter(mine);
         for (const entry of simPending) {
           try {
             await callGameBackend('saveGameAnswer', {
@@ -29070,7 +29503,23 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
                   String(e.sessionQuestionId) === String(entry.sessionQuestionId));
               }));
             }
-          } catch (err) { return false; }
+          } catch (err) {
+            if (/sudah selesai|tidak aktif|SUBMITTED/i.test(String(err.message || ''))) {
+              let verified = false;
+              try {
+                const st = await callGameBackend('getGameSession',
+                  { SessionID: entry.sessionId }, { timeoutMs: 15000 });
+                verified = Boolean(st && st.session && st.session.Status === 'SUBMITTED');
+              } catch (verifyErr) { verified = false; }
+              if (verified && typeof v21SimPendingSave === 'function') {
+                v21SimPendingSave(v21SimPendingLoad().filter(function(e) {
+                  return String(e.sessionId) !== String(entry.sessionId);
+                }));
+                continue;
+              }
+            }
+            return false;
+          }
         }
         // 2) jawaban Latihan/Kuis yang menunggu
         for (const entry of v214QueueLoad(V214_GTKA_ANSWER_QUEUE_KEY).filter(mine)) {
@@ -29739,6 +30188,7 @@ function applySchedulesLocal(){var now=Date.now();
    :st==='before'?'🗓️ Jadwal Simulasi: mulai '+fmtWib(sc.startAt)+' • ⏳ '+fmtCountdown(new Date(sc.startAt).getTime()-now)+(sc.endAt?' • tutup '+fmtWib(sc.endAt):'')
    :st==='closed'?'🔒 Jadwal Simulasi sudah tutup ('+fmtWib(sc.endAt)+').'
    :'🗓️ Jadwal Simulasi berlangsung'+(sc.endAt?' sampai '+fmtWib(sc.endAt):'');
+  if(b.dataset.v2294Archived==='1'){b.disabled=true;b.textContent='🔒 Arsip — Tidak Bisa Dimulai';return}
   if(b.dataset.v217Active==='1')return; /* sesi aktif boleh dilanjutkan */
   if(st==='before'){b.dataset.v217Managed='1';b.disabled=true;
    b.textContent='⏳ '+fmtCountdown(new Date(sc.startAt).getTime()-now)+' (WIB)';
@@ -35705,7 +36155,7 @@ function injectPanel(){
   panel.className='card';panel.id='v228Panel';panel.style.marginBottom='18px';
   panel.innerHTML=
    '<div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary);"></i> Monitoring Progres Siswa '+
-   '<span class="v20-version-badge">v22.9.3</span></div>'+
+   '<span class="v20-version-badge">v22.9.4</span></div>'+
    '<p style="font-size:12.5px;color:var(--text-muted);margin:6px 0;">Ujian resmi dan Simulasi TKA sama tampilannya. Urutan: bermasalah, sedang mengerjakan, belum masuk, selesai paling bawah. Diperbarui otomatis tiap 5 detik.</p>'+
    '<div class="v228-controls">'+
    '<select id="v228Kind" class="form-control" aria-label="Jenis monitoring">'+
@@ -37168,8 +37618,9 @@ function deferTag(el,fn){
     if(el.dataset)delete el.dataset.v2293TagPending},10000);
   return true;
 }
-function markArchivedRow(row,isArsip){
+function markArchivedRow(row,isArsip,opts){
   if(!row||!isArsip)return;
+  opts=opts||{};
   if(!row.querySelector('.v2293-arsip-chip')){
     var chip=document.createElement('span');
     chip.className='badge badge-arsip v2293-arsip-chip';
@@ -37179,11 +37630,27 @@ function markArchivedRow(row,isArsip){
     else if(row.cells&&row.cells.length)row.cells[0].appendChild(chip);
     else row.insertBefore(chip,row.firstChild);
   }
-  row.querySelectorAll('button.btn-primary').forEach(function(b){
-    if(/Mulai|Lanjutkan Simulasi|Simulasi Lagi/.test(b.textContent)&&
-       !b.classList.contains('v2292-reopen-pkg')&&
-       !b.classList.contains('v2291-result-btn')){
-      b.classList.remove('btn-primary');b.classList.add('btn-outline');
+  row.querySelectorAll('button').forEach(function(btn){
+    if(btn.classList.contains('v2292-reopen-pkg')||
+       btn.classList.contains('v2292-reopen-exam')||
+       btn.classList.contains('v2291-result-btn'))return;
+    var label=btn.textContent||'';
+    /* v22.9.4: Lanjutkan sesi berjalan & Lihat Hasil tetap bisa;
+       Mulai baru pada arsip dimatikan dengan label jelas. Hanya
+       kartu siswa (opts.studentStart); kartu guru tidak disentuh. */
+    if(/Lihat Hasil/.test(label))return;
+    if(opts.activeSession&&/Lanjutkan/.test(label))return;
+    if(opts.studentStart&&/Mulai|Lanjutkan|Simulasi Lagi|Latihan Lagi|Kerjakan/.test(label)){
+      btn.disabled=true;
+      btn.dataset.v2294Archived='1';
+      btn.classList.remove('btn-primary');btn.classList.add('btn-outline');
+      btn.textContent='🔒 Arsip — Tidak Bisa Dimulai';
+      btn.title='Sudah arsip lebih dari 7 hari. Minta guru membuka lagi bila perlu dikerjakan.';
+      return;
+    }
+    if(btn.classList.contains('btn-primary')&&
+       /Mulai|Lanjutkan Simulasi|Simulasi Lagi/.test(label)){
+      btn.classList.remove('btn-primary');btn.classList.add('btn-outline');
     }
   });
 }
@@ -37202,7 +37669,7 @@ function tagStudentExams(){
     var arsip=examArchived(ex,now)&&!ex.HasActiveAttempt;
     card.setAttribute('data-arsip-row',arsip?'1':'0');
     card.style.background='var(--bg-card,#fff)';
-    markArchivedRow(card,arsip);
+    markArchivedRow(card,arsip,{studentStart:true,activeSession:Boolean(ex.HasActiveAttempt)});
   });
   applyTabs('ujian-siswa');
 }
@@ -37222,7 +37689,7 @@ function tagStudentSim(container){
     if(!pkg){row.setAttribute('data-arsip-row','skip');return}
     var arsip=pkgArchived(pkg,now);
     row.setAttribute('data-arsip-row',arsip?'1':'0');
-    markArchivedRow(row,arsip);
+    markArchivedRow(row,arsip,{studentStart:true,activeSession:Boolean(pkg.ActiveSessionID)});
   });
   applyTabs(key);
 }
@@ -37417,7 +37884,16 @@ async function directV2292(){
       var dash=await callBackend('getStudentDashboardBundle',[STATE.token],null);
       var exams=(dash&&dash.availableExams)||[];
       var done=new Set(((dash&&dash.history)||[]).map(function(h){return String(h.ExamTitle||'')}));
+      var queuedIds=new Set();
+      try{
+        var qUser=String(STATE.session.Username||'');
+        (JSON.parse(localStorage.getItem('CBT_EXAM_SUBMIT_QUEUE_V1')||'[]')||[])
+          .forEach(function(e){
+            if(!e.username||String(e.username)===qUser)queuedIds.add(String(e.examId));
+          });
+      }catch(e){}
       examDoable=exams.filter(function(x){
+        if(queuedIds.has(String(x.ExamID)))return false; /* selesai-menunggu */
         if(x.HasActiveAttempt)return true;
         if(done.has(String(x.ExamTitle||'')))return false;
         if(examArchived(x,now))return false;
@@ -37466,6 +37942,114 @@ if(typeof routeByRole==='function'&&!routeByRole._v2292){
 window.v2292Direct=directV2292;
 window.v2293IsStudentRole=isStudentRole;
 window.v2293ResetArsipTabs=function(){tabState={};directDoneFor=''};
+window.v2294PkgArchived=pkgArchived;
+window.v2294ExamArchived=examArchived;
+window.v2294MarkArchivedRow=markArchivedRow;
+})();
+</script>
+
+<script>
+/* =====================================================================
+   v22.9.4 kartu paket Simulasi/CAMPURAN guru minimize default tertutup.
+   Header .gtka-pkg-head (judul/badge/meta + toggle >=48px,
+   aria-expanded); CSS .pkg-collapsed>:not(.gtka-pkg-head) menyembunyi-
+   kan sisanya, termasuk kotak injektor yang ditambahkan belakangan.
+   Urutan/jumlah .gtka-row tidak berubah (indeks injektor aman), tab
+   Aktif/Arsip dan read-only tidak disentuh. State terbuka diingat
+   selama sesi per PackageID; reload kembali tertutup.
+   ===================================================================== */
+(function(){
+'use strict';
+var openState={}; /* PackageID -> true bila dibuka; sesi saja */
+function applyMinimize(){
+  var wrap=document.getElementById('gtkaTeacherPackages');
+  if(!wrap)return;
+  var pkgs=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.teacherPackages)||[];
+  wrap.querySelectorAll('.gtka-row').forEach(function(row,idx){
+    var pkg=pkgs[idx];
+    if(!pkg||(pkg.Mode!=='SIMULASI'&&pkg.Mode!=='CAMPURAN'))return;
+    var id=String(pkg.PackageID);
+    var head=row.querySelector(':scope > .gtka-pkg-head');
+    if(!head){
+      head=document.createElement('div');
+      head.className='gtka-pkg-head';
+      var main=document.createElement('div');
+      main.className='gtka-pkg-head-main';
+      var title=row.querySelector(':scope > h3');
+      if(title)main.appendChild(title);
+      Array.prototype.slice.call(row.children).forEach(function(child){
+        if(child===head)return;
+        if(child.tagName==='SPAN'&&
+           (child.classList.contains('gtka-badge')||
+            child.classList.contains('badge-arsip')||
+            child.classList.contains('badge'))){
+          main.appendChild(child);
+        }
+      });
+      var meta=row.querySelector(':scope > .gtka-muted');
+      if(meta)main.appendChild(meta);
+      head.appendChild(main);
+      var toggle=document.createElement('button');
+      toggle.type='button';
+      toggle.className='gtka-pkg-toggle';
+      toggle.setAttribute('aria-label','Buka/tutup detail paket '+
+        String(pkg.Title||'Simulasi'));
+      toggle.addEventListener('click',function(){
+        openState[id]=!openState[id];
+        syncRow(row,pkg,toggle);
+      });
+      head.appendChild(toggle);
+      row.insertBefore(head,row.firstChild);
+    }
+    syncRow(row,pkg,head.querySelector('.gtka-pkg-toggle'));
+  });
+}
+function syncRow(row,pkg,toggle){
+  var open=openState[String(pkg.PackageID)]===true;
+  row.classList.toggle('pkg-collapsed',!open);
+  if(toggle){
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'▴ Tutup':'▾ Buka';
+  }
+}
+if(typeof gtkaRenderTeacherPackages==='function'&&
+   !gtkaRenderTeacherPackages._v2294Min){
+  var origRender=gtkaRenderTeacherPackages;
+  gtkaRenderTeacherPackages=function(){
+    var r=origRender.apply(this,arguments);
+    applyMinimize();
+    return r;
+  };
+  gtkaRenderTeacherPackages._v2294Min=true;
+}
+/* Daftar Latihan: paket CAMPURAN arsip tombol Mulainya dimatikan
+   (tab Aktif/Arsip tetap khusus daftar Simulasi seperti sebelumnya). */
+if(typeof gtkaRenderStudentPackages==='function'&&
+   !gtkaRenderStudentPackages._v2294Arsip){
+  var origStudentPkgs=gtkaRenderStudentPackages;
+  gtkaRenderStudentPackages=function(container,inGameView,listMode){
+    var r=origStudentPkgs.apply(this,arguments);
+    if(listMode!=='SIMULASI'&&container&&
+       typeof window.v2294PkgArchived==='function'&&
+       typeof window.v2294MarkArchivedRow==='function'){
+      var pkgs=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.packages)||[];
+      var now=Date.now();
+      container.querySelectorAll('.gtka-row').forEach(function(row,idx){
+        var pkg=pkgs[idx];
+        if(pkg&&pkg.Mode==='CAMPURAN'&&window.v2294PkgArchived(pkg,now))
+          window.v2294MarkArchivedRow(row,true,
+            {studentStart:true,activeSession:Boolean(pkg.ActiveSessionID)});
+      });
+    }
+    return r;
+  };
+  gtkaRenderStudentPackages._v2294Arsip=true;
+}
+window.v2294ApplyPkgMinimize=applyMinimize;
+window.v2294PkgOpenState=openState;
+if(document.readyState==='loading')
+  document.addEventListener('DOMContentLoaded',applyMinimize);
+else applyMinimize();
 })();
 </script>
 
