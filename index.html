@@ -2298,6 +2298,8 @@
     .v21-compare-card.new{border-color:#22c55e}
     .v21-compare-card textarea,.v21-compare-card input{width:100%;border:1px solid var(--border);border-radius:10px;padding:9px;font:inherit;background:var(--bg-card,#fff);color:var(--text-main)}
     .badge-arsip{background:#475569;color:#fff}
+    [data-arsip-tab]:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+    .v2293-arsip-chip{display:inline-block;margin:4px 6px 4px 0;vertical-align:middle}
     @media(max-width:768px){
       .v21-card-table thead{display:none}
       .v21-card-table,.v21-card-table tbody,.v21-card-table tr,.v21-card-table td{display:block;width:100%}
@@ -2575,7 +2577,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.9.2</div>
+      <div class="v201-login-version">Versi aplikasi v22.9.3</div>
     </div>
     </div>
   </div>
@@ -2592,7 +2594,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.9.2</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.9.3</span>
         </div>
       </div>
 
@@ -2683,7 +2685,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.9.2</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.9.3</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2966,7 +2968,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.9.2</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.9.3</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -4686,7 +4688,7 @@
         <div class="card-header">
           <div class="card-title"><i class="fa-solid fa-laptop-code" style="color:var(--primary);"></i> Daftar Ujian Tersedia Untuk Kelas Anda</div>
         </div>
-        <div id="studentAvailableExamsContainer" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:16px;"></div>
+        <div id="studentAvailableExamsContainer" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%,310px), 1fr)); gap:16px;"></div>
       </div>
 
 
@@ -6302,6 +6304,7 @@
         document.body.classList.remove('exam-focus-mode', 'privacy-blur');
         const fsOverlay = document.getElementById('examFsLockOverlay');
         if (fsOverlay) fsOverlay.classList.add('hidden');
+        if (typeof hideSimSessionChrome === 'function') hideSimSessionChrome();
         if (typeof gtkaResetState === 'function') gtkaResetState();
         if (typeof raporResetState === 'function') raporResetState();
         if (typeof fotoResetState === 'function') fotoResetState();
@@ -10834,7 +10837,7 @@
             document.getElementById('studentDashboardView').classList.remove('hidden');
           }
           showToast('Ujian yang menunggu internet berhasil terkirim ke server.', 'success');
-          if (STATE.session && STATE.session.Role === 'Student') loadStudentDashboard();
+          if (STATE.session && (STATE.session.Role === 'SISWA' || STATE.session.Role === 'Student')) loadStudentDashboard();
           return true;
         }
         return false;
@@ -11360,6 +11363,8 @@
 
     function deactivateExamSecurityV5() {
       _cheatListenerActive = false;
+      const cheatBadgeEl = document.getElementById('cheatWarningBadge');
+      if (cheatBadgeEl) cheatBadgeEl.classList.add('hidden');
       document.body.classList.remove('exam-focus-mode', 'privacy-blur');
       const ov = document.getElementById('examFsLockOverlay');
       if (ov) ov.classList.add('hidden');
@@ -14002,6 +14007,9 @@
         STATE.examRunner && STATE.examRunner.participantId);
     }
     function gtkaResetState() {
+      if (typeof hideSimSessionChrome === 'function') hideSimSessionChrome();
+      if (typeof window !== 'undefined' && typeof window.v2293ResetArsipTabs === 'function')
+        window.v2293ResetArsipTabs();
       gtkaSimAntiCheatArmed = false;
       gtkaStopRocketTimer();
       gtkaStopPracticeTimer();
@@ -14141,8 +14149,8 @@
       return true;
     }
     function gtkaClose() {
-      if (typeof v21StopSimCamera === 'function') v21StopSimCamera('close');
-      if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(false);
+      if (typeof hideSimSessionChrome === 'function') hideSimSessionChrome();
+      else if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(false);
       gtkaSimAntiCheatArmed = false;
       gtkaUpdateSimCheatStatus();
       const returnTarget = gtkaReturnTarget;
@@ -14553,8 +14561,7 @@
 
     /* ---------- Latihan tersinkron ---------- */
     async function gtkaOpenRemotePracticeChooser() {
-      if (typeof v21StopSimCamera === 'function') v21StopSimCamera('chooser');
-      if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(false);
+      if (typeof hideSimSessionChrome === 'function') hideSimSessionChrome();
       gtkaStopPracticeTimer();
       gtkaPracticeSource = 'remote';
       gtkaSetModeBadge('LATIHAN TERSINKRON — skor dari server, bukan nilai resmi', 'sync');
@@ -14573,8 +14580,8 @@
           ' Contoh lokal berikut terpisah, tidak tersinkron, dan tidak memberi poin.'));
       }
       const list = gtkaEl('div', 'gtka-list');
+      body.appendChild(list); /* v22.9.3: masuk DOM dulu, baru render */
       gtkaRenderStudentPackages(list, true, 'LATIHAN');
-      body.appendChild(list);
       const actions = gtkaEl('div', 'gtka-actions');
       actions.appendChild(gtkaButton('Muat Ulang Paket', 'btn btn-outline', function(){ gtkaBackendState.studentLoaded = false; gtkaOpenRemotePracticeChooser(); }));
       actions.appendChild(gtkaButton('Main Contoh Latihan Lokal', 'btn btn-outline', function(){ gtkaStartLocalPractice(); }));
@@ -14584,8 +14591,7 @@
         : 'Belum ada paket tersinkron yang dapat dimulai.';
     }
     async function gtkaOpenRemoteSimulationChooser() {
-      if (typeof v21StopSimCamera === 'function') v21StopSimCamera('chooser');
-      if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(false);
+      if (typeof hideSimSessionChrome === 'function') hideSimSessionChrome();
       gtkaStopPracticeTimer();
       gtkaPracticeSource = 'remote';
       gtkaSetModeBadge('SIMULASI TKA TERSINKRON — kunci setelah selesai, bukan nilai resmi', 'sync');
@@ -14606,8 +14612,8 @@
           'Simulasi tersinkron belum tersedia: ' + (gtkaBackendState.studentError || 'backend belum siap.')));
       }
       const list = gtkaEl('div', 'gtka-list');
+      body.appendChild(list); /* v22.9.3: tab Aktif/Arsip dipasang setelah list masuk DOM */
       gtkaRenderStudentPackages(list, true, 'SIMULASI');
-      body.appendChild(list);
       const actions = gtkaEl('div', 'gtka-actions');
       actions.appendChild(gtkaButton('Muat Ulang Paket Simulasi', 'btn btn-outline', gtkaOpenRemoteSimulationChooser));
       actions.appendChild(gtkaButton('Kembali ke Dashboard', 'btn btn-outline', gtkaClose));
@@ -15704,8 +15710,7 @@
       });
     }
     function gtkaRenderRemotePracticeSummary(summary, profile) {
-      if (typeof v21StopSimCamera === 'function') v21StopSimCamera('finish');
-      if (typeof v21CompactSessionChrome === 'function') v21CompactSessionChrome(false);
+      if (typeof hideSimSessionChrome === 'function') hideSimSessionChrome();
       gtkaSimAntiCheatArmed = false;
       gtkaUpdateSimCheatStatus();
       gtkaStopPracticeTimer();
@@ -27602,35 +27607,66 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       return data;
     }
 
+    let v21SessionChromeOn = false;
+    function v21HideSimCheatBadges() {
+      ['v21SimCheatBadge', 'v211SimCheatBadgeStandalone', 'gtkaSimCheatStatus']
+        .forEach(function(id) {
+          const b = document.getElementById(id);
+          if (b) { b.classList.add('hidden'); b.textContent = ''; b.removeAttribute('aria-label'); }
+        });
+    }
     function v21CompactSessionChrome(on) {
+      v21SessionChromeOn = Boolean(on);
       const top = document.querySelector('#gtkaView .gtka-top');
       const heading = document.getElementById('gtkaLatihanHeading');
       if (top) top.classList.toggle('hidden', Boolean(on));
       if (heading) heading.classList.toggle('hidden', Boolean(on));
       if (!on) {
+        /* v22.9.3: daftar paket/chooser/ringkasan bukan sesi berjalan,
+           badge anti-curang tidak boleh bocor ke sana. */
+        v21HideSimCheatBadges();
         const bar = document.getElementById('v21SimCameraBar');
         if (bar) bar.classList.add('hidden');
         const strip = document.getElementById('v21SimOfflineStrip');
         if (strip) strip.classList.remove('show');
       }
     }
+    /* v22.9.3 (QA B1): satu pintu menyembunyikan chrome sesi Simulasi.
+       Dipakai close/chooser/ringkasan/held/reset/logout agar badge 🛡
+       dan kamera tidak bocor ke daftar paket, ringkasan, sesi berikut,
+       atau pengguna berikut. */
+    function hideSimSessionChrome() {
+      try { gtkaSimAntiCheatArmed = false; } catch (e) {}
+      if (typeof v21StopSimCamera === 'function') v21StopSimCamera('hide-chrome');
+      v21CompactSessionChrome(false);
+    }
+    window.hideSimSessionChrome = hideSimSessionChrome;
     function v21UpdateCheatBadge() {
       const badge = document.getElementById('v21SimCheatBadge');
       const standalone = document.getElementById('v211SimCheatBadgeStandalone');
       const state = (typeof gtkaRemotePractice !== 'undefined') ? gtkaRemotePractice : null;
-      const show = Boolean(state && gtkaIsSimulation(state) && state.session.AntiCheatEnabled);
+      const view = document.getElementById('gtkaView');
+      /* v22.9.3: hanya sesi Simulasi yang benar-benar berjalan di layar
+         sesi (chrome kompak + anti-curang ter-arm + IN_PROGRESS, belum
+         terkunci/selesai). Sesi selesai/ditinggalkan tidak menampilkan. */
+      const show = Boolean(v21SessionChromeOn && view && !view.classList.contains('hidden') &&
+        typeof gtkaSimAntiCheatArmed !== 'undefined' && gtkaSimAntiCheatArmed &&
+        state && gtkaIsSimulation(state) && state.session.AntiCheatEnabled &&
+        state.session.Status === 'IN_PROGRESS' && !state.locked && !state.finishing);
       const max = show ? gtkaNum(state.session.MaxCheatViolations, 0) : 0;
       const label = show ? '🛡 ' + gtkaNum(state.cheatHardCount, 0) : '';
       const title = show ? 'Anti-curang aktif • Pelanggaran keras ' + gtkaNum(state.cheatHardCount, 0) +
         (max > 0 ? '/' + max : '') + ' • lunak ' + gtkaNum(state.cheatSoftCount, 0) + '/3' : '';
       if (badge) {
         badge.classList.toggle('hidden', !show);
-        if (show) { badge.textContent = label; badge.title = title; }
+        if (show) { badge.textContent = label; badge.title = title; badge.setAttribute('aria-label', title); }
+        else { badge.textContent = ''; badge.removeAttribute('aria-label'); }
       }
       if (standalone) {
         const showStandalone = show && !v21SimCam.active;
         standalone.classList.toggle('hidden', !showStandalone);
-        if (showStandalone) { standalone.textContent = label; standalone.title = title; }
+        if (showStandalone) { standalone.textContent = label; standalone.title = title; standalone.setAttribute('aria-label', title); }
+        else { standalone.textContent = ''; standalone.removeAttribute('aria-label'); }
       }
     }
 
@@ -27755,7 +27791,7 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       const bar = document.getElementById('v21SimCameraBar');
       if (!bar) return;
       bar.classList.toggle('hidden', !v21SimCam.active);
-      if (!v21SimCam.active) return;
+      if (!v21SimCam.active) { v21UpdateCheatBadge(); return; }
       const sess = STATE.session || {};
       const nameEl = document.getElementById('v21SimCamName');
       nameEl.innerHTML = '';
@@ -29715,6 +29751,7 @@ function applySchedulesLocal(){var now=Date.now();
  return schedCache.rows||LS('schedules',[])}
 function applySchedules(){refreshSchedules(false);return applySchedulesLocal()}
 window.v217PaintSchedules=function(){refreshSchedules(false);applySchedulesLocal()};
+window.v217RefreshSchedules=function(){return refreshSchedules(true)};
 setInterval(function(){if(document.querySelector('button[data-v217-sim-package],[data-v217-sched-box]'))applySchedules()},1000);
 window.v215SetSchedule=async function(packageId){var s=document.getElementById('v215SchedStart_'+packageId),e=document.getElementById('v215SchedEnd_'+packageId);
  if(!s||!s.value){showToast('Pilih tanggal dan jam mulai dulu.','warning');return}
@@ -35668,7 +35705,7 @@ function injectPanel(){
   panel.className='card';panel.id='v228Panel';panel.style.marginBottom='18px';
   panel.innerHTML=
    '<div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary);"></i> Monitoring Progres Siswa '+
-   '<span class="v20-version-badge">v22.9.2</span></div>'+
+   '<span class="v20-version-badge">v22.9.3</span></div>'+
    '<p style="font-size:12.5px;color:var(--text-muted);margin:6px 0;">Ujian resmi dan Simulasi TKA sama tampilannya. Urutan: bermasalah, sedang mengerjakan, belum masuk, selesai paling bawah. Diperbarui otomatis tiap 5 detik.</p>'+
    '<div class="v228-controls">'+
    '<select id="v228Kind" class="form-control" aria-label="Jenis monitoring">'+
@@ -36555,6 +36592,7 @@ if(typeof callGameBackend==='function'&&!callGameBackend._v229){
 
 /* ---------- hasil ditahan: layar khusus, bukan skor kosong ---------- */
 function heldScreen(message){
+  if(typeof hideSimSessionChrome==='function')hideSimSessionChrome();
   var body=el('gtkaPracticeBody');if(!body)return;
   try{gtkaStopPracticeTimer()}catch(e){}
   body.innerHTML='<div class="gtka-card" style="padding:20px;text-align:center">'+
@@ -36612,8 +36650,16 @@ function injectTeacherButtons(){
   var pkgs=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.teacherPackages)||[];
   wrap.querySelectorAll('.gtka-row').forEach(function(row,idx){
     var pkg=pkgs[idx];
-    if(!pkg||row.querySelector('.v229-teacher-box'))return;
+    if(!pkg)return;
     if(pkg.Mode!=='SIMULASI'&&pkg.Mode!=='CAMPURAN')return;
+    /* QA E3: guru semapel read-only tidak melihat kontrol Buka Ulang/
+       rilis/Buka Hasil (server tetap menolak; UI tidak menyesatkan). */
+    if(typeof canEditOwned==='function'&&!canEditOwned(pkg.TeacherID,pkg)){
+      var oldBox=row.querySelector('.v229-teacher-box');
+      if(oldBox)oldBox.remove();
+      return;
+    }
+    if(row.querySelector('.v229-teacher-box'))return;
     var box=document.createElement('div');
     box.className='gtka-package-anticheat v229-teacher-box';
     box.innerHTML='<strong>🔐 Kunci Selesai &amp; Rilis Hasil (v22.9.1)</strong>'+
@@ -36684,7 +36730,7 @@ if(typeof aiPromptSpec==='function'&&!aiPromptSpec._v229){
 var directCheckedFor='';
 async function directToActiveExam(){
   try{
-    if(!STATE.session||STATE.session.Role!=='Student'||!STATE.token)return;
+    if(!STATE.session||!(STATE.session.Role==='SISWA'||STATE.session.Role==='Student')||!STATE.token)return;
     var key=String(STATE.session.Username||STATE.session.RefID||'');
     if(directCheckedFor===key)return;
     directCheckedFor=key;
@@ -36717,7 +36763,7 @@ if(typeof routeByRole==='function'&&!routeByRole._v229){
   var origRoute=routeByRole;
   routeByRole=function(){
     var r=origRoute.apply(this,arguments);
-    if(STATE.session&&STATE.session.Role==='Student')
+    if(STATE.session&&(STATE.session.Role==='SISWA'||STATE.session.Role==='Student'))
       /* v22.9.2: bypass lama dimatikan, diganti directV2292 */;
     return r;
   };
@@ -36759,6 +36805,7 @@ function backToListButton(){
   return b;
 }
 function heldResultScreen(message){
+  if(typeof hideSimSessionChrome==='function')hideSimSessionChrome();
   var body=el('gtkaPracticeBody');if(!body)return;
   try{gtkaStopPracticeTimer()}catch(e){}
   body.innerHTML='<div class="gtka-card" style="padding:20px;text-align:center">'+
@@ -36958,6 +37005,7 @@ function enhanceTeacherBoxes(){
   var pkgs=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.teacherPackages)||[];
   wrap.querySelectorAll('.gtka-row').forEach(function(row,idx){
     var pkg=pkgs[idx];if(!pkg)return;
+    if(typeof canEditOwned==='function'&&!canEditOwned(pkg.TeacherID,pkg))return;
     var box=row.querySelector('.v229-teacher-box');
     if(box)enhanceTeacherBox(box,pkg);
   });
@@ -37012,9 +37060,11 @@ function pkgSched(pkg){
   }catch(e){return null}
 }
 function pkgEndMs(pkg){
+  /* v22.9.3 (QA C4): ArchiveBaseAt dari server (tutup jadwal/PublishedAt)
+     didahulukan atas cache schedules lokal yang bisa basi. */
+  if(pkg.ArchiveBaseAt){var m2=new Date(pkg.ArchiveBaseAt).getTime();if(!isNaN(m2))return m2}
   var sc=pkgSched(pkg);
   if(sc&&sc.endAt){var m=new Date(sc.endAt).getTime();if(!isNaN(m))return m}
-  if(pkg.ArchiveBaseAt){var m2=new Date(pkg.ArchiveBaseAt).getTime();if(!isNaN(m2))return m2}
   if(pkg.PublishedAt){var m3=new Date(pkg.PublishedAt).getTime();if(!isNaN(m3))return m3}
   if(pkg.LastSubmittedAt){var m4=new Date(pkg.LastSubmittedAt).getTime();if(!isNaN(m4))return m4}
   return 0;
@@ -37058,20 +37108,31 @@ function paintTabButtons(key,counts){
     var tab=b.getAttribute('data-arsip-tab');
     var on=(tabState[key]||'aktif')===tab;
     b.setAttribute('aria-pressed',on?'true':'false');
-    b.style.background=on?'#1d4ed8':'transparent';
+    b.style.background=on?'var(--primary)':'var(--bg-card,#fff)';
     b.style.color=on?'#fff':'var(--text-main)';
+    b.style.borderColor=on?'var(--primary)':'var(--border)';
     b.textContent=(tab==='aktif'?'Aktif':'Arsip')+' ('+(counts[tab]||0)+')';
   });
 }
 function applyTabs(key){
   var rows=document.querySelectorAll('[data-arsip-list="'+key+'"] [data-arsip-row]');
   var counts={aktif:0,arsip:0};
-  rows.forEach(function(r){counts[r.getAttribute('data-arsip-row')==='1'?'arsip':'aktif']++});
+  rows.forEach(function(r){
+    var v=r.getAttribute('data-arsip-row');
+    if(v==='1')counts.arsip++;else if(v==='0')counts.aktif++;
+    /* v22.9.3: 'skip' (baris/kartu kosong) tidak ikut hitungan tab */
+  });
   var tab=tabState[key]||'aktif';
   rows.forEach(function(r){
-    var isArsip=r.getAttribute('data-arsip-row')==='1';
+    var v=r.getAttribute('data-arsip-row');
+    if(v==='skip'){r.style.display=counts[tab]===0?'none':'';return}
+    var isArsip=v==='1';
     r.style.display=(tab==='arsip')===isArsip?'':'none';
   });
+  var listEl=document.querySelector('[data-arsip-list="'+key+'"]');
+  var table=listEl&&listEl.closest?listEl.closest('table'):null;
+  var thead=table?table.querySelector('thead'):null;
+  if(thead)thead.style.display=counts[tab]===0?'none':'';
   paintTabButtons(key,counts);
   var empty=document.querySelector('[data-arsip-empty="'+key+'"]');
   if(empty){
@@ -37091,17 +37152,57 @@ function ensureEmpty(key,container){
   container.parentNode.insertBefore(d,container.nextSibling);
 }
 
+/* v22.9.3: render bisa terjadi sebelum container masuk DOM (chooser
+   Simulasi membuat list lepas dulu). Tab hanya bisa dipasang setelah
+   container terhubung; tunda penandaan sampai saat itu. */
+function deferTag(el,fn){
+  if(!el||el.isConnected)return false;
+  if(el.dataset&&el.dataset.v2293TagPending)return true;
+  if(el.dataset)el.dataset.v2293TagPending='1';
+  var mo=new MutationObserver(function(){
+    if(el.isConnected){mo.disconnect();
+      if(el.dataset)delete el.dataset.v2293TagPending;fn()}
+  });
+  mo.observe(document.body,{childList:true,subtree:true});
+  setTimeout(function(){mo.disconnect();
+    if(el.dataset)delete el.dataset.v2293TagPending},10000);
+  return true;
+}
+function markArchivedRow(row,isArsip){
+  if(!row||!isArsip)return;
+  if(!row.querySelector('.v2293-arsip-chip')){
+    var chip=document.createElement('span');
+    chip.className='badge badge-arsip v2293-arsip-chip';
+    chip.textContent='Arsip >7 hari';
+    var h=row.querySelector('h3');
+    if(h&&h.parentNode)h.parentNode.insertBefore(chip,h.nextSibling);
+    else if(row.cells&&row.cells.length)row.cells[0].appendChild(chip);
+    else row.insertBefore(chip,row.firstChild);
+  }
+  row.querySelectorAll('button.btn-primary').forEach(function(b){
+    if(/Mulai|Lanjutkan Simulasi|Simulasi Lagi/.test(b.textContent)&&
+       !b.classList.contains('v2292-reopen-pkg')&&
+       !b.classList.contains('v2291-result-btn')){
+      b.classList.remove('btn-primary');b.classList.add('btn-outline');
+    }
+  });
+}
+
 /* ---------- 16a) Ujian siswa ---------- */
 function tagStudentExams(){
   var c=el('studentAvailableExamsContainer');if(!c)return;
+  if(deferTag(c,tagStudentExams))return;
   c.setAttribute('data-arsip-list','ujian-siswa');
   ensureTabs('ujian-siswa',c);ensureEmpty('ujian-siswa',c);
   var exams=window._v2292StudentExams||[];
   var now=Date.now();
   Array.prototype.forEach.call(c.children,function(card,idx){
     var ex=exams[idx];
-    card.setAttribute('data-arsip-row',ex&&examArchived(ex,now)&&!ex.HasActiveAttempt?'1':'0');
+    if(!ex){card.setAttribute('data-arsip-row','skip');return}
+    var arsip=examArchived(ex,now)&&!ex.HasActiveAttempt;
+    card.setAttribute('data-arsip-row',arsip?'1':'0');
     card.style.background='var(--bg-card,#fff)';
+    markArchivedRow(card,arsip);
   });
   applyTabs('ujian-siswa');
 }
@@ -37109,14 +37210,19 @@ function tagStudentExams(){
 /* ---------- 16b) Simulasi siswa (dashboard + chooser) ---------- */
 function tagStudentSim(container){
   if(!container)return;
+  if(deferTag(container,function(){tagStudentSim(container)}))return;
   var key=container.id?('sim-'+container.id):'sim-chooser';
+  if(key==='sim-chooser')tabState[key]='aktif'; /* chooser dibuka: mulai dari Aktif */
   container.setAttribute('data-arsip-list',key);
   ensureTabs(key,container);ensureEmpty(key,container);
   var pkgs=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.simulationPackages)||[];
   var now=Date.now();
   container.querySelectorAll('.gtka-row').forEach(function(row,idx){
     var pkg=pkgs[idx];
-    row.setAttribute('data-arsip-row',pkg&&pkgArchived(pkg,now)?'1':'0');
+    if(!pkg){row.setAttribute('data-arsip-row','skip');return}
+    var arsip=pkgArchived(pkg,now);
+    row.setAttribute('data-arsip-row',arsip?'1':'0');
+    markArchivedRow(row,arsip);
   });
   applyTabs(key);
 }
@@ -37124,15 +37230,18 @@ function tagStudentSim(container){
 /* ---------- 16c) Paket guru ---------- */
 function tagTeacherPkgs(){
   var c=el('gtkaTeacherPackages');if(!c)return;
+  if(deferTag(c,tagTeacherPkgs))return;
   var key='paket-guru';
   c.setAttribute('data-arsip-list',key);
   ensureTabs(key,c);ensureEmpty(key,c);
   var pkgs=(typeof gtkaBackendState!=='undefined'&&gtkaBackendState.teacherPackages)||[];
   var now=Date.now();
   c.querySelectorAll('.gtka-row').forEach(function(row,idx){
-    var pkg=pkgs[idx];if(!pkg)return;
+    var pkg=pkgs[idx];
+    if(!pkg){row.setAttribute('data-arsip-row','skip');return}
     var arsip=pkgArchived(pkg,now);
     row.setAttribute('data-arsip-row',arsip?'1':'0');
+    markArchivedRow(row,arsip);
     if(arsip&&!row.querySelector('.v2292-reopen-pkg')&&(typeof canEditOwned!=='function'||canEditOwned(pkg.TeacherID,pkg))){
       var actions=row.querySelector('.gtka-inline-actions')||row;
       var b=document.createElement('button');
@@ -37146,6 +37255,7 @@ function tagTeacherPkgs(){
         b.disabled=true;
         try{
           var r=await callGameBackend('unarchiveTkaPackage',{PackageID:pkg.PackageID});
+          tabState['paket-guru']='aktif'; /* QA E4: paket DRAFT ada di Aktif */
           toast((r&&r.message)||'Paket dibuka lagi sebagai DRAFT.','success');
           if(typeof gtkaLoadTeacherGame==='function')await gtkaLoadTeacherGame(true);
         }catch(e){toast('Gagal membuka lagi paket: '+e.message,'error');b.disabled=false}
@@ -37159,6 +37269,7 @@ function tagTeacherPkgs(){
 /* ---------- 16d) Ujian guru ---------- */
 function tagTeacherExams(){
   var tbody=el('examsTableBody');if(!tbody)return;
+  if(deferTag(tbody,tagTeacherExams))return;
   var table=tbody.closest('table');if(!table)return;
   var key='ujian-guru';
   tbody.setAttribute('data-arsip-list',key);
@@ -37168,14 +37279,16 @@ function tagTeacherExams(){
   var now=Date.now();
   Array.prototype.forEach.call(tbody.rows,function(tr,idx){
     var ex=exams[idx];
-    if(!ex||tr.cells.length<2){tr.setAttribute('data-arsip-row','0');return}
+    if(!ex||tr.cells.length<2){tr.setAttribute('data-arsip-row','skip');return}
     var arsip=examArchived(ex,now);
     tr.setAttribute('data-arsip-row',arsip?'1':'0');
+    markArchivedRow(tr,arsip);
     if(arsip&&!tr.querySelector('.v2292-reopen-exam')&&(typeof canEditOwned!=='function'||canEditOwned(ex.TeacherID,ex))){
       var cell=tr.cells[tr.cells.length-1];
       var b=document.createElement('button');
       b.type='button';b.className='btn btn-primary btn-sm v2292-reopen-exam';
-      b.style.minHeight='44px';b.textContent='↩ Buka Lagi Ujian';
+      b.style.cssText='min-height:44px;margin-top:8px;width:100%;display:block';
+      b.textContent='↩ Buka Lagi Ujian';
       b.addEventListener('click',function(){
         if(typeof openExamModal==='function')openExamModal(ex.ExamID);
       });
@@ -37266,7 +37379,17 @@ function simDoable(pkg,now){
   if(pkgArchived(pkg,now))return false;
   if(pkg.ActiveSessionID)return true;
   var sc=pkgSched(pkg);
-  if(!sc)return true; /* tanpa jadwal: terbit = bisa dikerjakan */
+  if(!sc){
+    /* QA D2: jangan hanya percaya cache. ArchiveBaseAt server yang
+       berbeda dari PublishedAt adalah tutup jadwal; bila sudah lewat,
+       tidak bisa dikerjakan walau cache lokal kosong/basi. */
+    if(pkg.ArchiveBaseAt&&pkg.PublishedAt){
+      var endS=new Date(pkg.ArchiveBaseAt).getTime();
+      var pubS=new Date(pkg.PublishedAt).getTime();
+      if(!isNaN(endS)&&!isNaN(pubS)&&Math.abs(endS-pubS)>1000&&now>endS)return false;
+    }
+    return true; /* tanpa jadwal: terbit = bisa dikerjakan */
+  }
   var start=new Date(sc.startAt).getTime();
   var end=sc.endAt?new Date(sc.endAt).getTime():0;
   if(!isNaN(start)&&now<start)return false;
@@ -37275,12 +37398,20 @@ function simDoable(pkg,now){
 }
 window.v2292SimDoable=simDoable;
 var directDoneFor='';
+function isStudentRole(){
+  return Boolean(STATE.session&&(STATE.session.Role==='SISWA'||STATE.session.Role==='Student'));
+}
 async function directV2292(){
   try{
-    if(!STATE.session||STATE.session.Role!=='Student'||!STATE.token)return;
+    if(!isStudentRole()||!STATE.token)return;
     var key=String(STATE.session.Username||STATE.session.RefID||'');
     if(directDoneFor===key)return;
     directDoneFor=key;
+    var tokenAtStart=STATE.token;
+    var stillSameStudent=function(){
+      return isStudentRole()&&STATE.token===tokenAtStart&&
+        String(STATE.session.Username||STATE.session.RefID||'')===key;
+    };
     var now=Date.now(),examDoable=[],simDoableList=[];
     try{
       var dash=await callBackend('getStudentDashboardBundle',[STATE.token],null);
@@ -37293,20 +37424,31 @@ async function directV2292(){
         return !!x.IsScheduleOpen&&(x.AttemptsUsed||0)<(x.MaxAttempts||1);
       });
     }catch(e){}
+    if(!stillSameStudent())return; /* QA D4: sesi berubah selama await */
     try{
+      /* QA D2: segarkan jadwal dari server dulu (maks ~4 detik),
+         jangan putuskan hanya dari cache schedules lokal. */
+      if(typeof window.v217RefreshSchedules==='function'){
+        await Promise.race([window.v217RefreshSchedules(),
+          new Promise(function(r){setTimeout(r,4000)})]);
+      }
+      if(!stillSameStudent())return;
       if(typeof gtkaLoadStudentGame==='function'){
         await gtkaLoadStudentGame(true);
         var pkgs=(gtkaBackendState&&gtkaBackendState.simulationPackages)||[];
         simDoableList=pkgs.filter(function(p){return simDoable(p,now)});
       }
     }catch(e){}
+    if(!stillSameStudent())return;
     var total=examDoable.length+simDoableList.length;
     if(total!==1)return; /* 0 atau banyak: beranda/pilihan seperti biasa */
     if(examDoable.length===1&&typeof promptStartExam==='function'){
       toast('Ada satu ujian aktif. Langsung ke panduan pengerjaan.');
       promptStartExam(examDoable[0].ExamID,examDoable[0].HasToken,Boolean(examDoable[0].HasActiveAttempt));
     }else if(simDoableList.length===1&&typeof gtkaOpen==='function'){
-      toast('Ada satu Simulasi aktif. Langsung ke panduan, tes kamera, lalu soal.');
+      /* Koreksi Bang Imam: satu Simulasi -> daftar Simulasi dulu,
+         tekan Mulai pada paketnya untuk panduan/tes kamera/soal. */
+      toast('Ada satu Simulasi aktif. Langsung ke daftar Simulasi, tekan Mulai pada paketnya.');
       gtkaOpen('simulasi','student');
     }
   }catch(e){/* gagal: beranda biasa */}
@@ -37315,13 +37457,15 @@ if(typeof routeByRole==='function'&&!routeByRole._v2292){
   var origRoute2=routeByRole;
   routeByRole=function(){
     var r=origRoute2.apply(this,arguments);
-    if(STATE.session&&STATE.session.Role==='Student')
+    if(isStudentRole())
       setTimeout(directV2292,900);
     return r;
   };
   routeByRole._v2292=true;
 }
 window.v2292Direct=directV2292;
+window.v2293IsStudentRole=isStudentRole;
+window.v2293ResetArsipTabs=function(){tabState={};directDoneFor=''};
 })();
 </script>
 
