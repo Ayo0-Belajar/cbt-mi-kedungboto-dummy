@@ -37022,6 +37022,8 @@ function pkgEndMs(pkg){
 function pkgArchived(pkg,now){
   if(!pkg)return false;
   if(String(pkg.Status||'')==='ARCHIVED')return true;
+  if(String(pkg.Status||'')==='DRAFT')return false;
+  if(pkg.Mode&&pkg.Mode==='LATIHAN')return false;
   if(pkg.ActiveSessionID)return false; /* sesi berjalan tidak diarsipkan */
   var end=pkgEndMs(pkg);
   return !!end&&now>end+ARCHIVE_AFTER;
@@ -37032,7 +37034,7 @@ window.v2292PkgArchived=pkgArchived;
 /* ---------- komponen tab Aktif/Arsip ---------- */
 var tabState={};
 function ensureTabs(key,anchorEl){
-  if(!anchorEl)return null;
+  if(!anchorEl||!anchorEl.parentNode)return null;
   var existing=document.querySelector('[data-arsip-tabs="'+key+'"]');
   if(existing)return existing;
   var wrap=document.createElement('div');
@@ -37082,7 +37084,7 @@ function applyTabs(key){
   return counts;
 }
 function ensureEmpty(key,container){
-  if(!container||document.querySelector('[data-arsip-empty="'+key+'"]'))return;
+  if(!container||!container.parentNode||document.querySelector('[data-arsip-empty="'+key+'"]'))return;
   var d=document.createElement('div');
   d.setAttribute('data-arsip-empty',key);
   d.style.cssText='text-align:center;padding:24px;color:var(--text-muted);display:none';
@@ -37131,7 +37133,7 @@ function tagTeacherPkgs(){
     var pkg=pkgs[idx];if(!pkg)return;
     var arsip=pkgArchived(pkg,now);
     row.setAttribute('data-arsip-row',arsip?'1':'0');
-    if(arsip&&!row.querySelector('.v2292-reopen-pkg')){
+    if(arsip&&!row.querySelector('.v2292-reopen-pkg')&&(typeof canEditOwned!=='function'||canEditOwned(pkg.TeacherID,pkg))){
       var actions=row.querySelector('.gtka-inline-actions')||row;
       var b=document.createElement('button');
       b.type='button';b.className='btn btn-primary v2292-reopen-pkg';
@@ -37169,7 +37171,7 @@ function tagTeacherExams(){
     if(!ex||tr.cells.length<2){tr.setAttribute('data-arsip-row','0');return}
     var arsip=examArchived(ex,now);
     tr.setAttribute('data-arsip-row',arsip?'1':'0');
-    if(arsip&&!tr.querySelector('.v2292-reopen-exam')){
+    if(arsip&&!tr.querySelector('.v2292-reopen-exam')&&(typeof canEditOwned!=='function'||canEditOwned(ex.TeacherID,ex))){
       var cell=tr.cells[tr.cells.length-1];
       var b=document.createElement('button');
       b.type='button';b.className='btn btn-primary btn-sm v2292-reopen-exam';
