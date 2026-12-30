@@ -1392,6 +1392,17 @@
     .gtka-pkg-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:nowrap}
     .gtka-pkg-head-main{flex:1 1 auto;min-width:0}
     .gtka-pkg-head .v2292-reopen-pkg{flex:0 0 auto;min-height:48px}
+    /* v22.9.6: head kartu arsip HP sempit (320px) judul tidak
+       terjepit; Buka Lagi turun baris kedua khusus arsip. */
+    @media(max-width:480px){
+      .gtka-pkg-head.v2296-arsip-head{flex-wrap:wrap}
+      .gtka-pkg-head.v2296-arsip-head .gtka-pkg-head-main{flex:1 1 0;min-width:0}
+      .gtka-pkg-head.v2296-arsip-head .gtka-pkg-toggle{order:2}
+      .gtka-pkg-head.v2296-arsip-head .v2292-reopen-pkg{order:3;flex:1 1 100%;width:100%}
+    }
+    /* v22.9.6: span hitungan strip yang kosong tidak ambil basis. */
+    .v213-submit-strip>span:empty,.v203-offline-strip>span:empty,.v21-offline-strip>span:empty,.v214-finish-strip>span:empty{flex:0 0 0;display:none}
+    #v203OfflineCount,#v21SimOfflineCount{flex:0 1 auto}
     /* v22.9.5: strip antrean flex-wrap, teks tidak terjepit; strip
        Simulasi sticky di bawah header sesi. */
     .v213-submit-strip,.v203-offline-strip,.v21-offline-strip,.v214-finish-strip{flex-wrap:wrap}
@@ -2591,7 +2602,7 @@
       <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
         Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
       </div>
-      <div class="v201-login-version">Versi aplikasi v22.9.5</div>
+      <div class="v201-login-version">Versi aplikasi v22.9.6</div>
     </div>
     </div>
   </div>
@@ -2608,7 +2619,7 @@
         <div class="sidebar-brand-text">
           <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
-          <span class="v20-version-line">CBT Pro AsyariChie v22.9.5</span>
+          <span class="v20-version-line">CBT Pro AsyariChie v22.9.6</span>
         </div>
       </div>
 
@@ -2699,7 +2710,7 @@
           <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.9.5</span>
+          <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div><span class="v20-version-badge">v22.9.6</span>
         </div>
         <div class="topbar-user">
           <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Pengguna</span></span></span>
@@ -2982,7 +2993,7 @@
           </div>
         <div class="card hidden" id="v20AuditCard" style="margin-top:20px">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.9.5</span></div>
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Audit Log (Admin) <span class="v20-version-badge">v22.9.6</span></div>
               <button type="button" class="btn btn-outline btn-sm" onclick="v20LoadAuditLogs()"><i class="fa-solid fa-arrows-rotate"></i> Muat Audit Log</button>
             </div>
             <div id="v20AuditBody" class="v20-audit-list"><p class="rapor-note">Catatan aktivitas penting pengguna. Tekan Muat Audit Log.</p></div>
@@ -10175,6 +10186,9 @@
     /* ================= DASHBOARD SISWA & RUANG PENGERJAAN UJIAN ================= */
     async function loadStudentDashboard() {
       if (typeof v213ProcessSubmitQueue === 'function') v213ProcessSubmitQueue();
+      /* v22.9.6: setelah login ulang dashboard termuat, karantina
+         dicoba sekali (per entri per sesi halaman). */
+      if (typeof v2296RetryQuarantineOnce === 'function') v2296RetryQuarantineOnce(false);
       const res = await callBackend('getStudentDashboardBundle', [STATE.token], 'Memuat jadwal ujian Anda...');
       if (!res || !res.success) return;
 
@@ -10207,6 +10221,13 @@
         .filter(e => !e.username || String(e.username) ===
           String((STATE.session && STATE.session.Username) || ''))
         .map(e => String(e.examId)));
+      /* v22.9.6: submit terkarantina tetap tampil Selesai-Menunggu
+         Terkirim (terkunci) dengan tombol Kirim Sekarang. */
+      if (typeof v2296QuarantineLoad === 'function') {
+        v2296QuarantineLoad()
+          .filter(q => q.kind === 'submit ujian' && q.entry && v2296QuarantineMine(q))
+          .forEach(q => _queuedExamIds.add(String(q.entry.examId)));
+      }
       if (typeof fotoRegisterStudentExams === 'function') fotoRegisterStudentExams(exams);
       if (typeof v20FotoFetchConfigs === 'function') v20FotoFetchConfigs(exams);
       if (exams.length === 0) {
@@ -10216,8 +10237,11 @@
           const canStart = ex.HasActiveAttempt || (ex.IsScheduleOpen && ex.AttemptsUsed < ex.MaxAttempts);
           let actionBtn = '';
           if (_queuedExamIds.has(String(ex.ExamID))) {
-            const _qEntry = (typeof v2294QueuedSubmitForExam === 'function')
-              ? v2294QueuedSubmitForExam(ex.ExamID) : null;
+            const _qEntry = ((typeof v2294QueuedSubmitForExam === 'function')
+              ? v2294QueuedSubmitForExam(ex.ExamID) : null) ||
+              ((typeof v2296QuarantinedSubmitForExam === 'function' &&
+                v2296QuarantinedSubmitForExam(ex.ExamID))
+                ? v2296QuarantinedSubmitForExam(ex.ExamID).entry : null);
             actionBtn = `<button class="btn btn-outline btn-block" disabled>
               <i class="fa-solid fa-circle-check"></i> Selesai — Menunggu Terkirim
             </button>
@@ -10283,14 +10307,27 @@
       }
     }
 
-    function v2295ExamArchivedGuard(examId, isResume) {
-      /* v22.9.5: guard arsip ujian resmi seperti Simulasi; sesi
-         berjalan (resume/HasActiveAttempt) tetap boleh dilanjutkan. */
-      if (isResume || typeof window.v2294ExamArchived !== 'function') return false;
-      const list = window._v2292StudentExams || [];
-      const ex = list.find(x => String(x.ExamID) === String(examId)) ||
-        (typeof fotoFindExam === 'function' ? fotoFindExam(examId) : null);
-      if (!ex || ex.HasActiveAttempt) return false;
+    async function v2295ExamArchivedGuard(examId, isResume) {
+      /* v22.9.6 fail-closed: jalur mulai baru bila data ujian belum
+         termuat dimuat/ditunggu sekali; masih belum ada = tolak
+         dengan pesan segarkan. Resume sesi aktif tetap boleh. */
+      if (isResume) return false;
+      const findEx = () => {
+        const list = window._v2292StudentExams || [];
+        return list.find(x => String(x.ExamID) === String(examId)) ||
+          (typeof fotoFindExam === 'function' ? fotoFindExam(examId) : null);
+      };
+      let ex = findEx();
+      if (ex && ex.HasActiveAttempt) return false;
+      if (!ex || !ex.ExamDate || typeof window.v2294ExamArchived !== 'function') {
+        try { if (typeof loadStudentDashboard === 'function') await loadStudentDashboard(); } catch (e) {}
+        ex = findEx();
+        if (ex && ex.HasActiveAttempt) return false;
+      }
+      if (!ex || !ex.ExamDate || typeof window.v2294ExamArchived !== 'function') {
+        showToast('Data ujian belum termuat, jadi status arsip belum dapat dipastikan. Segarkan dashboard lalu coba lagi; soal belum dibuka.', 'warning');
+        return true;
+      }
       if (!window.v2294ExamArchived(ex, Date.now())) return false;
       showToast('🔒 Arsip — ujian ini sudah lebih dari 7 hari dan tidak bisa dimulai lagi. Minta guru membuka lagi ujiannya.', 'warning');
       return true;
@@ -10300,13 +10337,13 @@
          sebelum kamera/modal untuk resume maupun mulai baru. */
       if (typeof v2294GuardQueuedSubmit === 'function' &&
           await v2294GuardQueuedSubmit(examId)) return;
-      if (v2295ExamArchivedGuard(examId, isResume)) return;
+      if (await v2295ExamArchivedGuard(examId, isResume)) return;
       if (isResume) {
         if (typeof v20FotoEnsureConfig === 'function') await v20FotoEnsureConfig(examId);
         const fotoCheck = await fotoEnsureBeforeStart(examId, fotoFindExam(examId), { isResume: true });
         if (!fotoCheck.proceed) return;
         requestAppFullscreen({ silent: true });
-        launchExamSession(examId, '');
+        launchExamSession(examId, '', true);
         return;
       }
       const tokenHtml = hasToken ? `
@@ -10347,20 +10384,20 @@
       closeUniversalModal();
       if (typeof v2294GuardQueuedSubmit === 'function' &&
           await v2294GuardQueuedSubmit(examId)) return;
-      if (v2295ExamArchivedGuard(examId, false)) return;
+      if (await v2295ExamArchivedGuard(examId, false)) return;
       if (typeof v20FotoEnsureConfig === 'function') await v20FotoEnsureConfig(examId);
       const fotoCheck = await fotoEnsureBeforeStart(examId, fotoFindExam(examId), { examToken: tokenVal });
       if (!fotoCheck.proceed) return;
       requestAppFullscreen({ silent: true });
-      launchExamSession(examId, tokenVal);
+      launchExamSession(examId, tokenVal, false);
     }
 
-    async function launchExamSession(examId, examToken) {
+    async function launchExamSession(examId, examToken, isResume) {
       /* v22.9.4 pengaman terakhir: antrean submit masih ada = kunci
          ulang, soal tidak dibuka untuk diubah. */
       if (typeof v2294GuardQueuedSubmit === 'function' &&
           await v2294GuardQueuedSubmit(examId, { relock: true })) return;
-      if (v2295ExamArchivedGuard(examId, false)) return;
+      if (await v2295ExamArchivedGuard(examId, Boolean(isResume))) return;
       const res = await callBackend('startOrResumeExam', [STATE.token, examId, examToken], 'Menyiapkan lembar soal ujian terenkripsi...');
       if (!res.success) {
         if (typeof fotoStopSupervision === 'function') fotoStopSupervision('gagal-mulai');
@@ -10862,23 +10899,34 @@
       return Object.assign({ ok: Boolean(ok), code: code || (ok ? 'OK' : 'FAILED'),
         message: message || '', retryable: Boolean(retryable) }, extra || {});
     }
-    /* ================= v22.9.5 klasifikasi antrean + karantina =================
-       Entri ditolak permanen/terminal (kode jelas already/closed/
-       expired/not found) dikarantina agar tidak memblokir antrean
-       selamanya; kegagalan jaringan tetap berhenti dan dicoba lagi. */
+    /* ================= v22.9.6 klasifikasi antrean + karantina =================
+       Sesi/token kedaluwarsa/tidak aktif = retryable seperti jaringan
+       (antre tetap, terkunci, dicoba lagi setelah login ulang/online),
+       BUKAN terminal. Terminal hanya already/closed/exam closed dan
+       not found peserta/paket yang jelas; sisanya tetap antre. */
     const V2295_QUARANTINE_KEY = 'CBT_QUEUE_QUARANTINE_V1';
+    function v2296IsSessionReject(code, message) {
+      return /SESSION|TOKEN_EXPIRED|AUTH|UNAUTHORIZED|NO_SESSION|LOGIN_REQUIRED/i
+          .test(String(code || '')) ||
+        /(sesi|session|login|autentikasi)[^.]*?(kedaluwarsa|berakhir|tidak aktif|expired|tidak valid|habis)|token[^.]*?(kedaluwarsa|berakhir|expired|habis)|sesi tidak aktif|login (ulang|kembali)|silakan login/i
+          .test(String(message || ''));
+    }
     function v2295IsNetworkReject(code, message) {
-      return /OFFLINE|NETWORK|TIMEOUT|NO_SESSION/i.test(String(code || '')) ||
+      return v2296IsSessionReject(code, message) ||
+        /OFFLINE|NETWORK|TIMEOUT/i.test(String(code || '')) ||
         /offline|koneksi|failed to fetch|networkerror|load failed|tidak menjawab|belum terkirim ke server/i
           .test(String(message || ''));
     }
     function v2295IsTerminalReject(code, message) {
       if (v2295IsNetworkReject(code, message)) return false;
-      return /ALREADY|CLOSED|EXPIRED|NOT_FOUND|NOTFOUND|GONE/i.test(String(code || '')) ||
-        /already|not found|sudah dikumpulkan|sudah terkumpul|sudah selesai|tidak ditemukan|sesi tidak aktif|tidak aktif lagi|ujian (sudah )?ditutup|paket (sudah )?ditutup|waktu (ujian )?sudah habis dan/i
-          .test(String(message || ''));
+      const c = String(code || ''), m = String(message || '');
+      if (/ALREADY|EXAM_CLOSED|PACKAGE_CLOSED|SIMULATION_CLOSED|(^|_)CLOSED($|_)/i.test(c)) return true;
+      if (/(PARTICIPANT|PACKAGE|PESERTA|PAKET)[^.]*NOT_?FOUND|NOT_?FOUND[^.]*(PARTICIPANT|PACKAGE)/i.test(c)) return true;
+      return /already|sudah dikumpulkan|sudah terkumpul|ujian (sudah )?ditutup|paket (sudah )?ditutup|exam closed|package closed|(peserta|paket|participant|package)[^.]*tidak ditemukan|(peserta|paket|participant|package)[^.]*not found|not found[^.]*(peserta|paket|participant|package)/i
+        .test(m);
     }
     function v2295IsRetryableReject(code, message) {
+      if (v2296IsSessionReject(code, message)) return true;
       return /VALIDATION|INVALID|TOKEN|TOO_EARLY|MIN_/i.test(String(code || '')) ||
         /token|belum (dibuka|waktunya|dimulai)|minimal|tidak valid|periksa kembali|isi dulu/i
           .test(String(message || ''));
@@ -10894,6 +10942,108 @@
       } catch (e) {}
       return label.trim();
     }
+    /* v22.9.6: karantina submit/finish TIDAK membuka guard selesai.
+       Siswa tetap terkunci menunggu guru, tetapi ada jalan pulih:
+       dicoba lagi sekali setelah online/login ulang (dashboard
+       termuat) dan tombol Kirim Sekarang memaksa coba lagi. */
+    function v2296QuarantineLoad() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(V2295_QUARANTINE_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function v2296QuarantineSave(list) {
+      try { localStorage.setItem(V2295_QUARANTINE_KEY, JSON.stringify(list.slice(-50))); } catch (e) {}
+    }
+    function v2296QuarantineMine(q) {
+      const u = v213CurrentUsername();
+      return !q.username || !u || String(q.username) === String(u);
+    }
+    function v2296QuarantinedSubmitForExam(examId) {
+      return v2296QuarantineLoad().find(q => q.kind === 'submit ujian' && q.entry &&
+        String(q.entry.examId) === String(examId) && v2296QuarantineMine(q)) || null;
+    }
+    function v2296QuarantinedSubmitForParticipant(participantId) {
+      return v2296QuarantineLoad().find(q => q.kind === 'submit ujian' && q.entry &&
+        String(q.entry.participantId) === String(participantId) &&
+        v2296QuarantineMine(q)) || null;
+    }
+    function v2296QuarantinedFinishFor(sessionId, packageId) {
+      return v2296QuarantineLoad().find(q => q.kind === 'penyelesaian sesi' && q.entry &&
+        ((sessionId && String(q.entry.sessionId) === String(sessionId)) ||
+         (packageId && q.entry.packageId &&
+          String(q.entry.packageId) === String(packageId))) &&
+        v2296QuarantineMine(q)) || null;
+    }
+    window.v2296QuarantinedFinishFor = v2296QuarantinedFinishFor;
+    function v2296QueuePush(key, entry, dedupe) {
+      let arr = [];
+      try { arr = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+      if (!Array.isArray(arr)) arr = [];
+      arr = arr.filter(e => !dedupe(e, entry));
+      arr.push(entry);
+      localStorage.setItem(key, JSON.stringify(arr.slice(-200)));
+    }
+    function v2296RestoreQuarantine(predicate) {
+      const keep = [];
+      let restored = 0;
+      v2296QuarantineLoad().forEach(q => {
+        if (!v2296QuarantineMine(q) || (predicate && !predicate(q))) { keep.push(q); return; }
+        const e = q.entry || {};
+        let ok = false;
+        try {
+          if (q.kind === 'submit ujian') {
+            v213SubmitQueueSave(v213SubmitQueueLoad()
+              .filter(x => String(x.participantId) !== String(e.participantId)).concat([e]));
+            ok = true;
+          } else if (q.kind === 'penyelesaian sesi') {
+            v2296QueuePush('CBT_GTKA_FINISH_QUEUE_V1', e,
+              (x, y) => String(x.sessionId) === String(y.sessionId)); ok = true;
+          } else if (q.kind === 'jawaban ujian') {
+            v2296QueuePush('CBT_EXAM_PENDING_ANSWERS_V1', e, (x, y) =>
+              String(x.participantId) === String(y.participantId) &&
+              String(x.questionId) === String(y.questionId)); ok = true;
+          } else if (q.kind === 'jawaban Simulasi') {
+            v2296QueuePush('CBT_SIM_PENDING_ANSWERS_V1', e, (x, y) =>
+              String(x.sessionId) === String(y.sessionId) &&
+              String(x.sessionQuestionId) === String(y.sessionQuestionId)); ok = true;
+          } else if (q.kind === 'jawaban Latihan') {
+            v2296QueuePush('CBT_GTKA_ANSWER_QUEUE_V1', e, (x, y) =>
+              String(x.sessionId) === String(y.sessionId) &&
+              String(x.sessionQuestionId) === String(y.sessionQuestionId)); ok = true;
+          } else if (q.kind === 'laporan pelanggaran') {
+            v2296QueuePush('CBT_CHEAT_QUEUE_V1', e,
+              (x, y) => String(x.id) === String(y.id)); ok = true;
+          }
+        } catch (err) { ok = false; }
+        if (ok) restored++; else keep.push(q);
+      });
+      v2296QuarantineSave(keep);
+      return restored;
+    }
+    const _v2296QuarantineTried = {};
+    async function v2296RetryQuarantineOnce(force) {
+      if (navigator.onLine === false || !STATE.token) return 0;
+      const pending = v2296QuarantineLoad().filter(v2296QuarantineMine);
+      /* Kunci stabil per entri (bukan timestamp karantina ulang)
+         agar otomatis hanya sekali per sesi halaman/login. */
+      const qKey = q => q.kind + '|' + ((q.entry && (q.entry.participantId ||
+        q.entry.sessionId || q.entry.examId || q.entry.id)) || q.at);
+      const fresh = pending.filter(q => force || !_v2296QuarantineTried[qKey(q)]);
+      if (!fresh.length) return 0;
+      fresh.forEach(q => { _v2296QuarantineTried[qKey(q)] = 1; });
+      const keys = new Set(fresh.map(qKey));
+      const n = v2296RestoreQuarantine(q => keys.has(qKey(q)));
+      if (!n) return 0;
+      try { await v213ProcessSubmitQueue(); } catch (e) {}
+      try { if (typeof v214FlushGtkaQueues === 'function') await v214FlushGtkaQueues(); } catch (e) {}
+      try { if (typeof v214FlushCheatQueue === 'function') await v214FlushCheatQueue(); } catch (e) {}
+      return n;
+    }
+    window.v2296RetryQuarantineOnce = v2296RetryQuarantineOnce;
+    window.addEventListener('online', function() {
+      setTimeout(function() { v2296RetryQuarantineOnce(false); }, 800);
+    });
     function v2295RetryBtn(btn, fn) {
       if (!btn) return fn();
       const oldHtml = btn.innerHTML;
@@ -10934,22 +11084,41 @@
        EXAM_CLOSED terverifikasi di v213ProcessSubmitQueue). */
     async function v2294GuardQueuedSubmit(examId, options) {
       let entry = v2294QueuedSubmitForExam(examId);
-      if (!entry) return false;
+      let quarantined = v2296QuarantinedSubmitForExam(examId);
+      if (!entry && !quarantined) return false;
       if (navigator.onLine !== false && STATE.token) {
-        await v213ProcessSubmitQueue(entry.participantId);
+        if (quarantined) await v2296RetryQuarantineOnce(false);
+        else await v213ProcessSubmitQueue(entry.participantId);
         entry = v2294QueuedSubmitForExam(examId);
-        if (!entry) return false; /* terbukti terkumpul di server */
+        quarantined = v2296QuarantinedSubmitForExam(examId);
+        if (!entry && !quarantined) return false; /* terbukti terkumpul di server */
       }
-      showToast(navigator.onLine === false
+      showToast(quarantined
+        ? 'Ujian ini sudah selesai di HP tetapi pengumpulannya ditolak server dan dikarantina. Jawaban tetap terkunci menunggu guru; tekan Kirim Sekarang di dashboard untuk mencoba lagi.'
+        : navigator.onLine === false
         ? 'Ujian ini sudah selesai di HP dan menunggu internet untuk terkirim. Jawaban tidak dapat diubah lagi.'
-        : 'Ujian ini sudah selesai di HP tetapi belum terkirim ke server. Jawaban tidak dapat diubah lagi; tekan Kirim Sekarang.', 'success');
-      if (options && options.relock) v2294RelockQueuedExam(entry);
+        : 'Ujian ini sudah selesai di HP tetapi belum terkirim ke server. Jawaban tidak dapat diubah lagi; tekan Kirim Sekarang.',
+        quarantined ? 'warning' : 'success');
+      const lockEntry = entry || quarantined.entry;
+      if (options && options.relock) v2294RelockQueuedExam(lockEntry);
       else v213RenderSubmitStrip();
       return true;
     }
     async function v2294RetrySubmitQueue(btn, participantId) {
       return v2295RetryBtn(btn, async function() {
+        /* v22.9.6: Kirim Sekarang juga mencoba antrean karantina. */
+        await v2296RetryQuarantineOnce(true);
         const r = await v213ProcessSubmitQueue(participantId || undefined);
+        const stillQ = participantId
+          ? v2296QuarantinedSubmitForParticipant(participantId) : null;
+        if (stillQ) {
+          showToast('Pengumpulan masih ditolak server dan dikarantina. Jawaban tetap terkunci; hubungi guru.', 'warning');
+          if (STATE.session && (STATE.session.Role === 'SISWA' || STATE.session.Role === 'Student') &&
+              !document.getElementById('studentDashboardView').classList.contains('hidden')) {
+            loadStudentDashboard();
+          }
+          return r;
+        }
         if (!r.ok) showToast(r.message || 'Belum terkirim ke server. Jawaban aman di HP.', 'warning');
         else if (STATE.session && (STATE.session.Role === 'SISWA' || STATE.session.Role === 'Student') &&
                  !document.getElementById('studentDashboardView').classList.contains('hidden')) {
@@ -10993,7 +11162,9 @@
     function v213RenderSubmitStrip() {
       const strip = v213EnsureSubmitStrip();
       const queued = v213SubmitQueueLoad().some(e =>
-        String(e.participantId) === String(STATE.examRunner && STATE.examRunner.participantId));
+        String(e.participantId) === String(STATE.examRunner && STATE.examRunner.participantId)) ||
+        Boolean(STATE.examRunner && STATE.examRunner.participantId &&
+          v2296QuarantinedSubmitForParticipant(STATE.examRunner.participantId));
       strip.classList.toggle('show', Boolean(_v213LocalFinished || queued));
       const text = document.getElementById('v213SubmitStripText');
       if (text) text.textContent = navigator.onLine === false
@@ -11676,6 +11847,7 @@
           }
           loadStudentDashboard();
         } else if (v2295IsRetryableReject(res && res.code, res && res.message) &&
+                   !v2296IsSessionReject(res && res.code, res && res.message) &&
                    !v2295IsTerminalReject(res && res.code, res && res.message)) {
           /* Penolakan retryable jelas: boleh dibuka lagi dengan pesan. */
           v213UnfreezeCheat('submit');
@@ -15094,13 +15266,47 @@
         : 'Belum ada paket simulasi tersinkron yang dapat dimulai.';
     }
     async function gtkaStartRemoteSimulation(packageId, alreadyInGameView, antiCheatEnabled, allowResume) {
-      /* v22.9.4: arsip tidak bisa dimulai (server juga menolak);
-         sesi berjalan tetap boleh dilanjutkan. */
-      if (!allowResume && typeof window.v2294PkgArchived === 'function') {
-        const _pkg = (gtkaBackendState.simulationPackages || []).find(function(x) {
+      /* v22.9.6: finish terkarantina = tetap terkunci menunggu guru,
+         tidak bisa masuk/mengubah jawaban lagi. Dicoba pulih sekali;
+         bila berhasil terkirim, muat ulang daftar (jangan mulai sesi
+         baru diam-diam). */
+      if (typeof window.v2296QuarantinedFinishFor === 'function') {
+        const _qPkg = (gtkaBackendState.simulationPackages || []).find(function(x) {
           return String(x.PackageID) === String(packageId);
         });
-        if (_pkg && !_pkg.ActiveSessionID && window.v2294PkgArchived(_pkg, Date.now())) {
+        if (window.v2296QuarantinedFinishFor(_qPkg && _qPkg.ActiveSessionID, packageId)) {
+          if (navigator.onLine !== false && STATE.token &&
+              typeof window.v2296RetryQuarantineOnce === 'function') {
+            await window.v2296RetryQuarantineOnce(false);
+          }
+          if (window.v2296QuarantinedFinishFor(_qPkg && _qPkg.ActiveSessionID, packageId)) {
+            showToast('Simulasi ini sudah selesai di HP tetapi penyelesaiannya ditolak server dan dikarantina. Jawaban tetap terkunci menunggu guru; hubungi guru atau coba Kirim Sekarang bila tersedia.', 'warning');
+            return;
+          }
+          showToast('Penyelesaian Simulasi yang menunggu berhasil terkirim ke server. Muat ulang daftar Simulasi.', 'success');
+          if (typeof gtkaLoadStudentGame === 'function') await gtkaLoadStudentGame(true);
+          return;
+        }
+      }
+      /* v22.9.6 fail-closed arsip: mulai baru bila data paket belum
+         termuat dimuat sekali; masih belum ada = tolak segarkan.
+         Resume sesi aktif (allowResume) tetap boleh. */
+      if (!allowResume) {
+        let _pkg = (gtkaBackendState.simulationPackages || []).find(function(x) {
+          return String(x.PackageID) === String(packageId);
+        });
+        if (!_pkg || typeof window.v2294PkgArchived !== 'function') {
+          try { if (typeof gtkaLoadStudentGame === 'function') await gtkaLoadStudentGame(true); } catch (e) {}
+          _pkg = (gtkaBackendState.simulationPackages || []).find(function(x) {
+            return String(x.PackageID) === String(packageId);
+          });
+        }
+        if (_pkg && _pkg.ActiveSessionID) {
+          /* sesi berjalan tetap boleh dilanjutkan */
+        } else if (!_pkg || typeof window.v2294PkgArchived !== 'function') {
+          showToast('Data paket Simulasi belum termuat, jadi status arsip belum dapat dipastikan. Segarkan daftar Simulasi lalu coba lagi; soal belum dibuka.', 'warning');
+          return;
+        } else if (window.v2294PkgArchived(_pkg, Date.now())) {
           showToast('🔒 Arsip — paket ini sudah lebih dari 7 hari dan tidak bisa dimulai lagi. Minta guru membuka lagi paketnya.', 'warning');
           return;
         }
@@ -16137,6 +16343,8 @@
         if ((typeof v214IsNetworkError === 'function' && v214IsNetworkError(err)) ||
             !(typeof v2295IsRetryableReject === 'function' &&
               v2295IsRetryableReject(err && err.code, err && err.message) &&
+              !(typeof v2296IsSessionReject === 'function' &&
+                v2296IsSessionReject(err && err.code, err && err.message)) &&
               !v2295IsTerminalReject(err && err.code, err && err.message))) {
           /* Offline/jaringan, success:false terminal/timeout/tidak
              jelas: antre penyelesaian + kunci. Hanya penolakan
@@ -28704,6 +28912,10 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         if (row.querySelector('.v21-package-camera')) return;
         const pkg = (gtkaBackendState.teacherPackages || [])[idx];
         if (!pkg || (pkg.Mode !== 'SIMULASI' && pkg.Mode !== 'CAMPURAN')) return;
+        /* v22.9.6: kartu read-only semapel tidak menampilkan checkbox
+           Kamera Simulasi + tombol Simpan Kamera (juga Lihat Foto /
+           Detail Kecurangan di bawah khusus pemilik/admin). */
+        if (!canEditOwned(pkg.TeacherID, pkg)) return;
         const box = document.createElement('div');
         box.className = 'gtka-package-anticheat v21-package-camera';
         const label = document.createElement('label');
@@ -29458,6 +29670,19 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
     async function v211ShowSimCheatDetail(pkg) {
+      /* v22.9.6 fail-closed: paket harus ditemukan di daftar guru dan
+         milik sendiri/admin; tidak ditemukan = tolak. */
+      const _pkgs = (typeof gtkaBackendState !== 'undefined' &&
+        gtkaBackendState.teacherPackages) || [];
+      const _found = pkg && _pkgs.find(function(p) {
+        return String(p.PackageID) === String(pkg.PackageID);
+      });
+      if (!_found || typeof canEditOwned !== 'function' ||
+          !canEditOwned(_found.TeacherID, _found)) {
+        showToast('Detail Kecurangan hanya untuk pemilik paket atau admin. Paket tidak ditemukan di daftar Anda.', 'warning');
+        return;
+      }
+      pkg = _found;
       showLoading('Memuat detail kecurangan Simulasi…');
       try {
         const r = await callV211Backend('getSimulationCheatDetail', { PackageID: pkg.PackageID });
@@ -29693,13 +29918,15 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
         return String(e.sessionId) !== String(sessionId);
       });
       list.push({ sessionId: sessionId, mode: state.session.Mode,
+        packageId: state.session.PackageID || '',
         username: v214Username(), queuedAt: Date.now() });
       v214QueueSave(V214_GTKA_FINISH_QUEUE_KEY, list);
     }
     function v214GtkaFinishQueued(sessionId) {
       return v214QueueLoad(V214_GTKA_FINISH_QUEUE_KEY).some(function(e) {
         return String(e.sessionId) === String(sessionId);
-      });
+      }) || Boolean(typeof window.v2296QuarantinedFinishFor === 'function' &&
+        window.v2296QuarantinedFinishFor(sessionId, ''));
     }
     function v214RenderGtkaFinishStrip() {
       const body = document.getElementById('gtkaPracticeBody');
@@ -29724,12 +29951,20 @@ if (typeof window !== 'undefined') window.FotoPengawasan = FotoPengawasan;
       if (retryBtn) retryBtn.style.display = navigator.onLine === false ? 'none' : '';
       const text = document.getElementById('v214GtkaFinishStripText');
       const label = gtkaIsSimulation(state) ? 'Simulasi' : 'Latihan';
-      if (text) text.textContent = navigator.onLine === false
+      const quarantined = typeof window.v2296QuarantinedFinishFor === 'function' &&
+        window.v2296QuarantinedFinishFor(state.session.SessionID, state.session.PackageID);
+      if (text) text.textContent = quarantined
+        ? '⚠️ ' + label + ' selesai di HP tetapi penyelesaian ditolak server dan dikarantina. Jawaban tetap terkunci menunggu guru; tekan Kirim Sekarang untuk mencoba lagi.'
+        : navigator.onLine === false
         ? '✅ ' + label + ' selesai di HP. Jawaban terkunci dan dikirim otomatis saat internet kembali.'
         : '✅ ' + label + ' selesai di HP, tetapi belum terkirim ke server. Jawaban terkunci dan dikirim otomatis.';
     }
     async function v2294RetryGtkaFinish(btn) {
       return v2295RetryBtn(btn, async function() {
+        /* v22.9.6: Kirim Sekarang juga mencoba karantina finish. */
+        if (typeof window.v2296RetryQuarantineOnce === 'function') {
+          await window.v2296RetryQuarantineOnce(true);
+        }
         const ok = await v214FlushGtkaQueues();
         if (!ok) showToast(navigator.onLine === false
           ? 'Offline. Selesai di HP dan dikirim otomatis saat internet kembali.'
@@ -36453,10 +36688,10 @@ function fillTargets(forceApply){
   var sig=JSON.stringify([mon.kind,placeholder,String(cur||''),
     opts.map(function(o){return [String(o.id),String(o.label)];})]);
   if(sig===mon._targetSig&&sel.options.length&&sel.dataset.v2291Sig){
-    renderSimStatus();return;
+    renderSimStatus();syncManualCodeBtn();return;
   }
   if(!forceApply&&document.activeElement===sel){
-    mon._targetPending=true;renderSimStatus();return;
+    mon._targetPending=true;renderSimStatus();syncManualCodeBtn();return;
   }
   mon._targetPending=false;
   var html='<option value="">'+placeholder+'</option>'+
@@ -36512,7 +36747,7 @@ function injectPanel(){
   panel.className='card';panel.id='v228Panel';panel.style.marginBottom='18px';
   panel.innerHTML=
    '<div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary);"></i> Monitoring Progres Siswa '+
-   '<span class="v20-version-badge">v22.9.5</span></div>'+
+   '<span class="v20-version-badge">v22.9.6</span></div>'+
    '<p style="font-size:12.5px;color:var(--text-muted);margin:6px 0;">Ujian resmi dan Simulasi TKA sama tampilannya. Urutan: bermasalah, sedang mengerjakan, belum masuk, selesai paling bawah. Diperbarui otomatis tiap 5 detik.</p>'+
    '<div class="v228-controls">'+
    '<select id="v228Kind" class="form-control" aria-label="Jenis monitoring">'+
@@ -36536,7 +36771,7 @@ function injectPanel(){
     else{loadProgress();if(typeof loadMonitoringData==='function')loadMonitoringData();}
   });
   document.getElementById('v228Target').addEventListener('change',function(){
-    mon.refId=this.value;mon.data=null;syncBottomSelection();loadProgress();
+    mon.refId=this.value;mon.data=null;syncManualCodeBtn();syncBottomSelection();loadProgress();
     if(mon.kind==='EXAM'&&typeof loadMonitoringData==='function')loadMonitoringData();
   });
   document.getElementById('v228Search').addEventListener('input',function(){
@@ -36673,15 +36908,24 @@ async function loadProgress(silent,force){
   }
 }
 window.v228OpenProgress=function(kind,refId){
+  /* v22.9.6 fail-closed: SIM paket tak ditemukan = tolak; EXAM
+     hanya pemilik/admin/proktor (server membatasi ruang proktor). */
   if(kind==='SIM'){
     var pkg=((typeof gtkaBackendState!=='undefined'&&gtkaBackendState.teacherPackages)||[])
       .filter(function(p){return String(p.PackageID)===String(refId);})[0];
-    if(pkg&&!ownPkg(pkg)){toast('Monitoring paket ini hanya untuk pemilik atau admin.','warning');return;}
-  }
+    if(!pkg||!ownPkg(pkg)){toast('Monitoring paket ini hanya untuk pemilik atau admin. Paket tidak ditemukan di daftar Anda.','warning');return;}
+  }else if(kind==='EXAM'){
+    var role=null;try{role=getCurrentRoleInfo();}catch(e){}
+    if(!(role&&(role.isAdmin||role.isProctor))){
+      var ex=((STATE.master&&STATE.master.exams)||[])
+        .filter(function(e){return String(e.ExamID)===String(refId);})[0];
+      if(!ex||!ownPkg(ex)){toast('Monitoring ujian ini hanya untuk pemilik ujian, admin, atau proktor ruangnya.','warning');return;}
+    }
+  }else{toast('Jenis monitoring tidak dikenal.','warning');return;}
   mon.kind=kind;mon.refId=refId;
   injectPanel();
   var k=document.getElementById('v228Kind');if(k)k.value=kind;
-  fillTargets();
+  fillTargets();syncManualCodeBtn();
   var t=document.getElementById('v228Target');if(t)t.value=refId;
   if(typeof switchTeacherTab==='function')switchTeacherTab('tabMonitoring');
   syncBottomSelection();
@@ -38092,44 +38336,74 @@ function tagTeacherPkgs(){
       b.type='button';b.className='btn btn-primary v2292-reopen-pkg';
       b.style.minHeight='48px';b.textContent='↩ Buka Lagi Paket';
       b.addEventListener('click',async function(){
-        var scOld=pkgSched(pkg);
-        var schedExpired=!!(scOld&&scOld.endAt&&new Date(scOld.endAt).getTime()<Date.now());
+        /* v22.9.6: jadwal ditanya ke server (listSchedules v21_5_api,
+           pola API jadwal yang ada) SEBELUM unarchive; tidak lagi
+           bergantung cache schedules lokal. API tidak tersedia =
+           guru wajib periksa jadwal, tidak diklaim bersih. */
+        b.disabled=true;
+        function schedApi(action,payload){
+          var cfg=getSupabaseConfig();
+          return fetch(cfg.url+'/rest/v1/rpc/v21_5_api',{method:'POST',
+            headers:{'Content-Type':'application/json','apikey':cfg.key,
+              'Authorization':'Bearer '+cfg.key},
+            body:JSON.stringify({p_action:action,
+              p_args:[STATE.token,payload||{}]})})
+            .then(function(resp){
+              return resp.json().catch(function(){return null}).then(function(dd){
+                if(!resp.ok||!dd||dd.success===false)
+                  throw new Error((dd&&dd.message)||'API jadwal tidak tersedia');
+                return dd;
+              });
+            });
+        }
+        var serverSched=null,schedKnown=false,schedErr='';
+        try{
+          var ld=await schedApi('listSchedules',{});
+          serverSched=(ld.rows||[]).filter(function(r){
+            return String(r.packageId)===String(pkg.PackageID)})[0]||null;
+          schedKnown=true;
+        }catch(e0){schedErr=e0.message||'tidak tersedia'}
+        var schedExpired=!!(serverSched&&serverSched.endAt&&
+          new Date(serverSched.endAt).getTime()<Date.now());
+        var schedMsg=schedKnown
+          ?(schedExpired
+            ?' Jadwal lama di server sudah lewat dan akan dihapus agar terbit ulang tidak langsung arsip lagi.'
+            :serverSched
+            ?' Jadwal di server belum lewat; periksa jadwal sebelum terbitkan ulang.'
+            :' Server memastikan tidak ada jadwal lama untuk paket ini.')
+          :' \u26a0 Jadwal di server TIDAK dapat diperiksa ('+schedErr+'). Anda WAJIB memeriksa jadwal paket ini sendiri sebelum terbitkan ulang; jangan anggap jadwal bersih.';
         if(typeof showAppConfirm==='function'&&!(await showAppConfirm({
           tone:'warning',title:'Buka Lagi Paket?',
-          message:'Paket "'+String(pkg.Title||'')+'" dibuka lagi sebagai DRAFT.'+
-            (schedExpired?' Jadwal lama yang sudah lewat akan dihapus agar terbit ulang tidak langsung arsip lagi.':' Periksa jadwal, lalu terbitkan ulang agar siswa bisa masuk.'),
-          cancelText:'Batal',confirmText:'Buka Lagi'})))return;
-        b.disabled=true;
+          message:'Paket "'+String(pkg.Title||'')+'" dibuka lagi sebagai DRAFT.'+schedMsg,
+          cancelText:'Batal',confirmText:'Buka Lagi'}))){b.disabled=false;return;}
         try{
           var r=await callGameBackend('unarchiveTkaPackage',{PackageID:pkg.PackageID});
+          var schedNote='';
           if(schedExpired){
-            /* v22.9.5: bersihkan jadwal lama lewat API jadwal yang ada. */
             try{
-              var cfg=getSupabaseConfig();
-              var resp=await fetch(cfg.url+'/rest/v1/rpc/v21_5_api',{method:'POST',
-                headers:{'Content-Type':'application/json','apikey':cfg.key,
-                  'Authorization':'Bearer '+cfg.key},
-                body:JSON.stringify({p_action:'deleteSchedule',
-                  p_args:[STATE.token,{packageId:pkg.PackageID}]})});
-              var dd=await resp.json().catch(function(){return null});
-              if(!resp.ok||!dd||dd.success===false)throw new Error((dd&&dd.message)||'server menolak');
+              await schedApi('deleteSchedule',{packageId:pkg.PackageID});
               try{
                 var rows=JSON.parse(localStorage.getItem('schedules')||'[]')
                   .filter(function(x){return String(x.packageId)!==String(pkg.PackageID)});
                 localStorage.setItem('schedules',JSON.stringify(rows));
               }catch(e2){}
               if(typeof window.v217RefreshSchedules==='function')window.v217RefreshSchedules();
+              schedNote=' Jadwal lama yang lewat sudah dihapus dari server.';
             }catch(e3){
-              toast('Paket dibuka lagi, tetapi jadwal lama belum terhapus ('+e3.message+'). Hapus jadwal lama sebelum terbitkan ulang agar tidak langsung arsip.','warning');
+              schedNote=' \u26a0 Jadwal lama belum terhapus ('+e3.message+'). Hapus/periksa jadwal sebelum terbitkan ulang agar tidak langsung arsip.';
             }
+          }else if(!schedKnown){
+            schedNote=' \u26a0 Jadwal belum terverifikasi di server \u2014 periksa jadwal sebelum terbitkan ulang.';
           }
-          tabState['paket-guru']='aktif'; /* QA E4: paket DRAFT ada di Aktif */
-          toast((r&&r.message)||'Paket dibuka lagi sebagai DRAFT.','success');
+          tabState['paket-guru']='aktif'; /* paket DRAFT ada di Aktif */
+          toast(((r&&r.message)||'Paket dibuka lagi sebagai DRAFT.')+schedNote,
+            schedNote.indexOf('\u26a0')>=0?'warning':'success');
           if(typeof gtkaLoadTeacherGame==='function')await gtkaLoadTeacherGame(true);
         }catch(e){toast('Gagal membuka lagi paket: '+e.message,'error');b.disabled=false}
       });
       var head=row.querySelector('.gtka-pkg-head');
-      if(head)head.appendChild(b); else actions.appendChild(b);
+      if(head){head.classList.add('v2296-arsip-head');head.appendChild(b);}
+      else actions.appendChild(b);
     }
   });
   applyTabs(key);
@@ -38404,6 +38678,7 @@ function applyMinimize(){
       row.insertBefore(head,row.firstChild);
     }
     var reopen=row.querySelector('.v2292-reopen-pkg');
+    if(reopen)head.classList.add('v2296-arsip-head');
     if(reopen&&reopen.parentNode!==head){
       var tg=head.querySelector('.gtka-pkg-toggle');
       if(tg)head.insertBefore(reopen,tg); else head.appendChild(reopen);
